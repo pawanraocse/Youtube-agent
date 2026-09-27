@@ -48,6 +48,10 @@ def _int_to_words(n: int) -> str:
     ninety-seven thousand'."""
     if n == 0:
         return "zero"
+    if n >= 1000 ** len(_SCALES):
+        # Beyond a trillion has no name in the table. Read it digit by digit rather
+        # than raise: the caller promises never to crash, and no glyph may survive.
+        return _digits(str(n))
     groups: list[str] = []
     scale = 0
     while n > 0:
@@ -113,8 +117,8 @@ def to_spoken(text: str, *, lang: str = "en") -> str:
                   lambda m: f"{to_spoken(m.group(1))} percent", text)
     text = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b",
                   lambda m: _ordinal_words(int(m.group(1))), text)
-    text = re.sub(r"\b(\d+)\.(\d+)\b",
-                  lambda m: f"{_int_to_words(int(m.group(1)))} point {_digits(m.group(2))}", text)
+    text = re.sub(r"\b(\d[\d,]*)\.(\d+)\b",
+                  lambda m: f"{_int_to_words(int(m.group(1).replace(',', '')))} point {_digits(m.group(2))}", text)
     text = re.sub(r"\b(\d{4})\b",
                   lambda m: _year_words(int(m.group(1)))
                   if 1900 <= int(m.group(1)) <= 2099 else _int_to_words(int(m.group(1))), text)
