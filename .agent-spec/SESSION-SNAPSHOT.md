@@ -1,140 +1,3 @@
-# Session Snapshot — 2026-09-12 (evening)
-
-## Session Summary
-
-M1 is complete and its acceptance test passes on a real topic. The milestone added the
-two commands that carry the skill/CLI contract, four agents, two skills, and the
-validation layer that sits between them. Two defects found while testing were then fixed
-in a second commit, one of which meant LOCK 3 could never have opened.
-
-**M1 — real agents behind a validating boundary** (`f652ac7`). `studio brief --episode
-<id> --stage <S> --json` hands an agent the topic, pack, format, rubric, the JSON Schema
-of the artefact it owes and the upstream artefacts it must write against. `studio ingest
---episode <id> --stage <S> --input <file>` validates the reply, runs the stage's
-deterministic checks, writes the artefact and records the step. Nothing else crosses that
-boundary, which is what keeps the CLI free of reasoning and the agents free of arithmetic.
-
-One registry, `studio/core/briefs.py`, backs all three callers — the brief builder, the
-validator and the pipeline's question of whether a stage is agent-owned. Keeping them on
-one table is deliberate: a brief and a validator that drift apart is the failure that
-makes an agent produce something plausible that nothing downstream can read.
-
-In agent mode the walk no longer computes the text stages. It stops at the first stage an
-agent owns, names that agent, and exits 4 with an `awaiting` field. Ingest records the
-step under the ordinary resume rule, so the next walk skips it.
-
-**Two decisions inside that boundary are load-bearing and easy to undo by accident.**
-First, ingest does not record a step for B4. A critique is an *input* to a lock, not the
-lock's completion; a recorded B4 would let the walk skip the gate entirely and LOCK 1
-would open on a score, which is exactly what `gate_is_open` exists to prevent. Second,
-ingest computes what the agents must not: `revenue_per_gpu_hour` and `niche_score` are
-derived from the producer's estimates rather than supplied by it, and the critic's
-weighted total is recomputed against the rubric so a critic cannot round itself into a
-pass. Arithmetic done in an agent's head is arithmetic nobody can audit.
-
-**M1 acceptance, run on a real topic** — the Panama Canal water crisis, `trade-atlas-EP01`,
-on `data-explainer` × `geography-economics` as the developer chose. A1 returned a `clear`
-rights verdict at $31.5 revenue per GPU hour against the pack floor of 20.0, with demand
-evidence scraped from YouTube result pages rather than estimated. A2 returned 22 sources
-across four tiers. A3 returned an eight-episode series map. B1–B3 returned packaging, a
-six-beat sheet totalling 420 s with four clippable moments, and a 77-chunk 963-word script
-carrying 42 citations. B4 scored it 80.45 and the episode is held at LOCK 1. No paid API
-call at any point.
-
-The agent independence earned its place rather than being decoration. The researcher found
-the producer's central figure — 197,000 m³ of lake water per transit — has no primary ACP
-source, and found something stronger: the canal *publishes* a water price in Official
-Tariff item 1500.0000 as a curve inflecting at 82 feet of lake depth. The producer rebuilt
-episode one on that. The critic then caught a mis-citation nothing downstream would have —
-chunk 24 claims "three separate outlets confirm the figure" citing `s16`, whose `supports`
-field records one — and explicitly refused to inflate its score to clear the threshold.
-
-**DEBT-003 and DEBT-004 fixed** (`4a7749b`). Both are written up in full in the register;
-the short version is that between them they stopped every mock walk at B9, so `b10_multiply`
-and `b11_distribute` had no end-to-end coverage from commit `ff509e7` until now.
-
-## Current Pipeline Gate
-
-Gate 0 closed. M1 complete; M2 (look and cast) is next.
-
-## Corrections to My Own Earlier Work
-
-- **I wrote a test that encoded a broken expectation.** The first version of
-  `test_mock_mode_is_unaffected_by_agent_mode` asserted a full mock walk to B11 and
-  failed. Rather than assume my change had caused it, I stashed the working tree and
-  re-ran on the baseline: identical failure, so it predated M1. I rewrote the test to
-  assert the invariant M1 could actually have broken — that mock mode never waits on an
-  agent — and logged the real defects separately. After fixing them the test asserts the
-  full walk again.
-- **DEBT-001's line numbers in the register were stale** after I added a probe helper.
-  Corrected to 232, 244 and 280. I also hit that debt live: probing a file FFmpeg had
-  failed to build produced a `JSONDecodeError` at `json.loads` rather than an error naming
-  the failed encode, exactly as the register predicted. Still OPEN.
-- **The three "Open Decisions" listed in the previous snapshot section are resolved**, in
-  `CONSTITUTION.md` §6 and in memory: local only, own tooling not a product, keep masters
-  and prune intermediates. That section is left as written — the snapshot is append-only —
-  but a reader should not treat those three as open.
-
-## Files Changed
-
-- `studio/core/briefs.py` — new. The stage registry, brief builder and ingest validator
-- `studio/core/errors.py` — new. `PipelineHalt`, the base for stops that are not failures
-- `studio/core/schemas.py` — `Demand`, `Source`, `SeriesEpisode`, `SeriesMap`;
-  `ScriptChunk` gained `needs_citation` and `source_id`
-- `studio/core/state.py` — `episode_context()`; `step()` records a halt as `'blocked'`
-- `studio/core/config.py` — `Pack.demand`
-- `studio/checks/__init__.py` — `check_demand`, `check_beats`, `_audio_channels`;
-  `check_script` now rejects an unknown source id; the mono fold-down fix
-- `studio/pipeline.py` — `AwaitingAgent`, agent-owned stage resolution, the critic's score
-  read from `critique.json`, the three-iteration cap escalating with the score trend
-- `studio/__main__.py` — `brief` and `ingest`; `--providers agent`; `status` separates
-  blocked from failed
-- `studio/providers/mock.py` — grid on the still, crop-and-pan on the video at 30 fps
-- `.claude/agents/studio-{producer,researcher,writer,critic}.md` — new
-- `.claude/skills/studio-{plan,write}/SKILL.md` — new
-- `packs/{geography-economics,mythology}.yaml` — `demand.min_revenue_per_gpu_hour`
-- `tests/test_briefs.py`, `tests/test_agent_mode.py` — new. `tests/test_production_standard.py`
-  gained the fold-down assertions
-- `channels/trade-atlas/episodes/EP01/` — the M1 acceptance artefacts
-
-58 tests pass. The graph reports 27 files, 41 internal edges, 0 cycles, 0 layer violations.
-
-## Open Items
-
-- **755 files of mock render output are committed and `.git` is 91 MB.** `.gitignore`
-  covers `channels/*/episodes/*/render/`, but the mock writes to `stills/`, `clips/`,
-  `vo/` and the episode root, so none of it is ignored. `baselinechk` (172), `m0check`
-  (201), `mockchk` (172) and `geo-econ` (201) are all throwaway; only `trade-atlas` (9
-  files) is real work. I caused most of this with two unexamined `git add -A` calls. The
-  fix is a wider `.gitignore` plus removing the throwaway channels, and it needs the
-  developer's decision because it touches deletion and possibly history.
-- **LOCK 1 on `trade-atlas-EP01` is waiting on a human.** The critic wrote 15 notes; three
-  are single-clause fixes worth taking before approving.
-- `DEBT-001` (three FFmpeg probes without `check=True`) and `DEBT-002` (four raw
-  `store.conn.execute` sites) remain OPEN.
-- `studio prune` still does not exist, so the asset store grows without bound.
-- M0's environment tasks are still not done: Ollama is not installed, the Blackwell cu128
-  torch build is unverified, no headless ComfyUI, no music library, and the two
-  load-bearing questions — whether Kokoro-82M ships usable Hindi voices, and whether Wan
-  2.2 5B TI2V fits 8 GB — are unanswered. M3 depends on both.
-- A4 is still the M0 mock. `/studio-cast`, the character registry and likeness checking
-  are M2.
-
-## Next Session: Load These Files
-
-- `.agent-spec/CONSTITUTION.md`
-- `studio/core/briefs.py` — the boundary M2 extends with A4
-- `studio/pipeline.py:a4_look_cast` — the mock M2 replaces
-- `~/.claude/plans/we-create-plan-sleepy-moth.md` — §Characters and the M2 acceptance test
-
-## Open Decisions Requiring Developer Input
-
-- The committed render output above: widen `.gitignore` and delete the throwaway channels,
-  and whether to rewrite history to reclaim the 91 MB.
-- Which style a show commits to. The plan calls this "the single highest-leverage quality
-  decision in this document" and the M2 acceptance test depends on it.
-
-
 # Session Snapshot — 2026-09-16T14:23:19
 
 ## Session Summary
@@ -178,6 +41,96 @@ Rebuilt the project index and wrote this snapshot.
 - Carried forward from prior sections: the committed 91 MB render output
   (`.gitignore` widen + history rewrite) and the per-show style decision.
 
+
+# Session Snapshot — 2026-09-27
+
+## Session Summary
+Ran the SDLC from gate 0 through gate 4 for the story-to-video-creator feature, fixed
+three defects found reviewing M1, and resolved the product-direction question.
+
+- **Connected to GitHub** (`origin` = https://github.com/pawanraocse/Youtube-agent.git),
+  renamed `master` → `main`, pushed.
+- **M1 review + fixes** (`08ca9fb`): a standalone review surfaced three defects, all
+  fixed with regression tests (89 pass):
+  1. The critic could round a sub-threshold script into a pass — `briefs._check_critique`
+     thresholded the agent's *claimed* total against a 0.5 tolerance. Now thresholds the
+     recomputed weighted sum.
+  2. DEBT-001 resolved — the three FFmpeg analysis probes swallowed failure; they now
+     raise a clear error naming the file (`_loudnorm_measurement`, `_freeze_spans`
+     returncode guard). Register + CONSTITUTION updated.
+  3. Mock `a1_validate` computed `niche_score` by a formula that divided by
+     competition_density (backwards); now matches `_score_demand`.
+- **Intent update** (`90c1a32`): captured invideo.io as a reference-to-learn-from and the
+  four-step story workflow (generate story → per-character input → decide timeline →
+  generate) into `00-INTENT.md`.
+- **Gates 1–4 produced/accepted:**
+  - Gate 1 (`20bc87a`): accepted `02-TECH-SPEC.md`, authored by an earlier session on
+    2026-09-16; verified accurate and scoped to the M1.5 data-explainer path (T-1: no
+    PyTorch). Flags REQ-018 (the T-8 number normaliser) as the one M1.5 MUST with no
+    component.
+  - Gate 2 (`63e30d0`): wrote `03-PRD.md` — M1.5 release MoSCoW, all 51 REQ homed to
+    milestones, T-8 and T-1 placed as stories US-011/US-012.
+  - Gate 3 (`386bde9`): wrote `04-HLD.md` — one deployable, module boundaries not
+    services, no new DB table, net-new components named (real TTS/align/publish providers,
+    a new `MusicProvider` protocol, caption renderer, `check_disclosure`, T-8, the
+    `b6_shots` chart-routing wire).
+  - Gate 4 (uncommitted): wrote `05-LLD.md` — signature-level design of the nine M1.5
+    units, each with YAML-sourced parameters and a named test oracle.
+
+## Current Pipeline Gate
+Gate 4 LLD complete → **gate 5 `/agent-spec-implement`** is due. First unit to build:
+§2.1, the T-8 spoken-form normaliser (`studio/text/normalise.py`) — smallest, pure, and a
+dependency of the voice path. Needs no GPU.
+
+## Corrections to My Own Earlier Work (this session)
+- **LLD §6 invented an episode state machine** (`NEW → SCRIPTED → VOICED → …`). The code
+  sets `episodes.state = stage.value` (`state.py:196`); there is no named lifecycle.
+  Rewritten to mirror the stage list before reporting done.
+- **HLD** had an undefined Mermaid node (`MUSNEW`) and omitted REQ-020 — both fixed in the
+  self-review pass.
+- **PRD** US-006 mislabelled the other three platforms as "Should" (they are M5), and
+  US-008 as "already built Should" (it is M7–M8 infra) — both fixed.
+
+## Decisions Locked
+- **Product identity: a general AI video generator**, not a single-genre channel. Videos
+  can be anything; topic/characters/story/content are chosen per channel via config; the
+  data-explainer is only the first format. Resolves the data-explainer-vs-Reels question.
+  Promoted to memory (`20260919-product-identity-general`).
+- The 8 GB / zero-cost ceiling still bounds the *renderer* regardless of genre: stills +
+  parallax default, AI video for hero shots. "Anything" is about content, not hardware.
+
+## Files Changed
+- Code: `studio/core/briefs.py`, `studio/checks/__init__.py`, `studio/pipeline.py`,
+  `tests/test_briefs.py`, `tests/test_checks.py`
+- SDLC: `00-INTENT.md`, `02-TECH-SPEC.md` (accepted), `03-PRD.md`, `04-HLD.md`,
+  `05-LLD.md`, `STATE.json`; `TECH-DEBT-REGISTER.md`, `CONSTITUTION.md`; graph regen
+- Memory: `20260919-product-identity-general`
+
+## Open Items
+- **Uncommitted:** `05-LLD.md` + `STATE.json` (gate 3→4). Six commits are local and unpushed.
+- Housekeeping still pending: the committed 91 MB of mock renders + throwaway channels;
+  DEBT-002 (4 SQL leaks outside `core/`); `studio prune` does not exist.
+
+## Next Session: Load These Files
+- `.agent-spec/sdlc/05-LLD.md` — the implementation spec (start at §2.1)
+- `.agent-spec/sdlc/STATE.json` — pipeline at gate 4
+- `.agent-spec/CONSTITUTION.md` — before the first code edit
+
+## Open Decisions Requiring Developer Input — the "grill-me" list (to answer 2026-09-28)
+Strategy: (1) shorts-first vs long-form-first for cold start; (2) is `trade-atlas` Panama
+still the actual first real topic, or another; (3) build M1.5 as the demand probe or test
+demand first; (4) the per-show visual style to commit to.
+First episode: (5) one narrator voice or an alternating 2–3 set (REQ-016/019); (6) music
+source — free library vs local ACE-Step, plus mood direction; (7) confirm Hindi dub stays
+out of M1.5.
+Ops: (8) YouTube brand account + OAuth credentials for a real unlisted upload; (9) any
+spend ceiling if a local model disappoints (A-9), or strictly zero; (10) two long
+videos/week from day one or ramp.
+Housekeeping: (11) OK to widen `.gitignore`, delete throwaway channels, rewrite history
+for the 91 MB; (12) push the six local commits to `origin/main`.
+Measured, not grilled: Q-006 Kokoro Hindi, Q-009 whisper size on 8 cores, Wan 2.2 5B fit,
+TTS/align determinism (§3.2).
+
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20260912-183938.md`. Nothing is deleted.
 - **2026-09-12T14:49:08** — agent-spec installed.
@@ -185,3 +138,7 @@ Rebuilt the project index and wrote this snapshot.
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20260916-142336.md`. Nothing is deleted.
 - **2026-09-12 (M0 build + onboarding)** — Planned and built M0 of a multi-channel AI video studio, then onboarded the project.
+
+## Archived sections
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20260927-181025.md`. Nothing is deleted.
+- **2026-09-12 (evening)** — M1 is complete and its acceptance test passes on a real topic. The milestone added the two commands that carry
