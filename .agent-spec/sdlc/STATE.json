@@ -1,14 +1,15 @@
 {
   "feature": "story-to-video-creator",
-  "gate": 6,
-  "gate_name": "REVIEW",
+  "gate": 7,
+  "gate_name": "TESTING",
   "artifacts": {
     "01-REQUIREMENTS.md": "2026-09-15T19:47:08",
     "02-TECH-SPEC.md": "2026-09-16T09:42:17",
     "03-PRD.md": "2026-09-18T07:45:48",
     "04-HLD.md": "2026-09-18T08:21:45",
     "05-LLD.md": "2026-09-19T12:36:07",
-    "06-REVIEW.md": "2026-09-27T18:46:24"
+    "06-REVIEW.md": "2026-09-27T18:46:24",
+    "07-TEST-REPORT.md": "2026-09-27T18:52:28"
   },
   "history": [
     {
@@ -45,7 +46,12 @@
       "gate": 6,
       "name": "REVIEW",
       "at": "2026-09-27T18:46:24"
+    },
+    {
+      "gate": 7,
+      "name": "TESTING",
+      "at": "2026-09-27T18:52:28"
     }
   ],
-  "updated": "2026-09-27T18:46:24"
+  "updated": "2026-09-27T18:52:28"
 }

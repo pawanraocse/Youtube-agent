@@ -52,6 +52,16 @@ def test_no_digit_glyph_survives_narration():
     assert not any(ch.isdigit() for ch in out), out
 
 
+def test_empty_string_is_unchanged():
+    assert to_spoken("") == ""
+
+
+def test_non_english_passes_through_untouched():
+    # Only English is normalised today (LLD §2.1); other languages are returned as-is
+    # rather than mangled by English number rules.
+    assert to_spoken("40% in 2025", lang="hi") == "40% in 2025"
+
+
 def test_absurdly_large_number_does_not_raise_and_leaves_no_glyph():
     # Beyond a trillion has no scale word; the contract is "never raises" and no digit
     # may survive. Read digit by digit rather than crash.
