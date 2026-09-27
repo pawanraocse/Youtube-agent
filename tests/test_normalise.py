@@ -22,6 +22,7 @@ CASES = [
     ("There were 0 delays.", "There were zero delays."),
     # decimals (bare)
     ("The ratio is 2.5 to one.", "The ratio is two point five to one."),
+    ("It rose to 1,234.5 today.", "It rose to one thousand two hundred thirty-four point five today."),
     # years
     ("The canal opened in 1914.", "The canal opened in nineteen fourteen."),
     ("By 2025 the fee rose.", "By twenty twenty-five the fee rose."),
@@ -48,6 +49,13 @@ def test_no_digit_glyph_survives_narration():
     # identifier EP01 is metadata, never narration, so it is excluded here.
     narration = [w for w, _ in CASES if "EP01" not in w]
     out = " ".join(to_spoken(w) for w in narration)
+    assert not any(ch.isdigit() for ch in out), out
+
+
+def test_absurdly_large_number_does_not_raise_and_leaves_no_glyph():
+    # Beyond a trillion has no scale word; the contract is "never raises" and no digit
+    # may survive. Read digit by digit rather than crash.
+    out = to_spoken("A count of 9999999999999999 items.")
     assert not any(ch.isdigit() for ch in out), out
 
 
