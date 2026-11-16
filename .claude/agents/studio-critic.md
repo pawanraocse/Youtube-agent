@@ -22,7 +22,8 @@ python -m studio brief --episode <id> --stage B4 --json
 ```
 
 The brief carries the script, beats, packaging, sources and the rubric. Write `critique.json`
-to the `write_to` path, then:
+to the `write_to` path, with the brief's `script_sha` copied into it as `"script_sha"` — ingest
+rejects a critique of any other version of the script. Then:
 
 ```bash
 python -m studio ingest --episode <id> --stage B4 --input <write_to path>

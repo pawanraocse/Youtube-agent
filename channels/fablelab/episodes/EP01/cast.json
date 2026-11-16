@@ -1,0 +1,68 @@
+[
+  {
+    "id": "lion",
+    "name": "The Lion",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "real adult male African lion (Panthera leo) in his prime, about eight years old; massive heavy-shouldered build, deep chest, broad blocky muzzle; full thick mane, tawny-gold at the face fading to dark brown and near-black over the neck and chest; short sandy-tawny coat on the body, pale cream underside and chin; amber-gold eyes; healed pale scar running diagonally across the bridge of the nose; small notch missing from the tip of the left ear; black tail tuft; true lion anatomy and natural lion expression only, no anthropomorphic face, no human expression, no smile",
+      "palette": "tawny gold, dark brown-black mane, cream, amber eyes",
+      "manner": "natural lion behaviour as filmed in a wildlife documentary: sleeping on his side, lifting his head, a heavy paw pinning, a roar with open jaws; never posed like a person",
+      "silhouette": "the largest shape in any frame: horizontal, heavy, the dark mane reading as a dark mass against golden grass"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_onyx",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "mouse",
+    "name": "The Mouse",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "real adult four-striped grass mouse (Rhabdomys pumilio), a wild African savanna mouse; tiny slender body about the size of a thumb, long thin scaly tail longer than the body; buff-grey agouti coat with four distinct dark brown-black stripes running from the head down the back; pale grey-white belly; large round glossy black eyes; large rounded thin pink-grey ears; fine pale whiskers; small pink forepaws and visible yellow-orange incisors when gnawing; true rodent anatomy and natural rodent expression only, no anthropomorphic face, no human expression, no clothing",
+      "palette": "buff grey, dark back stripes, pale belly, pink ears and paws",
+      "manner": "natural mouse behaviour as filmed in a wildlife documentary: darting, freezing, sitting up on hind legs, whiskers twitching, gnawing a fibre with incisors; never posed like a person",
+      "silhouette": "a tiny vertical or curled shape, always shown at true scale against the lion or the rope; the striped back reads at thumbnail size"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_puck",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "hunters",
+    "name": "The Hunters",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "a group of three or four adult human hunters, a timeless unspecified era, artistic interpretation; faces never readable: shown only from behind, below the shoulders, as hands and legs, as backlit silhouettes, or out of focus at the edge of frame; plain undyed earth-toned cloth wraps and leather; bare forearms and hands; carrying coiled thick hand-twisted fibre ropes and plain wooden staves; no insignia, no jewellery, no cultural or ethnic markers",
+      "palette": "dusty brown, ochre, undyed linen, rope tan",
+      "manner": "purposeful, practical, quiet; tying knots, hauling rope, staking it to the ground; never shown celebrating or posing",
+      "silhouette": "upright human shapes cropped by the frame or reduced to backlit outlines; never a frontal face"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "bm_daniel",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "narrator",
+    "name": "The Narrator",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "unseen voice-over narrator; never on screen",
+      "manner": "calm, measured, adult wildlife-documentary narration; reads Townsend's text sparsely, never sing-song"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "bm_george",
+    "likeness_checked_at": null
+  }
+]

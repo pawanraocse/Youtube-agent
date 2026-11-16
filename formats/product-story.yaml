@@ -1,0 +1,22 @@
+# A product feature told as a 60-180 second story: a person with a problem, the
+# feature, the relief. Real screens appear as asset shots; people are generated.
+name: product-story
+description: Short character-led story that shows one product feature solving one real problem.
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
+length_minutes: [1, 3]
+gpu_budget_hours: 1.0
+providers:
+  image: flux2-klein-4b
+  video: parallax
+  depth: depth-anything-v2
+  hero_video: wan-2.2-5b-ti2v
+  stock: none
+  tts: kokoro-82m
+  align: faster-whisper
+  music: procedural
+  narrator_voice: af_heart
+shot_vocabulary: [close, medium, insert, asset, hero_clip]
+host_required: true
+cast_required: true
+hero_shot_budget: 2
+mean_shot_seconds_max: 3.5

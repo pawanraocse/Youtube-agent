@@ -1,0 +1,15 @@
+{
+  "ai_generated": true,
+  "models": [
+    "flux2-klein-4b",
+    "wan-2.2-5b-ti2v",
+    "wan-2.2-5b-ti2v",
+    "kokoro-82m"
+  ],
+  "voices": [
+    "kokoro-82m:bm_george"
+  ],
+  "platform_flags": {
+    "youtube-long": true
+  }
+}

@@ -1,0 +1,214 @@
+"""Cast, storyboard, shot planning, prompt composition and season expansion — the
+deterministic half of Phase 2. Known-bad and known-good per check."""
+
+import json
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from studio.checks import check_cast, check_storyboard
+from studio.core.config import Format
+from studio.core.schemas import SeriesMap, Storyboard, StoryboardShot
+
+FMT = Format.load("character-narrative")
+FILM = Format.load("ai-film")
+CAST = [{"id": "host-01", "name": "Narrator", "role": "host", "canon": {"look": "elderly sage"},
+         "voice_id": "am_michael"},
+        {"id": "rama", "name": "Rama", "role": "cast", "canon": {"look": "young prince, blue skin"},
+         "voice_id": "hm_omega"}]
+SCRIPT = [{"text": "One."}, {"text": "Two."}, {"text": "Three."}]
+
+
+def _board(**over):
+    shots = [{"chunk": i, "prompt": "palace courtyard at dawn", "character_ids": []} for i in range(3)]
+    return {"style": "miniature painting", "shots": shots, **over}
+
+
+def test_cast_good_passes():
+    assert check_cast(CAST, FMT, {"am_michael", "hm_omega"}) == []
+
+
+def test_cast_catches_missing_look_unknown_voice_and_missing_host():
+    bad = [dict(CAST[1], canon={}, voice_id="zz_nobody")]
+    found = " ".join(str(f) for f in check_cast(bad, FMT, {"am_michael"}))
+    assert "host" in found and "canon" in found and "zz_nobody" in found
+
+
+def test_storyboard_good_passes():
+    assert check_storyboard(_board(), SCRIPT, {"rama"}, FMT) == []
+
+
+def test_storyboard_catches_an_uncovered_chunk_and_unregistered_face():
+    board = _board(shots=[{"chunk": 0, "prompt": "x" * 9, "character_ids": ["ravana"]}])
+    found = " ".join(str(f) for f in check_storyboard(board, SCRIPT, {"rama"}, FMT))
+    assert "no shot" in found and "ravana" in found
+
+
+def test_storyboard_catches_hero_budget_overrun():
+    board = _board(shots=[{"chunk": i % 3, "prompt": "battle on the shore", "motion": "aivideo"}
+                          for i in range(FMT.hero_shot_budget + 1)])
+    board["shots"].sort(key=lambda s: s["chunk"])
+    assert any(f.check == "budget" for f in check_storyboard(board, SCRIPT, set(), FMT))
+    assert not any(f.check == "budget" for f in check_storyboard(board, SCRIPT, set(), FILM))
+
+
+def test_asset_shot_must_name_its_file():
+    with pytest.raises(ValidationError):
+        StoryboardShot(chunk=0, prompt="the app's invoice screen", motion="asset")
+    Storyboard(style="clean product look", shots=[{"chunk": 0, "prompt": "the invoice screen",
+                                                    "motion": "asset", "asset": "x.png"}])
+
+
+def test_seasons_restart_numbering_and_must_be_contiguous():
+    ep = lambda s, n: {"season": s, "number": n, "title": f"S{s}E{n}", "promise": f"promise {s} {n}",
+                       "arc_position": "rise", "cliffhanger": "next"}
+    SeriesMap(topic="Ramayana", episodes=[ep(1, 1), ep(1, 2), ep(2, 1)])
+    with pytest.raises(ValidationError):
+        SeriesMap(topic="Ramayana", episodes=[ep(1, 1), ep(3, 1)])
+    with pytest.raises(ValidationError):
+        SeriesMap(topic="Ramayana", episodes=[ep(1, 1), ep(1, 3)])
+
+
+def test_plan_shots_covers_the_timeline_without_gaps_and_caps_shot_length():
+    from studio.render.shotplan import plan_shots
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 9000, "text": "a"},
+                {"beat_id": "b1", "start_ms": 9500, "end_ms": 12000, "text": "b"}]
+    board = {"shots": [{"chunk": 0, "prompt": "p0", "camera": "pan_left"},
+                       {"chunk": 0, "prompt": "p0b", "motion": "aivideo"},
+                       {"chunk": 1, "prompt": "p1"}]}
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, board)
+    assert shots[0]["start_ms"] == 0 and shots[-1]["end_ms"] == 12000
+    assert all(a["end_ms"] == b["start_ms"] for a, b in zip(shots, shots[1:]))
+    assert all(s["end_ms"] - s["start_ms"] <= (5000 if s["motion"] == "aivideo" else 4000) for s in shots)
+    assert sum(1 for s in shots if s["motion"] == "aivideo") == 1      # a hero clip is never split
+    assert shots[0]["camera"] == "pan_left"
+
+
+def test_prompt_takes_appearance_from_the_registry_only():
+    from studio.render.shotplan import compose
+    cast = {c["id"]: c for c in CAST}
+    p = compose("miniature painting", {"prompt": "kneels by the river", "framing": "close",
+                                        "character_ids": ["rama"]}, cast)
+    assert "blue skin" in p and "kneels by the river" in p and p.startswith("miniature painting")
+
+
+def test_expand_creates_every_season_with_series_steps_recorded(tmp_path, monkeypatch):
+    import studio.__main__ as cli
+    monkeypatch.setattr(cli, "DB", tmp_path / "s.db")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    eid, _, root = cli.episode_paths("epic", 1, 1)
+    from studio.core.state import Store
+    st = Store(tmp_path / "s.db")
+    st.upsert_channel(id="epic", name="epic", pack="mythology", format="character-narrative", status="live")
+    st.upsert_series(id="epic-s1", channel_id="epic", topic="Ramayana")
+    st.create_episode(eid, "epic-s1", 1, "Ramayana")
+    st.close()
+    root.mkdir(parents=True)
+    ep = lambda s, n: {"season": s, "number": n, "title": f"S{s}E{n}", "promise": f"promise {s} {n}",
+                       "arc_position": "rise", "cliffhanger": "next"}
+    (root / "series.json").write_text(json.dumps({"topic": "Ramayana", "episodes": [ep(1, 1), ep(1, 2), ep(2, 1)]}))
+    for name in ("demand.json", "sources.json", "cast.json"):
+        (root / name).write_text("[]")
+    assert cli.main(["--json", "expand", "--episode", eid]) == 0
+    s2 = tmp_path / "channels" / "epic" / "episodes" / "S02EP01"
+    assert json.loads((s2 / "episode.json").read_text())["season"] == 2
+    assert (s2 / "cast.json").exists()
+    st = Store(tmp_path / "s.db")
+    assert {r["stage"] for r in st.episode_steps("epic-S02EP01")} >= {"A1", "A2", "A3", "A4"}
+    st.close()
+
+
+def test_prompt_never_carries_a_name_and_always_forbids_lettering():
+    """A distilled model draws a name it is given as text on the picture."""
+    from studio.render.shotplan import NO_TEXT, compose
+    cast = {c["id"]: c for c in CAST}
+    p = compose("miniature painting", {"prompt": "kneels by the river", "character_ids": ["rama"]}, cast)
+    assert "Rama" not in p and NO_TEXT in p
+
+
+CHART = {"kind": "bar", "source_ids": ["s1"], "source_label": "Source: s1", "labels": ["A", "B"],
+         "values": [3.0, 5.0], "title": "Two numbers"}
+
+
+def test_a_chart_shot_must_carry_a_spec_citing_known_sources():
+    """REQ-023: a chart is drawn from cited numbers, so it must bring them."""
+    with pytest.raises(ValidationError):
+        StoryboardShot(chunk=0, prompt="the numbers rise", motion="chart")
+    board = _board()
+    board["shots"][1].update(motion="chart", chart=dict(CHART, source_ids=["s9"]))
+    assert any(f.check == "chart" for f in check_storyboard(board, SCRIPT, set(), FMT, sources={"s1"}))
+    board["shots"][1]["chart"] = CHART
+    assert check_storyboard(board, SCRIPT, set(), FMT, sources={"s1"}) == []
+
+
+def test_a_chart_is_never_split_and_ambience_is_inherited():
+    from studio.render.shotplan import plan_shots
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 9000, "text": "a"}]
+    board = {"ambience": "wind", "shots": [{"chunk": 0, "prompt": "bars", "motion": "chart", "chart": CHART}]}
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, board)
+    assert len(shots) == 1 and shots[0]["chart"] == CHART and shots[0]["ambience"] == "wind"
+
+
+def test_b5_speaks_each_chunk_in_its_speakers_voice(tmp_path):
+    """REQ-021: dialogue in the character's registered voice, narration in the host's,
+    and the format's narrator voice when there is no host."""
+    from studio.core.config import Pack
+    from studio.core.state import Store
+    from studio.pipeline import Context, b5_voice
+    from studio.providers import mock
+
+    class Recording(mock.MockTTS):
+        voices: list[str] = []
+
+        def speak(self, text, out, *, voice, lang="en"):
+            self.voices.append(voice)
+            return super().speak(text, out, voice=voice, lang=lang)
+
+    tts = Recording()
+    st = Store(tmp_path / "s.db")
+    (tmp_path / "cast.json").write_text(json.dumps(CAST))
+    (tmp_path / "script.json").write_text(json.dumps([
+        {"beat_id": "b0", "text": "The prince left at dawn.", "pause_ms": 300},
+        {"beat_id": "b0", "text": "I will return.", "pause_ms": 300, "speaker": "rama"},
+        {"beat_id": "b1", "text": "He did not.", "pause_ms": 300, "speaker": None}]))
+    ctx = Context(episode_id="e", topic="t", root=tmp_path, store=st, cas=None, fmt=FMT,
+                  pack=Pack.load("mythology"), providers={"tts": tts, "align": mock.MockAlign()})
+    b5_voice(ctx)
+    assert tts.voices == ["am_michael", "hm_omega", "am_michael"]
+    assert json.loads((tmp_path / "voice_report.json").read_text())["voices"] == ["am_michael", "hm_omega"]
+    # REQ-017: a second pass synthesises nothing; an edited line is the only new one.
+    tts.voices.clear()
+    b5_voice(ctx)
+    assert tts.voices == []
+    script = json.loads((tmp_path / "script.json").read_text())
+    script[1]["text"] = "I will come back."
+    (tmp_path / "script.json").write_text(json.dumps(script))
+    b5_voice(ctx)
+    assert tts.voices == ["hm_omega"]
+    st.close()
+
+
+def test_cuts_inside_a_chunk_land_in_the_pause_after_a_clause():
+    """REQ-025: a 9 s chunk cut in three lands its cuts in the pauses after the two
+    commas (2.70 s and 6.55 s), not at the even split (3.0 s and 6.0 s) — and never
+    takes a clause that would push a piece past its cap."""
+    from studio.render.shotplan import plan_shots
+    tokens = [f"w{i}," if i in (4, 11) else f"w{i}" for i in range(17)]
+    words = [{"word": w, "start": i * 0.55, "end": i * 0.55 + 0.45} for i, w in enumerate(tokens)]
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 9000, "text": " ".join(tokens)}]
+    board = {"shots": [{"chunk": 0, "prompt": "hunters at dusk"}]}
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, board, words)
+    assert [(s["start_ms"], s["end_ms"]) for s in shots] == [(0, 2700), (2700, 6550), (6550, 9000)]
+    assert plan_shots(FMT.mean_shot_seconds_max, timeline, board)[0]["end_ms"] == 3000   # no words: even split
+
+
+def test_clause_snap_never_breaks_a_cap_when_no_gap_fits():
+    """Review MINOR: one held word across a boundary used to leave a 4.9 s piece."""
+    from studio.render.shotplan import plan_shots
+    words = [{"word": "a,", "start": 0.0, "end": 1.0}, {"word": "b", "start": 1.1, "end": 1.9},
+             {"word": "c", "start": 2.0, "end": 9.0}]                       # one long held word
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 9000, "text": "a, b c"}]
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, {"shots": [{"chunk": 0, "prompt": "held note"}]}, words)
+    assert all(s["end_ms"] - s["start_ms"] <= 4000 for s in shots)
+    assert shots[0]["start_ms"] == 0 and shots[-1]["end_ms"] == 9000

@@ -69,3 +69,37 @@ budget, against 43.9 s recorded before the regression.
 M0's acceptance now passes end to end again: all fifteen stages, a master and eight
 verticals. `tests/test_agent_mode.py` asserts it, so it cannot silently lapse a second
 time.
+
+## DEBT-005 — OPEN 2026-11-15: no deterministic identity check (TODO H2)
+
+Character consistency is enforced by construction, not measured: every shot that names a
+character is conditioned on that character's reference portrait (FLUX.2 klein multi-reference),
+and the portrait is generated once per character version. A visual check of the first
+Ramayana stills showed the face, crown and wardrobe held across shots, but nothing in
+`checks/` would catch a drifted face. The planned `check_identity` needs an embedding model
+with a commercial licence (InsightFace/ArcFace weights are non-commercial; DINOv2 is
+Apache-2.0 but is not a face model) and a threshold calibrated on real stills. Until then
+LOCK 2 is the identity check, by eye.
+
+## DEBT-006 — OPEN 2026-11-15: pipeline.py exceeds the 400-line ceiling
+
+`studio/pipeline.py` grew to about 550 lines with the real B5/B6/B8/B10/B11 stages. Shot
+planning moved to `studio/render/shotplan.py`; the media stages should follow into their
+own module once `Context` and the halt exceptions move to `studio/core`, which is what
+blocks the split today (a circular import).
+
+## DEBT-007 — OPEN 2026-11-15: product-story asset shots need captured screens
+
+The product pack bans drawn user interfaces, and `motion: asset` shots need real
+screenshots of the product. Capturing them needs the product running locally (backend,
+auth, seeded synthetic data). Until an operator captures them into
+`channels/<slug>/assets/`, product stories show people and context, never a screen.
+
+## DEBT-008 — OPEN 2026-11-15: YouTube upload can duplicate after a lost response
+
+`studio/providers/youtube.py` PUTs the whole file to the resumable session and records
+the video id only from that response. If the connection drops after Google has the bytes,
+no id is recorded and a retry starts a new session — a second, unlisted copy. Fix: keep the
+session URI, and on retry send an empty PUT with `Content-Range: bytes */<size>` (the
+documented status query) to learn whether it completed. Also stream the file instead of
+`read_bytes()`. Severity low while uploads are manual and unlisted.

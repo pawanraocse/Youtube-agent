@@ -1,0 +1,14 @@
+# Versioned and agent-immutable. The critic reads this; nothing writes it.
+# For character-led episodes: retold epics, product stories, short films. A story
+# is judged on whether the viewer needs to know what happens next, and on whether
+# it stays faithful to the source it retells.
+version: 1
+pass_threshold: 80
+max_iterations: 3
+dimensions:
+  source_fidelity:   {weight: 0.20, description: "Events and names match the cited source text; any invention is framed as interpretation"}
+  hook_strength:     {weight: 0.20, description: "Cold open poses a question the viewer cannot leave unanswered"}
+  stakes_and_arc:    {weight: 0.20, description: "A want, an obstacle and a turn inside the episode; the end hook opens the next"}
+  character_voice:   {weight: 0.15, description: "Each speaker sounds like themselves; dialogue is short, spoken, never expository"}
+  pacing:            {weight: 0.10, description: "No dead stretch longer than 15 seconds; scenes change on the beat"}
+  sensitivity:       {weight: 0.15, description: "Pack sensitivity rules respected; revered figures are dignified"}

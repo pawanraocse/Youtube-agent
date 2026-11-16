@@ -34,6 +34,21 @@ The real list from `pyproject.toml`, not what is conventional for the stack:
   canvas only, never `pyplot`, whose global state is unsafe under B6's thread pool.
 - `pytest>=8.0` — dev only
 
+The `media` extra (added 2026-11-15, the real-media studio). Every one runs on this
+machine with no network call after the one-time weight download (NFR-001, NFR-002):
+
+- `kokoro-onnx` + `soundfile` — Kokoro-82M narration on the CPU through ONNX, so voice
+  never competes with the image models for the 8 GB card and never imports torch.
+- `faster-whisper` — word timings for captions and cuts (CTranslate2, CPU int8). Its own
+  PyAV decoder is bypassed: audio is decoded with FFmpeg (`providers/whisper.py`).
+- `torch`, `diffusers`, `transformers`, `accelerate` — FLUX.2 [klein] 4B stills and
+  Wan 2.2 TI2V-5B hero clips. There is no smaller way to run these models locally.
+- `bitsandbytes` — NF4 quantisation, the only reason both models fit 8,151 MiB.
+- `pillow`, `numpy` — image and array handoffs between the above.
+
+Without the extra, `--providers mock` and the default test suite still run: the real
+providers import their libraries lazily, inside the call.
+
 That is everything. There is no LangChain, no LangGraph, no Temporal, no ORM, no
 logging framework and no HTTP client. **Adding a runtime dependency is a decision to
 justify, not a convenience.** Temporal was considered and rejected in the plan: SQLite

@@ -34,7 +34,7 @@ For each stage the run names:
 
 1. **Fetch the brief.**
    ```bash
-   python -m studio --json brief --episode <id> --stage <A1|A2|A3> 
+   python -m studio --json brief --episode <id> --stage <A1|A2|A3|A4>
    ```
    It carries the topic, pack, format, rubric, the JSON Schema of the artefact, the upstream
    artefacts, and the exact path to write to.
@@ -48,7 +48,7 @@ For each stage the run names:
    | A1 | `studio-producer` | `demand.json` |
    | A2 | `studio-researcher` | `sources.json` + `research.md` |
    | A3 | `studio-producer` | `series.json` |
-   | A4 | *mocked until M2* | `cast.json` |
+   | A4 | `studio-director` | `cast.json` |
 
 3. **Ingest.**
    ```bash

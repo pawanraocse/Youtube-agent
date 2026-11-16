@@ -1,0 +1,83 @@
+[
+  {
+    "id": "s1",
+    "tier": "primary_text",
+    "title": "Three Hundred Aesop's Fables, literally translated from the Greek by Rev. George Fyler Townsend (Project Gutenberg eBook #21), fable 'The Lion and the Mouse'",
+    "url": "https://www.gutenberg.org/cache/epub/21/pg21.txt",
+    "publisher": "George Routledge and Sons (original); Project Gutenberg (digital text)",
+    "year": 1867,
+    "supports": "The full public-domain English text of 'The Lion and the Mouse' in Townsend's translation: a Mouse wakes a Lion, is spared, and later gnaws through the hunters' ropes; the Mouse's closing words are 'it is possible for even a Mouse to confer benefits on a Lion', and the text carries no separate moral line."
+  },
+  {
+    "id": "s2",
+    "tier": "primary_text",
+    "title": "The Fables of Aesop, selected, told anew and their history traced by Joseph Jacobs (Project Gutenberg eBook #28), fable 'The Lion and the Mouse'",
+    "url": "https://www.gutenberg.org/cache/epub/28/pg28.txt",
+    "publisher": "Macmillan & Co. (original); Project Gutenberg (digital text)",
+    "year": 1894,
+    "supports": "A second public-domain English text of the fable (Jacobs, 1894), in which the Lion is caught in a trap and tied to a tree, the Mouse asks 'Was I not right?', and the stated moral is 'Little friends may prove great friends.'"
+  },
+  {
+    "id": "s3",
+    "tier": "primary_text",
+    "title": "Babrius 107 = Perry 150, Greek text (Aesop's Fables: Babrius, Perry edition), Mythfolklore.net Aesopica",
+    "url": "http://mythfolklore.net/aesopica/babrius/107.htm",
+    "publisher": "Mythfolklore.net (Laura Gibbs), after Ben Perry's Loeb edition",
+    "year": null,
+    "supports": "The Greek verse version of the fable by Babrius (Babrius 107, catalogued as Perry 150) has the Lion catch the Mouse for dinner, the Mouse plead that he may repay the favour, the Lion laugh and release him, and the Mouse later gnaw through the net-bonds that held the Lion; the edition appends a bracketed epimythium that the poor should not be despaired of, since a mouse saved a lion. Date of Babrius is uncertain (see research.md), hence no year."
+  },
+  {
+    "id": "s4",
+    "tier": "primary_text",
+    "title": "Chambry 206 = Perry 150, Greek prose text 'Lion and Mouse the benefactor' (Chambry edition, Belles Lettres), Mythfolklore.net Aesopica",
+    "url": "http://mythfolklore.net/aesopica/chambry/206.htm",
+    "publisher": "Mythfolklore.net (Laura Gibbs), texts from Chambry's 1925/6 Belles Lettres edition",
+    "year": 1925,
+    "supports": "The Greek prose tradition of the fable (Chambry 206 = Perry 150) has the Lion bound by a rope to a tree, the Mouse remarking 'even among mice there is gratitude', and a different moral: through changes of fortune the very powerful come to need the weaker."
+  },
+  {
+    "id": "s5",
+    "tier": "academic_translation",
+    "title": "Perry Index entry 150 'The Lion and the Mouse' with concordance of editions and Laura Gibbs's Oxford translation, Mythfolklore.net Aesopica",
+    "url": "http://mythfolklore.net/aesopica/perry/150.htm",
+    "publisher": "Mythfolklore.net, citing Aesop's Fables: A New Translation by Laura Gibbs (Oxford University Press, World's Classics, 2002)",
+    "year": 2002,
+    "supports": "The fable is Perry 150, concordant with Babrius 107, Chambry 206, Jacobs 11 and Townsend 4 (as numbered on this page); Gibbs's scholarly translation gives the moral as 'Let no one dare to harm even the smallest among us.'"
+  },
+  {
+    "id": "s6",
+    "tier": "encyclopedia",
+    "title": "The Lion and the Mouse (Wikipedia, used for its stated facts and reference list)",
+    "url": "https://en.wikipedia.org/wiki/The_Lion_and_the_Mouse",
+    "publisher": "Wikipedia",
+    "year": null,
+    "supports": "The fable is Perry Index 150; its moral is summarised as mercy being rewarded and no being being too small to help a greater; an Egyptian papyrus of indeterminate date near the start of the Common Era is the earliest dated version it cites; a Panchatantra variant uses mice and elephants; later retellings include Henryson (1480s), Abstemius (1499), La Fontaine (II.11), Krylov (1833) and Pinkney's wordless 2009 picture book."
+  },
+  {
+    "id": "s7",
+    "tier": "encyclopedia",
+    "title": "Aesop's Fables (Wikipedia, used for its stated facts and reference list)",
+    "url": "https://en.wikipedia.org/wiki/Aesop%27s_Fables",
+    "publisher": "Wikipedia",
+    "year": null,
+    "supports": "Aesop's fables circulated orally and were collected about three centuries after Aesop; surviving Greek collections descend from Babrius (current opinion: 1st century CE); Ben E. Perry (Babrius and Phaedrus, Loeb, 1965) argued for a strictly Greek origin, which few scholars would now maintain absolutely, as some fables have Near Eastern or Indian analogues."
+  },
+  {
+    "id": "s8",
+    "tier": "encyclopedia",
+    "title": "Perry Index (Wikipedia, used for its stated facts and reference list)",
+    "url": "https://en.wikipedia.org/wiki/Perry_Index",
+    "publisher": "Wikipedia",
+    "year": null,
+    "supports": "Second confirmation that 'The Lion and the Mouse' is Perry 150, in an index compiled by Ben Edwin Perry (University of Illinois) that runs from Perry 1 to 584 plus an 'Extended Perry' of 585 to 725."
+  },
+  {
+    "id": "s9",
+    "tier": "encyclopedia",
+    "title": "George Fyler Townsend (Wikipedia, used for its stated facts)",
+    "url": "https://en.wikipedia.org/wiki/George_Fyler_Townsend",
+    "publisher": "Wikipedia",
+    "year": 1867,
+    "supports": "Townsend's Three Hundred Aesop's Fables was published in London by George Routledge & Sons in an 1867 edition (this page does not say it was the first edition)."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b1-wake",
+    "kind": "cold_open",
+    "summary": "Strongest image from frame one: a thumb-sized mouse runs across a sleeping lion's face (s1). The question lands in the first 4 seconds: you know the ending, but do you know the lesson? The film answers it in b5.",
+    "target_seconds": 10.0,
+    "clippable": true
+  },
+  {
+    "id": "b2-laugh",
+    "kind": "promise",
+    "summary": "The Lion catches the Mouse and is about to kill him; the Mouse piteously entreats him, in Townsend's words carried by the narrator, and the Lion laughs and lets him go (s1). Narration states the promise as interpretation: power laughs, until it needs the weak.",
+    "target_seconds": 19.0,
+    "clippable": true
+  },
+  {
+    "id": "b3-ropes",
+    "kind": "escalation",
+    "summary": "Hunters, faces never seen, bind the Lion by strong ropes to the ground (s1). One line, then a held silence of the Lion straining against the ropes: the obstacle is felt as image, not words.",
+    "target_seconds": 6.0,
+    "clippable": false
+  },
+  {
+    "id": "b4-roar",
+    "kind": "escalation",
+    "summary": "The Lion roars against the ropes, and the Mouse, recognizing his roar, comes (s1). The one he laughed at is the one who answers.",
+    "target_seconds": 5.0,
+    "clippable": false
+  },
+  {
+    "id": "b5-gnaw",
+    "kind": "payoff",
+    "summary": "Answers the cold open. The Mouse gnaws the rope and sets him free, exclaiming Townsend's last line (s1). Then the lesson, shown not to be one lesson: Townsend's text gives no moral (s1); Jacobs adds 'Little friends may prove great friends' (s2); Gibbs's translation warns 'Let no one dare to harm even the smallest among us' (s5). Stands alone as the clip.",
+    "target_seconds": 27.0,
+    "clippable": true
+  },
+  {
+    "id": "b6-lesson",
+    "kind": "loop",
+    "summary": "End hook out of the two morals, as interpretation: one praises the small, one warns the strong. Open question to the viewer: which one were you taught?",
+    "target_seconds": 7.0,
+    "clippable": true
+  }
+]

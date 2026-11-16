@@ -1,0 +1,29 @@
+{
+  "topic": "The Lion and the Mouse: an Aesop fable as a 60-75 s general-audience AI nature-documentary short (not made for kids)",
+  "rights_verdict": "clear",
+  "rights_notes": "Cleared for the adult framing set by the coordinator; the earlier needs_change was raised against the default cartoon-moral framing, which carries made-for-kids (COPPA) risk. Checked, in order. (1) Text: George Fyler Townsend's translation (Lit2Go dates it 1867; Townsend 1814-1900) is Project Gutenberg eBook #21, listed public domain in the USA; the translator died in 1900, so it is also out of copyright under life+70 and life+100 rules. The fable itself is ancient. Clear. (2) Music: no existing recordings; the score must be original AI-generated music. Clear. (3) Film/TV recreation: the only notable screen adaptation found is Evelyn Lambart's NFB papercut short of this fable; visuals are original photoreal nature footage and must not imitate it or any studio lion iconography. Clear. (4) Living private individuals: none. Clear. (5) Software screen recordings: none. Clear. (6) COPPA / made for kids: the risk came from animated talking-animal characters and a children's-story presentation. The adopted framing removes those factors: photoreal nature-documentary look with no cartoon styling or anthropomorphic faces, Townsend's text as sparse adult voice-over, no songs, adult title/thumbnail/description, no kids keywords or tags, landscape 60-75 s upload explicitly set 'No, it's not made for kids'. Primary audience is adults. Clear ON THESE CONDITIONS. Residual risk: YouTube can override the audience setting if the finished video reads as children's content, so studio-compliance should verify the rendered style, voice and metadata against these conditions at its gate.",
+  "paying_alternative": null,
+  "projected_rpm": 2.5,
+  "demand_volume": 4000,
+  "competition_density": 0.7,
+  "angle": "Aesop filmed as a wildlife documentary for adults: 60-75 s of photoreal nature-film grammar with Townsend's 1867 text as the only, sparse narration, the net-trap played as tension, and the moral reframed as the adult idea it is (power owes a debt to the powerless) rather than a lesson for children. Every incumbent found tells fables as children's cartoons; none treats them as grown-up nature cinema.",
+  "affiliate_angle": "A paid digital edition (Gumroad/Payhip) of the public-domain Townsend fables illustrated with the series' own film stills, plus affiliate links to annotated adult editions of Aesop. Marketed to adult readers and collectors, not children.",
+  "competitors": [
+    "The Fable Cottage (YouTube, ~1.2M subscribers, ~100.3M total views per OutlierKit; children's fables)",
+    "Kids TV - Fairytales & Children's Stories (YouTube, children's fables, vidIQ listing)",
+    "Tales From Ancient Lands (YouTube, 8,630 subscribers, 1,509,807 views, 127 videos per vidIQ as of 2026-11-10)",
+    "Evelyn Lambart / NFB, 'The Lion and the Mouse' (papercut animated short of this exact fable)",
+    "AI template mills producing this exact fable in bulk: MagicLight templates, Mootion, revid.ai 'Aesop fables' category"
+  ],
+  "evidence": [
+    "Rights, text: Project Gutenberg eBook #21, translator Townsend, George Fyler, 1814-1900, 'Public domain in the USA' (gutenberg.org/ebooks/21); Lit2Go entry for 'The Lion and the Mouse' gives Year Published 1867 (etc.usf.edu/lit2go/35/aesops-fables/629/the-lion-and-the-mouse/). Fordham Internet Ancient History Sourcebook also hosts the Townsend translation.",
+    "Rights, prior adaptation: NFB film page for Evelyn Lambart's 'The Lion and the Mouse' (nfb.ca/film/lion_and_mouse) - avoid imitating its design.",
+    "Rights, COPPA: niche guides found in the RPM search state made-for-kids content cannot carry personalised ads; kids RPM figures across sources: Kids/Animation $1-$4 (median $2.50), Kids/Family $0.50-$1, Kids & Education $3-$8 (OutlierKit). The adult framing is what keeps this video out of that band; the RPM estimate assumes it holds.",
+    "projected_rpm 2.5: sourced long-form mythology RPM is $5-$10 (Fluxnote) with an Autonolab mythology average of $11.6 and storytelling average $6.6; animation storytelling $3-$7 (Medium, unsourced). Discounted to $2.5 because a 60-75 s video cannot carry mid-roll ads (those need 8+ minutes) (pre-roll only) and because a fable sits closer to the low-RPM entertainment end than to education. This assumes the general-audience framing holds; if YouTube classifies it MFK, the sourced kids figure is $0.50-$1. Unverified from memory, not from a lookup: a vertical upload would be a Short with RPM well under $0.10 - hence the landscape upload.",
+    "demand_volume 4000: the closest mid-size comparable, Tales From Ancient Lands, averages ~11,900 views per video (1,509,807 views / 127 videos) with 8,630 subscribers (vidIQ, 2026-11-10). A channel with no audience should land well below that average at steady state; 4,000 is roughly one third of it. The Fable Cottage (100.3M views, 1.2M subs) is treated as an outlier and not used. No view count could be found for any AI-made 'Lion and the Mouse' short specifically (search returned none).",
+    "competition_density 0.7: Autonolab's storytelling audit calls storytelling 'very crowded'; the exact fable is mass-produced by AI template tools (MagicLight, Mootion, revid.ai) and served by large children's channels. Density is below 0.9 only because the general-audience nature-cinema angle has no incumbent found in the scan; Autonolab also notes animated stories are rare among story channels, which mostly use stock footage.",
+    "Lookups used: 4 web searches (AI Lion and the Mouse views; Townsend/Gutenberg public domain; Aesop fable channels and subscriber counts; storytelling/mythology/kids RPM)."
+  ],
+  "niche_score": 0.8,
+  "revenue_per_gpu_hour": 2.5
+}

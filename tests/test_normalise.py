@@ -74,3 +74,22 @@ def test_pure_no_studio_imports():
     import studio.text.normalise as m
     src = open(m.__file__).read()
     assert "from studio" not in src and "import studio" not in src
+
+
+@pytest.mark.parametrize("written, spoken", [
+    ("In the year 1499, it rose.", "In the year fourteen ninety-nine, it rose."),
+    ("In 1066, the", "In ten sixty-six, the"),
+    ("by 1066 AD", "by ten sixty-six AD"),
+    ("Jacobs, 1894", "Jacobs, eighteen ninety-four"),
+    ("Townsend's 1867 translation", "Townsend's eighteen sixty-seven translation"),
+    ("the year 1805", "the year eighteen oh five"),
+    ("the 1890s", "the eighteen nineties"),
+    ("the 1990s", "the nineteen nineties"),
+    # Counts and identifiers stay counts: the gst-buddy case.
+    ("1499 boats", "one thousand four hundred ninety-nine boats"),
+    ("Section 1499 says", "Section one thousand four hundred ninety-nine says"),
+    ("We sold 1,499 units", "We sold one thousand four hundred ninety-nine units"),
+])
+def test_years_before_1900_read_as_years_only_in_a_years_context(written, spoken):
+    """Found by `studio audition`: 'In the year 1499' was read as a count."""
+    assert to_spoken(written) == spoken

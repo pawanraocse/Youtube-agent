@@ -1,0 +1,130 @@
+[
+  {
+    "beat_id": "b1-wake",
+    "text": "You know the ending, but do you know the lesson?",
+    "pause_ms": 700,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b1-wake",
+    "text": "A Lion was awakened from sleep by a Mouse running over his face.",
+    "pause_ms": 500,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "text": "He caught him and was about to kill him.",
+    "pause_ms": 400,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "text": "The Mouse piteously entreated, saying: If you would only spare my life, I would be sure to repay your kindness.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "text": "The Lion laughed and let him go.",
+    "pause_ms": 800,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "text": "Power laughs, until it needs the weak.",
+    "pause_ms": 700,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b3-ropes",
+    "text": "Hunters bound him by strong ropes to the ground.",
+    "pause_ms": 2600,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b4-roar",
+    "text": "The Lion roared.",
+    "pause_ms": 600,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b4-roar",
+    "text": "The Mouse, recognizing his roar, came.",
+    "pause_ms": 700,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "text": "He gnawed the rope with his teeth, and set him free, exclaiming:",
+    "pause_ms": 700,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "text": "Now you know that it is possible for even a Mouse to confer benefits on a Lion.",
+    "pause_ms": 900,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "text": "Townsend's text ends there, with no moral.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "text": "Jacobs adds: Little friends may prove great friends.",
+    "pause_ms": 700,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "text": "Gibbs's translation warns: Let no one dare to harm even the smallest among us.",
+    "pause_ms": 900,
+    "needs_citation": true,
+    "source_id": "s5",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b6-lesson",
+    "text": "One praises the small; one warns the strong.",
+    "pause_ms": 500,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b6-lesson",
+    "text": "Which one were you taught?",
+    "pause_ms": 900,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "narrator"
+  }
+]

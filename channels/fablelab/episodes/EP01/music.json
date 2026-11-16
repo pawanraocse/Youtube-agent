@@ -1,0 +1,14 @@
+{
+  "file": "/home/pawan/personal/content-creation-ai/channels/fablelab/episodes/EP01/music_bed.wav",
+  "id": "procedural-calm-d9e7ac0e0e",
+  "source": "procedural ffmpeg synthesis (studio/providers/music.py)",
+  "licence": "own work",
+  "credit": null,
+  "cleared_for": [
+    "youtube-long",
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ]
+}

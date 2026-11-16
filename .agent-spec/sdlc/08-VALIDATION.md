@@ -1,3 +1,96 @@
+# Validation — real-media studio (M1.5 + Phases 1–4) — 2026-11-16
+
+## Verdict
+**SHIP to the operator.** No requirement in scope is FAIL. The last three — REQ-023 (charts from a storyboard), REQ-024 (depth parallax) and REQ-027 (ambience under every scene) — were built, independently reviewed, and proven on a real-model run. AC-001's public step, a real YouTube upload, is NOT-TESTED, and only the operator can take it:
+1. Set `verified_on` for each licence (now five, including `depth-anything-v2`).
+2. Create the OAuth client and run `studio youtube-auth`.
+3. Open the three locks with `studio approve`.
+
+The studio blocks the upload until all three are done, by design.
+
+## Traceability
+
+### PASS: implemented, and a test proves it
+| Requirements | Evidence (07-TEST-REPORT.md) |
+|---|---|
+| REQ-001, 003–006 (lane A and B text stages) | `test_agent_mode.py`, `test_briefs.py`, `test_checks.py`. Real agents ran A1–B4S for the fable; A1–A4 also ran for gstbuddy and Ramayana. |
+| REQ-008 (characters by id, registry) | `test_storyboard_catches_an_uncovered_chunk_and_unregistered_face`, `test_prompt_takes_appearance_from_the_registry_only`, `test_prompt_never_carries_a_name_and_always_forbids_lettering` |
+| REQ-012 (local TTS, Kokoro-82M) | `test_kokoro_writes_48k_mono_of_plausible_length`, `test_importing_kokoro_provider_does_not_import_torch` |
+| REQ-015 (48 kHz mono, chunks level-matched) | `test_m15_media.py` level-match test; B5 `match_levels` |
+| REQ-016 (voices in config) | `test_cast_catches_missing_look_unknown_voice_and_missing_host`. Voices come from `cast.json` and `formats/*.yaml` `narrator_voice`, never from code. |
+| REQ-017 (an unchanged chunk is never re-synthesised) | `test_b5_speaks_each_chunk_in_its_speakers_voice`: a second pass synthesises nothing, and an edit re-voices only the edited line |
+| REQ-018 (spoken forms) | `test_normalise.py`, including `test_years_before_1900_read_as_years_only_in_a_years_context` ("In the year 1499" had been read as a count; found by `studio audition`) |
+| REQ-019 (voice audition) | `test_audition_speaks_one_passage_per_voice`; run live as `studio audition --voices am_onyx,bm_george` |
+| REQ-025 (cuts on clause boundaries) | `test_cuts_inside_a_chunk_land_in_the_pause_after_a_clause`. Chunk edges are sentence ends, and cuts inside a chunk go to the pause after a clause. |
+| REQ-020 (implausible duration flagged) | `test_m15_checks.py` duration tests. Live: the fable's `voice_report.json` flagged chunk 0 at 220 wpm. |
+| REQ-021 (each character in its own voice) | `test_b5_speaks_each_chunk_in_its_speakers_voice` |
+| REQ-023 (data shots as charts, crediting sources) | `test_a_chart_shot_must_carry_a_spec_citing_known_sources`, `test_a_chart_is_never_split_and_ambience_is_inherited`. Live: the `smoke3` chart shot was drawn by `render_chart` with its source label. |
+| REQ-024 (stills with 2.5D parallax; hero budget) | `test_near_things_travel_further_than_far_things`, `test_screens_are_never_depth_warped`, `test_storyboard_catches_hero_budget_overrun`. Live: every `smoke3` still has a depth map. |
+| REQ-027 (music ducked and high-passed; room tone and ambience under every scene) | `test_mix_highpasses_the_music_at_200hz`, `test_ambience_follows_the_shots_and_sits_far_under_the_voice`, `test_every_ambience_kind_renders`, `test_mix_carries_the_ambience_bed`. Spot foley synced to on-screen action is not generated; the scene bed is what sits "beneath every scene" (see `render/ambience.py`). |
+| REQ-028 (word-level captions, ≥56 px, ≤2 lines, safe area) | `test_cues_pass_check_captions_on_both_geometries`, `test_no_orphan_word_and_no_line_ends_on_a_weak_word`, `test_burn_captions_renders_a_file` |
+| REQ-029 (master meets numeric targets) | `test_production_standard.py`. Live: the fable master is 1920x1080, 30 fps, -14.1 LUFS, -1.4 dBTP, and passed `check_master`. |
+| REQ-031 (locks open on human decisions only) | `test_gates.py`, `test_a_real_publish_refuses_locks_opened_by_a_dev_run`, `test_a_dev_decision_never_satisfies_a_real_publish`, `test_redo_reruns_from_a_stage_and_resets_only_later_locks` |
+| REQ-032 (checks before critic, writer ≠ critic, 3-round cap) | `test_a_failing_critique_loops_to_the_writer_then_escalates_at_the_cap`, `test_the_critic_cannot_declare_itself_at_the_cap`, `test_malformed_critiques_do_not_use_up_iterations`, `test_a_critique_of_an_older_draft_is_rejected_at_ingest`. Live: the fable went 71.3, 77.8, 79.3, then escalated. |
+| REQ-033 (story rubric) | `rubrics/story-v1.yaml`; its dimensions are enforced by `_check_critique` (the `test_cli_lanes.py` B4 tests use them) |
+| REQ-034 (weights commercially licensed and human-verified) | `check_licences` tests in `test_checks.py`. Live: LOCK 3 blocks on the four unverified weights. |
+| REQ-035, REQ-049 (music cleared; own-work procedural score) | `test_procedural_music_is_cleared_everywhere_and_the_right_length`, `test_loop_frequencies_are_periodic_in_the_loop` |
+| REQ-036 (AI disclosure) | `test_m15_checks.py` disclosure tests, `test_upload_is_unlisted_and_declares_synthetic_media` |
+| REQ-046 (resume without redoing work) | `test_state.py`, `test_agent_mode.py`. Live: three render crashes resumed with stills kept, and `redo --from B5` reused all 23 clips. |
+| NFR-001, 002, 003 (free, local, fits the machine) | Measured on the fable render: no paid API, no network after the weights, and a VRAM peak of 7735 MiB against 8151 (`test_flux_with_references_then_wan_in_one_process`) |
+| NFR-008 (simple; dependencies justified) | No framework. The `media` extra is declared in `pyproject.toml` and justified in CONSTITUTION §2 (fixed at this gate: it was missing). |
+| NFR-009 (no reference code) | The gate 6 independent review found none |
+| NFR-010 (suite runs without weights) | `test_the_cli_and_every_provider_import_no_media_library`. Every weight-dependent test carries a `needs_*` skip marker. |
+| NFR-014 (loud failure, nothing misleading) | `test_missing_weight_names_the_path`. Every producing writer now writes to a temp file and renames, fixing gate 6 finding "clips". |
+
+### FAIL: in scope, not implemented
+None.
+
+### NOT-TESTED: implemented, and nothing proves it
+| Requirement | Why |
+|---|---|
+| REQ-009 (a character is recognisable across scenes) | No deterministic identity check (DEBT-005: the ArcFace weights are non-commercial). By eye, the lion and the mouse hold across all 22 fable shots. |
+| REQ-013, REQ-014 (pause ±10 ms; timeline ±20 ms) | `_concat_with_silence` builds both, but no test measures the tolerances. |
+| REQ-039 (YouTube upload) | The protocol is proven against a fake transport. A real upload needs the operator's OAuth client. |
+| NFR-004 (production quality) | The numeric targets are met; the operator's LOCK 3 sign-off has not happened. |
+| NFR-006 (per-format GPU hours) | Measured for ai-film: 2.0 h for a 67 s film. character-narrative and data-explainer are still unmeasured. |
+| NFR-013 (identical inputs give identical outputs) | Seeds come from content hashes, and reuse is proven by `redo`. Bit-identical regeneration has not been tested. |
+
+### DEFERRED: consciously out of scope, recorded in the PRD §5 roadmap
+Unchanged from the 2026-09-27 record:
+- REQ-002, 007, 010, 011, 022, 026, 030, 037, 038, 040–045, 047, 048, 050, 051
+- NFR-005, 007, 011, 012, 015
+
+The mechanical trace's "DROPPED" list (REQ-009, 010, 026, 030, 047, 048, 050) is that same roadmap, not an oversight. REQ-009 is NOT-TESTED above, because the casting work this cycle partly built it.
+
+## The operator's request, mode by mode
+| Mode | State | Evidence |
+|---|---|---|
+| 1. A topic becomes research, seasons and episodes, then a finished video ("Ramayana") | Built. Seasons restart numbering, and `expand` creates every season's episodes. | `test_seasons_restart_numbering_and_must_be_contiguous`, `test_expand_creates_every_season_with_series_steps_recorded`, `test_brief_for_a_later_season_reads_that_season_folder`. Ramayana A1–A2 ran with real agents; the operator stopped the content run, since that example was illustrative. |
+| 2. A product feature becomes an engaging video (gst-buddy) | Built: `product-story` format and `product` pack. gstbuddy A1–A4 ran with real agents. | Real screens must be captured for `asset` shots (DEBT-007); the studio never draws a fake UI. |
+| 3. A full AI film with AI characters | Built and proven end to end | `fablelab-EP01`: 22 Wan 2.2 shots with locked characters, narrator voice, captions, score and mix, master at LOCK 3 |
+
+## Design conformance
+- One service, the `studio` CLI. Agents and skills call it over `--json`, as HLD §1 designs, and `graphify-cli.py services` reports one service.
+- Provider Protocols hold. `HybridVideo` routes `aivideo` shots to Wan and everything else to camera moves, and the pipeline cannot tell which ran.
+- **New since the LLD:**
+  - B4S storyboard stage;
+  - A1 commission;
+  - B4 escalation at the cap;
+  - `studio redo`;
+  - `studio expand`;
+  - `--season`;
+  - NF4 weights saved once.
+  Each is recorded in 06-REVIEW.md. The LLD addendum (2026-11-15) predates the last four and should gain them.
+- DEBT-006: `pipeline.py` is over the 400-line ceiling.
+
+## Open risks
+- **Licences unverified.** If a model card's terms differ from what `licenses.yaml` records, every master made so far would need re-rendering on a replacement model. LOCK 3 blocks until a person checks.
+- **No automated identity or artefact check.** A merged face or a duplicated animal reaches LOCK 2, and only the operator's eye catches it. This happened twice in the fable.
+- **A YouTube retry can duplicate an upload** (DEBT-008). Low risk while uploads are manual and unlisted.
+- **WSL memory is shared with the desktop.** The VRAM cap and saved NF4 weights fixed the measured failures. A heavy IDE session during a render still slows it, but no longer kills or stalls it.
+
+---
+
 # Validation — story-to-video-creator — 2026-09-27
 
 ## Verdict

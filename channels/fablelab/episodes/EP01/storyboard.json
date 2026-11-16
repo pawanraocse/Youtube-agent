@@ -1,0 +1,251 @@
+{
+  "style": "Photoreal wildlife documentary cinematography: natural light only, long telephoto lens with shallow depth of field and soft compressed backgrounds, East African savanna and dry bush, warm golden-hour light for the first encounter and deep amber-to-blue dusk from the binding onward, fine film grain, no cartoon styling.",
+  "negative": "text, subtitles, caption, watermark, logo, cartoon, animation style, anthropomorphic face, human expression on an animal, smiling animal, clothing on animals, net, netting, mesh, readable human face, frontal human face, extra limbs, deformed anatomy, blurry",
+  "music_mood": "calm",
+  "shots": [
+    {
+      "chunk": 0,
+      "prompt": "Cold open. Extreme telephoto ground-level shot: the mouse scurries across the face of the sleeping lion, over the bridge of the nose and between closed eyes, tiny feet pressing into the fur; golden-hour backlight rims the whiskers; dry grass blurred in the foreground.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 1,
+      "prompt": "Vast savanna at golden hour, a lone flat-topped acacia; the lion lies asleep on his side in its shade, a speck of movement on his head; heat shimmer over tall dry grass; the camera reveals how small everything else is around him.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "establishing",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 1,
+      "prompt": "The lion's eye opens and his head lifts sharply from the ground as the mouse leaps off his muzzle into the dust; warm low sun from the side, dust motes in the shaft of light.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 2,
+      "prompt": "The lion rises and a heavy forepaw slams down, pinning the mouse in the dust by its body; a puff of dust; jaws open low over it; side-on, low angle, golden light.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 3,
+      "prompt": "Ground-level detail: the mouse held motionless between two curved claws of the paw, flank heaving, dust settling around it; shallow focus on the mouse, the paw filling the frame edges.",
+      "character_ids": [
+        "mouse",
+        "lion"
+      ],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 3,
+      "prompt": "The lion's head lowered close over his own paw, breath stirring the dust, staring down at the pinned mouse; the mouse small and soft-focus in the foreground; warm side light, long lens compression.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 4,
+      "prompt": "The lion gives a short heavy huff through the nose and tosses his head, then lifts the paw; the mouse bolts free and races away into the grass stems; the lion settles back down; golden light, natural animal behaviour.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 5,
+      "prompt": "Late afternoon: the lion lies on a rocky outcrop above the open plain, unchallenged, surveying a herd far below; the camera rises from the grass at the foot of the rocks up to him against a wide sky.",
+      "character_ids": [
+        "lion"
+      ],
+      "framing": "wide",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 6,
+      "prompt": "Dusk, backlit by a low orange sky: the hunters seen only from behind and as dark silhouettes haul thick ropes taut across the lion lying on the ground and hammer wooden pegs into the earth; dust hangs in the air; no faces visible; ropes only, no net.",
+      "character_ids": [
+        "hunters",
+        "lion"
+      ],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 6,
+      "prompt": "Held, tense shot: the lion pinned on his side to the ground by several strong ropes across his shoulders, neck and flank, each rope pegged into the earth; he strains and heaves, muscles bunching, the ropes creak taut and the pegs hold; dust trembling; cool dusk light; ropes only, no net.",
+      "character_ids": [
+        "lion"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 7,
+      "prompt": "The lion lifts his head as far as the ropes allow and roars, jaws wide, breath visible in the cooling air; the camera draws back to show the pegged ropes holding him to the ground at dusk.",
+      "character_ids": [
+        "lion"
+      ],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 8,
+      "prompt": "Deep in the grass at dusk, the mouse freezes, rises on its hind legs, ears turning toward a distant sound, whiskers twitching; then drops and darts forward; grass stems blurred around it.",
+      "character_ids": [
+        "mouse"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 9,
+      "prompt": "Low wide shot across bare trampled ground: the mouse runs along a taut rope toward the huge bound shape of the lion, tiny against him, the pegged ropes fanning out across the frame; amber dusk light.",
+      "character_ids": [
+        "mouse",
+        "lion"
+      ],
+      "framing": "wide",
+      "camera": "pan_left",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 9,
+      "prompt": "Macro detail: the mouse's incisors working into a thick twisted fibre rope, strands fraying and splitting one by one; the rope fills the frame, the lion's fur a soft blur behind.",
+      "character_ids": [
+        "mouse"
+      ],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 10,
+      "prompt": "Macro detail beside a wooden peg in the earth: the last strands of the gnawed rope part and the two frayed ends spring apart, the slack rope sliding off into the dust.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 10,
+      "prompt": "The lion surges up from the ground, loose ropes falling from his body, and stands at full height against the dusk sky; the mouse small in the foreground on the ground; low angle, long lens.",
+      "character_ids": [
+        "lion",
+        "mouse"
+      ],
+      "framing": "wide",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 11,
+      "prompt": "The freed lion walks away across the open savanna at dusk, unhurried, away from camera, growing smaller into the long grass under an amber and violet sky.",
+      "character_ids": [
+        "lion"
+      ],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 12,
+      "prompt": "The mouse sits up alone on the frayed cut end of a rope lying in the dust, grooming its whiskers with its forepaws; the empty plain soft-focus behind; last warm light on the frayed fibres.",
+      "character_ids": [
+        "mouse"
+      ],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 13,
+      "prompt": "Detail of a wooden peg driven into hard earth, a cut rope end still knotted around it, frayed fibres lifting in a light evening wind; long shadow across the ground.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 13,
+      "prompt": "The empty pegged ground at dusk: flattened grass in the shape where the lion lay, slack cut ropes strewn between the wooden pegs, scuffed earth and footprints, nobody there; cool blue dusk with a fading warm edge.",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 14,
+      "prompt": "Far off, the lion stands on a low ridge, a dark silhouette against the last band of orange sky, and pauses; the camera rises slowly from the grass to the ridge line.",
+      "character_ids": [
+        "lion"
+      ],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "asset": null
+    },
+    {
+      "chunk": 15,
+      "prompt": "Vast empty savanna at last light: a lone acacia on the horizon, the sky fading from amber to deep blue, first stars, wind moving through the grass; no animals, no people.",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "asset": null
+    }
+  ]
+}

@@ -358,3 +358,51 @@ regression lock (skill non-negotiable).
 `/agent-spec-implement` — the 6-gate coding pipeline, one LLD section at a time, starting
 with §2.1 (the T-8 normaliser: the smallest net-new unit, pure, and a dependency of the
 voice path).
+
+---
+
+## Addendum 2026-11-15 — real media and Phases 2–4
+
+Built in one cycle on branch `feat/real-media-studio` against the operator's goal:
+topic to seasons and episodes, product stories, and fully AI-animated films.
+
+| Unit | Module | Contract | Oracle |
+|---|---|---|---|
+| Provider sets `mock` / `agent` / `local` / `youtube` | `providers/__init__.py` | `build(set, fmt, drop_dir) -> dict`; names in `formats/*.yaml` are `licenses.yaml` keys | `check_licences` on the format; `--auto-approve` refused with `youtube` |
+| KokoroTTS | `providers/kokoro.py` | §2.2 unchanged; voice from `characters.voice_id`, language from the voice prefix | `test_voice_providers.py` (48 kHz mono, byte-identical repeat, no torch) |
+| WhisperAlign | `providers/whisper.py` | §2.3; script words re-timed onto heard spans (`retime_to_script`) | monotonic, script words only |
+| FLUX.2 [klein] 4B stills | `providers/gpu.py` | NF4 transformer + encoder, VAE tiling, 1280x720, ≤768 px references | measured 4.85 GiB resident, 6.51 GiB peak, 8 s warm |
+| Wan 2.2 TI2V-5B hero clips | `providers/gpu.py` | two phases (`prepare` embeds prompts, then transformer); 49 frames, conformed to the shot | measured 311 s per 2 s clip, 6.18 GiB peak |
+| Ken Burns camera | `providers/kenburns.py` | seven eased moves chosen by the storyboard | 1080p30 frame count per move |
+| Music | `providers/music.py` | `MusicProvider.score(mood, ms, out) -> manifest`; procedural pad cleared everywhere | `check_master` clearance; mix loudness |
+| Captions | `render/captions.py` | `burn_captions(video, words, out, spec) -> (path, cues)` | `check_captions` on the cues burned |
+| Mix | `render/assemble.py` | 200 Hz high-pass, room tone, explicit stereo/fltp negotiation | `_mix_chain`; -14 LUFS, ≤ -1 dBTP |
+| Level match | `render/assemble.match_levels` | chunks gained to -20 LUFS | adjacent within 2 LU |
+| Disclosure, durations | `checks/__init__.py` | §2.8 | known-bad and known-good fixtures |
+| Cast (A4) and storyboard (B4S) | `briefs.py`, `checks.check_cast`, `checks.check_storyboard` | agent `studio-director`; new stage `B4S` | coverage, registry, hero budget, order |
+| Shot plan, prompt | `render/shotplan.py` | storyboard timed to the VO; appearance only from the registry | no gaps, cap per shot, hero never split |
+| Seasons, `studio expand` | `schemas.SeriesEpisode.season`, `__main__.cmd_expand` | episode ids `slug-EPnn` (season 1), `slug-SnnEPnn` after | series steps recorded per episode |
+| YouTube | `providers/youtube.py`, `studio youtube-auth` | stdlib resumable upload, unlisted, `containsSyntheticMedia`; idempotent on `posts` | fake transport; `Store.posted_id` |
+
+New formats: `product-story`, `ai-film`. New pack: `product`. New rubric: `story-v1`.
+Open debt: DEBT-005 (identity check), DEBT-006 (pipeline size), DEBT-007 (product screens).
+
+### Added after the samples, 2026-11-16
+
+| Unit | Module | Contract | Oracle |
+|---|---|---|---|
+| A1 commission | `__main__._commission` | A below-floor revenue score blocks until `studio approve <ep> A1_COMMISSION`; a rights finding is never overruled | `test_cli_lanes.py` commission tests |
+| B4 escalation | `__main__._escalate` | Each well-formed critique is recorded; at the rubric's `max_iterations` (counted by the store) a failing score is accepted as `escalated` with its trend; LOCK 1 still needs a person | `test_a_failing_critique_loops_to_the_writer_then_escalates_at_the_cap` |
+| Critique binding | `briefs.script_sha` | The B4 brief carries the script hash, and the critique must echo it, or ingest returns `stale` | `test_a_critique_of_an_older_draft_is_rejected_at_ingest` |
+| Redo | `studio redo`, `Store.supersede` | Steps from a stage on become `superseded`; later locks' decisions are prefixed `superseded:`; nothing is deleted | `test_redo_reruns_from_a_stage_and_resets_only_later_locks` |
+| Audition | `studio audition` | One passage in N voices, written as files; no decision recorded | `test_audition_speaks_one_passage_per_voice` |
+| Dev decisions | `Store.gate_is_open(human_only=)` | `--auto-approve` decisions are stored as `auto:<name>`; a real publish accepts only human ones | `test_a_real_publish_refuses_locks_opened_by_a_dev_run` |
+| Voice cache | `pipeline.b5_voice` | Chunk WAVs are keyed by (spoken text, voice, language, model, speed) | `test_b5_speaks_each_chunk_in_its_speakers_voice` |
+| Per-chunk alignment | `pipeline.b5_voice` | Each chunk is aligned alone and offset by its exact start | caption cues on the fable: 20 cues, no orphans |
+| Clause cuts | `shotplan._snap_to_clauses` | Cuts inside a chunk go to a word gap, after a clause where one is feasible; caps and a 600 ms minimum are held | `test_cuts_inside_a_chunk_land_in_the_pause_after_a_clause` |
+| Content-addressed clips | `pipeline.b6_shots` | A clip is named by (still, motion, duration); temp file, then rename | gate 6 finding; `redo` reused 23 clips |
+| NF4 saved once | `gpu._nf4_once` | Quantise on first load, `save_pretrained`, then load the 4-bit copy (host RAM peak 11.8 → 6.9 GB for the encoder, 8.8 → 3.7 GB for the transformer) | measured; `test_flux_with_references_then_wan_in_one_process` |
+| VRAM cap | `gpu._evict` | `set_per_process_memory_fraction(0.93)`; no `expandable_segments` on WSL | measured: 5.1 min per clip, steady, peak 7735 MiB |
+| Parallax | `providers/parallax.py` | Depth-Anything-V2-Small (CPU, cached `<still>.depth.png`); a backward warp where pan and dolly scale with nearness, overscan 1.10, streamed to FFmpeg. Supplied images route `flat` (KenBurns), never warped. | `test_near_things_travel_further_than_far_things`, `test_screens_are_never_depth_warped` |
+| Scene ambience | `render/ambience.py` | 8 procedural beds at -34 LUFS; runs of shots sharing a bed merge; mixed un-ducked under voice and music | `test_ambience_follows_the_shots_and_sits_far_under_the_voice`, `test_every_ambience_kind_renders`, `test_mix_carries_the_ambience_bed` |
+| Chart shots | `pipeline.b6_shots`, `StoryboardShot.chart` | A `motion: chart` shot carries a ChartSpec whose `source_ids` must be in sources.json; it is drawn by `render_chart` and never split | `test_a_chart_shot_must_carry_a_spec_citing_known_sources`, `test_a_chart_is_never_split_and_ambience_is_inherited` |

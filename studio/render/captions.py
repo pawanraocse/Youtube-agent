@@ -1,0 +1,156 @@
+"""Word-timed caption burn-in (REQ-028, LLD §2.6).
+
+Cue geometry comes from the same `PlatformSpec` that `check_captions` reads, so the
+renderer and its check cannot drift: the cues this module returns are exactly what
+the check is run against, and a cue the check would reject is never burned.
+"""
+
+from __future__ import annotations
+
+import math
+import subprocess
+from pathlib import Path
+
+from studio.core.config import PlatformSpec
+
+FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+GLYPH_WIDTH = 0.52      # mean advance of DejaVu Sans Bold as a fraction of its size
+MAX_GAP_S = 0.6         # a pause this long ends a cue: captions breathe with the voice
+SENTENCE_END = (".", "!", "?", "।")
+
+
+# A line or cue never ends on one of these: "…one warns the / small" reads as a
+# stumble. Seen in the first real film.
+WEAK = frozenset("a an the of to and or but nor in on at by for with from as into onto than "
+                 "his her its their your my our this that these those".split())
+
+
+def _weak(token: str) -> bool:
+    return token.lower().strip(",;:") in WEAK
+
+
+def _phrases(words: list[dict]) -> list[list[dict]]:
+    """Split at sentence ends and at pauses: a cue never spans either."""
+    out: list[list[dict]] = [[]]
+    for w in words:
+        if out[-1] and w["start"] - out[-1][-1]["end"] > MAX_GAP_S:
+            out.append([])
+        out[-1].append(w)
+        if str(w["word"]).strip().endswith(SENTENCE_END):
+            out.append([])
+    return [p for p in out if p]
+
+
+def _two_lines(tokens: list[str], max_chars: int) -> list[str] | None:
+    """The most even break into at most two lines that fit, preferring a break
+    that does not leave a weak word at the end of the first line."""
+    one = " ".join(tokens)
+    if len(one) <= max_chars:
+        return [one]
+    best = None
+    for i in range(1, len(tokens)):
+        a, b = " ".join(tokens[:i]), " ".join(tokens[i:])
+        if len(a) > max_chars or len(b) > max_chars:
+            continue
+        cost = abs(len(a) - len(b)) + (40 if _weak(tokens[i - 1]) else 0)
+        if best is None or cost < best[0]:
+            best = (cost, [a, b])
+    return best[1] if best else None
+
+
+def _split(phrase: list[dict], max_chars: int) -> list[list[dict]]:
+    """The fewest cues that hold the phrase, with near-equal text in each, so the
+    last word of a sentence is never left alone on screen."""
+    tokens = [str(w["word"]).strip() for w in phrase]
+    for n in range(1, len(tokens) + 1):
+        total = sum(len(t) + 1 for t in tokens)
+        cuts, acc, k = [], 0, 1
+        for i, t in enumerate(tokens[:-1]):
+            acc += len(t) + 1
+            if k < n and acc >= total * k / n:
+                j = i + 1
+                while j > 1 and _weak(tokens[j - 1]) and (not cuts or j - 1 > cuts[-1]):
+                    j -= 1                   # hand a trailing weak word to the next cue
+                cuts.append(j)
+                k += 1
+        bounds = [0, *sorted(set(cuts)), len(tokens)]
+        parts = [phrase[a:b] for a, b in zip(bounds, bounds[1:]) if b > a]
+        if all(_two_lines([str(w["word"]).strip() for w in p], max_chars) for p in parts):
+            return parts
+    return [[w] for w in phrase]
+
+
+def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = None) -> list[dict]:
+    """Group aligned words into cues of at most two lines inside the safe area."""
+    size = font_px or math.ceil(56 * spec.width / 1080)
+    safe = spec.caption_safe_area
+    usable = spec.width * (1 - safe.get("left", 0.05) - safe.get("right", 0.05))
+    max_chars = max(8, int(usable / (GLYPH_WIDTH * size)))
+    y_frac = 1 - safe.get("bottom", 0.1) - 0.02
+    words = [w for w in words if str(w["word"]).strip()]
+    cues = []
+    for phrase in _phrases(words):
+        for part in _split(phrase, max_chars):
+            lines = _two_lines([str(w["word"]).strip() for w in part], max_chars) \
+                or [str(w["word"]).strip() for w in part][:2]
+            cues.append({"start": part[0]["start"], "end": part[-1]["end"], "lines": lines,
+                         "size_px": size, "y_frac": y_frac})
+    return cues
+
+
+def _ts(seconds: float) -> str:
+    cs = max(0, round(seconds * 100))
+    h, rem = divmod(cs, 360000)
+    m, rem = divmod(rem, 6000)
+    s, cs = divmod(rem, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def _escape(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
+
+
+def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "DejaVu Sans") -> Path:
+    size = cues[0]["size_px"] if cues else math.ceil(56 * spec.width / 1080)
+    margin_v = round(spec.height * (1 - (cues[0]["y_frac"] if cues else 0.88)))
+    margin_h = round(spec.width * spec.caption_safe_area.get("left", 0.05))
+    head = (
+        "[Script Info]\nScriptType: v4.00+\n"
+        f"PlayResX: {spec.width}\nPlayResY: {spec.height}\nWrapStyle: 2\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,"
+        " BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle,"
+        " BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
+        f"-1,0,0,0,100,100,0,0,1,{max(3, size // 18)},2,2,{margin_h},{margin_h},{margin_v},1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    body = "".join(
+        f"Dialogue: 0,{_ts(c['start'])},{_ts(c['end'])},Cap,,0,0,0,,"
+        + r"\N".join(_escape(ln) for ln in c["lines"]) + "\n"
+        for c in cues
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(head + body, encoding="utf-8")
+    return out
+
+
+def burn_captions(video: Path, words: list[dict], out: Path, *, spec: PlatformSpec,
+                  font: str = "DejaVu Sans") -> tuple[Path, list[dict]]:
+    """Burn word-timed captions into `video`. Returns the output and the cues burned,
+    so the caller can run `check_captions` on exactly what reached the frame."""
+    cues = build_cues(words, spec)
+    ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # The filter argument is a path inside a filtergraph: colons and quotes must be
+    # escaped, or a path with either silently loses its captions.
+    arg = str(ass.resolve()).replace("\\", "\\\\").replace(":", r"\:").replace("'", r"\'")
+    proc = subprocess.run(
+        FFMPEG + ["-i", str(video), "-vf", f"subtitles='{arg}'",
+                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                  "-pix_fmt", "yuv420p", "-c:a", "copy", str(out)],
+        capture_output=True, text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"caption burn failed for {video}: {proc.stderr.strip()[-300:]}")
+    return out, cues

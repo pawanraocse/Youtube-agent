@@ -1,0 +1,23 @@
+# Every shot is generated video, not a camera move over a still. The most
+# expensive format by far: on 8 GB, Wan 2.2 TI2V-5B costs minutes of GPU per
+# five-second shot, so films are short and the budget is measured, not assumed.
+name: ai-film
+description: Fully AI-animated short film with a recurring cast and per-character voices.
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
+length_minutes: [1, 3]
+gpu_budget_hours: 2.0        # measured 2026-11-15: 67 s film, 22 Wan clips at 5.1 min each + stills = 2.0 h of B6
+providers:
+  image: flux2-klein-4b
+  video: wan-2.2-5b-ti2v
+  depth: depth-anything-v2
+  hero_video: wan-2.2-5b-ti2v
+  stock: none
+  tts: kokoro-82m
+  align: faster-whisper
+  music: procedural
+  narrator_voice: bm_george
+shot_vocabulary: [establishing, wide, medium, close, insert]
+host_required: false
+cast_required: true
+hero_shot_budget: 999
+mean_shot_seconds_max: 5.0

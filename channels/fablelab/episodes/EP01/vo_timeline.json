@@ -1,0 +1,114 @@
+[
+  {
+    "beat_id": "b1-wake",
+    "start_ms": 0,
+    "end_ms": 2730,
+    "text": "You know the ending, but do you know the lesson?",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b1-wake",
+    "start_ms": 3430,
+    "end_ms": 8080,
+    "text": "A Lion was awakened from sleep by a Mouse running over his face.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "start_ms": 8580,
+    "end_ms": 11161,
+    "text": "He caught him and was about to kill him.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "start_ms": 11561,
+    "end_ms": 18643,
+    "text": "The Mouse piteously entreated, saying: If you would only spare my life, I would be sure to repay your kindness.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "start_ms": 19243,
+    "end_ms": 21547,
+    "text": "The Lion laughed and let him go.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b2-laugh",
+    "start_ms": 22347,
+    "end_ms": 24843,
+    "text": "Power laughs, until it needs the weak.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b3-ropes",
+    "start_ms": 25543,
+    "end_ms": 28657,
+    "text": "Hunters bound him by strong ropes to the ground.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b4-roar",
+    "start_ms": 31257,
+    "end_ms": 32558,
+    "text": "The Lion roared.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b4-roar",
+    "start_ms": 33158,
+    "end_ms": 35910,
+    "text": "The Mouse, recognizing his roar, came.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "start_ms": 36610,
+    "end_ms": 40556,
+    "text": "He gnawed the rope with his teeth, and set him free, exclaiming:",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "start_ms": 41256,
+    "end_ms": 46717,
+    "text": "Now you know that it is possible for even a Mouse to confer benefits on a Lion.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "start_ms": 47617,
+    "end_ms": 50582,
+    "text": "Townsend's text ends there, with no moral.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "start_ms": 51182,
+    "end_ms": 54830,
+    "text": "Jacobs adds: Little friends may prove great friends.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b5-gnaw",
+    "start_ms": 55530,
+    "end_ms": 60970,
+    "text": "Gibbs's translation warns: Let no one dare to harm even the smallest among us.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b6-lesson",
+    "start_ms": 61870,
+    "end_ms": 65134,
+    "text": "One praises the small; one warns the strong.",
+    "speaker": "narrator"
+  },
+  {
+    "beat_id": "b6-lesson",
+    "start_ms": 65634,
+    "end_ms": 67298,
+    "text": "Which one were you taught?",
+    "speaker": "narrator"
+  }
+]

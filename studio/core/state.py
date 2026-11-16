@@ -125,7 +125,7 @@ class Store:
         mismatch that silently re-runs every stage.
         """
         row = self.conn.execute(
-            "SELECT e.id AS episode_id, e.number, s.topic, c.id AS channel_id,"
+            "SELECT e.id AS episode_id, e.number, e.series_id, s.topic, c.id AS channel_id,"
             " c.pack, c.format FROM episodes e"
             " JOIN series s ON s.id = e.series_id"
             " JOIN channels c ON c.id = s.channel_id WHERE e.id = ?",
@@ -218,14 +218,42 @@ class Store:
         ).fetchone()
         return row["n"]
 
-    def gate_is_open(self, episode_id: str, gate: str) -> bool:
-        """A lock opens only on a recorded human decision. Never on a score alone."""
+    def gate_is_open(self, episode_id: str, gate: str, *, human_only: bool = False) -> bool:
+        """A lock opens only on a recorded human decision. Never on a score alone.
+
+        `--auto-approve` decisions are stored as `auto:<name>` so that they stay
+        distinguishable forever: a real publish asks with human_only=True, and a dev
+        run's stand-in decision can then never carry an episode onto a platform."""
         row = self.conn.execute(
             "SELECT 1 FROM gates WHERE episode_id = ? AND gate = ?"
-            " AND decided_by IS NOT NULL AND decided_by != 'agent' LIMIT 1",
+            " AND decided_by IS NOT NULL AND decided_by != 'agent'"
+            " AND decided_by NOT LIKE 'superseded:%'"
+            + (" AND decided_by NOT LIKE 'auto:%'" if human_only else "") + " LIMIT 1",
             (episode_id, gate),
         ).fetchone()
         return row is not None
+
+    def supersede(self, episode_id: str, stages: list[str], gates: list[str]) -> int:
+        """Make these steps run again and these locks need a fresh decision.
+
+        Nothing is deleted: a step keeps its row with status 'superseded' (which the
+        resume rule does not match), and a decision keeps its name prefixed
+        'superseded:' (which `gate_is_open` does not count), so the history of who
+        approved what, and when, survives a redo."""
+        if not stages:
+            return 0
+        marks = ",".join("?" * len(stages))
+        n = self.conn.execute(
+            f"UPDATE steps SET status = 'superseded' WHERE episode_id = ? AND stage IN ({marks})",
+            (episode_id, *stages)).rowcount
+        if gates:
+            gmarks = ",".join("?" * len(gates))
+            self.conn.execute(
+                f"UPDATE gates SET decided_by = 'superseded:' || decided_by WHERE episode_id = ?"
+                f" AND gate IN ({gmarks}) AND decided_by IS NOT NULL"
+                " AND decided_by NOT LIKE 'superseded:%'", (episode_id, *gates))
+        self.conn.commit()
+        return n
 
     def gate_trend(self, episode_id: str, gate: str) -> list[float]:
         rows = self.conn.execute(
@@ -235,6 +263,32 @@ class Store:
         return [json.loads(r["score_json"]).get("total", 0.0) for r in rows]
 
     # ---- reporting -------------------------------------------------------
+
+    def posted_id(self, episode_id: str, platform: str, asset_sha: str) -> str | None:
+        """The idempotency key for publishing (REQ-046): a confirmed external id for
+        this exact file on this platform means the upload already happened."""
+        row = self.conn.execute(
+            "SELECT external_id FROM posts WHERE episode_id=? AND platform=? AND asset_sha=?"
+            " AND external_id IS NOT NULL", (episode_id, platform, asset_sha)).fetchone()
+        return row[0] if row else None
+
+    def record_post(self, episode_id: str, platform: str, asset_sha: str, external_id: str) -> None:
+        """Written only on a confirmed id, never before the upload returns."""
+        self.conn.execute(
+            "INSERT OR REPLACE INTO posts(episode_id, platform, asset_sha, posted_at, external_id)"
+            " VALUES (?,?,?,?,?)", (episode_id, platform, asset_sha, _now(), external_id))
+        self.conn.commit()
+
+    def upsert_character(self, c: dict) -> None:
+        self.conn.execute(
+            "INSERT OR REPLACE INTO characters(id, name, role, version, canon_json, voice_id,"
+            " ref_image_shas, likeness_checked_at) VALUES (?,?,?,?,?,?,?,?)",
+            (c["id"], c["name"], c["role"], c.get("version", 1), json.dumps(c.get("canon", {})),
+             c.get("voice_id"), json.dumps(c.get("ref_image_shas", [])), c.get("likeness_checked_at")))
+        self.conn.commit()
+
+    def character_ids(self) -> set[str]:
+        return {r[0] for r in self.conn.execute("SELECT id FROM characters")}
 
     def episode_steps(self, episode_id: str) -> list[sqlite3.Row]:
         return self.conn.execute(

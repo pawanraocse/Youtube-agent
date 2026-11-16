@@ -1,0 +1,10 @@
+{
+  "voices": [
+    "bm_george"
+  ],
+  "advisory": [
+    "duration: chunk 0 speaks at 220 wpm, band is 120-185",
+    "duration: chunk 2 speaks at 209 wpm, band is 120-185",
+    "duration: chunk 10 speaks at 187 wpm, band is 120-185"
+  ]
+}
