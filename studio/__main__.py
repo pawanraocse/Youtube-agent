@@ -14,47 +14,51 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from studio.checks import check_cohort, check_licences
+from studio.checks import Finding, check_cohort, check_licences
 from studio.core import briefs
 from studio.core.briefs import SPECS
 from studio.core.cas import AssetStore
 from studio.core.config import ROOT, Format, Pack, PlatformSpec
-from studio.core.schemas import ChartSpec, Stage
+from studio.core.schemas import GATES, ChartSpec, Stage
 from studio.core.state import Store
 from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
 
 DB = ROOT / "data" / "studio.db"
 
 
-def _providers(kind: str, drop_dir: Path) -> dict:
-    """Media is mocked in both sets. `agent` differs only in that the judgement
-    stages come from subagents through `studio ingest` rather than from stubs."""
-    if kind not in ("mock", "agent"):
-        raise SystemExit(f"provider set {kind!r} is not wired yet — 'mock' and 'agent' exist")
-    from studio.providers import mock
-    return {
-        "text": mock.MockText(), "image": mock.MockImage(), "video": mock.MockVideo(),
-        "stock": mock.MockStock(), "tts": mock.MockTTS(), "align": mock.MockAlign(),
-        "depth": mock.MockDepth(), "publish": mock.MockPublish(drop_dir), "_real": False,
-    }
+def _providers(kind: str, fmt: Format, drop_dir: Path) -> dict:
+    from studio.providers import build
+    return build(kind, fmt, drop_dir)
+
+
+def episode_paths(slug: str, season: int, number: int) -> tuple[str, str, Path]:
+    """(episode id, series id, root). Season 1 keeps the original EPnn names, so
+    every channel made before seasons existed resolves exactly as it did."""
+    if season == 1:
+        return (f"{slug}-EP{number:02d}", f"{slug}-s1",
+                ROOT / "channels" / slug / "episodes" / f"EP{number:02d}")
+    return (f"{slug}-S{season:02d}EP{number:02d}", f"{slug}-s{season}",
+            ROOT / "channels" / slug / "episodes" / f"S{season:02d}EP{number:02d}")
 
 
 def cmd_run(a: argparse.Namespace) -> int:
     slug = a.channel or _slug(a.topic)
-    ep_root = ROOT / "channels" / slug / "episodes" / f"EP{a.episode:02d}"
+    episode_id, series_id, ep_root = episode_paths(slug, a.season, a.episode)
     store = Store(DB)
     cas = AssetStore(ROOT / "data" / "assets", store.conn)
     fmt, pack = Format.load(a.format), Pack.load(a.pack)
 
     store.upsert_channel(id=slug, name=slug, pack=pack.name, format=fmt.name, status="live")
-    store.upsert_series(id=f"{slug}-s1", channel_id=slug, topic=a.topic)
-    episode_id = f"{slug}-EP{a.episode:02d}"
-    store.create_episode(episode_id, f"{slug}-s1", a.episode, a.topic)
+    store.upsert_series(id=series_id, channel_id=slug, topic=a.topic)
+    store.create_episode(episode_id, series_id, a.episode, a.topic)
 
     ctx = Context(episode_id=episode_id, topic=a.topic, root=ep_root, store=store, cas=cas,
-                  fmt=fmt, pack=pack, providers=_providers(a.providers, ep_root / "drop"),
+                  fmt=fmt, pack=pack, providers=_providers(a.providers, fmt, ep_root / "drop"),
                   auto_approve_as=a.auto_approve,
-                  text_mode="agent" if a.providers == "agent" else "mock")
+                  text_mode="mock" if a.providers == "mock" else "agent")
+    if a.auto_approve and ctx.providers.get("_publish_real"):
+        store.close()
+        raise SystemExit("--auto-approve is refused with a real publish set (CONSTITUTION §4)")
     try:
         results = run(ctx)
     except AwaitingAgent as exc:
@@ -81,6 +85,47 @@ def cmd_run(a: argparse.Namespace) -> int:
     return 0
 
 
+SERIES_ARTEFACTS = {"A1": "demand.json", "A2": "sources.json", "A3": "series.json", "A4": "cast.json"}
+
+
+def cmd_expand(a: argparse.Namespace) -> int:
+    """Turn a pilot's series map into every episode of every season.
+
+    Lane A runs once per series: the demand verdict, the sources, the season map
+    and the cast belong to the series, not to an episode. Each new episode gets
+    copies of those artefacts with their steps recorded, and an `episode.json`
+    naming which entry of the map it is, so its B-lane brief knows its own promise.
+    """
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    try:
+        series = json.loads((root / "series.json").read_text())
+        made = []
+        for entry in series["episodes"]:
+            season, number = entry.get("season", 1), entry["number"]
+            eid, sid, eroot = episode_paths(ec["channel_id"], season, number)
+            store.upsert_series(id=sid, channel_id=ec["channel_id"], topic=ec["topic"])
+            store.create_episode(eid, sid, number, ec["topic"])
+            eroot.mkdir(parents=True, exist_ok=True)
+            (eroot / "episode.json").write_text(json.dumps(entry, indent=2), encoding="utf-8")
+            if eroot != root:
+                for name in [*SERIES_ARTEFACTS.values(), "research.md"]:
+                    if (root / name).exists():
+                        (eroot / name).write_bytes((root / name).read_bytes())
+            for stage_value, name in SERIES_ARTEFACTS.items():
+                stage = Stage(stage_value)
+                if stage in fmt.stages and (eroot / name).exists():
+                    ihash = step_hash(ec["topic"], fmt.name, pack.name, stage)
+                    if not store.completed(eid, stage, ihash):
+                        with store.step(eid, stage, ihash) as holder:
+                            holder[0] = str(eroot / name)
+            made.append({"episode": eid, "season": season, "number": number,
+                         "title": entry["title"], "root": str(eroot)})
+        _emit(a, {"ok": True, "series": ec["topic"], "episodes": made})
+        return 0
+    finally:
+        store.close()
+
+
 def _resolve(episode: str) -> tuple[Store, dict, Format, Pack, Path]:
     """Everything a stage-scoped command needs, from an episode id alone."""
     store = Store(DB)
@@ -88,7 +133,10 @@ def _resolve(episode: str) -> tuple[Store, dict, Format, Pack, Path]:
     if ec is None:
         store.close()
         raise SystemExit(f"unknown episode {episode!r} — run `studio status` to list them")
-    root = ROOT / "channels" / ec["channel_id"] / "episodes" / f"EP{ec['number']:02d}"
+    # The season lives in the series id (`<slug>-s<n>`, see episode_paths).
+    _, _, tail = ec["series_id"].rpartition("-s")
+    season = int(tail) if tail.isdigit() else 1
+    root = episode_paths(ec["channel_id"], season, ec["number"])[2]
     return store, ec, Format.load(ec["format"]), Pack.load(ec["pack"]), root
 
 
@@ -124,6 +172,10 @@ def cmd_ingest(a: argparse.Namespace) -> int:
     try:
         raw = json.loads(Path(a.input).read_text())
         data, findings = briefs.validate(spec, raw, root=root, fmt=fmt, pack=pack)
+        if spec.stage is Stage.A1_VALIDATE:
+            findings = _commission(store, a.episode, findings, data, a.auto_approve)
+        if spec.stage is Stage.B4_SCRIPT_REVIEW and data is not None:
+            findings = _escalate(store, a.episode, findings, data, pack)
         if findings:
             _emit(a, {"ok": False, "stage": spec.stage.value, "recorded": False,
                       "findings": [str(f) for f in findings]})
@@ -142,6 +194,58 @@ def cmd_ingest(a: argparse.Namespace) -> int:
         return 0
     finally:
         store.close()
+
+
+COMMISSION = "A1_COMMISSION"
+
+
+def _commission(store: Store, episode: str, findings: list, data: dict | None,
+                dev_name: str | None) -> list:
+    """The revenue floor is advice an operator may overrule for a piece they want
+    made anyway (a film, a gift, a portfolio piece). Rights findings are never
+    overruled: they protect the channel, not the forecast. The decision is a lock
+    like any other, opened only by `studio approve <ep> A1_COMMISSION --as <name>`,
+    or by --auto-approve on a dev run."""
+    floor = [f for f in findings if f.check == "score" and "below" in f.detail]
+    if not floor:
+        return findings
+    if not store.gate_is_open(episode, COMMISSION):
+        it = store.gate_iterations(episode, COMMISSION) + 1
+        store.record_gate(episode, COMMISSION, it,
+                          {"total": (data or {}).get("revenue_per_gpu_hour"),
+                           "findings": [str(f) for f in floor]},
+                          decided_by=f"auto:{dev_name}" if dev_name else None)
+    if store.gate_is_open(episode, COMMISSION):
+        return [f for f in findings if f not in floor]
+    return findings + [Finding("score", f"to make it anyway, the operator runs "
+                                     f"`studio approve {episode} {COMMISSION} --as <name>`")]
+
+
+CRITIQUE = "B4_CRITIQUE"
+
+
+def _escalate(store: Store, episode: str, findings: list, data: dict, pack: Pack) -> list:
+    """Every critique is recorded, so the score trend is visible. Below the rubric's
+    iteration cap a failing score sends the script back to the writer; at the cap it
+    goes to a human instead of looping. The critique is then accepted marked
+    `escalated` with its trend, and LOCK 1 — which only a person opens — decides.
+    Rubric-shape findings are never escalated: a malformed critique is not a score."""
+    below = [f for f in findings if f.check == "score"]
+    if len(below) != len(findings):
+        return findings          # malformed or stale: not a score, and not an attempt
+    store.record_gate(episode, CRITIQUE, store.gate_iterations(episode, CRITIQUE) + 1,
+                      {"total": data.get("total")}, decided_by=None)
+    if not below:
+        return findings
+    cap = int(pack.rubric().get("max_iterations", 3))
+    # Counted by the store, never from the critique's own `iteration` field: the
+    # agent being capped must not be able to declare itself at the cap.
+    attempts = store.gate_iterations(episode, CRITIQUE)
+    if attempts < cap:
+        return findings
+    data["escalated"] = True
+    data["trend"] = store.gate_trend(episode, CRITIQUE)
+    return []
 
 
 def cmd_render_chart(a: argparse.Namespace) -> int:
@@ -196,6 +300,88 @@ def cmd_approve(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_redo(a: argparse.Namespace) -> int:
+    """Re-run an episode from one stage on: after a rejected picture, a changed
+    storyboard or a fixed renderer. Later locks need a person again; files are
+    kept, and content addressing reuses every still and clip whose inputs did not
+    change."""
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    try:
+        stage = Stage(a.from_)
+        if stage not in fmt.stages:
+            raise SystemExit(f"{a.from_} is not a stage of format {fmt.name}")
+        later = fmt.stages[fmt.stages.index(stage):]
+        gates = [GATES[s] for s in later if s in GATES]
+        n = store.supersede(a.episode, [s.value for s in later], gates)
+        _emit(a, {"ok": True, "episode": a.episode, "superseded_steps": n,
+                  "stages": [s.value for s in later], "locks_reset": gates})
+        return 0
+    finally:
+        store.close()
+
+
+AUDITION_TEXT = ("In the year 1499, the river rose for forty days. Nobody in the village "
+                 "had seen anything like it, and nobody was ready.")
+
+
+def cmd_audition(a: argparse.Namespace) -> int:
+    """REQ-019: the same passage in each candidate voice, so the operator chooses by
+    ear before a character's voice is fixed in cast.json. Files only; no decision
+    is recorded here — the choice is the operator's."""
+    from studio.providers import build
+    from studio.text.normalise import to_spoken
+    fmt = Format.load(a.format)
+    tts = build(a.providers, fmt, Path(a.out))["tts"]
+    known = briefs._tts_voices(fmt)
+    voices = [v.strip() for v in a.voices.split(",") if v.strip()]
+    unknown = [v for v in voices if known is not None and v not in known]
+    if unknown:
+        _emit(a, {"ok": False, "error": f"unknown voices {unknown}"})
+        return 1
+    text = to_spoken(a.text or AUDITION_TEXT)
+    out = Path(a.out)
+    files = {v: str(tts.speak(text, out / f"audition-{v}.wav", voice=v)) for v in voices}
+    _emit(a, {"ok": True, "text": text, "files": files})
+    return 0
+
+
+def cmd_youtube_auth(a: argparse.Namespace) -> int:
+    """Loopback OAuth: prints the consent URL, waits for Google's redirect on
+    localhost, and stores the refresh token. Run by the operator, once."""
+    import http.server
+    import urllib.parse
+    from studio.providers.youtube import consent_url, exchange_code
+    base = ROOT / "data" / "youtube"
+    secrets = base / "client_secret.json"
+    if not secrets.exists():
+        raise SystemExit(f"save a Desktop-app OAuth client JSON at {secrets} first")
+    d = json.loads(secrets.read_text())
+    client = d.get("installed") or d.get("web") or d
+    redirect = f"http://localhost:{a.port}/"
+    got: dict = {}
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            got.update(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"Authorised. You can close this tab.")
+
+        def log_message(self, *args):
+            pass
+
+    print(f"Open this URL, sign in to the channel's account and allow upload:\n{consent_url(client, redirect)}")
+    with http.server.HTTPServer(("localhost", a.port), Handler) as srv:
+        while "code" not in got and "error" not in got:
+            srv.handle_request()
+    if "error" in got:
+        raise SystemExit(f"consent refused: {got['error'][0]}")
+    tok = exchange_code(client, got["code"][0], redirect)
+    (base / "token.json").write_text(json.dumps(tok), encoding="utf-8")
+    _emit(a, {"ok": True, "token": str(base / "token.json")})
+    return 0
+
+
 def cmd_licence_audit(a: argparse.Namespace) -> int:
     fmt = Format.load(a.format)
     findings = check_licences(fmt.providers)
@@ -231,6 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--topic", required=True)
     r.add_argument("--channel")
     r.add_argument("--episode", type=int, default=1)
+    r.add_argument("--season", type=int, default=1)
     r.add_argument("--format", default="data-explainer")
     r.add_argument("--pack", default="geography-economics")
     r.add_argument("--providers", default="mock")
@@ -247,6 +434,8 @@ def main(argv: list[str] | None = None) -> int:
     ing.add_argument("--episode", required=True)
     ing.add_argument("--stage", required=True)
     ing.add_argument("--input", required=True)
+    ing.add_argument("--auto-approve", metavar="NAME",
+                     help="dev runs only: commission a below-floor A1 under this name")
     ing.set_defaults(fn=cmd_ingest)
 
     rc = sub.add_parser("render-chart", help="render one chart spec to an MP4")
@@ -256,8 +445,29 @@ def main(argv: list[str] | None = None) -> int:
     rc.add_argument("--platform", default="youtube-long")
     rc.set_defaults(fn=cmd_render_chart)
 
+    ex = sub.add_parser("expand", help="create every season and episode from a pilot's series map")
+    ex.add_argument("--episode", required=True, help="the pilot episode id whose A-lane is done")
+    ex.set_defaults(fn=cmd_expand)
+
+    ya = sub.add_parser("youtube-auth", help="one-time OAuth consent for uploads (operator only)")
+    ya.add_argument("--port", type=int, default=8765)
+    ya.set_defaults(fn=cmd_youtube_auth)
+
     s = sub.add_parser("status", help="where every episode is")
     s.set_defaults(fn=cmd_status)
+
+    au = sub.add_parser("audition", help="one passage in several voices, to choose by ear")
+    au.add_argument("--voices", required=True, help="comma-separated voice ids")
+    au.add_argument("--text", default=None)
+    au.add_argument("--format", default="character-narrative")
+    au.add_argument("--providers", default="local")
+    au.add_argument("--out", default=str(ROOT / "data" / "auditions"))
+    au.set_defaults(fn=cmd_audition)
+
+    rd = sub.add_parser("redo", help="re-run an episode from a stage on; later locks need a person again")
+    rd.add_argument("--episode", required=True)
+    rd.add_argument("--from", dest="from_", required=True, metavar="STAGE")
+    rd.set_defaults(fn=cmd_redo)
 
     ap = sub.add_parser("approve", help="record the human decision that opens a lock")
     ap.add_argument("episode")

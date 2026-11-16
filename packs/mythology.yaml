@@ -8,7 +8,7 @@ narrative:
   cold_open: strongest_image_plus_question
   end_hook: required
 critic:
-  rubric: rubrics/explainer-v1.yaml
+  rubric: rubrics/story-v1.yaml
   pass_threshold: 82
 sensitivity:
   reverence_required: true

@@ -85,6 +85,8 @@ def _year_words(y: int) -> str:
     2025 -> 'twenty twenty-five', 2007 -> 'two thousand seven', 2000 -> 'two
     thousand', 1900 -> 'nineteen hundred'."""
     hi, lo = divmod(y, 100)
+    if y == 1000:
+        return "one thousand"
     if lo == 0:
         return f"{_int_to_words(hi)} hundred" if hi < 20 else _int_to_words(y)
     if y >= 2000 and y % 1000 < 10:
@@ -92,6 +94,17 @@ def _year_words(y: int) -> str:
     if lo < 10:
         return f"{_int_to_words(hi)} oh {_ONES[lo]}"
     return f"{_int_to_words(hi)} {_under_thousand(lo)}"
+
+
+_EARLY_YEAR = re.compile(
+    r"((?:\b(?:[Ii]n|[Yy]ear|[Bb]y|[Ss]ince|[Uu]ntil|[Tt]ill|[Ff]rom|[Cc]irca|[Aa]round|[Bb]efore|[Aa]fter|c\.)\s+)"
+    r"|(?:\b[A-Z][a-z]+(?:,|'s)\s+))(1[0-8]\d\d)\b(?!,\d)")
+_ERA_YEAR = re.compile(r"\b(1[0-8]\d\d)(?=\s+(?:AD|BC|CE|BCE)\b)")
+
+
+def _plural(words: str) -> str:
+    """'eighteen ninety' -> 'eighteen nineties'; 'nineteen hundred' -> '... hundreds'."""
+    return words[:-1] + "ies" if words.endswith("y") else words + "s"
 
 
 def _digits(s: str) -> str:
@@ -119,6 +132,11 @@ def to_spoken(text: str, *, lang: str = "en") -> str:
                   lambda m: _ordinal_words(int(m.group(1))), text)
     text = re.sub(r"\b(\d[\d,]*)\.(\d+)\b",
                   lambda m: f"{_int_to_words(int(m.group(1).replace(',', '')))} point {_digits(m.group(2))}", text)
+    text = re.sub(r"\b(\d{3}0)s\b", lambda m: _plural(_year_words(int(m.group(1)))), text)
+    # Before 1900 a four-digit number is a year only in a year's context — "in 1499",
+    # "the year 1066", "1066 AD", "Jacobs, 1894" — and a count otherwise ("1499 boats").
+    text = re.sub(_EARLY_YEAR, lambda m: m.group(1) + _year_words(int(m.group(2))), text)
+    text = re.sub(_ERA_YEAR, lambda m: _year_words(int(m.group(1))), text)
     text = re.sub(r"\b(\d{4})\b",
                   lambda m: _year_words(int(m.group(1)))
                   if 1900 <= int(m.group(1)) <= 2099 else _int_to_words(int(m.group(1))), text)

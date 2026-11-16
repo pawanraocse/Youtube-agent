@@ -1,13 +1,18 @@
 name: character-narrative
 description: Recurring cast carrying a story arc. Most expensive format; best retention.
-stages: [A1, A2, A3, A4, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11]
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
 length_minutes: [7, 10]
 gpu_budget_hours: 6.0
 providers:
-  image: flux-schnell
-  video: parallax2d
+  image: flux2-klein-4b
+  video: parallax
+  depth: depth-anything-v2
+  hero_video: wan-2.2-5b-ti2v
   stock: none
-  tts: kokoro
+  tts: kokoro-82m
+  align: faster-whisper
+  music: procedural
+  narrator_voice: am_michael
 shot_vocabulary: [wide, close, hero_clip, establishing]
 host_required: true
 cast_required: true

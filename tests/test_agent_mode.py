@@ -115,3 +115,21 @@ def test_a_blocked_step_still_re_runs(studio, tmp_path):
     assert row["status"] == "blocked"
     assert store.completed("mk-EP01", Stage.B4_SCRIPT_REVIEW, row["input_hash"]) is None
     store.close()
+
+
+def test_a_critique_counts_only_for_the_script_it_scored(tmp_path):
+    """Found by the fable sample: a rejected first-draft critique left on disk let a
+    rewritten script walk straight to LOCK 1 carrying the old, failing score."""
+    from studio.core.briefs import script_sha
+    from studio.pipeline import AwaitingAgent, Context, _critic_score
+    ctx = Context(episode_id="e", topic="t", root=tmp_path, store=None, cas=None, fmt=None,
+                  pack=None, providers={}, text_mode="agent")
+    (tmp_path / "script.json").write_text('[{"text": "draft one"}]')
+    (tmp_path / "critique.json").write_text(json.dumps({"total": 71.3}))       # rejected: never stamped
+    with pytest.raises(AwaitingAgent):
+        _critic_score(ctx)
+    (tmp_path / "critique.json").write_text(json.dumps({"total": 84.0, "script_sha": script_sha(tmp_path)}))
+    assert _critic_score(ctx) == 84.0
+    (tmp_path / "script.json").write_text('[{"text": "draft two"}]')           # rewritten after scoring
+    with pytest.raises(AwaitingAgent):
+        _critic_score(ctx)

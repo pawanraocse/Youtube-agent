@@ -1,0 +1,27 @@
+# A product of our own, explained as a short story with characters. The source of
+# truth is the product's repository and docs, never marketing copy: a feature the
+# code does not have is a false claim, and a false claim about tax software is a
+# liability, not a style problem.
+name: product
+research:
+  strategy: repo_first
+  min_sources: 3
+  tiers: [product_source, product_docs, official_regulation, popular]
+narrative:
+  arc_template: problem_solution
+  cold_open: pain_point_in_one_line
+  end_hook: required
+critic:
+  rubric: rubrics/story-v1.yaml
+  pass_threshold: 80
+sensitivity:
+  reverence_required: false
+  banned_depictions:
+    - fake_user_interface        # show the real screen as an asset shot, or none
+    - invented_pricing_or_rates
+    - guaranteed_tax_outcomes
+  disclaimers:
+    - "Illustrative story. Not tax or legal advice."
+demand:
+  # Product videos are paid for by the product, not by ad revenue.
+  min_revenue_per_gpu_hour: 0.0

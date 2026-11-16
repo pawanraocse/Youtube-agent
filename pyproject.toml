@@ -11,6 +11,20 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+# The real renderers (`--providers local|youtube`). Optional so that the default
+# suite and the mock walk run with none of them installed (NFR-010).
+media = [
+    "kokoro-onnx>=0.6.1",
+    "soundfile>=0.14",
+    "faster-whisper>=1.2.1",
+    "torch>=2.11",
+    "diffusers>=0.43",
+    "transformers>=5.23",
+    "accelerate>=1.15",
+    "bitsandbytes>=0.50",
+    "pillow>=11",
+    "numpy>=2",
+]
 
 [project.scripts]
 studio = "studio.__main__:main"

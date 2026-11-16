@@ -198,8 +198,9 @@ def check_licences(active_providers: dict[str, str]) -> list[Finding]:
     lic = licences()
     forbidden, allowed = lic.get("forbidden", {}), lic.get("allowed", {})
     out: list[Finding] = []
+    from studio.providers import OWN_CODE
     for role, name in active_providers.items():
-        if name in ("none", "mock"):
+        if name in ("none", "mock") or name in OWN_CODE:
             continue
         if name in forbidden:
             out.append(Finding("licence", f"{role}={name} is forbidden: {forbidden[name]['reason']}"))
@@ -302,3 +303,101 @@ def _freeze_spans(path: Path, *, threshold_s: float) -> list[float]:
             f"(exit {proc.returncode}): {proc.stderr.strip()[-300:]}")
     return [float(line.split("freeze_start:")[1].strip())
             for line in proc.stderr.splitlines() if "freeze_start:" in line]
+
+
+def check_disclosure(disclosure: dict | None, platforms: list[str]) -> list[Finding]:
+    """REQ-036. A master that used generated picture or voice cannot reach LOCK 3
+    without a record of what generated it and the platform flag set for each
+    platform that demands one. YouTube's altered-or-synthetic label is the case
+    that matters today; a missing flag is a monetisation risk, not a style note."""
+    if disclosure is None:
+        return [Finding("disclosure", "no disclosure.json — record models, voices and platform flags")]
+    out: list[Finding] = []
+    if not disclosure.get("models"):
+        out.append(Finding("disclosure", "no generating models recorded"))
+    if disclosure.get("ai_generated") and not disclosure.get("voices"):
+        out.append(Finding("disclosure", "ai_generated is set but no synthetic voice is recorded"))
+    flags = disclosure.get("platform_flags", {})
+    for pl in platforms:
+        if disclosure.get("ai_generated") and flags.get(pl) is not True:
+            out.append(Finding("disclosure", f"{pl} requires the synthetic-media flag and it is not set"))
+    return out
+
+
+def check_durations(alignment: list[dict], script: list[dict], *,
+                    wpm_band: tuple[float, float] = (120.0, 185.0)) -> list[Finding]:
+    """REQ-020, advisory. Each chunk's measured speaking rate must sit inside the
+    band. A 400 wpm chunk is a TTS fault or a normaliser miss, and the ear finds it
+    long before any viewer forgives it."""
+    out: list[Finding] = []
+    lo, hi = wpm_band
+    for i, c in enumerate(script):
+        start, end = c.get("start_ms"), c.get("end_ms")
+        if start is None or end is None or end <= start:
+            continue
+        words = len(c["text"].split())
+        wpm = words / ((end - start) / 60000)
+        if words >= 4 and not lo <= wpm <= hi:
+            out.append(Finding("duration", f"chunk {i} speaks at {wpm:.0f} wpm, band is {lo:.0f}-{hi:.0f}"))
+    if alignment and script and not out:
+        total_words = sum(len(c["text"].split()) for c in script)
+        if len(alignment) < 0.5 * total_words:
+            out.append(Finding("duration", f"alignment found {len(alignment)} words of {total_words} — "
+                                           "the voice-over is missing speech"))
+    return out
+
+
+def check_cast(cast: list[dict], fmt: Format, voices: set[str] | None = None) -> list[Finding]:
+    """A4's exit. A character without a look cannot be drawn twice the same way, and
+    a voice the TTS does not have silently falls back to the narrator's."""
+    out: list[Finding] = []
+    ids = [c["id"] for c in cast]
+    if len(set(ids)) != len(ids):
+        out.append(Finding("cast", "duplicate character ids"))
+    roles = [c["role"] for c in cast]
+    if fmt.host_required and "host" not in roles:
+        out.append(Finding("cast", "format requires a host and none is cast"))
+    if fmt.cast_required and "cast" not in roles:
+        out.append(Finding("cast", "format requires a recurring cast and none is cast"))
+    for c in cast:
+        if not c.get("canon", {}).get("look"):
+            out.append(Finding("canon", f"{c['id']} has no canon 'look' — the face cannot be locked"))
+        v = c.get("voice_id")
+        if not v:
+            out.append(Finding("voice", f"{c['id']} has no voice_id"))
+        elif voices is not None and v not in voices:
+            out.append(Finding("voice", f"{c['id']} voice {v!r} is not a voice the TTS has"))
+    return out
+
+
+def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: Format,
+                     *, root: Path | None = None, sources: set[str] | None = None) -> list[Finding]:
+    """B4S's exit. Every line of narration has a picture, every face on screen is
+    registered, and AI video stays inside the format's hero budget."""
+    out: list[Finding] = []
+    shots = board.get("shots", [])
+    covered = {s["chunk"] for s in shots}
+    missing = [i for i in range(len(script)) if i not in covered]
+    if missing:
+        out.append(Finding("coverage", f"{len(missing)} script chunk(s) have no shot, first {missing[0]}"))
+    beyond = sorted({s["chunk"] for s in shots if s["chunk"] >= len(script)})
+    if beyond:
+        out.append(Finding("coverage", f"shots point at chunks past the script's end: {beyond[:5]}"))
+    for i, s in enumerate(shots):
+        for cid in s.get("character_ids", []):
+            if cid not in cast_ids:
+                out.append(Finding("character", f"storyboard shot {i} names unregistered {cid!r}"))
+        if s.get("motion") == "chart" and sources is not None:
+            missing = [x for x in (s.get("chart") or {}).get("source_ids", []) if x not in sources]
+            if missing:
+                out.append(Finding("chart", f"storyboard shot {i} chart cites unknown sources {missing}"))
+        if s.get("motion") == "asset" and root is not None and not (root / s["asset"]).exists():
+            out.append(Finding("asset", f"storyboard shot {i} asset {s['asset']!r} does not exist"))
+    hero = sum(1 for s in shots if s.get("motion") == "aivideo")
+    if hero > fmt.hero_shot_budget:
+        out.append(Finding("budget", f"{hero} AI-video shots exceed the format's hero budget of "
+                                     f"{fmt.hero_shot_budget}"))
+    chunks = [s["chunk"] for s in shots]
+    if chunks != sorted(chunks):
+        out.append(Finding("order", "storyboard shots are not in script order"))
+    return out

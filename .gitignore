@@ -11,3 +11,15 @@ music/*.wav
 
 # agent-spec generated state
 .agent-spec/graph/knowledge-graph.json
+data/models/
+data/youtube/
+data/cache/
+
+# Rendered media: regenerable from the committed artefacts (content-addressed),
+# and far too large for git. The JSON/Markdown artefacts beside them are kept.
+channels/**/*.mp4
+channels/**/*.wav
+channels/**/*.png
+channels/**/*.ass
+channels/**/*.motion.txt
+channels/*/drop/

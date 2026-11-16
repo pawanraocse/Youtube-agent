@@ -25,6 +25,7 @@ class Stage(StrEnum):
     B2_BEATS = "B2"
     B3_SCRIPT = "B3"
     B4_SCRIPT_REVIEW = "B4"
+    B4S_STORYBOARD = "B4S"
     B5_VOICE = "B5"
     B6_SHOTS = "B6"
     B7_ANIMATIC_REVIEW = "B7"
@@ -97,6 +98,7 @@ class Source(BaseModel):
 
 
 class SeriesEpisode(BaseModel):
+    season: int = Field(default=1, ge=1, description="Episode numbers restart at 1 in each season.")
     number: int = Field(ge=1)
     title: str
     promise: str
@@ -121,9 +123,14 @@ class SeriesMap(BaseModel):
         promises = [e.promise.strip().lower() for e in v]
         if len(set(promises)) != len(promises):
             raise ValueError("two episodes share a promise — the series repeats a beat")
-        numbers = [e.number for e in v]
-        if numbers != list(range(1, len(numbers) + 1)):
-            raise ValueError(f"episode numbers must run 1..{len(numbers)}, got {numbers}")
+        seasons = sorted({e.season for e in v})
+        if seasons != list(range(1, len(seasons) + 1)):
+            raise ValueError(f"seasons must run 1..{len(seasons)}, got {seasons}")
+        for season in seasons:
+            numbers = [e.number for e in v if e.season == season]
+            if numbers != list(range(1, len(numbers) + 1)):
+                raise ValueError(f"season {season} episode numbers must run 1..{len(numbers)},"
+                                 f" got {numbers}")
         return v
 
 
@@ -180,6 +187,10 @@ class ScriptChunk(BaseModel):
     )
     source_id: str | None = Field(
         default=None, description="Must name a row in sources.json when needs_citation is set."
+    )
+    speaker: str | None = Field(
+        default=None,
+        description="Character id speaking this line in their own voice; None is the narrator.",
     )
 
 
@@ -285,6 +296,50 @@ class ChartSpec(BaseModel):
         elif not self.value_text:
             raise ValueError("a stat card needs value_text")
         return self
+
+
+Ambience = Literal["none", "wind", "water", "rain", "fire", "night", "crowd", "forest", "interior"]
+
+
+class StoryboardShot(BaseModel):
+    """One planned picture for one script chunk. Several may share a chunk.
+
+    `prompt` describes setting, action, composition and light. It never describes
+    what a character looks like: that is resolved from the registry at render, so a
+    face cannot drift because a storyboard line paraphrased it.
+    """
+
+    chunk: int = Field(ge=0, description="Index into script.json.")
+    prompt: str = Field(min_length=8)
+    character_ids: list[str] = Field(default_factory=list)
+    framing: Literal["establishing", "wide", "medium", "close", "insert"] = "medium"
+    camera: Literal["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down",
+                    "drift"] = "push_in"
+    motion: Literal["kenburns", "aivideo", "chart", "asset"] = "kenburns"
+    asset: str | None = Field(
+        default=None, description="For motion='asset': a supplied image path, e.g. a product screenshot.")
+    chart: ChartSpec | None = Field(
+        default=None, description="For motion='chart': the chart, drawn from cited numbers, never generated.")
+    ambience: Ambience | None = Field(
+        default=None, description="The sound of this shot's place; omitted, the storyboard's own ambience.")
+
+    @model_validator(mode="after")
+    def _asset(self) -> "StoryboardShot":
+        if self.motion == "asset" and not self.asset:
+            raise ValueError("an asset shot must name its asset file")
+        if self.motion == "chart" and self.chart is None:
+            raise ValueError("a chart shot must carry its chart spec")
+        return self
+
+
+class Storyboard(BaseModel):
+    """B4S. The shot plan the operator can read and change before GPU time is spent."""
+
+    style: str = Field(min_length=8, description="The look of every frame: medium, palette, era, lens.")
+    negative: str = Field(default="text, watermark, logo, extra fingers, deformed hands, blurry")
+    music_mood: Literal["devotional", "epic", "tense", "calm", "upbeat"] = "calm"
+    ambience: Ambience = Field(default="none", description="The default bed under every shot (REQ-027).")
+    shots: list[StoryboardShot] = Field(min_length=1)
 
 
 class Packaging(BaseModel):

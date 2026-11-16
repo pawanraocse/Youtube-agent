@@ -19,12 +19,14 @@ class TextProvider(Protocol):
 @runtime_checkable
 class ImageProvider(Protocol):
     def generate(self, prompt: str, out: Path, *, width: int, height: int,
-                 reference: Path | None = None, lora: str | None = None) -> Path: ...
+                 reference: Path | list[Path] | None = None, lora: str | None = None) -> Path: ...
 
 
 @runtime_checkable
 class VideoProvider(Protocol):
     def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path: ...
+    # Optional: `prepare(jobs: list[tuple[Path, str]])` batches setup (e.g. prompt
+    # embedding) before the first `animate`. Callers use it only if present.
 
 
 @runtime_checkable
