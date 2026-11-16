@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-session-start.py",
+        "timeout": 10
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-pre-tool-use.py",
+        "timeout": 5
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-session-end.py",
+        "timeout": 5
+      }
+    ],
+    "stop": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-session-end.py",
+        "timeout": 5
+      },
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 5
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ],
+    "preCompact": [
+      {
+        "command": "python3 .cursor/hooks/agent-spec-cursor-event.py",
+        "timeout": 3
+      }
+    ]
+  }
+}
