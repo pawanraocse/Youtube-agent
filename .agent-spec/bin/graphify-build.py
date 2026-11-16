@@ -10,7 +10,9 @@ noise that hides the real structure.
 import os
 import sys
 import re
+import ast
 import json
+import time
 import argparse
 
 # Cycle detection recurses to the depth of the longest import chain.
@@ -55,7 +57,32 @@ LANG_BY_EXT = {
     '.c': 'c', '.h': 'c', '.cpp': 'cpp', '.hpp': 'cpp', '.cc': 'cpp',
 }
 
-TEST_HINTS = ('test', 'spec', '_test.', '.test.', '.spec.')
+# A test file is named by convention, not by containing the letters "test" somewhere.
+# The old substring check tagged agent-spec-*.py, latest.py and anything with "spec" in
+# its path as a test, which collapsed real source into the test layer. Detection is now
+# by whole path segment (a tests/ or spec/ directory) or by the first/last token of the
+# filename (test_x, x_test, x.spec, OrderServiceTest), never a raw substring.
+TEST_DIR_SEGMENTS = {'test', 'tests', 'spec', 'specs', '__tests__', 'testing', 'e2e'}
+TEST_NAME_TOKENS = {'test', 'tests', 'spec', 'specs'}
+
+
+def _name_tokens(name):
+    """Split a filename stem into words across camelCase, snake, kebab and dots."""
+    spaced = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', name)
+    return [t.lower() for t in re.split(r'[^A-Za-z0-9]+', spaced) if t]
+
+
+def is_test_file(rel):
+    parts = rel.split('/')
+    if any(seg.lower() in TEST_DIR_SEGMENTS for seg in parts[:-1]):
+        return True
+    # Keep original case here: _name_tokens splits camelCase (FooTest -> foo, test),
+    # which is lost if the stem is lowercased first.
+    stem = os.path.splitext(parts[-1])[0]
+    tokens = _name_tokens(stem)
+    if 'conftest' in tokens:
+        return True
+    return bool(tokens) and (tokens[0] in TEST_NAME_TOKENS or tokens[-1] in TEST_NAME_TOKENS)
 
 # Manifests, in probe order. First hit wins.
 MANIFESTS = [
@@ -112,12 +139,42 @@ def detect_stack():
     return " + ".join(dict.fromkeys(found))
 
 
-def extract_imports(filepath):
-    out = set()
+def _py_imports(content):
+    """Exact Python imports via the AST, or None on a syntax error so the caller
+    can fall back to the regex extractor.
+
+    For `from pkg import name` this emits the submodule form `pkg.name` alongside
+    `pkg`, so an import of a module resolves to `pkg/name.py` rather than collapsing
+    onto `pkg/__init__.py`. The regex extractor could only ever see `pkg`.
+    """
     try:
-        content = open(filepath, "r", encoding="utf-8", errors="ignore").read()
-    except OSError:
-        return []
+        tree = ast.parse(content)
+    except (SyntaxError, ValueError):
+        return None
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                out.add(alias.name)
+        elif isinstance(node, ast.ImportFrom):
+            base = "." * (node.level or 0) + (node.module or "")
+            if node.module:
+                out.add(base)
+            for alias in node.names:
+                if alias.name == "*":
+                    continue
+                sep = "" if (not base or base.endswith(".")) else "."
+                out.add(base + sep + alias.name)
+    return sorted(t for t in out if t)
+
+
+def extract_imports(rel, content):
+    """Imports for one file: exact AST for Python, regex for every other language."""
+    if rel.endswith(".py"):
+        py = _py_imports(content)
+        if py is not None:
+            return py
+    out = set()
     for pattern in IMPORT_PATTERNS:
         for m in re.finditer(pattern, content, re.MULTILINE):
             token = m.group(1).strip()
@@ -161,6 +218,37 @@ def gitignored_dirs():
     return out
 
 
+DESCRIPTORS = []  # web.xml files seen by collect_files (not graph nodes; P3-002 step 1)
+
+
+def _xml_text(block, tag):
+    return [t.strip() for t in re.findall(r"<%s>\s*([^<]+?)\s*</%s>" % (tag, tag), block)]
+
+
+def web_xml_routes(by_dotted):
+    """{servlet file: ["ANY <url-pattern>"]} from every web.xml, by exact servlet-class FQN."""
+    out = defaultdict(set)
+    for rel in DESCRIPTORS:
+        try:
+            with open(os.path.join(PROJECT_ROOT, rel), encoding="utf-8", errors="ignore") as fh:
+                text = re.sub(r"<!--.*?-->", "", fh.read(), flags=re.S)
+        except OSError:
+            continue
+        classes = {}
+        for block in re.findall(r"<servlet>(.*?)</servlet>", text, re.S):
+            name, cls = _xml_text(block, "servlet-name"), _xml_text(block, "servlet-class")
+            if name and cls:
+                classes[name[0]] = cls[0]
+        for block in re.findall(r"<servlet-mapping>(.*?)</servlet-mapping>", text, re.S):
+            name = _xml_text(block, "servlet-name")
+            hits = by_dotted.get(classes.get(name[0], "") if name else "") or []
+            if len(hits) != 1:  # unknown or ambiguous servlet class: no guessed owner
+                continue
+            for pattern in _xml_text(block, "url-pattern"):
+                out[hits[0]].add("ANY " + (pattern if pattern.startswith("*") else _join("", pattern)))
+    return out
+
+
 def collect_files():
     excluded = EXCLUDE_DIRS | gitignored_dirs()
     files, skipped_big, truncated = [], 0, False
@@ -175,6 +263,8 @@ def collect_files():
 
         dirs[:] = [d for d in dirs if d not in excluded and not d.startswith('.')]
         for name in names:
+            if name == "web.xml":
+                DESCRIPTORS.append(os.path.relpath(os.path.join(root, name), PROJECT_ROOT).replace(os.sep, "/"))
             ext = os.path.splitext(name)[1]
             if ext not in ALLOWED_EXTS or name.endswith(SKIP_SUFFIXES):
                 continue
@@ -229,8 +319,31 @@ def build_index(files):
     return by_path, by_dotted
 
 
+PLATFORM_NAMESPACES = ("java", "javax", "jakarta", "kotlin", "sun", "jdk", "android")
+FILE_SUFFIXES = {"h", "hh", "hpp", "hxx", "c", "cc", "cpp", "js", "jsx", "ts", "tsx", "mjs", "cjs",
+                 "css", "scss", "json", "html", "vue", "svelte", "py", "java", "go", "rs"}
+_IDENT = re.compile(r"^[A-Za-z_$][\w$]*$")
+
+
+def mesh_candidate(token: str) -> bool:
+    """An unresolved import another repo in a mesh could define exactly (P3-001): at least two
+    dotted segments, no path separator, not a platform namespace."""
+    token = token.replace("::", ".")
+    parts = token.split(".")
+    return ("/" not in token and len(parts) >= 2
+            and all(_IDENT.match(p) for p in parts)
+            and parts[0] not in PLATFORM_NAMESPACES
+            and parts[-1] not in FILE_SUFFIXES)
+
+
 def resolve(token, importer, by_path, by_dotted):
-    """Return the node this import names, or None if it is external."""
+    """Return the node this import names.
+
+    A string is a confident resolution. A list of >1 paths means the token is
+    ambiguous — it matches several files and none more specifically — so the caller
+    can record it as low-confidence rather than dropping the edge entirely. None
+    means the import is external.
+    """
     importer_dir = os.path.dirname(importer)
 
     # Relative: ./x, ../x, and Python's .x / ..x
@@ -252,15 +365,23 @@ def resolve(token, importer, by_path, by_dotted):
         return by_path.get(target) or by_path.get(token)
 
     token = token.replace("::", ".")           # Rust paths
-    # Longest dotted suffix that names exactly one file. Ambiguity is not a
-    # dependency — two candidates means we do not know, so we say nothing.
+    # Longest dotted suffix that names exactly one file wins. A more-specific unique
+    # match always beats a less-specific ambiguous one; only when no suffix is unique
+    # do we return the most-specific ambiguous set, for the caller to record as
+    # low-confidence rather than lose.
     parts = token.split(".")
+    ambiguous = None
     for i in range(len(parts)):
         candidate = ".".join(parts[i:])
         hits = by_dotted.get(candidate)
-        if hits and len(hits) == 1 and hits[0] != importer:
-            return hits[0]
-    return None
+        if not hits:
+            continue
+        uniq = [h for h in hits if h != importer]
+        if len(uniq) == 1:
+            return uniq[0]
+        if len(uniq) > 1 and ambiguous is None:
+            ambiguous = uniq
+    return ambiguous
 
 
 def find_cycles(adjacency, limit=20):
@@ -412,6 +533,24 @@ def detect_services():
     return roots
 
 
+def load_service_aliases():
+    """Optional map of a called host to the service it actually is, from
+    .agent-spec/graph-aliases.json ({"billing-gw": "billing"}). An HTTP edge is
+    invisible when the called host differs from the directory-derived service name —
+    a gateway, a discovery name, a config-driven base URL. This is the escape hatch:
+    a small hand-kept file, not a heuristic that guesses. Missing or malformed → {}.
+    """
+    path = os.path.join(PROJECT_ROOT, ".agent-spec", "graph-aliases.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {str(k).lower(): str(v) for k, v in data.items() if k and v}
+
+
 def service_of(rel, service_roots):
     """Longest matching service root owns the file."""
     best, name = -1, None
@@ -430,16 +569,201 @@ def service_of(rel, service_roots):
 # carry the traffic: what each file serves, what it calls, and what it publishes
 # or consumes.
 # ---------------------------------------------------------------------------
-ENDPOINT_PATTERNS = [
-    r'@(?:Get|Post|Put|Delete|Patch|Request)Mapping\s*\(\s*(?:(?:value|path)\s*=\s*)?["\']([^"\']*)',
-    r'@(?:Get|Post|Put|Delete|Patch)\s*\(\s*["\']([^"\']*)',          # NestJS
-    r'@(?:app|router|api)\.(?:get|post|put|delete|patch|route)\s*\(\s*["\']([^"\']+)',
-    r'(?:app|router)\.(?:get|post|put|delete|patch|use)\s*\(\s*["\']([/][^"\']*)',
-    r'(?:mux|r|http)\.HandleFunc\s*\(\s*["\']([^"\']+)',
+# Function-style frameworks: (verb, path) straight from the call site.
+ROUTE_PATTERNS = [
+    r'@(?:app|router|api|bp|blueprint)\.(get|post|put|delete|patch|route)\s*\(\s*["\']([^"\']+)',  # Flask/FastAPI
+    r'\b(?:app|router)\.(get|post|put|delete|patch|use|all)\s*\(\s*["\'](/[^"\']*)',               # Express
+    r'(?:mux|r|http)\.(HandleFunc)\s*\(\s*["\']([^"\']+)',                                          # Go
 ]
+VERBS = ("GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS")
+MAX_ROUTES_PER_FILE = 200
+
+# Annotation frameworks are read as annotation runs: a run before a `class` sets the
+# prefix, a run before a member emits routes under it (LLD addendum, P3-002 step 1).
+_ANNOTATION = re.compile(r'@([A-Za-z_]\w*)(\s*\((?:[^()]|\([^()]*\))*\))?')
+_RUN_GAP = re.compile(r'^\s*(?://[^\n]*\s*)*$')
+_CLASS_DECL = re.compile(r'^\s*(?:(?:public|protected|private|abstract|final|static|sealed|open|data|'
+                         r'export|default|internal)\s+)*(?:class|interface|enum|record|object)\s+\w+')
+_STR = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'')
+SPRING_MAPPINGS = {"GetMapping": "GET", "PostMapping": "POST", "PutMapping": "PUT",
+                   "DeleteMapping": "DELETE", "PatchMapping": "PATCH", "RequestMapping": None}
+SHORT_VERBS = {"Get": "GET", "Post": "POST", "Put": "PUT", "Delete": "DELETE", "Patch": "PATCH",
+               "Head": "HEAD", "Options": "OPTIONS", "All": "ANY"}
+
+
+def _strings(text):
+    return [a or b for a, b in _STR.findall(text or "")]  # findall gives "" for the unused group
+
+
+def _ann_paths(args, keys=("value", "path"), positional=True):
+    """String values an annotation names as paths: a keyed value/path, else its first literal(s)."""
+    if not args:
+        return []
+    body = args.strip()[1:-1]
+    for key in keys:
+        m = re.search(r'\b%s\s*=\s*(\{[^}]*\}|"(?:[^"\\]|\\.)*"|\'[^\']*\')' % key, body)
+        if m:
+            return _strings(m.group(1))
+    if not positional or re.match(r'\s*\w+\s*=', body):  # only other keys: no path given
+        return []
+    m = re.match(r'\s*(\{[^}]*\}|"(?:[^"\\]|\\.)*"|\'[^\']*\')', body)
+    return _strings(m.group(1)) if m else []
+
+
+def _join(prefix, path):
+    parts = [p for p in (prefix or "").split("/") + (path or "").split("/") if p]
+    out = "/" + "/".join(parts)
+    return out[:120]
+
+
+def _annotation_routes(content):
+    jaxrs = "ws.rs" in content
+    short = "io.micronaut" in content or "@nestjs/" in content
+    runs, run, last_end = [], [], None
+    for m in _ANNOTATION.finditer(content):
+        if run and not _RUN_GAP.match(content[last_end:m.start()]):
+            runs.append((run, last_end))
+            run = []
+        run.append((m.group(1), m.group(2)))
+        last_end = m.end()
+    if run:
+        runs.append((run, last_end))
+
+    out, client_calls, prefix, client = [], [], "", None
+    for anns, end in runs:
+        tail = content[end:end + 300].lstrip()
+        names = {n for n, _ in anns}
+        if "WebServlet" in names:
+            for n, a in anns:
+                if n == "WebServlet":
+                    out.extend(("ANY", _join("", p)) for p in _ann_paths(a, ("urlPatterns", "value")))
+        if _CLASS_DECL.match(tail):
+            prefix, client = "", _client_of(anns)
+            for n, a in anns:
+                if client and n == "FeignClient":
+                    paths = _ann_paths(a, ("path",), positional=False)
+                    prefix = paths[0] if paths else ""
+                    break
+                if (n == "Path" and jaxrs) or n == "RequestMapping" or (n == "Controller" and short):
+                    paths = _ann_paths(a)
+                    prefix = paths[0] if paths else ""
+                    break
+            continue
+        verb, paths, routed = None, None, False
+        for n, a in anns:
+            if jaxrs and n in VERBS:
+                verb, routed = n, True
+            elif jaxrs and n == "Path":
+                paths, routed = _ann_paths(a), True
+            elif n in SPRING_MAPPINGS:
+                routed = True
+                verb = SPRING_MAPPINGS[n] or verb
+                if n == "RequestMapping" and a:
+                    vm = re.search(r'RequestMethod\.([A-Z]+)', a)
+                    verb = vm.group(1) if vm else verb
+                paths = _ann_paths(a)
+            elif short and n in SHORT_VERBS:
+                verb, paths, routed = SHORT_VERBS[n], _ann_paths(a), True
+        if routed:
+            found = [(verb or "ANY", _join(prefix, p)) for p in (paths or [""])]
+            if client:  # a client interface declares calls, it serves nothing
+                client_calls.extend(_call(v, client[0], p, client[1]) for v, p in found)
+            else:
+                out.extend(found)
+    return out, client_calls
+
+
+MAX_CALLS_PER_FILE = 100
+_URL_LITERAL = re.compile(r'["\'`]((?:https?|lb)://[^"\'`\s]+)["\'`]')
+_LINE_VERB = re.compile(r'(?:HttpMethod\.([A-Z]+))|\.(get|post|put|delete|patch)(?:For\w*|Entity|Object)?\s*\(|'
+                        r'\b(getFor|postFor|patchFor)\w*\s*\(')
+_REL_FETCH = re.compile(r'\bfetch\s*\(\s*["\']((?:/)[^"\'\s]*)["\']')
+_REL_AXIOS = re.compile(r'\baxios\.(get|post|put|delete|patch)\s*\(\s*["\']((?:/)[^"\'\s]*)["\']')
+
+
+def _target(raw):
+    """A call target: `config:<key>` for a placeholder, else the lowercased host or name."""
+    raw = (raw or "").strip()
+    m = re.match(r'^\$\{([^}:]+)', raw)
+    if m:
+        return "config:" + m.group(1)
+    host = raw.split("//", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+    return host.lower()
+
+
+def _call(verb, target, path, via):
+    return {"verb": verb, "target": target, "path": _join("", path.split("?", 1)[0]), "via": via}
+
+
+def _client_of(anns):
+    """(target, via) when this class run declares an HTTP client interface, else None."""
+    for n, a in anns:
+        if n == "FeignClient":
+            url = _ann_paths(a, ("url",), positional=False)
+            name = _ann_paths(a, ("name", "value"))
+            return (_target(url[0] if url else (name[0] if name else "")), "feign")
+        if n == "RegisterRestClient":
+            key = _ann_paths(a, ("configKey",), positional=False)
+            base = _ann_paths(a, ("baseUri",), positional=False)
+            return (_target(key[0] if key else (base[0] if base else "")), "rest-client")
+    return None
+
+
+_HTTP_CLIENT = re.compile(r'restTemplate|RestTemplate|webClient|WebClient|axios|fetch\s*\(|requests\.|httpx|'
+                          r'HttpClient|ClientBuilder|RestClientBuilder|HttpURLConnection|OkHttpClient|'
+                          r'urllib\.request|aiohttp|http\.(?:Get|Post|NewRequest)|HttpRequest')
+
+
+def extract_http_calls(content):
+    """Structured outbound calls: client interfaces, literal URLs, relative fetch/axios.
+
+    A URL literal counts only in a file that makes HTTP calls; elsewhere it is an XML
+    namespace, a schema id or a doc link, and a phantom call would become a false edge."""
+    _, calls = _annotation_routes(content)
+    literal_lines = content.splitlines() if _HTTP_CLIENT.search(content) else []
+    for line in literal_lines:
+        if "@FeignClient" in line or "@RegisterRestClient" in line:
+            continue  # the client's own target, already recorded per method above
+        for m in _URL_LITERAL.finditer(line):
+            url = m.group(1)
+            if "${" in url or "{{" in url:
+                continue
+            verb = "ANY"
+            explicit = re.search(r'HttpMethod\.([A-Z]+)', line)  # exchange(url, HttpMethod.X, ...)
+            for v in ([] if explicit else _LINE_VERB.finditer(line[:m.start()])):
+                verb = (v.group(1) or v.group(2) or v.group(3)[:-3] or "").upper() or verb
+            verb = explicit.group(1) if explicit else verb
+            if verb not in VERBS:
+                verb = "ANY"
+            rest = url.split("//", 1)[1]
+            path = "/" + rest.split("/", 1)[1] if "/" in rest else "/"
+            calls.append(_call(verb, _target(url), path, "url"))
+    for m in _REL_FETCH.finditer(content):
+        calls.append(_call("GET", "", m.group(1), "fetch"))
+    for m in _REL_AXIOS.finditer(content):
+        calls.append(_call(m.group(1).upper(), "", m.group(2), "fetch"))
+    seen, out = set(), []
+    for c in sorted(calls, key=lambda c: (c["verb"], c["target"], c["path"], c["via"])):
+        key = (c["verb"], c["target"], c["path"], c["via"])
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out[:MAX_CALLS_PER_FILE]
+
+
+def extract_routes(content):
+    """`["<VERB> <path>"]` this file serves, sorted and de-duplicated."""
+    found, _ = _annotation_routes(content)
+    for pattern in ROUTE_PATTERNS:
+        for m in re.finditer(pattern, content):
+            verb = m.group(1).upper()
+            found.append((verb if verb in VERBS else "ANY", _join("", m.group(2))))
+    return sorted({"%s %s" % (v, p) for v, p in found})[:MAX_ROUTES_PER_FILE]
+
 
 HTTP_CALL_PATTERNS = [
     r'@FeignClient\s*\(\s*(?:name\s*=\s*)?["\']([^"\']+)',
+    r'@RegisterRestClient\s*\([^)]*configKey\s*=\s*["\']([^"\']+)',   # MicroProfile / Quarkus
     r'["\'](https?://[\w.\-]+(?::\d+)?)[/"\']',
     r'(?:restTemplate|webClient|httpClient|http)\.\s*(?:get|post|put|delete|exchange|patch)',
     r'(?:axios|fetch|requests|httpx)\s*\.?\s*(?:get|post|put|delete|patch)?\s*\(',
@@ -473,27 +797,41 @@ def extract_signals(content):
 
     calls = set(hits(HTTP_CALL_PATTERNS))
     # A bare client call with no literal URL still proves this file talks outward.
-    if not calls and re.search(r'(restTemplate|webClient|axios\.|requests\.(get|post)|fetch\()', content):
+    if not calls and re.search(r'(restTemplate|webClient|axios\.|requests\.(get|post)|fetch\(|'
+                               r'HttpClient\.new|ClientBuilder\.new|RestClientBuilder|HttpURLConnection|'
+                               r'OkHttpClient)', content):
         calls.add("[dynamic]")
 
+    routes = extract_routes(content)
+    http_calls = extract_http_calls(content)
+    calls |= {c["target"] for c in http_calls if c["target"] and not c["target"].startswith("config:")}
+    calls.discard("[dynamic]") if len(calls) > 1 else None
     return {
-        "endpoints": hits(ENDPOINT_PATTERNS),
+        "routes": routes,
+        "http_calls": http_calls,
+        "endpoints": sorted({r.split(" ", 1)[1] for r in routes}),
         "calls": sorted(calls),
         "produces": hits(TOPIC_PRODUCE_PATTERNS),
         "consumes": hits(TOPIC_CONSUME_PATTERNS),
     }
 
 
-def wire_edges(file_signals, service_by_file, service_roots):
+def wire_edges(file_signals, service_by_file, service_roots, aliases=None):
     """Integration edges the import graph cannot see.
 
     Topic edges are real: a producer and a consumer naming the same topic string
     are connected whether or not they share a line of code. HTTP edges are only
-    emitted when the called host matches a known service name, because a URL to a
-    third-party API is a dependency on someone else's system, not an internal edge.
+    emitted when the called host matches a known service name (or an alias from
+    graph-aliases.json), because a URL to a third-party API is a dependency on
+    someone else's system, not an internal edge.
     """
     edges, topics = [], defaultdict(lambda: {"producers": [], "consumers": []})
     names = {name.lower(): name for name in service_roots.values()}
+    # An alias points a called host at a real service name. Only aliases whose target
+    # is an actual service become edges; a typo maps to nothing rather than a phantom.
+    for alias, svc in (aliases or {}).items():
+        if svc.lower() in names:
+            names[alias] = names[svc.lower()]
 
     for rel, sig in file_signals.items():
         for topic in sig["produces"]:
@@ -524,7 +862,7 @@ def wire_edges(file_signals, service_by_file, service_roots):
 # The cache is keyed by the parser version, so changing a pattern above
 # invalidates every entry rather than silently serving stale extractions.
 # ---------------------------------------------------------------------------
-PARSER_VERSION = "4.0"
+PARSER_VERSION = "5.3.1"  # bump on ANY extractor change: the cache is keyed by it
 CACHE_PATH = os.path.join(OUTPUT_DIR, ".cache.json")
 
 
@@ -543,14 +881,156 @@ def load_cache(rebuild):
 
 def save_cache(entries):
     try:
-        with open(CACHE_PATH, "w", encoding="utf-8") as fh:
+        tmp_path = CACHE_PATH + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as fh:
             json.dump({"parser": PARSER_VERSION, "files": entries}, fh)
+        os.replace(tmp_path, CACHE_PATH)
     except OSError:
         pass
 
 
+# ---------------------------------------------------------------------------
+# Symbols and calls (D-007)
+#
+# Deterministic and name-based: Python through the AST, Java / Kotlin / TypeScript /
+# JavaScript through line regexes. A symbol is a class, function or method; `calls`
+# holds the bare callee names found in its body. Resolution to a target symbol happens
+# once per build in `resolve_calls`, against the file itself and its imports.
+# ---------------------------------------------------------------------------
+MAX_SYMBOLS_PER_FILE = 200
+MAX_CALLS_PER_SYMBOL = 50
+SYMBOL_EXTS = {".py", ".java", ".kt", ".kts", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}
+NOT_CALLS = {"if", "for", "while", "switch", "catch", "return", "new", "else", "function",
+             "synchronized", "super", "this", "throw", "try", "when", "fun", "elif", "with",
+             "print", "len", "str", "int", "list", "dict", "set", "tuple", "isinstance",
+             "range", "sorted", "sum", "min", "max", "open", "super"}
+_CALL_RE = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+_MODS = r"(?:(?:public|private|protected|internal|static|final|abstract|synchronized|default|" \
+        r"override|open|suspend|inline|async|readonly|export|data|sealed)\s+)*"
+_CLASS_RE = re.compile(r"^(\s*)" + _MODS + r"(?:class|interface|object|enum)\s+(\w+)")
+_JAVA_METHOD_RE = re.compile(r"^(\s+)" + _MODS + r"(?:<[^>]+>\s+)?[\w<>\[\],.?]+\s+(\w+)\s*\(.*\)"
+                             r"\s*(?:throws [\w., ]+)?\{\s*$")
+_KOTLIN_FUN_RE = re.compile(r"^(\s*)" + _MODS + r"fun\s+(?:<[^>]+>\s*)?(?:[\w.<>?]+\.)?(\w+)\s*\(")
+_JS_FUNC_RE = re.compile(r"^(\s*)(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*(\w+)")
+_JS_ARROW_RE = re.compile(r"^(\s*)(?:export\s+)?const\s+(\w+)\s*=\s*(?:async\s*)?\([^)]*\)\s*(?::[^=]+)?=>")
+_JS_METHOD_RE = re.compile(r"^(\s+)" + _MODS + r"(\w+)\s*\([^)]*\)\s*(?::\s*[^{]+)?\{\s*$")
+
+
+def _py_symbols(content):
+    """Symbols from the Python AST, or None on a syntax error."""
+    try:
+        tree = ast.parse(content)
+    except (SyntaxError, ValueError):
+        return None
+    out = []
+
+    def callees(node):
+        names = set()
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Call):
+                fn = sub.func
+                name = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else None
+                if name and name not in NOT_CALLS:
+                    names.add(name)
+        return sorted(names)[:MAX_CALLS_PER_SYMBOL]
+
+    def visit(body, prefix, in_class):
+        for node in body:
+            if isinstance(node, ast.ClassDef):
+                qual = prefix + node.name
+                out.append({"name": qual, "kind": "class", "line": node.lineno, "calls": []})
+                visit(node.body, qual + ".", True)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                out.append({"name": prefix + node.name, "kind": "method" if in_class else "function",
+                            "line": node.lineno, "calls": callees(node)})
+
+    visit(tree.body, "", False)
+    return out
+
+
+def _regex_symbols(rel, content):
+    """Symbols for Java, Kotlin, TypeScript and JavaScript from declaration lines."""
+    ext = os.path.splitext(rel)[1]
+    lines = content.splitlines()
+    found, classes = [], []          # classes: stack of (indent, name)
+    for i, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        while classes and indent <= classes[-1][0]:
+            classes.pop()
+        m = _CLASS_RE.match(line)
+        if m:
+            name = ".".join([c[1] for c in classes] + [m.group(2)])
+            found.append({"name": name, "kind": "class", "line": i, "calls": [], "_indent": indent})
+            classes.append((indent, m.group(2)))
+            continue
+        if ext == ".java":
+            m = _JAVA_METHOD_RE.match(line)
+        elif ext in (".kt", ".kts"):
+            m = _KOTLIN_FUN_RE.match(line)
+        else:
+            m = _JS_FUNC_RE.match(line) or _JS_ARROW_RE.match(line) or (classes and _JS_METHOD_RE.match(line))
+        if not m or m.group(2) in NOT_CALLS:
+            continue
+        name = ".".join([c[1] for c in classes] + [m.group(2)])
+        found.append({"name": name, "kind": "method" if classes else "function", "line": i,
+                      "calls": [], "_indent": indent})
+    for idx, sym in enumerate(found):
+        if sym["kind"] == "class":
+            continue
+        end = found[idx + 1]["line"] - 1 if idx + 1 < len(found) else len(lines)
+        names = set()
+        for body_line in lines[sym["line"]:end]:        # skip the declaration line itself
+            names.update(n for n in _CALL_RE.findall(body_line) if n not in NOT_CALLS)
+        sym["calls"] = sorted(names)[:MAX_CALLS_PER_SYMBOL]
+    for sym in found:
+        sym.pop("_indent", None)
+    return found
+
+
+def extract_symbols(rel, content):
+    """Symbols for one file: [{name, kind, line, calls}], capped per file."""
+    if os.path.splitext(rel)[1] not in SYMBOL_EXTS:
+        return []
+    syms = _py_symbols(content) if rel.endswith(".py") else _regex_symbols(rel, content)
+    return (syms or [])[:MAX_SYMBOLS_PER_FILE]
+
+
+def resolve_calls(symbols_by_file, adjacency):
+    """`calls` edges between symbol ids.
+
+    A callee name is looked up in the caller's own file first, then in the files it
+    imports. One match is a confident edge; several are kept at `confidence: low`
+    (mirrors `imports_ambiguous`), at most 4 per call.
+    """
+    short = {}
+    for rel, syms in symbols_by_file.items():
+        idx = defaultdict(list)
+        for s in syms:
+            idx[s["name"].rsplit(".", 1)[-1]].append("%s::%s" % (rel, s["name"]))
+        short[rel] = idx
+    edges = []
+    for rel, syms in symbols_by_file.items():
+        imported = sorted(adjacency.get(rel, ()))
+        for s in syms:
+            source = "%s::%s" % (rel, s["name"])
+            for callee in s["calls"]:
+                targets = short[rel].get(callee, [])           # own file shadows imports
+                if not targets:
+                    targets = [t for f in imported for t in short.get(f, {}).get(callee, [])]
+                targets = [t for t in targets if t != source]
+                if len(targets) == 1:
+                    edges.append({"source": source, "target": targets[0], "type": "calls"})
+                else:
+                    for t in targets[:4]:
+                        edges.append({"source": source, "target": t, "type": "calls",
+                                      "confidence": "low"})
+    return edges
+
+
 def parse_file(rel, cache):
-    """Imports plus wire signals for one file, from cache when it has not changed."""
+    """Imports, wire signals and symbols for one file, from cache when it has not changed."""
     full = os.path.join(PROJECT_ROOT, rel)
     try:
         st = os.stat(full)
@@ -567,14 +1047,8 @@ def parse_file(rel, cache):
     except OSError:
         content = ""
 
-    imports = set()
-    for pattern in IMPORT_PATTERNS:
-        for m in re.finditer(pattern, content, re.MULTILINE):
-            token = m.group(1).strip()
-            if token:
-                imports.add(token)
-
-    entry = {"stamp": stamp, "imports": sorted(imports), "signals": extract_signals(content)}
+    entry = {"stamp": stamp, "imports": extract_imports(rel, content),
+             "signals": extract_signals(content), "symbols": extract_symbols(rel, content)}
     return entry, True
 
 
@@ -750,9 +1224,37 @@ def main():
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--rebuild", action="store_true",
                         help="Ignore the incremental cache and re-parse every file")
+    parser.add_argument("--out", metavar="DIR",
+                        help="Write the graph, cache and reports to DIR instead of .agent-spec/graph, "
+                             "and leave the project's PROJECT-INDEX.md alone (P3-001 mesh members)")
     args = parser.parse_args()
+    if args.out:
+        global OUTPUT_DIR, CACHE_PATH
+        OUTPUT_DIR = os.path.abspath(args.out)
+        CACHE_PATH = os.path.join(OUTPUT_DIR, ".cache.json")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    started = time.monotonic()
+
+    # Process concurrency lock — prevent race conditions between background Git hooks
+    # and synchronous sessionStart indexing.
+    lock_file = None
+    try:
+        import fcntl
+        lock_path = os.path.join(OUTPUT_DIR, ".build.lock")
+        lock_file = open(lock_path, "w")
+        try:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (BlockingIOError, OSError):
+            if args.quiet:
+                # Another build is already running; exit without colliding. Exit code 3
+                # tells the digest the graph may lag (git hooks ignore exit codes).
+                sys.exit(3)
+            # If interactive, wait for the running build to complete
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+    except Exception:
+        # Fail-open if fcntl is not available (e.g. non-POSIX Windows fallback)
+        pass
 
     stack = detect_stack()
     files = collect_files()
@@ -762,18 +1264,19 @@ def main():
 
     nodes, edges = [], []
     external = Counter()
+    unresolved = defaultdict(list)  # P3-001: full tokens the mesh can resolve in another repo
     lang_counts = Counter()
     test_files = 0
     reparsed = 0
     adjacency = defaultdict(set)
     layer_of, service_by_file, file_signals, fresh_cache = {}, {}, {}, {}
     endpoint_index = []
+    symbols_by_file = {}
 
     for rel in files:
         ext = os.path.splitext(rel)[1]
         lang_counts[LANG_BY_EXT.get(ext, "other")] += 1
-        lowered = rel.lower()
-        is_test = any(h in lowered for h in TEST_HINTS)
+        is_test = is_test_file(rel)
         if is_test:
             test_files += 1
 
@@ -782,6 +1285,8 @@ def main():
         reparsed += 1 if was_parsed else 0
         signals = entry["signals"]
         file_signals[rel] = signals
+        if entry.get("symbols"):
+            symbols_by_file[rel] = entry["symbols"]
 
         layer = classify_layer(rel, is_test)
         service = service_of(rel, service_roots)
@@ -794,22 +1299,50 @@ def main():
                       "path": rel, "lang": LANG_BY_EXT.get(ext, "other"),
                       "layer": layer, "service": service,
                       "endpoints": signals["endpoints"],
+                      "routes": signals.get("routes", []),
+                      "http_calls": signals.get("http_calls", []),
                       "produces": signals["produces"],
                       "consumes": signals["consumes"]})
 
         for token in entry["imports"]:
             target = resolve(token, rel, by_path, by_dotted)
-            if target:
+            if isinstance(target, str):
                 edges.append({"source": rel, "target": target, "type": "imports"})
                 adjacency[rel].add(target)
+            elif isinstance(target, list):
+                # Ambiguous: recorded low-confidence, kept out of the confident graph
+                # (cycles, layer violations and stats all filter on type=="imports").
+                for cand in target[:4]:
+                    edges.append({"source": rel, "target": cand,
+                                  "type": "imports_ambiguous", "detail": token,
+                                  "confidence": "low"})
             else:
                 external[token.split(".")[0].split("/")[0]] += 1
+                if mesh_candidate(token) and len(unresolved[token]) < 25:
+                    unresolved[token].append(rel)
 
     save_cache(fresh_cache)
 
-    integration_edges, topics = wire_edges(file_signals, service_by_file, service_roots)
+    descriptor_routes = web_xml_routes(by_dotted)
+    if descriptor_routes:
+        for node in nodes:
+            extra = descriptor_routes.get(node["id"])
+            if extra:
+                node["routes"] = sorted(set(node["routes"]) | extra)[:MAX_ROUTES_PER_FILE]
+                node["endpoints"] = sorted({r.split(" ", 1)[1] for r in node["routes"]})
+        endpoint_index = [(n["id"], n["endpoints"]) for n in nodes if n["endpoints"]]
+
+    integration_edges, topics = wire_edges(file_signals, service_by_file, service_roots,
+                                           load_service_aliases())
     edges.extend(integration_edges)
     violations = layer_violations(edges, layer_of)
+
+    # Symbols and `calls` live in their own arrays so file-level consumers (fan-in, cycles,
+    # layer checks, graphify-cli) never see them.
+    symbol_nodes = [{"id": "%s::%s" % (rel, s["name"]), "type": "symbol", "kind": s["kind"],
+                     "file": rel, "line": s["line"]}
+                    for rel, syms in symbols_by_file.items() for s in syms]
+    call_edges = resolve_calls(symbols_by_file, adjacency)
 
     fan_in = Counter(e["target"] for e in edges if e["type"] == "imports")
     fan_out = Counter(e["source"] for e in edges if e["type"] == "imports")
@@ -841,7 +1374,7 @@ def main():
     conventions = detect_conventions(files)
 
     graph = {
-        "version": "4.0",
+        "version": "5.3",
         "project": os.path.basename(PROJECT_ROOT),
         "generated": datetime.now().isoformat(),
         "generator": "graphify-build",
@@ -854,20 +1387,49 @@ def main():
         "conventions": conventions,
         "nodes": nodes,
         "edges": edges,
+        "symbols": symbol_nodes,
+        "calls": call_edges,
         "external": external.most_common(50),
-        "note": ("Edges are resolved to node ids. type=imports is a source dependency; "
-                 "type=http and type=message are integration edges recovered from call "
-                 "and broker signals, which no import graph can see."),
+        "unresolved_imports": {t: unresolved[t] for t in sorted(unresolved)},
+        "note": ("Edges are resolved to node ids. type=imports is a confident source "
+                 "dependency; type=http and type=message are integration edges recovered "
+                 "from call and broker signals, which no import graph can see; "
+                 "type=imports_ambiguous is a low-confidence import that matched several "
+                 "files and is excluded from stats, cycles and layer violations."),
     }
-    with open(os.path.join(OUTPUT_DIR, "knowledge-graph.json"), "w", encoding="utf-8") as fh:
+    target_graph = os.path.join(OUTPUT_DIR, "knowledge-graph.json")
+    tmp_graph = target_graph + ".tmp"
+    with open(tmp_graph, "w", encoding="utf-8") as fh:
         json.dump(graph, fh, indent=2)
+    os.replace(tmp_graph, target_graph)
 
-    write_project_index(stack, top_modules(files), stats,
-                        os.path.join(PROJECT_ROOT, ".agent-spec", "PROJECT-INDEX.md"))
+    if not args.out:
+        write_project_index(stack, top_modules(files), stats,
+                            os.path.join(PROJECT_ROOT, ".agent-spec", "PROJECT-INDEX.md"))
     write_graph_md(stack, stats, hot, cycles,
                    os.path.join(OUTPUT_DIR, "KNOWLEDGE-GRAPH.md"))
     write_conventions(conventions, service_roots, endpoint_index, violations,
                       os.path.join(OUTPUT_DIR, "CONVENTIONS.md"))
+
+    # Freshness signal for the digest and the doctor: what this run did and how long it took.
+    status_path = os.path.join(OUTPUT_DIR, ".status.json")
+    with open(status_path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump({"state": "ok", "finished": datetime.now().isoformat(),
+                   "duration_ms": int((time.monotonic() - started) * 1000),
+                   "reparsed": reparsed, "files": len(nodes)}, fh)
+    os.replace(status_path + ".tmp", status_path)
+
+    # Platform trend line (D-006): one JSON line per successful build; fail-silent.
+    try:
+        import hashlib
+        with open(target_graph, "rb") as fh:
+            graph_sha = hashlib.sha1(fh.read()).hexdigest()
+        with open(os.path.join(OUTPUT_DIR, "stats-history.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ts": datetime.now().isoformat(timespec="seconds"),
+                                 "files": len(nodes), "edges": len(import_edges), "symbols": len(symbol_nodes),
+                                 "cycles": len(cycles), "sha": graph_sha, "age_s": 0}) + "\n")
+    except Exception:
+        pass
 
     if not args.quiet:
         resolved_pct = 100 * len(import_edges) / max(len(import_edges) + sum(external.values()), 1)
