@@ -1,0 +1,37 @@
+{
+  "topic": "How GSTBuddy turns GST portal documents into CA-ready audit findings",
+  "episodes": [
+    {
+      "season": 1,
+      "number": 1,
+      "title": "The Bills Past 180 Days",
+      "promise": "Spot supplier bills left unpaid past 180 days",
+      "arc_position": "establishes - the want and the tool: a CA at a GSTR-3B deadline uploads Tally/Busy supplier ledgers to the Ledger Audit, and the unpaid-past-180-days invoices come back as findings citing Section 16(2) proviso and Rule 37, each with an estimated ITC reversal, estimated interest, the GSTR-3B Table 4(B)(2) line, and how to reclaim on payment",
+      "cliffhanger": "One finding says the supplier was paid months after the invoice, yet the interest counts fewer days than the delay. Is the tool wrong, or is the CA counting the wrong clock?"
+    },
+    {
+      "season": 1,
+      "number": 2,
+      "title": "Two Clocks, One Invoice",
+      "promise": "Why Rule 37 interest runs on another clock",
+      "arc_position": "complicates - the 180-day test counts invoice date to payment date, but interest counts from the GSTR-3B due date when credit was taken to the due date when it can be re-taken; the finding shows both counts and its working, and says the due dates are stand-ins the CA must confirm",
+      "cliffhanger": "The working checks out, but the biggest finding is a supplier whose bill looks unpaid for over a year. The CA remembers paying it. So where did the payment go?"
+    },
+    {
+      "season": 1,
+      "number": 3,
+      "title": "The Payment in Next Year's Books",
+      "promise": "When an unpaid bill was paid next year",
+      "arc_position": "reverses - the alarming finding was a false alarm: the payment sat in the next financial year's ledger and under a slightly different supplier name; uploading both years and confirming 'Are these the same creditor?' merges them into one continuous account, and the breach disappears",
+      "cliffhanger": "With the false alarms gone, the result banner reads all clear. The CA's junior is relieved. The CA asks one question: how many creditors did you upload?"
+    },
+    {
+      "season": 1,
+      "number": 4,
+      "title": "The All Clear That Lied",
+      "promise": "Why a clean report can still hide risk",
+      "arc_position": "pays off - a clean result built on a partial upload makes left-out creditors invisible, not safe; the upload screen now warns 'what you upload sets what can be tested', and the findings list what was not tested, so the CA signs a report that says what it checked and what it could not",
+      "cliffhanger": "Every creditor is uploaded and the run starts again. Somewhere in the full list is a bill already past day 150 and heading for 180, which loops back to episode 1."
+    }
+  ]
+}

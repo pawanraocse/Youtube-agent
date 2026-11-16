@@ -1,0 +1,137 @@
+[
+  {
+    "id": "s1",
+    "tier": "product_source",
+    "title": "Rule37InterestCalculationService.java (backend-service, domain/rule37)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/domain/rule37/Rule37InterestCalculationService.java",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "The engine tests each creditor invoice against a 180-day threshold (DAYS_THRESHOLD=180, early-warning AT_RISK above 150 days) by FIFO-matching payments to purchases per supplier, extracts ITC as value x rate/(100+rate), and computes interest as ITC x 18% x days/365 over a window running from the GSTR-3B due date of the invoice's tax period to the GSTR-3B due date of the month the supplier was paid (or to the as-on date if still unpaid)."
+  },
+  {
+    "id": "s2",
+    "tier": "product_source",
+    "title": "Rule37AuditRule.java (backend-service, engine/rules)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/engine/rules/Rule37AuditRule.java",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Turns each BREACHED, AT_RISK or NOT_TESTED ledger row into an audit finding with legal basis 'Section 16(2) proviso, Rule 37 CGST Rules, 2017', a description (supplier, invoice, ITC, status, days overdue) and a recommended action ('Reverse ITC of Rs X in GSTR-3B Table 4(B)(2) ... Pay interest of Rs Y u/s 50(1) ... Reclaim ITC in Table 4(A)(5) upon payment to supplier'); amounts it could not test are disclosed, not demanded."
+  },
+  {
+    "id": "s3",
+    "tier": "product_source",
+    "title": "Rule37InterestCalculationServiceTest.java (golden tests for the interest window)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/test/java/com/learning/backendservice/domain/rule37/Rule37InterestCalculationServiceTest.java",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Test-asserted behaviour that the 180-day test counts invoice date to payment date, while interest counts a different window (availment 20th of the following month to re-availment GSTR-3B due date); the QA golden case asserts 230 days delay but 214 interest days, ITC 3173.34 and interest 334.90."
+  },
+  {
+    "id": "s4",
+    "tier": "product_source",
+    "title": "Rule37Options.java (run defaults recording CA rulings)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/domain/rule37/Rule37Options.java",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Default run settings are supplier-name normalisation on, as-on date governs (horizonCap false per the CA's 28 September 2026 ruling noted in the file), supplier refunds netted, Tally multi-sheet and Busy group ledgers read, and a brought-forward opening balance tested as one bill."
+  },
+  {
+    "id": "s5",
+    "tier": "product_source",
+    "title": "Rule37FilingContext.java (GST rate and filing frequency are run parameters)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/domain/rule37/Rule37FilingContext.java",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "The GST rate applied to every voucher is chosen by the preparer (default 18%), not read from the ledger, and the monthly/QRMP filing choice and state code drive the GSTR-3B due dates used as availment and re-availment proxies."
+  },
+  {
+    "id": "s6",
+    "tier": "product_source",
+    "title": "Ledger upload screen (document-upload.component.html and .ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/rule37/document-upload/document-upload.component.html",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "The Ledger Audit upload screen is titled 'Upload Supplier Ledgers', accepts Tally/Busy .xlsx/.xls exports, offers a sample-format view and a download-sample action, and warns 'What you upload sets what can be tested' (every creditor, plus the year after the one being checked)."
+  },
+  {
+    "id": "s7",
+    "tier": "product_source",
+    "title": "Ledger Audit dashboard screen (dashboard.component.html and .ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/dashboard/dashboard.component.html",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Before any calculation the dashboard shows a 'Before we calculate' review step with a GST-rate picker (28, 18, 12, 5, 3, 0.25, 0.1, 0 percent), 'Are these the same creditor?' name-club suggestions, 'Any accounts to leave out?' tick-list, and a 'Run analysis' button; the result banner reads 'Review the details below for estimated ITC reversal and interest amounts' or 'No estimated ITC reversal or interest for the uploaded ledgers'."
+  },
+  {
+    "id": "s8",
+    "tier": "product_source",
+    "title": "Compliance results view (compliance-view.component.html and .ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/rule37/compliance-view/compliance-view.component.html",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "The results screen shows Est. ITC Reversal, Est. Interest and Est. Total chips; supplier cards with ITC and interest per supplier; a per-invoice table (status, invoice number, invoice date, ledger amount, ITC, reversal, interest, GSTR-3B period); Overdue / Due Soon / Not Tested filters; a 'paid late - may be re-claimed when you file GSTR-3B' tip; a Not Tested advisory row; an 'estimates ... Verify with your Tax Consultant' banner; and Issues Excel, Full Excel and GSTR-3B Summary export buttons."
+  },
+  {
+    "id": "s9",
+    "tier": "product_source",
+    "title": "Application layout menu (app-layout.component.ts) and routes (app.routes.ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/layout/app-layout.component.ts",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "The feature is reached from the left menu item labelled 'Ledger Audit' at route /app/dashboard; run history is at /app/history; a public explainer page exists at /gst/rule-37-itc-reversal."
+  },
+  {
+    "id": "s10",
+    "tier": "product_docs",
+    "title": "docs/IMPLEMENTED_ALGORITHMS.md (canonical status index)",
+    "url": "file:///home/pawan/personal/gst-buddy/docs/IMPLEMENTED_ALGORITHMS.md",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Section 7.1 lists Rule 37 (180-day ITC reversal) as 'Fixed 2026-05-25' with service Rule37InterestCalculationService, and the document states the full GST rule surface is not complete and 'no scope of error' cannot be claimed; its Rule 37 worked example (interest 151 days, 1,340.38) predates the current interest-window code and must not be used."
+  },
+  {
+    "id": "s11",
+    "tier": "product_docs",
+    "title": "docs/RULE-37-LEDGER-MERGE-LOGIC.md (how raw creditor ledgers become one account)",
+    "url": "file:///home/pawan/personal/gst-buddy/docs/RULE-37-LEDGER-MERGE-LOGIC.md",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Multi-year Tally/Busy creditor exports are merged into one continuous account before the single FIFO calculation, so an invoice in one year paid in the next is not falsely reported as unpaid, and an opening balance is not double-counted; section 9 lists the interest-window start and end as questions still awaiting the reviewer's ruling."
+  },
+  {
+    "id": "s12",
+    "tier": "product_docs",
+    "title": "docs/GSTR_CALCULATION_LOGIC.md - CA Review: Assumptions & Questions Requiring Professional Judgment",
+    "url": "file:///home/pawan/personal/gst-buddy/docs/GSTR_CALCULATION_LOGIC.md",
+    "publisher": "GSTBuddy repository (operator-owned)",
+    "year": 2026,
+    "supports": "Items A2 and C3 state the engine's modelling choices for Rule 37 that a CA must confirm: the interest window is a fixed proxy, and ITC assumes the ledger value is GST-inclusive at the stated rate; the figures are simple actual-days/365 interest."
+  },
+  {
+    "id": "s13",
+    "tier": "official_regulation",
+    "title": "Notification No. 19/2022-Central Tax, 28 September 2022 (CGST Second Amendment Rules, 2022) - substituted Rule 37",
+    "url": "https://cbic-gst.gov.in/pdf/central-tax/NN-19-2022-eng.pdf",
+    "publisher": "CBIC, Ministry of Finance, Government of India",
+    "year": 2022,
+    "supports": "From 1 October 2022 Rule 37(1) requires a registered person who has availed ITC (other than on reverse-charge supplies) and has not paid the supplier within the section 16(2) second-proviso limit to pay an amount equal to the ITC availed along with interest under section 50, in GSTR-3B for the tax period immediately following the 180 days from the invoice date; Rule 37(2) lets the credit be re-availed on subsequent payment; sub-rule (3) was omitted."
+  },
+  {
+    "id": "s14",
+    "tier": "official_regulation",
+    "title": "Central Goods and Services Tax Act, 2017 (as updated to 30 September 2020) - section 16(2) provisos and section 50(1)",
+    "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+    "publisher": "CBIC, Ministry of Finance, Government of India",
+    "year": 2020,
+    "supports": "Section 16(2) proviso: a recipient who fails to pay the supplier the value of supply plus tax within 180 days from the date of issue of the supplier's invoice (other than on reverse-charge supplies) must add the ITC availed to output tax with interest, and may avail the credit again on payment; section 50(1) provides interest at a rate not exceeding 18 percent as notified. This consolidated text is dated 30 September 2020, so later amendments to the Act are not reflected."
+  },
+  {
+    "id": "s15",
+    "tier": "official_regulation",
+    "title": "Notification No. 13/2017-Central Tax, 28 June 2017 - rate of interest under sections 50, 54 and 56",
+    "url": "https://gstcouncil.gov.in/sites/default/files/2024-04/notfctn-13-central-tax-english.pdf",
+    "publisher": "GST Council Secretariat (hosting the CBEC notification)",
+    "year": 2017,
+    "supports": "As originally notified effective 1 July 2017, the rate of interest under sub-section (1) of section 50 is 18 percent per annum (and 24 percent under sub-section (3)); later amendments to this notification have not been checked."
+  }
+]

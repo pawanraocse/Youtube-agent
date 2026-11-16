@@ -1,0 +1,445 @@
+{
+  "topic": "Ramayana",
+  "episodes": [
+    {
+      "season": 1,
+      "number": 1,
+      "title": "The First Poem Was a Curse",
+      "promise": "A hunter's arrow gives birth to poetry.",
+      "arc_position": "establishes: the series frame. Valmiki asks Narada who the ideal man is, gets the whole epic as a spoiler, then sees the krauncha pair, curses the hunter, and the curse comes out as the first shloka (s1, s2, s12). Strongest cold open in the source (research 5.1).",
+      "cliffhanger": "Brahma orders Valmiki to tell Rama's life and promises he will see even what no witness saw. But Narada's summary leaves a question: why would the gods need a man at all?"
+    },
+    {
+      "season": 1,
+      "number": 2,
+      "title": "The Loophole",
+      "promise": "Ravana's pride leaves one door open: man.",
+      "arc_position": "establishes: the antagonist and the spine of the epic. The gods complain, Brahma explains that Ravana asked for protection from everyone except humans out of contempt (s15), Vishnu divides himself, Dasaratha's sacrifice, four sons born (s4).",
+      "cliffhanger": "Years pass in a blessed palace. Then a sage who was once a king stands at the gate and asks Dasaratha for the one thing he cannot give."
+    },
+    {
+      "season": 1,
+      "number": 3,
+      "title": "The Sage at the Gate",
+      "promise": "A king must hand over his boy.",
+      "arc_position": "complicates: the first want, obstacle and turn. Visvamitra asks for Rama, barely sixteen, for ten nights; Dasaratha faints, bargains, offers himself and his army, and gives way only when Vasishtha speaks (s5, s16).",
+      "cliffhanger": "Past the river, Visvamitra leads the boys into a forest where nothing lives, and tells them the name of the thing that emptied it."
+    },
+    {
+      "season": 1,
+      "number": 4,
+      "title": "Enough of Mercy",
+      "promise": "Rama's first battle begins with refusing to fight.",
+      "arc_position": "complicates: Rama's first doubt, in the text. He hesitates to strike Tadaka because she is female, Visvamitra overrides him (s6), then the celestial weapons and the guarded sacrifice, where Rama hurls the rakshasa Maricha far out to sea, alive.",
+      "cliffhanger": "Maricha survives. Remember his name. On the road north, the boys reach an empty hermitage where a woman no one can see has waited for years."
+    },
+    {
+      "season": 1,
+      "number": 5,
+      "title": "The Woman No One Could See",
+      "promise": "Valmiki's Ahalya was never turned to stone.",
+      "arc_position": "reverses: the first 'what popular versions changed' payoff. Gautama's curse makes Ahalya unseen, living on air and ashes; Rama and Lakshmana touch her feet and she receives them as guests (s7, s17). No sexual depiction; Indra kept dignified (research 7).",
+      "cliffhanger": "In Mithila, King Janaka welcomes them, and his priest asks the boys a strange question: do you know who your teacher used to be?"
+    },
+    {
+      "season": 1,
+      "number": 6,
+      "title": "The King Who Became a Sage",
+      "promise": "Rama's teacher began as a defeated king.",
+      "arc_position": "complicates: the mentor's own arc. Visvamitra's story as told in Bala Kanda: a king humbled by Vasishtha's power, centuries of penance, setbacks, and the rank of brahmarshi (Goldman's list of parts, s24). Detail to be confirmed from the Sanskrit before scripting (research 8).",
+      "cliffhanger": "The story ends, and Janaka points to an iron chest on eight wheels that five thousand men dragged in. No suitor has ever lifted what is inside."
+    },
+    {
+      "season": 1,
+      "number": 7,
+      "title": "Not of Woman Born",
+      "promise": "The bow no suitor could lift breaks.",
+      "arc_position": "pays off: the season's romantic promise. Janaka found Sita in a furrow, 'ayonija', and set her hand as a prize of valour; Rama strings Siva's bow and it snaps (s8, s18). Sita shown as a young woman, no age stated; no framing of Vishnu over Siva (research 7).",
+      "cliffhanger": "Four weddings, a royal party riding home, and the sky turns dark. A man with an axe on his shoulder, who has killed kings for generations, blocks the road."
+    },
+    {
+      "season": 1,
+      "number": 8,
+      "title": "The Man With the Axe",
+      "promise": "One Rama meets another, and one yields.",
+      "arc_position": "pays off: closes Bala Kanda. Parasurama's challenge, Rama strings the second bow, Parasurama departs, Rama gives the bow to Varuna, the return to Ayodhya (s8, s22). Confrontation framed without ranking deities.",
+      "cliffhanger": "Twelve quiet years go by. Then an old king, troubled by omens, decides to crown Rama tomorrow, and a maid on the palace roof sees the city lighting lamps."
+    },
+    {
+      "season": 2,
+      "number": 1,
+      "title": "Tomorrow, the Crown",
+      "promise": "One maid's whisper unmakes a coronation overnight.",
+      "arc_position": "establishes: Ayodhya Kanda's engine. The coronation is announced; Manthara turns Kaikeyi from joy to fear in one night (s1).",
+      "cliffhanger": "Kaikeyi strips off her jewels, lies on the floor of the chamber of anger, and waits for the king to come to her."
+    },
+    {
+      "season": 2,
+      "number": 2,
+      "title": "Two Boons",
+      "promise": "A king trapped by a promise he forgot.",
+      "arc_position": "complicates: the trap closes. Kaikeyi claims the two old boons, Bharata on the throne and Rama in the forest for fourteen years; Dasaratha's night of pleading (s1).",
+      "cliffhanger": "At dawn Rama is summoned to his father, and the king cannot bring himself to say a single word."
+    },
+    {
+      "season": 2,
+      "number": 3,
+      "title": "The Son Who Said Yes",
+      "promise": "Rama accepts exile; Lakshmana wants to fight.",
+      "arc_position": "complicates: two brothers, two answers. Rama agrees at once; Kausalya's grief; Lakshmana's fury and his case for taking the throne by force, as the text gives it.",
+      "cliffhanger": "Rama tells Sita to stay behind in the palace and wait for him. She does not agree."
+    },
+    {
+      "season": 2,
+      "number": 4,
+      "title": "Sita Refuses to Stay",
+      "promise": "Sita argues her way into the forest.",
+      "arc_position": "reverses: Sita takes the story's wheel. Her case for going, Lakshmana's insistence, the giving away of wealth, the three of them in bark cloth.",
+      "cliffhanger": "The whole city runs after the chariot, and Rama has to slip away from his own people in the dark."
+    },
+    {
+      "season": 2,
+      "number": 5,
+      "title": "Across the Ganga",
+      "promise": "Rama leaves the last road of his kingdom.",
+      "arc_position": "complicates: the point of no return. Guha, the river crossing, Bharadvaja's ashram, Chitrakuta; Sumantra sent back.",
+      "cliffhanger": "The charioteer returns to the palace with an empty chariot, and the king has only one question for him."
+    },
+    {
+      "season": 2,
+      "number": 6,
+      "title": "The Old Arrow",
+      "promise": "A king's old arrow comes back for him.",
+      "arc_position": "pays off: Dasaratha's tragedy. He confesses the young ascetic he killed by sound in the dark and the parents' curse, then dies (the boy unnamed, as in the text).",
+      "cliffhanger": "Riders gallop to a far kingdom. A prince wakes from a dream of his father in red, and comes home to a silent city."
+    },
+    {
+      "season": 2,
+      "number": 7,
+      "title": "Bharata Comes Home",
+      "promise": "The prize was his; Bharata wants none.",
+      "arc_position": "reverses: the beneficiary rejects the crime. Bharata learns the truth, turns on Kaikeyi, performs the funeral and refuses the throne (s1).",
+      "cliffhanger": "Bharata marches an army into the forest to bring Rama back, and Lakshmana, seeing the banners from a tree, assumes the worst."
+    },
+    {
+      "season": 2,
+      "number": 8,
+      "title": "Two Brothers at Chitrakuta",
+      "promise": "The brothers' debate that decided fourteen years.",
+      "arc_position": "complicates: the argument at the heart of Ayodhya Kanda. Lakshmana's suspicion, the news of the father's death, Bharata's plea, Jabali's sceptic case, and Rama's answer about a father's word.",
+      "cliffhanger": "Bharata gives up arguing and asks for one thing to carry back to Ayodhya in his brother's place."
+    },
+    {
+      "season": 2,
+      "number": 9,
+      "title": "The Sandals on the Throne",
+      "promise": "A kingdom ruled by a pair of sandals.",
+      "arc_position": "pays off: closes Ayodhya Kanda. The sandals on the throne at Nandigram (s1); Rama leaves Chitrakuta; Atri and Anasuya's gifts to Sita.",
+      "cliffhanger": "The three walk south into Dandaka, where the hermits warn them that the forest belongs to beings who eat sages."
+    },
+    {
+      "season": 3,
+      "number": 1,
+      "title": "Into Dandaka",
+      "promise": "Sita warns Rama against the vow he takes.",
+      "arc_position": "establishes: the forest and its moral question. Viradha seizes Sita; the hermits beg for protection; Rama vows to fight the rakshasas, and Sita questions violence without a quarrel. Ten years with the hermits.",
+      "cliffhanger": "Agastya gives Rama a divine bow and sends him to Panchavati, and an enormous old vulture says he knew Rama's father."
+    },
+    {
+      "season": 3,
+      "number": 2,
+      "title": "Panchavati",
+      "promise": "A rakshasi's proposal becomes the epic's first wound.",
+      "arc_position": "complicates: the inciting injury on the rakshasa side. Jatayu, the hut, Surpanakha's first sight of Rama, her advance, and Lakshmana's blade (s9).",
+      "cliffhanger": "Surpanakha runs bleeding to her brother Khara, who commands fourteen thousand."
+    },
+    {
+      "season": 3,
+      "number": 3,
+      "title": "Fourteen Thousand",
+      "promise": "One archer against fourteen thousand.",
+      "arc_position": "complicates: Rama's power shown for the first time. Lakshmana guards Sita in a cave while Rama alone destroys Khara, Dushana and Trishiras.",
+      "cliffhanger": "One survivor flies to Lanka, and a king with ten heads hears for the first time of a woman called Sita."
+    },
+    {
+      "season": 3,
+      "number": 4,
+      "title": "The Ten-Headed King",
+      "promise": "Maricha, who survived Rama once, says no.",
+      "arc_position": "complicates: Ravana enters, and the season 1 callback lands. Ravana as the text draws him (s10); Surpanakha shames him; he goes to Maricha, who begs him not to provoke Rama.",
+      "cliffhanger": "Ravana tells Maricha he dies either way, and Maricha picks the death that looks like a golden deer."
+    },
+    {
+      "season": 3,
+      "number": 5,
+      "title": "The Golden Deer",
+      "promise": "The line Lakshmana never drew.",
+      "arc_position": "reverses: the abduction set-up, and the biggest 'popular versions changed it' beat. The deer, Rama's chase, the false cry, Sita's reproach, and Lakshmana leaving with a prayer to the forest gods and no line around the hut (s9, s20). His harsh words framed as speech under strain (research 7).",
+      "cliffhanger": "Sita is alone. A mendicant in red robes, with a staff and a water pot, comes to the door and asks for alms."
+    },
+    {
+      "season": 3,
+      "number": 6,
+      "title": "The Mendicant",
+      "promise": "Sita defies Ravana; an old vulture fights.",
+      "arc_position": "pays off: the abduction. Sita tells him who she is (s19) and refuses him; Ravana takes her; Jatayu fights and falls; Sita drops her jewels; Ravana gives her a year in Lanka.",
+      "cliffhanger": "Rama, the deer dead behind him, walks back to the hut and finds it empty."
+    },
+    {
+      "season": 3,
+      "number": 7,
+      "title": "The Empty Hut",
+      "promise": "Valmiki's Rama breaks: grief turned to rage.",
+      "arc_position": "reverses: the hero falls apart, as the text shows him. Rama searches, questions trees and rivers, threatens the worlds; Lakshmana steadies him; they find the dying Jatayu.",
+      "cliffhanger": "Jatayu dies with one name and one direction, Ravana and south, and Rama performs the funeral for his father's friend."
+    },
+    {
+      "season": 3,
+      "number": 8,
+      "title": "The Headless Giant",
+      "promise": "A headless giant points the way to allies.",
+      "arc_position": "pays off: closes Aranya Kanda and turns loss into a lead. Kabandha seized, freed, and his advice; Shabari's welcome; the lake at Pampa.",
+      "cliffhanger": "On a hilltop, a frightened exiled king watches two armed strangers approach and sends his cleverest minister to find out who they are."
+    },
+    {
+      "season": 4,
+      "number": 1,
+      "title": "The Messenger in Disguise",
+      "promise": "Hanuman's first words win Rama's trust.",
+      "arc_position": "establishes: the alliance and the series' next hero. Hanuman comes disguised as a mendicant; the pact with Sugriva sworn by fire; Sita's dropped jewels recognised.",
+      "cliffhanger": "Sugriva names his price for helping. Rama has to kill his brother."
+    },
+    {
+      "season": 4,
+      "number": 2,
+      "title": "Brother Against Brother",
+      "promise": "Rama cannot tell two brothers apart.",
+      "arc_position": "complicates: the plan fails. Sugriva's account of Vali; Rama's test of strength; the first duel, where Rama holds his arrow because the brothers look the same.",
+      "cliffhanger": "A second challenge, a flowering creeper tied round Sugriva's neck, and Rama waiting behind a tree."
+    },
+    {
+      "season": 4,
+      "number": 3,
+      "title": "The Arrow From Behind the Tree",
+      "promise": "Vali, dying, puts Rama on trial.",
+      "arc_position": "complicates: the most argued act in Kishkindha. Vali's accusation and Rama's answer both given in full as the text gives them, then Tara's lament. No verdict from the narrator.",
+      "cliffhanger": "Sugriva is crowned and promises to start the search when the rains end. The rains end. He does not remember."
+    },
+    {
+      "season": 4,
+      "number": 4,
+      "title": "The Rains",
+      "promise": "A promised king forgets, and Lakshmana arrives.",
+      "arc_position": "reverses: the ally becomes the obstacle. Rama's grief through the monsoon; Lakshmana's anger at Kishkindha's gate; Tara calms him; Sugriva musters the armies.",
+      "cliffhanger": "Search parties go out to the four quarters, and Rama gives his ring to only one of them."
+    },
+    {
+      "season": 4,
+      "number": 5,
+      "title": "The Search South",
+      "promise": "The search party fails and chooses to die.",
+      "arc_position": "complicates: the darkest point before the leap. Svayamprabha's cave, the deadline missed, and Angada's party sitting down to fast to death on the shore.",
+      "cliffhanger": "Their talk of Jatayu's death is heard by a huge wingless vulture dragging himself towards them."
+    },
+    {
+      "season": 4,
+      "number": 6,
+      "title": "Sampati",
+      "promise": "Hanuman learns what he has always been.",
+      "arc_position": "pays off: closes Kishkindha Kanda. Sampati, Jatayu's brother, sees Sita in Lanka; who can cross the sea; Jambavan tells Hanuman about his birth and his strength.",
+      "cliffhanger": "Hanuman climbs Mount Mahendra, grows until the mountain shakes, and crouches to jump."
+    },
+    {
+      "season": 5,
+      "number": 1,
+      "title": "The Leap",
+      "promise": "Three trials stand between Hanuman and Lanka.",
+      "arc_position": "establishes: Sundara Kanda's hero alone. The leap; the rising mountain, the serpent-mother who tests him, the shadow-seizer; landing on Lanka and meeting the city's guardian.",
+      "cliffhanger": "Lanka at night: golden palaces without end, and Sita is in none of them."
+    },
+    {
+      "season": 5,
+      "number": 2,
+      "title": "Lanka by Night",
+      "promise": "Hanuman searches Ravana's palace and nearly quits.",
+      "arc_position": "complicates: the search. Ravana's halls and Pushpaka, the false hope over Mandodari, Hanuman's despair and resolve, the Asoka grove.",
+      "cliffhanger": "Under a tree, a thin pale woman sits among rakshasi guards, and Ravana is walking towards her."
+    },
+    {
+      "season": 5,
+      "number": 3,
+      "title": "A Blade of Grass",
+      "promise": "Sita answers Ravana through a blade of grass.",
+      "arc_position": "complicates: Sita's own courage, seen without witnesses, the scene Brahma promised Valmiki (s2). Ravana's threat, Sita's reply addressed to a blade of grass, Trijata's dream, Sita's despair (s10).",
+      "cliffhanger": "Sita decides she cannot go on, and from the branches above, a voice starts quietly telling Rama's story."
+    },
+    {
+      "season": 5,
+      "number": 4,
+      "title": "The Ring",
+      "promise": "Sita refuses rescue by anyone but Rama.",
+      "arc_position": "reverses: hope arrives and is turned down. Sita's suspicion; Hanuman describes Rama (s14); the ring; the crow story; Sita refuses to be carried away and gives her jewel.",
+      "cliffhanger": "Hanuman decides a messenger should leave Lanka something to remember him by, and starts tearing the grove apart."
+    },
+    {
+      "season": 5,
+      "number": 5,
+      "title": "Lanka Burns",
+      "promise": "Ravana lights the fire that burns Lanka.",
+      "arc_position": "pays off: the messenger's spectacle. Ravana's son Aksha falls; Indrajit binds Hanuman; Hanuman faces Ravana; Vibhishana says an envoy may not be killed; Ravana orders his tail set alight.",
+      "cliffhanger": "Lanka is smoking, and Hanuman realises he may have burned Sita too."
+    },
+    {
+      "season": 5,
+      "number": 6,
+      "title": "The Jewel",
+      "promise": "One jewel carries Sita's message across the sea.",
+      "arc_position": "pays off: closes Sundara Kanda. Sita is safe; Hanuman flies back; the vanaras celebrate in Sugriva's honey grove; the report to Rama and Sita's jewel.",
+      "cliffhanger": "Rama holds the jewel and asks what nobody can answer: how does an army cross the ocean?"
+    },
+    {
+      "season": 6,
+      "number": 1,
+      "title": "The Brother Who Left",
+      "promise": "Ravana's brother defects; Rama's camp distrusts him.",
+      "arc_position": "establishes: the war's two councils. Ravana's court; Vibhishana urges him to return Sita and is thrown out; Rama's camp debates whether to trust him, and Rama gives him refuge.",
+      "cliffhanger": "Rama turns to the sea and prays to it for three days. The sea does not answer."
+    },
+    {
+      "season": 6,
+      "number": 2,
+      "title": "The Bridge",
+      "promise": "Rama threatens the ocean, and it answers.",
+      "arc_position": "complicates: nature as obstacle. Rama's anger, the Ocean appears, Nala builds the bridge, the army crosses (s1).",
+      "cliffhanger": "In the Asoka grove, Ravana has a severed head placed in front of Sita. It looks exactly like Rama's."
+    },
+    {
+      "season": 6,
+      "number": 3,
+      "title": "The False Head",
+      "promise": "Ravana's illusion makes Sita believe Rama dead.",
+      "arc_position": "complicates: psychological war. The conjured head, Sita's grief, Sarama's comfort; Angada's embassy; the first battles.",
+      "cliffhanger": "An invisible prince fires arrows that turn into serpents, and Rama and Lakshmana both fall."
+    },
+    {
+      "season": 6,
+      "number": 4,
+      "title": "The Serpent Arrows",
+      "promise": "An invisible prince fells Rama and Lakshmana.",
+      "arc_position": "reverses: the heroes apparently lost. Indrajit's serpent bonds; Sita flown over the battlefield to see them; Garuda frees them; Ravana's first duel with Rama, in which Rama lets him go home to rest.",
+      "cliffhanger": "Beaten and spared, Ravana orders his giant brother woken from a sleep that lasts months."
+    },
+    {
+      "season": 6,
+      "number": 5,
+      "title": "Wake the Giant",
+      "promise": "Kumbhakarna knows Ravana is wrong, and fights.",
+      "arc_position": "complicates: loyalty against judgment on the rakshasa side. Kumbhakarna is woken, tells Ravana he was wrong, goes out anyway and is killed.",
+      "cliffhanger": "Indrajit performs a secret rite and disappears into the sky above the army."
+    },
+    {
+      "season": 6,
+      "number": 6,
+      "title": "The Mountain of Herbs",
+      "promise": "Hanuman carries a mountain to save an army.",
+      "arc_position": "pays off: Hanuman at full scale. Indrajit's weapon fells the army; Jambavan sends Hanuman north for the healing herbs; he brings back the whole peak.",
+      "cliffhanger": "Indrajit drives out in a chariot with Sita beside him, and kills her in front of the whole army."
+    },
+    {
+      "season": 6,
+      "number": 7,
+      "title": "Indrajit",
+      "promise": "Lakshmana must stop a sacrifice before it finishes.",
+      "arc_position": "reverses: the false Sita and the fall of Ravana's son. Rama collapses; Vibhishana exposes the illusion and the rite at Nikumbhila; Lakshmana fights and kills Indrajit.",
+      "cliffhanger": "Ravana has lost brother and son. He rides out himself, and his spear hits Lakshmana."
+    },
+    {
+      "season": 6,
+      "number": 8,
+      "title": "Ravana's Last Ride",
+      "promise": "Ten heads, cut and regrown, then one arrow.",
+      "arc_position": "pays off: the climax. Lakshmana healed; Indra's charioteer comes to Rama; the final duel, where the heads grow back, until Rama uses Brahma's weapon and Ravana dies.",
+      "cliffhanger": "Standing over Ravana's body, Vibhishana refuses to give his brother funeral rites, and Rama tells him why he must."
+    },
+    {
+      "season": 6,
+      "number": 9,
+      "title": "Enmity Ends at Death",
+      "promise": "Rama's hardest words come after he wins.",
+      "arc_position": "complicates: victory goes sour. Rama tells Vibhishana that enmity ends at death; Mandodari's lament; Vibhishana crowned; Sita brought out, and Rama's rebuke presented as the text states it, alongside Sita's reply and the poem's own sympathy for her (research 7).",
+      "cliffhanger": "Sita turns to Lakshmana and asks him to build her a fire."
+    },
+    {
+      "season": 6,
+      "number": 10,
+      "title": "I Think Myself a Man",
+      "promise": "Rama asks the gods who he really is.",
+      "arc_position": "pays off: closes Yuddha Kanda and the poem Narada summarised. Sita enters the fire; the gods arrive and Rama says he thinks of himself as a man, Dasaratha's son (s21); Agni brings Sita back; the flight home, Bharata, the coronation and the golden age (s1).",
+      "cliffhanger": "Narada's ending has been reached. But the text does not stop there, and the book after it is the one readers still argue about."
+    },
+    {
+      "season": 7,
+      "number": 1,
+      "title": "Before Ravana Was Ravana",
+      "promise": "What Valmiki's text says made Ravana Ravana.",
+      "arc_position": "establishes: Uttara Kanda, framed throughout as 'what Valmiki's text says'. On screen it notes that scholars dispute the book's authorship and that tradition ascribes it to Valmiki (s11, s25). Agastya tells the court the rakshasa lineage, Ravana's parents, his penance and his boon (s15).",
+      "cliffhanger": "Ravana's first conquest is his own half-brother's city, and his next target is a sacred mountain he decides to lift."
+    },
+    {
+      "season": 7,
+      "number": 2,
+      "title": "The Curses Ravana Carried",
+      "promise": "The text's reason Ravana never forced Sita.",
+      "arc_position": "complicates: the season 3 and 5 riddle answered, per the text. Ravana's conquests, the mountain, Vedavati's curse, and the curse that would kill him if he forced any woman. Framed as what the text says; the assault is reported, never depicted; Siva kept dignified (pack ban).",
+      "cliffhanger": "Agastya's account turns from Ravana to the vanara who burned his city, and a question the court never thought to ask: why did Hanuman need reminding of his own strength?"
+    },
+    {
+      "season": 7,
+      "number": 3,
+      "title": "Hanuman Before Rama",
+      "promise": "Why Hanuman forgot his own strength, per Valmiki.",
+      "arc_position": "pays off: the season 4 callback. The child Hanuman leaps for the sun, Indra strikes him, the Wind withdraws, the gods give boons, and the sages' curse makes him forget his power until someone reminds him. Framed as what Valmiki's text says.",
+      "cliffhanger": "The stories end and the court goes home. Rama, alone, asks a companion what the city is saying about him."
+    },
+    {
+      "season": 7,
+      "number": 4,
+      "title": "What the City Said",
+      "promise": "What Valmiki's text says about Sita's banishment.",
+      "arc_position": "complicates: the most contested section of the epic, framed as what Valmiki's text says, with its own sympathy for Sita (Griffith calls her lot 'cruel and undeserved', s11). The report of the slander, Rama's decision, Lakshmana's errand, and Sita left by the river. No narrator verdict and no ranking against other tellings.",
+      "cliffhanger": "Sita, alone and pregnant by the river, is found by the one person who started this whole series: the poet."
+    },
+    {
+      "season": 7,
+      "number": 5,
+      "title": "In the Poet's Ashram",
+      "promise": "The poet shelters the heroine of his poem.",
+      "arc_position": "reverses: Valmiki enters his own story, a loop back to season 1 episode 1. He takes Sita in; the twins Kusha and Lava are born; Shatrughna, passing on his way to fight Lavana, hears the news. Framed as what Valmiki's text says.",
+      "cliffhanger": "In Ayodhya, a brahmin lays his dead son at the palace gate and blames the king."
+    },
+    {
+      "season": 7,
+      "number": 6,
+      "title": "Shambuka",
+      "promise": "Shambuka, as Valmiki's text tells it.",
+      "arc_position": "complicates: a contested passage given as the text gives it, with the dispute about it named on screen and no ranking of traditions (research 7). The dead child, the explanation given at court, Rama's journey, Shambuka's penance and death, the child restored. Narration states what the text says and that readers have long objected to it.",
+      "cliffhanger": "Rama holds the horse sacrifice with a golden image of Sita beside him, and two boys walk in singing a poem nobody in the court has heard."
+    },
+    {
+      "season": 7,
+      "number": 7,
+      "title": "Two Boys Sing a Poem",
+      "promise": "Rama hears his own story from his sons.",
+      "arc_position": "reverses: the poem performed inside the poem. Kusha and Lava sing Valmiki's Ramayana at the sacrifice; Rama realises who they are and sends for Sita (s11). Framed as what Valmiki's text says.",
+      "cliffhanger": "Sita enters the assembly behind Valmiki, who swears she is pure, and Rama asks her to give her own oath in front of everyone."
+    },
+    {
+      "season": 7,
+      "number": 8,
+      "title": "The Earth Opens",
+      "promise": "The ending Narada never told Valmiki.",
+      "arc_position": "pays off: closes the series. Sita's oath and her return into the earth (s11); Rama's grief; Time comes to Rama; Lakshmana's departure; Rama walks into the Sarayu with his people. Framed as what Valmiki's text says.",
+      "cliffhanger": "Loops back to season 1 episode 1: the same river, a poet by the water, a pair of birds, and Brahma's promise that this story will be told as long as mountains stand. So who was this man? Start again."
+    }
+  ]
+}

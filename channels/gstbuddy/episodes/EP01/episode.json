@@ -1,0 +1,8 @@
+{
+  "season": 1,
+  "number": 1,
+  "title": "The Bills Past 180 Days",
+  "promise": "Spot supplier bills left unpaid past 180 days",
+  "arc_position": "establishes - the want and the tool: a CA at a GSTR-3B deadline uploads Tally/Busy supplier ledgers to the Ledger Audit, and the unpaid-past-180-days invoices come back as findings citing Section 16(2) proviso and Rule 37, each with an estimated ITC reversal, estimated interest, the GSTR-3B Table 4(B)(2) line, and how to reclaim on payment",
+  "cliffhanger": "One finding says the supplier was paid months after the invoice, yet the interest counts fewer days than the delay. Is the tool wrong, or is the CA counting the wrong clock?"
+}

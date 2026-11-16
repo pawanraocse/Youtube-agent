@@ -1,0 +1,8 @@
+{
+  "season": 1,
+  "number": 2,
+  "title": "Two Clocks, One Invoice",
+  "promise": "Why Rule 37 interest runs on another clock",
+  "arc_position": "complicates - the 180-day test counts invoice date to payment date, but interest counts from the GSTR-3B due date when credit was taken to the due date when it can be re-taken; the finding shows both counts and its working, and says the due dates are stand-ins the CA must confirm",
+  "cliffhanger": "The working checks out, but the biggest finding is a supplier whose bill looks unpaid for over a year. The CA remembers paying it. So where did the payment go?"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "host-01",
+    "name": "Arjun Mehta",
+    "role": "host",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian man, early 30s, lean medium build, tall upright posture, oval clean-shaven face, short neat black hair with a side part, warm medium-brown skin, thin black rectangular-frame glasses, small silver wristwatch on left wrist",
+      "wardrobe": "deep teal fitted shirt with sleeves rolled to the elbow, charcoal grey chinos, brown leather belt, plain white sneakers; holds a slim grey laptop or tablet when presenting",
+      "palette": "deep teal, charcoal grey, white; cool tones against a softly lit modern co-working space with light wood desks and green plants",
+      "setting": "modern Indian co-working office, glass partitions, daylight from large windows, laptop on a light wood desk",
+      "manner": "stands or perches on a desk edge, faces camera, open hand gestures toward the screen"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_michael",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "ca-nandini",
+    "name": "CA Nandini Rao",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian woman, mid 40s, medium build, round face with a small red bindi, shoulder-length wavy black hair with a single grey streak tied in a low bun, wheatish skin, gold-rimmed half-moon reading glasses on a beaded chain, thin gold bangle on each wrist",
+      "wardrobe": "maroon handloom cotton saree with a thin mustard border, three-quarter-sleeve blouse, black cardigan over the shoulders on late evenings; pen tucked behind the ear",
+      "palette": "maroon, mustard gold, black; warm tones",
+      "setting": "her small CA practice in a city office building: wooden desk stacked with ring-binder files and box files labelled by financial year, a desktop monitor, a wall calendar with the 20th circled in red, a tube light and a desk lamp",
+      "manner": "seated at her desk, leaning toward the monitor, reading glasses pushed up when she looks at the client"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "bf_emma",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "harish-agarwal",
+    "name": "Harish Agarwal",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian man, late 50s, stocky broad build with a round belly, broad square face, thick salt-and-pepper moustache, receding grey hair combed back, fair-to-wheatish skin, deep forehead lines, chunky gold ring on right hand",
+      "wardrobe": "cream cotton kurta, olive green sleeveless Nehru jacket, beige trousers, brown leather sandals; carries a fat brown leather diary and an old feature phone alongside a smartphone",
+      "palette": "cream, olive green, brown; earthy tones",
+      "setting": "owner of a wholesale hardware and building-materials trading firm; seen at his shop counter with steel shelving, cartons and a ledger printout, or seated across the CA's desk",
+      "manner": "sits back in the chair with arms folded over the diary, eyebrows raised"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_onyx",
+    "likeness_checked_at": null
+  },
+  {
+    "id": "tanvi-kulkarni",
+    "name": "Tanvi Kulkarni",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian woman, about 22, petite slim build, heart-shaped face, long straight black hair in a high ponytail, light-brown skin, large round tortoiseshell glasses, small stud earrings",
+      "wardrobe": "mustard yellow cotton kurti with white printed motifs, dark blue jeans, white canvas shoes, blue lanyard with an ID card; holds a spiral notebook and a highlighter",
+      "palette": "mustard yellow, denim blue, white; bright tones",
+      "setting": "article assistant at the CA practice; a smaller side desk with a laptop showing an Excel sheet, sticky notes on the monitor bezel, a steel water bottle",
+      "manner": "stands at the CA's shoulder pointing at the screen, or hunches over her laptop scrolling"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "af_nicole",
+    "likeness_checked_at": null
+  }
+]

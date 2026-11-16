@@ -1,0 +1,34 @@
+{
+  "topic": "How GSTBuddy turns GST portal documents into CA-ready audit findings",
+  "rights_verdict": "clear",
+  "rights_notes": "Checked: (1) Ownership - the product is the operator's own; gst-buddy/License is a proprietary all-rights-reserved notice held by the operator, so showing our own product screens needs no third-party licence. (2) Blocked categories - not a remix/cover, not a film/TV scene recreation, not made-for-kids (audience is business owners and CAs, general-audience, B2B). (3) Screen recordings - the product's own web UI runs from this repo locally (docker-compose), so real screens can be captured as asset shots; the pack bans fake UI, so no mocked screens. (4) People - characters are fictional and generated; no living private individual is central. (5) Data - real GST portal documents (GSTR-1/2B/3B) carry GSTINs, legal names and invoice values of real taxpayers and their suppliers; every on-screen document and finding must use synthetic or fully anonymised sample data, never a client file from the repo corpus or scratch folders. (6) Government marks - GST portal/GSTN/CBIC logos must not appear as if endorsing the product; refer to 'GST portal documents' generically. (7) Name - a web search for 'GST Buddy' found no conflicting Indian GST product (nearest: TaxBuddy, KhataBuddy); this is not a formal trademark search. (8) Claims - the repo's own docs/IMPLEMENTED_ALGORITHMS.md states full GST coverage is not complete and 'no scope of error' cannot be claimed; the video must feature only modules marked Production there (e.g. Section 16(4) ITC time-bar, Rule 37 180-day reversal interest), must not imply complete GST coverage, guaranteed tax outcomes or invented pricing, and must carry the pack disclaimer 'Illustrative story. Not tax or legal advice.' No secrets or credentials from the repo are used or shown.",
+  "paying_alternative": null,
+  "projected_rpm": 0.9,
+  "demand_volume": 600,
+  "competition_density": 0.6,
+  "angle": "Incumbent GST videos are either vendor screen-recording tutorials (ClearTax, Suvit, Gen GST, KDK ExpressGST, Taxilla) centred on matching GSTR-2B against books, or CA educator lectures explaining the law (CA Guru Ji, Tax Guru Ji). None tells it as a short character story of one CA at one deadline, where the turn is not 'the numbers matched' but 'the finding arrived with its statutory section, its working, and a flag for what still needs the CA's judgement' - e.g. an ITC claim caught by the Section 16(4) time-bar, or Rule 37 interest owed after the 180-day breach. The promise is a finding a CA can review and sign, not automation that replaces the CA.",
+  "affiliate_angle": "Direct product sign-ups via a tracked link in the description and pinned comment; the product already has a referral system (docs/REFERRAL.md) granting bonus credits to referrer and referee, so CA viewers who sign up can refer client businesses. A free downloadable checklist of the statutory checks shown (sections cited, no rates or outcomes promised) can serve as a lead magnet. This earns from video one, independent of AdSense eligibility.",
+  "competitors": [
+    "ClearTax (Clear) - GST compliance suite with 2B reconciliation",
+    "Suvit - GST/Tally automation for CA practices; markets via sponsored segments on CA YouTube channels (CA Tushar Makkar, The Accounts, MyOnlineCA)",
+    "Gen GST (SAG Infotech) - 2B vs 3B reconciliation",
+    "KDK ExpressGST - 2A/2B reconciliation with video demos",
+    "Taxilla - enterprise GSTR-2B reconciliation",
+    "GSTHero - GST return and reconciliation software",
+    "TallyPrime - GST portal import and reconciliation",
+    "CA Guru Ji - CA education channel covering GST audit (about 1.18M subscribers)",
+    "Tax Guru Ji - tax education channel (about 1.1M subscribers)",
+    "CA-built reconciliation tools listed on ICAI's AI use-case portal (ai.icai.org), each with a YouTube demo"
+  ],
+  "evidence": [
+    "demand_volume 600: judgement for a zero-subscriber B2B product channel, set far below incumbents. The largest content incumbent, CA Guru Ji, shows 1,180,000 subscribers, 138,170,158 total views over 2,891 videos on vidIQ (accessed 2026-11-15), i.e. about 47,800 average views per video with a million-plus audience; Qoruz gave 37.2K average views (Mar 2024). A new channel has no subscriber base and the audience (Indian business owners and CAs who file GST) is narrow, so steady-state organic views are expected in the hundreds, not thousands. No public view counts for vendor demo videos (ClearTax, Suvit, Gen GST) were found by search, which is itself noted as a gap.",
+    "demand_volume corroboration: SponsorRadar lists Suvit buying 16 sponsored segments across 4 CA/finance creators (CA Tushar Makkar about 56-61K subs, The Accounts 436K, MyOnlineCA 760K, Learn More 2.3M), indicating that a GST-software incumbent reaches this audience through rented creator audiences rather than its own channel's organic views.",
+    "projected_rpm 0.9 USD: realshepower.in niche breakdown gives Indian RPM of INR 80-250 for Finance & Investing and INR 60-160 for Startup & Business (B2B software advertisers); fluxnote.io guides give Indian finance RPM of USD 0.95-3.0 and tax/ITR at INR 35-160 with seasonal spikes. Taken at the conservative end, about INR 80, roughly USD 0.9. The channel earns no AdSense until YouTube Partner Program thresholds; real revenue for this format is product sign-ups, which are not priced here because the pack bans invented pricing.",
+    "competition_density 0.6: web searches for GST audit / GSTR-2B reconciliation software return many entrenched vendors with demo content (ClearTax, Suvit, Gen GST, KDK ExpressGST, Taxilla, GSTHero, TallyPrime, Firmway) plus million-subscriber CA educators and multiple CA-built tools on ai.icai.org. The niche is crowded on 'reconciliation tutorial', but the character-story format and the 'reviewable statutory finding' angle were not found among them, so it is not saturated with the exact same angle.",
+    "angle source: gst-buddy README ('parsing portal documents, running statutory audit rules, and producing CA-reviewable findings and working papers'); docs/IMPLEMENTED_ALGORITHMS.md lists Section 16(4) ITC time-bar as Production and Rule 37 180-day reversal interest as fixed and tested; docs/GSTR_CALCULATION_LOGIC.md opens with a 'CA Review - Assumptions & Questions Requiring Professional Judgment' section, which is the basis for the 'flags what needs the CA' beat.",
+    "affiliate_angle source: gst-buddy docs/REFERRAL.md documents an implemented referral flow granting credits to both referrer and referee on sign-up.",
+    "rights checks: gst-buddy/License (proprietary, operator-held copyright); web search for 'GST Buddy' app India found no conflicting product of that name (TaxBuddy, KhataBuddy, Vyapar, GST Helpline were the nearest results)."
+  ],
+  "niche_score": 0.2,
+  "revenue_per_gpu_hour": 0.5
+}
