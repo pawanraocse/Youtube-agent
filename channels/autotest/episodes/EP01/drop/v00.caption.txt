@@ -8,5 +8,5 @@
   ],
   "privacy": "unlisted",
   "synthetic": true,
-  "hook": "Hook for linkedin: By August 2023, more than 160 ships were"
+  "hook": "By August 2023, more than 160 ships were waiting to cross the Panama Canal."
 }

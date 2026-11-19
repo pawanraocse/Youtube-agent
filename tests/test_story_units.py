@@ -304,3 +304,13 @@ def test_a_remix_with_room_tone_writes_the_same_bytes(tmp_path):
     a = mix_audio(vo, None, tmp_path / "a.wav", room_tone_db=-60)
     b = mix_audio(vo, None, tmp_path / "b.wav", room_tone_db=-60)
     assert a.read_bytes() == b.read_bytes()
+
+
+def test_a_vertical_hook_is_its_own_line_cut_at_a_word_never_a_stub():
+    from studio.stages.media import _hook
+    line = "By August 2023, more than 160 ships were waiting at both ends of the canal for a slot to cross, some for three weeks"
+    hook = _hook(line)
+    assert "Hook for" not in hook and len(hook) <= 100
+    assert hook.endswith("…") and line.startswith(hook[:-1])
+    assert line.split()[len(hook[:-1].split()) - 1].rstrip(",") == hook[:-1].split()[-1]   # whole words only
+    assert _hook("  Short   line.  ") == "Short line."

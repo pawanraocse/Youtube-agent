@@ -10,5 +10,5 @@
   ],
   "privacy": "unlisted",
   "synthetic": true,
-  "hook": "Hook for tiktok: By December, it would cut crossings from"
+  "hook": "By December, it would cut crossings from a typical 36 a day to 22."
 }

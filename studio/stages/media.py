@@ -224,7 +224,8 @@ def b6_shots(ctx: Context) -> Path:
         # camera, must not stand in for one the current renderer would make.
         if s["motion"] == "chart":
             ident = json.dumps(s["chart"], sort_keys=True)
-            return ctx.path("clips", f"{hash_inputs(ident, 'chart', frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
+            from studio.render.charts import VERSION as chart_version
+            return ctx.path("clips", f"{hash_inputs(ident, 'chart', chart_version, frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
         still = stills[s["still_key"]]
         ident = still.name if still.parent.name == "stills" else sha256_file(still)
         return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
@@ -331,5 +332,14 @@ def b10_multiply(ctx: Context) -> Path:
         out, _ = burn_captions(raw, local, ctx.path("verticals", f"v{i:02d}.mp4"), spec=spec)
         raw.unlink(missing_ok=True)
         made.append({"file": str(out), "beat_id": seg["beat_id"],
-                     "hooks": {t: f"Hook for {t}: {seg['text'][:40]}" for t in spec.targets}})
+                     "hooks": {t: _hook(seg["text"]) for t in spec.targets}})
     return ctx.write_json("verticals.json", made)
+
+
+def _hook(text: str, limit: int = 100) -> str:
+    """A vertical's own words: the line it opens on, cut at a word. It is the title and
+    caption wherever the publisher wrote none, so it is never a stub or a label."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:-") + "…"

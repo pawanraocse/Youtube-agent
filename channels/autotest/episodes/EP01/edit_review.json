@@ -1,9 +1,10 @@
 {
-  "target_sha": "ef1c3d44309e8a14",
+  "target_sha": "375a3b70af80ecff",
   "score": 100.0,
   "issues": [
-    "shot 22: minor, no points off - pseudo-lettering on the ship hulls is visible only at full resolution, and the towing locomotive sits on a bridge across the gates instead of a rail along the lock wall",
-    "shot 119: minor, no points off - repeats the 'container ship deep against a lock wall' composition of shots 35 and 64; the three are not adjacent, so this is not a slideshow"
+    "shot 22: minor, no points off - the towing locomotive sits on a bridge over the lock gates instead of on a rail along the lock wall, and the gates read like a building with open doors; it still fits the '36 to 38 crossings a day' line",
+    "shot 125: minor, no points off - a loose hose or net hangs from the gas carrier's side into the sea; odd, but it is not a malformed hand, face or text",
+    "shot 126: minor, no points off - the host's backdrop changes from the sand plaster wall (shots 2-120) to a deep teal wall, as the storyboard asks; face, hair, glasses, teal sweater and white collar match every earlier presenter shot"
   ],
   "passed": true
 }

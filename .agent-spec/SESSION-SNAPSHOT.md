@@ -1,56 +1,3 @@
-# Session Snapshot — 2026-11-16 (later still: review, cleanup, remaining agent items, appended)
-## Session Summary
-Reviewed every uncommitted change, cleaned up duplication, and built every remaining IMPROVEMENT-PLAN item that needs no licence read, GPU run, sourced media or operator decision. Full suite on the final tree: 261 passed, 2 skipped, exit 0 (282 s).
-
-Review findings fixed:
-- OAuth scope bug: the consent asked only for `youtube.upload`, but `studio doctor --live` reads the channel with `channels.list`, which refuses an upload-only token. SCOPE now adds `youtube.readonly`; a 403 on the channel read says to re-run `studio youtube-auth`.
-- DEBT-008 `_resume` opened a fresh session on any non-200 status query, including a 5xx, which could duplicate an upload that had in fact finished. Replaced by `_query`: 200/201 takes the id, 308 resumes the same session from the reported byte, 404/410 stops for a person, anything else raises and keeps the sidecar.
-- `concat_with_transitions`: removed the raise-inside-a-comprehension helper and a variable shadowing the frame height.
-- b11 read `disclosure.json` twice; `_music_meta` duplicated the read-if-exists pattern.
-
-## Current Pipeline Gate
-Gate 8: VALIDATION (story-to-video-creator), unchanged. A real publish is still blocked by plan steps 0.1 and 0.2.
-
-## Last Task Completed
-DEBT-008 closed (streaming upload, partial resume, expired-session stop), DEBT-006 closed (pipeline split), E-4, F-3, A-3, D-5, V-4, and the code halves of A-2 and A-4.
-
-## Files Changed
-- studio/providers/youtube.py — `publish` streams the file; `_open_session`, `_query`; read scope added
-- studio/core/context.py (new) — `Context` with `read_json(name, default)` and `register_cast()`
-- studio/core/errors.py — `GateBlocked`, `AwaitingAgent` moved here
-- studio/stages/media.py (new) — B5, B6, B8, disclosure, B10; B8 pinned music track and opt-in sfx; B6 channel grade
-- studio/stages/publish.py (new) — B11
-- studio/pipeline.py — runner, text stages and gates only (about 260 lines)
-- studio/render/assemble.py — `concat_with_silence` moved in; LUT grading in `concat_with_transitions`
-- studio/render/sfx.py (new) — A-4 manifest validation, cue placement, track, layering
-- studio/providers/music.py — A-2 `validate_manifest`, A-3 `LibraryMusic.pick`
-- studio/checks/packaging.py (new) — D-5 `check_packaging`, `check_opening`, `check_script_length`
-- studio/core/briefs.py — B1 and B3 ingest run the D-5 checks; B1 brief names `thumbnail_text`
-- studio/core/schemas.py — Storyboard `music`, `sfx`; Packaging `thumbnail_text` (optional)
-- studio/core/config.py — the one `FFMPEG` prefix; ten modules now import it
-- studio/__main__.py — `studio make`, `studio music-check [--sfx]`
-- studio/doctor.py — music library check for library formats
-- music/manifest.json, sfx/manifest.json — field rules in `_note`
-- pyproject.toml — `slow` marker
-- tests: test_publish.py (6 new), test_agent_mode.py (make), test_transitions.py (grade), new test_music_library.py, test_sfx.py, test_packaging_checks.py, test_regeneration.py
-- .agent-spec: IMPROVEMENT-PLAN.md, TECH-DEBT-REGISTER.md (DEBT-006, DEBT-008 resolved), CONSTITUTION.md (SQL-leak debt now one site); .claude/skills/studio-make/SKILL.md
-
-## Open Items
-- Operator: 0.1 licences, 0.2 OAuth (do it after the scope change), 0.3 locks; then 0.5 `studio doctor --live` on the GPU.
-- Operator: source 30–50 music tracks (A-2) and CC0 effects (A-4); `studio music-check [--sfx]` validates them.
-- Licence reads: upscaler (V-7), LTX (V-8), ACE-Step (A-6), MuseTalk helper weights (H-2).
-- Not built: V-2 (Node 22 decision), F-1 contact sheet (needs low-res stills, a GPU stage), F-2 (decision), D-1/2/3/4/6/7, E-3 (GPU), E-5 (operator yes), TODO A4 hype-word warning (needs a Finding severity).
-- Dissolves hold a cloned frame for 0.25 s either side of the cut (tpad clone) rather than rendering clips longer; visible only on moving shots. Not changed.
-- The grade LUT and a pinned music track are not in the step hash: changing either needs `studio redo --from B6` / `--from B8`.
-
-## Next Session: Load These Files
-- .agent-spec/IMPROVEMENT-PLAN.md
-- studio/stages/media.py
-- studio/providers/youtube.py
-
-## Open Decisions Requiring Developer Input
-- Node 22 for HyperFrames (V-2), lock policy (F-2), slideshow-risk threshold (F-5), first channel to polish.
-
 # Session Snapshot — 2026-11-19 (later: re-cut to final master, appended)
 ## Session Summary
 After the 17:05 publish run, the operator rejected a painterly host portrait; the 35mm
@@ -92,6 +39,35 @@ Full suite on the final tree: 327 passed, 2 skipped, 680.13 s, exit 0 (an earlie
 ## Open Decisions Requiring Developer Input
 - Swap the local drop to the 6:33 cut? Commit? Delete the unused portraits?
 
+# Session Snapshot — 2026-11-19 (later still: second re-cut, appended)
+## Session Summary
+On the operator's instruction: swapped the local drop to the final cut, deleted the two unused
+portraits, committed 684da27. Then re-cut once more for QC's remaining flaws. The director
+rewrote storyboard entry 74 (shots 102-103: figures on water, photoreal) and only its still
+re-rendered. Compliance found every vertical hook was a stub ("Hook for tiktok: ..."); QC found
+falling bars without a zero line. Both fixed in code with tests. Final: editor 100, QC 99,
+compliance pass on all six platforms; master 2e275dd8, 6:33, -14.2 LUFS. The drop was swapped
+again (operator confirmed) and holds this master byte-for-byte.
+## Current Pipeline Gate
+Gate 8: VALIDATION (autonomy cycle).
+## Last Task Completed
+Full suite: 329 passed, 2 skipped, 663.91 s, exit 0.
+## Files Changed
+- studio/stages/media.py — `_hook()`: a vertical's hook is its own opening line, cut at a word; chart clip cache key carries charts.VERSION
+- studio/render/charts.py — bar charts with a negative value draw a zero line; `VERSION = "2"`
+- tests/test_story_units.py, tests/test_charts.py — one test each
+- channels/autotest/episodes/EP01/storyboard.json — entry 74 prompt and framing
+## What broke, and corrections to earlier work
+- `studio ingest --stage B4S` records the storyboard but does not rewind; `studio redo --from B6` is needed to re-render.
+- Chart clips were cached by spec only, so a renderer change never reached a cached episode.
+## Open Items
+- QC −1: shot 123's tanker drawn as a lone gas dome without its hull (not flagged by earlier reviewers).
+- DEBT-009. Real uploads need operator credentials (`studio doctor`: data/youtube/client_secret.json, `studio youtube-auth`; TikTok/LinkedIn/Meta token files).
+## Next Session: Load These Files
+- .agent-spec/sdlc/08-VALIDATION-AUTONOMY.md
+## Open Decisions Requiring Developer Input
+- Push the feature branch / open a PR.
+
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20260912-183938.md`. Nothing is deleted.
 - **2026-09-12T14:49:08** — agent-spec installed.
@@ -123,3 +99,5 @@ Full suite on the final tree: 327 passed, 2 skipped, 680.13 s, exit 0 (an earlie
 - **2026-11-18 (autonomous channels: topic in, result out)** — Wrote `AUTONOMY-PLAN.md` and built everything in it that needs no operator action: `lock_policy: auto` channel
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261119-180304.md`. Nothing is deleted.
 - **2026-11-16 (later: Phase 0 and Phase 1 agent items, appended)** — Worked the agent-owned items of IMPROVEMENT-PLAN.md that need no licence read, GPU run or operator decision. F
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261119-223837.md`. Nothing is deleted.
+- **2026-11-16 (later still: review, cleanup, remaining agent items, appended)** — Reviewed every uncommitted change, cleaned up duplication, and built every remaining IMPROVEMENT-PLAN item tha

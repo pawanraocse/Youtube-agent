@@ -9,7 +9,7 @@ unchanged.
 
 | Suite | Command | Result |
 |---|---|---|
-| Fast + slow | `python -m pytest -q` | 327 passed, 2 skipped, 680.13 s (2026-11-19, final tree after the re-cut: pace, source list, geography check, all-platform disclosure, seeded room tone, publish slot guard). Earlier the same day, 1 GPU test failed only while a render held the 8 GB GPU (passes alone, 65.17 s); GPU tests and renders are never run together |
+| Fast + slow | `python -m pytest -q` | 329 passed, 2 skipped, 663.91 s (2026-11-19, final tree after the second re-cut: water shots, chart zero line, vertical hooks). Earlier the same day, 1 GPU test failed only while a render held the 8 GB GPU (passes alone, 65.17 s); GPU tests and renders are never run together |
 | Slow | `python -m pytest -q -m slow` | 3 passed, 305 deselected, 286.01 s |
 
 The skips are tests that need the GPU models or real tokens, as before this work.
@@ -103,18 +103,22 @@ What this shows:
 | Disclosure flags recorded and checked for `youtube-long` only | `platform_flags` now lists every platform the channel posts to, and LOCK 3 checks all of them | `test_disclosure_must_flag_every_platform_the_channel_posts_to` |
 | A rebuild with unchanged inputs wrote a different master, which voided the reviews | **Defect.** The room tone in `mix_audio` was unseeded `anoisesrc`; now seeded. Two rebuilds give the same master (`1e9df5de`) | `test_a_remix_with_room_tone_writes_the_same_bytes` |
 | A re-cut master has a new sha, so B11 would upload the same episode a second time | **Defect.** Each post records its slot (`master.mp4`, `v00.mp4`); a slot already live on a platform keeps its earlier post (`earlier_cut`) and is never uploaded twice | `test_a_re_cut_never_posts_the_same_episode_twice` |
+| QC 96: small figures standing on water in shots 102-103, painted photoreal among painted shots | The director rewrote that one storyboard entry (a wide queue of ships from a headland, painted finish); only its still re-rendered. QC 99 confirms it fixed | — (picture judgement) |
+| Compliance: every vertical's hook was a stub, `Hook for tiktok: By August 2023, more than 160 ships were`, and is the title and caption wherever the publisher wrote none | **Defect.** `_hook()` uses the vertical's own opening line, cut at a word at 100 characters | `test_a_vertical_hook_is_its_own_line_cut_at_a_word_never_a_stub` |
+| QC: falling bars (-32%/-50%, -34%/-44%) hung from an undrawn zero and read as rises | **Defect.** A bar chart with a negative value draws its zero line. Chart clips' cache key now carries `charts.VERSION`, so a renderer change re-renders them | `test_a_bar_chart_with_a_fall_draws_its_zero_line` |
 
 ### Outcome (2026-11-19, final)
 
 | Gate | Result |
 |---|---|
 | LOCK 1 | 85.1, `gates:studio-critic,studio-factcheck,studio-compliance` |
-| LOCK 2 | Editor 100 |
-| LOCK 3 | QC 96 from two independent reviewers (−3 small figures standing on water in shots 102-103, −1 those shots photographic among painted ones); compliance passed on all six platforms, likeness cleared by the operator's sign-off. Master 6:33, 1920x1080, reproducible |
-| B10P, B11 | Posts for six platforms. 12 published to the local drop (`STUDIO_PROVIDERS=local`); the rest wait for the daily caps and spacing (next slot 2026-11-20 16:59). The slot guard keeps the earlier 5:47 cut as the live post in the slots it already filled |
+| LOCK 2 | Editor 100 (fresh editor on each re-cut) |
+| LOCK 3 | QC 99 (−1: shot 123's tanker drawn as a lone gas dome without its hull; earlier reviews did not flag it); compliance passed on all six platforms, likeness cleared by the operator's sign-off. Master 6:33, 1920x1080, -14.2 LUFS, reproducible (`2e275dd8`) |
+| B10P, B11 | Posts for six platforms. 12 published to the local drop (`STUDIO_PROVIDERS=local`); the rest wait for the daily caps and spacing (next slot 2026-11-20 22:28). On the operator's instruction the earlier cuts' local posts were cleared, so the drop holds this master byte-for-byte |
 
-Open after this run: shot 102-103's figures on water; `cast.json` likeness fields are dead
-(DEBT-009); the local drop holds the earlier cut in its filled slots.
+Open after this run: shot 123's still (QC −1); `cast.json` likeness fields are dead
+(DEBT-009); real uploads need the operator's platform credentials (`studio doctor`:
+`data/youtube/client_secret.json` and the `studio youtube-auth` token are missing).
 
 Reviewer variance seen: one editor passed the B4S cut at 90, and a fresh editor scored the
 same unchanged shots 60. The gates use one review per iteration, so one review can swing

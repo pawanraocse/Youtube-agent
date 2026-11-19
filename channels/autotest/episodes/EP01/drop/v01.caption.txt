@@ -10,5 +10,5 @@
   ],
   "privacy": "unlisted",
   "synthetic": true,
-  "hook": "Hook for tiktok: So why was the canal turning ships away,"
+  "hook": "So why was the canal turning ships away, with an ocean at each end?"
 }

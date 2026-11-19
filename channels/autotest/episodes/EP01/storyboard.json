@@ -1264,9 +1264,9 @@
     },
     {
       "chunk": 61,
-      "prompt": "A canal pilot climbing a rope ladder up a ship's hull at the canal entrance, more ships lined up behind for their slots",
+      "prompt": "A wide view from a quiet grassy headland at the canal entrance in soft morning haze, a long orderly queue of cargo ships anchored far offshore waiting their turn, each one seen side-on and small against the calm sea, wide open stretches of smooth unbroken water between them, the canal mouth opening between low green hills in the middle distance, tall grass and pale rocks in the foreground, the whole scene in loose painted brushstrokes with a lightly textured illustrated finish",
       "character_ids": [],
-      "framing": "close",
+      "framing": "wide",
       "camera": "push_in",
       "motion": "kenburns",
       "transition": "cut",
