@@ -1,0 +1,4 @@
+{
+  "_note": "A-4. CC0-1.0, PDM-1.0 or own work only. Each effect needs: id, file (relative to this folder), licence, source (URL), tag (whoosh, click or impact) and gain_db (the level it sits at under the voice; start near -14 and tune by ear). `studio music-check --sfx` validates this file. Effects play only when a storyboard sets \"sfx\": true.",
+  "sfx": []
+}

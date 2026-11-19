@@ -71,6 +71,14 @@ check your reasoning.
 - `angle` — the take that none of them has already made. A topic with no distinct angle is
   a topic that loses to an incumbent with a bigger audience. This field is where the channel
   actually lives or dies.
+- `sensitive_category` — `none`, `health`, `legal`, `finance` or `politics`: what the video
+  would actually be about. YouTube does not monetise an AI persona on any of the four, and the
+  refusal is for the whole channel, not one video. So on a monetised channel whose format puts
+  an AI host on screen (`presenter`, `character-narrative`, `product-story`), A1 refuses a
+  declared category, and it also refuses a topic whose words read as one. Do not steer such a
+  channel toward high-RPM finance or health topics. Reframe instead: the history of the stock
+  exchange is `none`; which stock to buy is `finance`. A channel paid by its own product
+  (`monetised: false` in `channel.yaml`) is exempt.
 - `affiliate_angle` — a plausible non-AdSense stream, or `null`. AdSense pays nothing until
   1,000 subscribers and 4,000 watch hours; a niche where a guide, template or dataset makes
   sense can earn from video one. Its absence is not fatal but it lowers the score.

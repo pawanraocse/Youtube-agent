@@ -16,6 +16,8 @@ import yaml
 from studio.core.schemas import Stage
 
 ROOT = Path(__file__).resolve().parents[2]
+#: Every ffmpeg call starts with this: quiet unless something is wrong, and overwrite.
+FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 
 
 def _load(path: Path) -> dict:
@@ -102,6 +104,74 @@ class PlatformSpec:
             caption_safe_area=d.get("caption_safe_area", {}),
             targets=d.get("targets", []),
         )
+
+
+#: Where a channel can publish. `youtube-long` takes the master; the rest take verticals.
+PLATFORMS = ("youtube-long", "youtube_shorts", "instagram_reels", "facebook_reels", "tiktok", "linkedin")
+
+#: Posts per platform in any 24 hours on an `auto` channel, unless `channel.yaml` sets
+#: `daily_caps`. Kept low on purpose: a new account that posts in bursts reads as spam.
+DAILY_CAPS = {"youtube-long": 1, "youtube_shorts": 3, "instagram_reels": 2, "facebook_reels": 2,
+              "tiktok": 3, "linkedin": 1}
+
+
+@dataclass(frozen=True)
+class ChannelPolicy:
+    """How much of a channel runs without a person (AUTONOMY-PLAN §3).
+
+    No `channels/<slug>/channel.yaml` means the original studio: every lock manual, the
+    master on YouTube only. `lock_policy: auto` lets a lock open on a `gates:` decision,
+    recorded only when every check behind it passed; `veto_hours` holds a passed master
+    that long before it publishes, so the operator can stop it."""
+
+    slug: str
+    lock_policy: str = "manual"
+    veto_hours: float = 0.0
+    monetised: bool = True
+    platforms: tuple[str, ...] = ("youtube-long",)
+    variety_window: int = 10
+    min_quality: float = 80.0
+    max_slideshow_risk: float = 0.6
+    require_identity_check: bool = True
+    visibility: str = "unlisted"
+    daily_caps: dict = field(default_factory=lambda: dict(DAILY_CAPS))
+    min_gap_minutes: float = 120.0
+
+    @property
+    def auto(self) -> bool:
+        return self.lock_policy == "auto"
+
+    @staticmethod
+    def load(channel_dir: Path) -> "ChannelPolicy":
+        path = Path(channel_dir) / "channel.yaml"
+        d = (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+        policy = d.get("lock_policy", "manual")
+        if policy not in ("manual", "auto"):
+            raise ValueError(f"{path}: lock_policy must be manual or auto, got {policy!r}")
+        platforms = tuple(d.get("platforms", ["youtube-long"]))
+        unknown = [p for p in platforms if p not in PLATFORMS]
+        if unknown:
+            raise ValueError(f"{path}: unknown platforms {unknown}; known: {', '.join(PLATFORMS)}")
+        visibility = d.get("visibility", "unlisted")
+        if visibility not in ("private", "unlisted", "public"):
+            raise ValueError(f"{path}: visibility must be private, unlisted or public, got {visibility!r}")
+        caps = {**DAILY_CAPS, **(d.get("daily_caps") or {})}
+        bad = [k for k, v in caps.items() if k not in PLATFORMS or not isinstance(v, int) or v < 0]
+        if bad:
+            raise ValueError(f"{path}: daily_caps needs a whole number of posts per known platform, got {bad}")
+        return ChannelPolicy(
+            daily_caps=caps, min_gap_minutes=float(d.get("min_gap_minutes", 120)),
+            slug=Path(channel_dir).name, lock_policy=policy,
+            veto_hours=float(d.get("veto_hours", 0)), monetised=bool(d.get("monetised", True)),
+            platforms=platforms, variety_window=int(d.get("variety_window", 10)),
+            min_quality=float(d.get("min_quality", 80)),
+            max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
+            require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility)
+
+    @staticmethod
+    def for_episode(episode_root: Path) -> "ChannelPolicy":
+        """channels/<slug>/episodes/<EP> -> the policy of <slug>."""
+        return ChannelPolicy.load(Path(episode_root).parents[1])
 
 
 @lru_cache(maxsize=1)

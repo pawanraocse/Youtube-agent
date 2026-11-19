@@ -38,3 +38,5 @@ packages = ["studio"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# `-m "not slow"` for a quick loop; the full suite (and gate 7) runs them.
+markers = ["slow: full mock walks, minutes each"]

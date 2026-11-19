@@ -1,0 +1,21 @@
+# An AI host talking to camera on any topic, cut with explanatory pictures. The host's
+# shots are rendered as stills with a camera move, then lip-synced to the line (H-2).
+name: presenter
+description: An AI host explains one topic to camera, between charts and illustrations.
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
+length_minutes: [4, 8]
+gpu_budget_hours: 2.0        # [LOW] estimate; lip-sync wall time is not yet measured
+providers:
+  image: flux2-klein-4b
+  video: kenburns
+  stock: none
+  tts: kokoro-82m
+  align: faster-whisper
+  music: procedural
+  lipsync: musetalk
+  narrator_voice: af_heart
+shot_vocabulary: [presenter, medium, close, insert, chart]
+host_required: true
+cast_required: true
+hero_shot_budget: 0
+mean_shot_seconds_max: 5.0

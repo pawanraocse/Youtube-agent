@@ -20,7 +20,7 @@ import subprocess
 import threading
 from pathlib import Path
 
-from studio.core.config import ROOT
+from studio.core.config import FFMPEG, ROOT
 
 HF_HOME = ROOT / "data" / "models" / "hf"
 os.environ.setdefault("HF_HOME", str(HF_HOME))
@@ -279,7 +279,7 @@ class WanI2V:
               f":force_original_aspect_ratio=increase,crop={self.out_width}:{self.out_height},fps=30,"
               f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - natural * stretch) + 0.1:.3f},"
               f"trim=duration={seconds:.3f},format=yuv420p")
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
+        subprocess.run([*FFMPEG, "-i", str(raw),
                         "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
                         str(out.with_suffix(".tmp.mp4"))], check=True, capture_output=True)
         out.with_suffix(".tmp.mp4").replace(out)

@@ -15,28 +15,30 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+from studio.core.config import FFMPEG
+
 RATE = 48000
 LEVEL_LUFS = -34.0     # ~14 LU under the voice (chunks sit at -20): felt more than heard
 FADE_S = 0.4
 
-# Each bed is one lavfi graph ending in [out0].
+# Each bed is one lavfi graph ending in [out0]. Noise is seeded: anoisesrc picks a random
+# seed by default, and the same episode must render the same bytes every time.
 BEDS = {
-    "wind":     "anoisesrc=c=brown:a=0.7:r=48000,bandpass=f=420:width_type=o:w=2.5,"
+    "wind":     "anoisesrc=seed=7:c=brown:a=0.7:r=48000,bandpass=f=420:width_type=o:w=2.5,"
                 "tremolo=f=0.13:d=0.75[out0]",
-    "water":    "anoisesrc=c=pink:a=0.5:r=48000,highpass=f=250,lowpass=f=3800,tremolo=f=2.7:d=0.35[out0]",
-    "rain":     "anoisesrc=c=white:a=0.3:r=48000,highpass=f=1400,lowpass=f=9000,tremolo=f=11:d=0.15[out0]",
-    "fire":     "anoisesrc=c=brown:a=0.5:r=48000,lowpass=f=500[r];"
+    "water":    "anoisesrc=seed=7:c=pink:a=0.5:r=48000,highpass=f=250,lowpass=f=3800,tremolo=f=2.7:d=0.35[out0]",
+    "rain":     "anoisesrc=seed=7:c=white:a=0.3:r=48000,highpass=f=1400,lowpass=f=9000,tremolo=f=11:d=0.15[out0]",
+    "fire":     "anoisesrc=seed=7:c=brown:a=0.5:r=48000,lowpass=f=500[r];"
                 "aevalsrc=exprs='if(lt(random(0),0.0009),random(1)*1.6-0.8,0)':s=48000,highpass=f=1800[c];"
                 "[r][c]amix=inputs=2:normalize=0[out0]",
-    "night":    "anoisesrc=c=brown:a=0.25:r=48000,lowpass=f=700[w];"
+    "night":    "anoisesrc=seed=7:c=brown:a=0.25:r=48000,lowpass=f=700[w];"
                 "aevalsrc=exprs='0.08*sin(2*PI*4650*t)*gt(sin(2*PI*28*t),0.55)*gt(sin(2*PI*0.71*t),-0.3)':s=48000[k];"
                 "[w][k]amix=inputs=2:normalize=0[out0]",
-    "crowd":    "anoisesrc=c=pink:a=0.5:r=48000,bandpass=f=900:width_type=o:w=2.2,tremolo=f=0.45:d=0.5[out0]",
-    "forest":   "anoisesrc=c=brown:a=0.35:r=48000,bandpass=f=500:width_type=o:w=2,tremolo=f=0.1:d=0.6[l];"
+    "crowd":    "anoisesrc=seed=7:c=pink:a=0.5:r=48000,bandpass=f=900:width_type=o:w=2.2,tremolo=f=0.45:d=0.5[out0]",
+    "forest":   "anoisesrc=seed=7:c=brown:a=0.35:r=48000,bandpass=f=500:width_type=o:w=2,tremolo=f=0.1:d=0.6[l];"
                 "aevalsrc=exprs='0.06*sin(2*PI*(3200+900*sin(2*PI*11*t))*t)*gt(sin(2*PI*0.37*t),0.96)':s=48000[b];"
                 "[l][b]amix=inputs=2:normalize=0[out0]",
-    "interior": "anoisesrc=c=brown:a=0.4:r=48000,lowpass=f=260[out0]",
+    "interior": "anoisesrc=seed=7:c=brown:a=0.4:r=48000,lowpass=f=260[out0]",
 }
 KINDS = ("none", *BEDS)
 

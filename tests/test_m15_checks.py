@@ -38,3 +38,12 @@ def test_durations_catches_400_wpm_chunk():
 def test_durations_catches_missing_speech():
     script = [{"text": "one two three four five six seven eight nine ten", "start_ms": 0, "end_ms": 4000}]
     assert check_durations([{"word": "one", "start": 0, "end": 0.3}], script)
+
+
+def test_disclosure_must_flag_every_platform_the_channel_posts_to():
+    from studio.checks import check_disclosure
+    one = dict(GOOD, platform_flags={"youtube-long": True})
+    found = check_disclosure(one, ["youtube-long", "tiktok"])
+    assert [f.detail for f in found] == ["tiktok requires the synthetic-media flag and it is not set"]
+    assert check_disclosure(dict(GOOD, platform_flags={"youtube-long": True, "tiktok": True}),
+                            ["youtube-long", "tiktok"]) == []

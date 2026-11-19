@@ -133,3 +133,18 @@ def test_a_critique_counts_only_for_the_script_it_scored(tmp_path):
     (tmp_path / "script.json").write_text('[{"text": "draft two"}]')           # rewritten after scoring
     with pytest.raises(AwaitingAgent):
         _critic_score(ctx)
+
+
+def test_make_picks_format_and_pack_and_stops_at_the_first_agent(studio, tmp_path):
+    """F-3: `studio make` is `run` with the skill's shape table. It never thinks: it stops
+    at A1 and names the producer and the brief, and a second call resumes, not restarts."""
+    code, out = studio("make", "The Ramayana", "--kind", "epic", "--providers", "agent")
+    assert code == 4 and out["awaiting"] == "A1" and out["agent"] == "studio-producer"
+    assert out["episode"] == "the-ramayana-EP01"
+    from studio.core.state import Store
+    st = Store(tmp_path / "studio.db")
+    row = st.conn.execute("SELECT format, pack FROM channels WHERE id='the-ramayana'").fetchone()
+    st.close()
+    assert tuple(row) == ("character-narrative", "mythology")
+    code, again = studio("make", "The Ramayana", "--kind", "epic", "--providers", "agent")
+    assert code == 4 and again["awaiting"] == "A1"

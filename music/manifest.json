@@ -1,4 +1,4 @@
 {
-  "_note": "CC0 / Pixabay / public-domain only. YouTube Audio Library tracks are NOT cleared for Facebook, Instagram or TikTok. A track missing a clearance flag for a target platform fails the LOCK 3 check.",
+  "_note": "A-2. Add tracks by hand; `studio music-check` validates every entry. Each track needs: id, file (relative to this folder), licence (CC0-1.0, PDM-1.0, CC-BY-3.0, CC-BY-4.0, Pixabay or own work; never NC, ND or SA), credit (required for CC-BY; it goes into the description), source (the URL the track and its licence came from), moods (devotional, epic, tense, calm, upbeat) and cleared_for (youtube-long, youtube_shorts, facebook_reels, instagram_reels, tiktok). YouTube Audio Library tracks are NOT cleared for Facebook, Instagram or TikTok; a track missing a clearance for a target platform fails the LOCK 3 check.",
   "tracks": []
 }

@@ -20,14 +20,19 @@ from typing import Any
 from pydantic import TypeAdapter, ValidationError
 
 from studio.checks import (Finding, check_beats, check_cast, check_demand, check_script,
-                           check_storyboard)
-from studio.core.config import Format, Pack
+                           check_series_look, check_storyboard)
+from studio.checks.packaging import check_opening, check_packaging, check_script_length
+from studio.core.config import ChannelPolicy, Format, Pack
 from studio.core.schemas import (
     Beat,
     Character,
     Demand,
+    FactCheck,
     GateScore,
     Packaging,
+    PictureReview,
+    PolicyReview,
+    PublishPlan,
     ScriptChunk,
     SeriesMap,
     Source,
@@ -91,7 +96,9 @@ SPECS: dict[Stage, StageSpec] = {
         agent="studio-writer",
         artefact="packaging.json",
         schema=Packaging,
-        produces="Title variants, a thumbnail concept, and the promise in eight words or fewer.",
+        produces="Title variants (each 100 characters or fewer, one within 60), a thumbnail concept, the "
+                 "thumbnail_text (three words or fewer, none from the lead title) and the promise in "
+                 "eight words or fewer.",
         needs=("demand.json", "series.json"),
     ),
     Stage.B2_BEATS: StageSpec(
@@ -127,7 +134,82 @@ SPECS: dict[Stage, StageSpec] = {
         produces="The shot plan: one or more pictures per script chunk, framing, camera and look.",
         needs=("script.json", "beats.json", "cast.json", "packaging.json"),
     ),
+    # Reviews behind the locks of an `auto` channel (AUTONOMY-PLAN §3.2). Gate inputs,
+    # like the critique: ingest writes them and the next walk's gate reads them.
+    Stage.B4F_FACTCHECK: StageSpec(
+        stage=Stage.B4F_FACTCHECK,
+        agent="studio-factcheck",
+        artefact="factcheck.json",
+        schema=FactCheck,
+        produces="Every checkable claim in the script, re-read against the source it cites, with a verdict.",
+        needs=("script.json", "sources.json"),
+        records_step=False,
+    ),
+    Stage.B4C_COMPLIANCE: StageSpec(
+        stage=Stage.B4C_COMPLIANCE,
+        agent="studio-compliance",
+        artefact="compliance_script.json",
+        schema=PolicyReview,
+        produces="The script against each platform's policy: sensitive category, AI persona, likeness, "
+                 "deception, a pass or fail per platform.",
+        needs=("script.json", "packaging.json", "demand.json"),
+        records_step=False,
+    ),
+    Stage.B7E_EDIT_REVIEW: StageSpec(
+        stage=Stage.B7E_EDIT_REVIEW,
+        agent="studio-editor",
+        artefact="edit_review.json",
+        schema=PictureReview,
+        produces="The rough cut judged from its contact sheet: pacing, continuity, shots that do not "
+                 "match their line, a score out of 100.",
+        needs=("shots.json", "storyboard.json", "script.json"),
+        records_step=False,
+    ),
+    Stage.B9Q_QC_REVIEW: StageSpec(
+        stage=Stage.B9Q_QC_REVIEW,
+        agent="studio-qc",
+        artefact="qc_review.json",
+        schema=PictureReview,
+        produces="The master judged from its contact sheet and measurements: faces, lip-sync, artefacts, "
+                 "whether the title's promise is paid off, a score out of 100.",
+        needs=("packaging.json", "script.json", "voice_report.json", "shots.json"),
+        records_step=False,
+    ),
+    Stage.B9C_COMPLIANCE: StageSpec(
+        stage=Stage.B9C_COMPLIANCE,
+        agent="studio-compliance",
+        artefact="compliance_master.json",
+        schema=PolicyReview,
+        produces="The finished master against each platform's policy, including the AI disclosure.",
+        needs=("packaging.json", "script.json", "disclosure.json", "likeness.json"),
+        records_step=False,
+    ),
+    Stage.B10P_PUBLISH_PLAN: StageSpec(
+        stage=Stage.B10P_PUBLISH_PLAN,
+        agent="studio-publisher",
+        artefact="publish_plan.json",
+        schema=PublishPlan,
+        produces="One post per platform the channel publishes to: title, caption and hashtags written "
+                 "for that platform. Never the same caption twice.",
+        needs=("packaging.json", "script.json", "sources.json", "verticals.json", "disclosure.json"),
+        records_step=False,
+    ),
 }
+
+#: What each review is evidence about. A review of an older script or render is stale.
+TARGETS = {Stage.B4F_FACTCHECK: "script", Stage.B4C_COMPLIANCE: "script",
+           Stage.B7E_EDIT_REVIEW: "picture.mp4", Stage.B9Q_QC_REVIEW: "master.mp4",
+           Stage.B9C_COMPLIANCE: "master.mp4"}
+
+
+def target_sha(stage: Stage, root: Path) -> str | None:
+    t = TARGETS.get(stage)
+    if t is None:
+        return None
+    if t == "script":
+        return script_sha(root)
+    p = root / t
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else None
 
 
 def is_agent_owned(stage: Stage) -> bool:
@@ -188,6 +270,10 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
         "rubric": pack.rubric(),
         "voices": sorted(_tts_voices(fmt) or []) if spec.stage is Stage.A4_LOOK_CAST else [],
         "script_sha": script_sha(root) if spec.stage is Stage.B4_SCRIPT_REVIEW else None,
+        "target_sha": target_sha(spec.stage, root),
+        "contact_sheet": str(root / "review" / f"{TARGETS[spec.stage].split('.')[0]}_sheet.jpg")
+        if TARGETS.get(spec.stage, "script") != "script" else None,
+        "platforms": list(ChannelPolicy.for_episode(root).platforms),
         "upstream": upstream,
         "read_also": prose,
         "missing_upstream": missing,
@@ -223,6 +309,12 @@ def validate(spec: StageSpec, raw: Any, *, root: Path, fmt: Format, pack: Pack
             return data, [Finding("stale", f"critique names script {claimed!r} but the current script is "
                                            f"{current!r} — re-read script.json and score it again")]
         data["script_sha"] = current
+    if spec.stage in TARGETS:
+        current = target_sha(spec.stage, root)
+        claimed = (raw.get("script_sha") or raw.get("target_sha")) if isinstance(raw, dict) else None
+        if current is None or claimed != current:
+            return data, [Finding("stale", f"review names {claimed!r} but the current {TARGETS[spec.stage]} is "
+                                           f"{current!r} — review the current one")]
     findings = _checks(spec.stage, data, root=root, fmt=fmt, pack=pack)
     findings += [Finding("artefact", f"{n} was not written alongside {spec.artefact}")
                  for n in spec.also_writes if not (root / n).exists()]
@@ -230,15 +322,24 @@ def validate(spec: StageSpec, raw: Any, *, root: Path, fmt: Format, pack: Pack
 
 
 def _checks(stage: Stage, data: Any, *, root: Path, fmt: Format, pack: Pack) -> list[Finding]:
+    from studio.checks import policy as pol
+    channel = ChannelPolicy.for_episode(root)
     if stage is Stage.A1_VALIDATE:
-        return check_demand(data, pack, fmt)
+        return check_demand(data, pack, fmt) + pol.check_topic_policy(data, channel, fmt)
+    if stage in (Stage.B4F_FACTCHECK, Stage.B4C_COMPLIANCE, Stage.B7E_EDIT_REVIEW,
+                 Stage.B9Q_QC_REVIEW, Stage.B9C_COMPLIANCE, Stage.B10P_PUBLISH_PLAN):
+        return _check_review(stage, data, root=root, fmt=fmt, channel=channel)
     if stage is Stage.A2_RESEARCH:
         return _check_sources(data, pack)
     if stage is Stage.B2_BEATS:
         return check_beats(data, fmt, pack)
+    if stage is Stage.B1_PACKAGE:
+        return check_packaging(data)
     if stage is Stage.B3_SCRIPT:
         found = check_script(data, json.loads((root / "packaging.json").read_text()),
                              json.loads((root / "sources.json").read_text()))
+        found += check_opening(data) + check_script_length(data, fmt)
+        found += pol.check_persona_claims(data, channel)
         cast_path = root / "cast.json"
         cast = {c["id"] for c in json.loads(cast_path.read_text())} if cast_path.exists() else set()
         found += [Finding("speaker", f"chunk {i} speaker {c['speaker']!r} is not in cast.json")
@@ -251,11 +352,36 @@ def _checks(stage: Stage, data: Any, *, root: Path, fmt: Format, pack: Pack) -> 
     if stage is Stage.B4S_STORYBOARD:
         cast = json.loads((root / "cast.json").read_text())
         from studio.core.config import ROOT
-        return check_storyboard(data, json.loads((root / "script.json").read_text()),
-                                {c["id"] for c in cast}, fmt, root=ROOT,
-                                sources={x["id"] for x in json.loads((root / "sources.json").read_text())}
-                                if (root / "sources.json").exists() else None)
+        found = check_storyboard(data, json.loads((root / "script.json").read_text()),
+                                 {c["id"] for c in cast}, fmt, root=ROOT,
+                                 sources={x["id"] for x in json.loads((root / "sources.json").read_text())}
+                                 if (root / "sources.json").exists() else None)
+        on_screen = {cid for s in data.get("shots", []) for cid in s.get("character_ids", [])}
+        return found + check_series_look(data.get("style", ""), [c for c in cast if c["id"] in on_screen],
+                                         root.parent.parent / "characters")
     return []
+
+
+def _check_review(stage: Stage, data: dict, *, root: Path, fmt: Format,
+                  channel: ChannelPolicy) -> list[Finding]:
+    """Recompute `passed` from the review's own contents: an agent may judge, but it
+    may not mark a review passed that its own verdicts fail."""
+    from studio.checks.policy import check_publish_plan
+    out: list[Finding] = []
+    if stage is Stage.B4F_FACTCHECK:
+        n = len(json.loads((root / "script.json").read_text()))
+        out += [Finding("claim", f"claim points at chunk {c['chunk']}, past the script's end")
+                for c in data["claims"] if c["chunk"] >= n]
+        data["passed"] = all(c["verdict"] in ("supported", "opinion") for c in data["claims"])
+    elif stage in (Stage.B4C_COMPLIANCE, Stage.B9C_COMPLIANCE):
+        out += [Finding("platforms", f"no verdict for {p}") for p in channel.platforms if p not in data["platforms"]]
+        sensitive = data["category"] != "none" and channel.monetised and fmt.host_required
+        data["passed"] = all(v == "pass" for v in data["platforms"].values()) and not sensitive
+    elif stage in (Stage.B7E_EDIT_REVIEW, Stage.B9Q_QC_REVIEW):
+        data["passed"] = data["score"] >= channel.min_quality
+    elif stage is Stage.B10P_PUBLISH_PLAN:
+        out += check_publish_plan(data, channel.platforms)
+    return out
 
 
 def script_sha(root: Path) -> str | None:

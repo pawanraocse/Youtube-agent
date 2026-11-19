@@ -121,6 +121,16 @@ def test_a_callout_never_sits_on_its_line_or_outside_the_chart():
             f"{label.get_text()!r} spills outside the chart"
 
 
+def test_chart_data_stays_above_the_burned_in_caption():
+    """Found by the first real run: a two-line caption covered the bars of a chart."""
+    from studio.render.captions import caption_band_top
+    for name in ("youtube-long", "vertical"):
+        plat = PlatformSpec.load(name)
+        f = charts._Frame(plat.width, plat.height, drift=0, safe=plat.caption_safe_area)
+        assert f.bottom <= caption_band_top(plat.width, plat.height, plat.caption_safe_area)
+        assert f.bottom - f.top > plat.height * 0.4, name   # still room for the chart
+
+
 def test_a_dollar_pair_is_never_parsed_as_mathtext(tmp_path):
     """Unescaped, the text between two '$' is TeX, and '\\bid' is an unknown symbol
     that raises at draw. A price pair in a title must render literally."""

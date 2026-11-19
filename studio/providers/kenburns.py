@@ -12,7 +12,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+from studio.core.config import FFMPEG
+
 FPS = 30
 ZOOM = 0.14          # total zoom travel across a shot; more reads as a crash zoom
 

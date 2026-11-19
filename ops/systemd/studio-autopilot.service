@@ -1,0 +1,12 @@
+# A user unit: install with
+#   cp ops/systemd/studio-autopilot.* ~/.config/systemd/user/ && systemctl --user enable --now studio-autopilot.timer
+# Set STUDIO_PROVIDERS=live only after every platform's one-time setup (AUTONOMY-PLAN §5).
+[Unit]
+Description=Studio autopilot: one tick of every auto channel
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/personal/content-creation-ai
+Environment=STUDIO_PROVIDERS=local
+ExecStart=%h/personal/content-creation-ai/scripts/autopilot.sh
+TimeoutStartSec=6h

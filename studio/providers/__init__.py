@@ -4,8 +4,11 @@
   differ only in where the text stages come from.
 - `local`: real media from the format's `providers` map, agent text, and a folder
   drop instead of a platform upload. Safe for dev runs.
-- `youtube`: as `local`, but B11 uploads through the YouTube Data API. Never with
+- `youtube`: as `local`, but B11 uploads through the YouTube Data API (the master, and
+  the verticals to Shorts). Every other platform gets the folder drop. Never with
   `--auto-approve` (CONSTITUTION §4).
+- `live`: as `youtube`, plus a real publisher for every other platform the channel's
+  policy names (Instagram, Facebook, TikTok, LinkedIn), each with its own token file.
 """
 
 from __future__ import annotations
@@ -15,7 +18,9 @@ from pathlib import Path
 from studio.core.config import ROOT, Format
 
 MODELS = ROOT / "data" / "models"
-SETS = ("mock", "agent", "local", "youtube")
+#: A-2: the human-curated music library (`validate_manifest` says what is wrong with it).
+MUSIC_LIBRARY = ROOT / "music" / "manifest.json"
+SETS = ("mock", "agent", "local", "youtube", "live")
 
 #: Providers that are this repository's own code and ship no third-party weight.
 #: `check_licences` exempts them; everything else must be in licenses.yaml.
@@ -30,32 +35,69 @@ def kokoro_voice_ids() -> set[str] | None:
     return set(np.load(path).keys())
 
 
-def build(set_name: str, fmt: Format, drop_dir: Path) -> dict:
+def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = ()) -> dict:
     if set_name not in SETS:
         raise SystemExit(f"provider set {set_name!r} is unknown — choose from {', '.join(SETS)}")
     from studio.providers import mock
+    from studio.providers.lipsync import MockIdentity, MockLipSync
     from studio.providers.music import MockMusic
     if set_name in ("mock", "agent"):
         return {"text": mock.MockText(), "image": mock.MockImage(), "video": mock.MockVideo(),
                 "stock": mock.MockStock(), "tts": mock.MockTTS(), "align": mock.MockAlign(),
                 "depth": mock.MockDepth(), "music": MockMusic(),
+                "lipsync": MockLipSync(), "identity": MockIdentity(),
                 "publish": mock.MockPublish(drop_dir), "_real": False, "_publish_real": False}
 
     want = fmt.providers
     chosen = {"text": mock.MockText(), "stock": mock.MockStock(), "depth": mock.MockDepth(),
               "image": _image(want.get("image", "flux2-klein-4b")),
               "video": _video(want.get("video", "kenburns"), want.get("hero_video")),
-              "tts": _tts(want.get("tts", "kokoro-82m")),
+              "tts": _tts(want.get("tts", "kokoro-82m"), float(want.get("tts_speed", "1.0"))),
               "align": _align(want.get("align", "faster-whisper")),
               "music": _music(want.get("music", "procedural")),
-              "_real": True, "_publish_real": set_name == "youtube"}
-    if set_name == "youtube":
+              # No licensed face-embedding model is wired (DEBT-005): identity stays
+              # unmeasured on a real render, which LOCK 3 reports as a finding.
+              "lipsync": _lipsync(want.get("lipsync")), "identity": None,
+              "_real": True, "_publish_real": set_name in ("youtube", "live")}
+    if set_name in ("youtube", "live"):
         from studio.providers.youtube import YouTubePublish
-        chosen["publish"] = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json",
-                                           ROOT / "data" / "youtube" / "token.json")
+        yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json",
+                            ROOT / "data" / "youtube" / "token.json")
+        chosen["publish"] = yt
+        chosen["publishers"] = {"youtube-long": yt, "youtube_shorts": yt}
+        if set_name == "live":
+            chosen["publishers"].update(social_publishers(platforms))
     else:
         chosen["publish"] = mock.MockPublish(drop_dir)
     return chosen
+
+
+def social_publishers(platforms: tuple[str, ...], root: Path = ROOT / "data") -> dict:
+    """A publisher per non-YouTube platform the channel posts to. Each reads its own
+    token file at publish time, so a missing one fails that platform alone."""
+    out = {}
+    if "instagram_reels" in platforms or "facebook_reels" in platforms:
+        from studio.providers.meta import FacebookReels, InstagramReels
+        out["instagram_reels"] = InstagramReels(root / "meta" / "token.json")
+        out["facebook_reels"] = FacebookReels(root / "meta" / "token.json")
+    if "tiktok" in platforms:
+        from studio.providers.tiktok import TikTokPublish
+        out["tiktok"] = TikTokPublish(root / "tiktok" / "token.json")
+    if "linkedin" in platforms:
+        from studio.providers.linkedin import LinkedInPublish
+        out["linkedin"] = LinkedInPublish(root / "linkedin" / "token.json")
+    return {p: v for p, v in out.items() if p in platforms}
+
+
+def _lipsync(name: str | None):
+    """None when the format names no lip-sync model: a presenter shot then stops B6
+    with a message, rather than shipping a mouth that does not move with the words."""
+    if name is None:
+        return None
+    if name == "musetalk":
+        from studio.providers.lipsync import MuseTalkLipSync
+        return MuseTalkLipSync(MODELS / "musetalk" / "command.json")
+    raise SystemExit(f"lipsync provider {name!r} is not wired")
 
 
 def _image(name: str):
@@ -83,10 +125,10 @@ def _video(name: str, hero: str | None):
     raise SystemExit(f"video provider {name!r} is not wired")
 
 
-def _tts(name: str):
+def _tts(name: str, speed: float = 1.0):
     if name == "kokoro-82m":
         from studio.providers.kokoro import KokoroTTS
-        return KokoroTTS(MODELS)
+        return KokoroTTS(MODELS, speed=speed)
     raise SystemExit(f"tts provider {name!r} is not wired")
 
 
@@ -101,5 +143,5 @@ def _align(name: str):
 
 def _music(name: str):
     from studio.providers.music import LibraryMusic, MockMusic, ProceduralMusic
-    return {"procedural": ProceduralMusic, "library": lambda: LibraryMusic(ROOT / "music" / "manifest.json"),
+    return {"procedural": ProceduralMusic, "library": lambda: LibraryMusic(MUSIC_LIBRARY),
             "none": MockMusic}[name]()

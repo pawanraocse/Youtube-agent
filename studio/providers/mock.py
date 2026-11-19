@@ -13,7 +13,7 @@ import json
 import subprocess
 from pathlib import Path
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+from studio.core.config import FFMPEG
 
 
 def _run(args: list[str]) -> None:

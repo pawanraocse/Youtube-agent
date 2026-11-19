@@ -12,10 +12,42 @@ import subprocess
 import threading
 from pathlib import Path
 
+from studio.core.config import FFMPEG
+
 #: Kokoro's voice prefix names its language: a/b English, h Hindi, and so on.
 LANG_BY_PREFIX = {"a": "en-us", "b": "en-gb", "h": "hi", "e": "es", "f": "fr-fr",
                   "i": "it", "j": "ja", "p": "pt-br", "z": "cmn"}
 DEFAULT_VOICE = "am_michael"
+GENDER_BY_CODE = {"f": "female", "m": "male"}
+
+
+def voice_label(voice: str) -> dict:
+    """What a Kokoro voice id says about itself: 'af_bella' is an English (US) female voice."""
+    lang = LANG_BY_PREFIX.get(voice[:1], "unknown")
+    return {"id": voice, "name": voice.split("_", 1)[-1], "lang": lang,
+            "gender": GENDER_BY_CODE.get(voice[1:2], "unknown")}
+
+
+def write_voice_index(files: dict[str, str], out: Path) -> Path:
+    """A.1: one page with a player per voice, so the operator chooses by ear. `files` maps a
+    voice id to its wav path. Plain HTML; the wavs sit beside it and are linked by name."""
+    import html
+    rows = []
+    for voice in sorted(files):
+        v = voice_label(voice)
+        src = html.escape(Path(files[voice]).name)
+        rows.append(f"<tr><td>{html.escape(v['id'])}</td><td>{html.escape(v['name'])}</td>"
+                    f"<td>{html.escape(v['lang'])}</td><td>{html.escape(v['gender'])}</td>"
+                    f"<td><audio controls preload=\"none\" src=\"{src}\"></audio></td></tr>")
+    page = ("<!doctype html><meta charset=\"utf-8\"><title>Kokoro voices</title>"
+            "<style>body{font-family:system-ui,sans-serif;margin:24px}"
+            "table{border-collapse:collapse}td,th{padding:6px 12px;border-bottom:1px solid #ccc;text-align:left}"
+            "</style><h1>Kokoro voices</h1><table><tr><th>id</th><th>name</th><th>language</th>"
+            "<th>gender</th><th>sample</th></tr>" + "".join(rows) + "</table>")
+    path = out / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page, encoding="utf-8")
+    return path
 
 
 class KokoroTTS:
@@ -40,20 +72,21 @@ class KokoroTTS:
     def voice_ids(self) -> list[str]:
         return list(self._load().get_voices())
 
-    def speak(self, text: str, out: Path, *, voice: str, lang: str = "en") -> Path:
+    def speak(self, text: str, out: Path, *, voice: str, lang: str = "en",
+              speed: float | None = None) -> Path:
         engine = self._load()          # a missing weight fails here, before any import
         import soundfile as sf
         known = engine.get_voices()
         vid = voice if voice in known else self.default_voice
         kokoro_lang = LANG_BY_PREFIX.get(vid[0], "en-us")
         with self._lock:
-            samples, sr = engine.create(text, voice=vid, speed=self.speed, lang=kokoro_lang)
+            samples, sr = engine.create(text, voice=vid, speed=speed or self.speed, lang=kokoro_lang)
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = out.with_suffix(".raw.wav")
         tmp = out.with_suffix(".tmp.wav")
         sf.write(str(raw), samples, sr)
         try:
-            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
+            subprocess.run([*FFMPEG, "-i", str(raw),
                             "-ar", str(self.sample_rate), "-ac", "1", str(tmp)],
                            check=True, capture_output=True)
             tmp.replace(out)          # atomic: no partial WAV is ever left at `out`

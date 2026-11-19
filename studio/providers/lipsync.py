@@ -1,0 +1,68 @@
+"""Lip-sync and identity for presenter shots (H-2, H-3).
+
+A presenter shot is rendered like any other still-plus-camera clip, then its mouth is
+re-drawn to the line's audio. Each call returns a measurement, because on an `auto`
+channel LOCK 3 opens only on measured lip-sync and identity (`checks/quality.py`).
+
+MuseTalk is the planned model (code MIT; its weights and helper models are not yet
+verified in `licenses.yaml`, so `check_licences` keeps a real master that used it
+shut). Its inference entry point is not called by name here: the spike that installs
+it writes `data/models/musetalk/command.json` with the exact argv, with `{video}`,
+`{audio}` and `{out}` placeholders, so this module never guesses its interface.
+MuseTalk reports no sync score, so its confidence is `None` until a measuring model is
+wired, and an unmeasured shot is a LOCK 3 finding on a real render.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+from studio.core.config import FFMPEG
+
+
+def cut_audio(source: Path, out: Path, *, start_ms: int, end_ms: int) -> Path:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(FFMPEG + ["-ss", f"{start_ms / 1000:.3f}", "-i", str(source),
+                             "-t", f"{(end_ms - start_ms) / 1000:.3f}", "-ac", "1", "-ar", "16000", str(out)],
+                   check=True, capture_output=True)
+    return out
+
+
+class MockLipSync:
+    """Copies the clip and reports a perfect measurement, so a mock walk covers the path."""
+
+    VERSION = "mock-1"
+
+    def sync(self, clip: Path, audio: Path, out: Path) -> dict:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(clip, out)
+        return {"provider": "mock", "confidence": 1.0, "offset_ms": 0}
+
+
+class MuseTalkLipSync:
+    VERSION = "musetalk-1.5"
+
+    def __init__(self, config: Path) -> None:
+        self.config = Path(config)
+
+    def sync(self, clip: Path, audio: Path, out: Path) -> dict:
+        if not self.config.exists():
+            raise RuntimeError(f"no MuseTalk command at {self.config} — the H-2 spike writes it "
+                               '({"argv": [...], "cwd": "..."} with {video}, {audio} and {out} placeholders)')
+        cfg = json.loads(self.config.read_text())
+        argv = [a.format(video=clip, audio=audio, out=out) for a in cfg["argv"]]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(argv, cwd=cfg.get("cwd"), check=True, capture_output=True)
+        if not out.exists():
+            raise RuntimeError(f"MuseTalk exited 0 but wrote no {out}")
+        return {"provider": "musetalk", "confidence": None, "offset_ms": None}
+
+
+class MockIdentity:
+    """Stands in for a face-embedding comparison. No licensed real one is wired (DEBT-005)."""
+
+    def similarity(self, clip: Path, reference: Path | None) -> float | None:
+        return 1.0

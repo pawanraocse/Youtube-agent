@@ -19,7 +19,7 @@ import subprocess
 import threading
 from pathlib import Path
 
-from studio.core.config import ROOT
+from studio.core.config import FFMPEG, ROOT
 from studio.providers.kenburns import FPS, camera_of
 
 DEPTH_REPO = "depth-anything/Depth-Anything-V2-Small-hf"
@@ -84,7 +84,7 @@ class Parallax:
         cx, cy = (w - 1) / 2, (h - 1) / 2
         tmp = out.with_suffix(".tmp.mp4")
         enc = subprocess.Popen(
-            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            [*FFMPEG, "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "18", "-pix_fmt", "yuv420p", str(tmp)],
             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
