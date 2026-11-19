@@ -1,1 +1,1 @@
-{"state": "ok", "finished": "2026-11-16T13:39:39.463659", "duration_ms": 43, "reparsed": 0, "files": 50}
+{"state": "ok", "finished": "2026-11-19T22:46:34.322393", "duration_ms": 137, "reparsed": 4, "files": 78, "git": {"branch": "feat/real-media-studio", "head_sha": "6482d252c8bbcbc3c0f7a8993a9206017dec230c", "dirty": true, "operation": null, "conflicts": 0}}

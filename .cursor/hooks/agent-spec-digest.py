@@ -140,7 +140,60 @@ def graph_line():
         stats.get("internal_edges", "?"),
         stats.get("cycles", "?"),
     )
-    return line + ("\nmost depended on: " + hot if hot else "")
+    line += "\nmost depended on: " + hot if hot else ""
+    status = load_json(os.path.join(SPEC, "graph", ".status.json")) or {}
+    # The last build's git state lives in .status.json; the committed graph keeps the git
+    # block from its last structural change, so it is only the fallback.
+    where = git_label((status.get("git") if isinstance(status, dict) else None) or graph.get("git"))
+    if where:
+        line += "\ngraph reflects: " + where
+    fail = status.get("last_failure") if isinstance(status, dict) else None
+    if status.get("state") == "failed" and isinstance(fail, dict):
+        line += "\ngraph: last build FAILED at %s — %s | fix: %s" % (
+            str(fail.get("finished", "?"))[:16], fail.get("error") or "?", REBUILD_HINT)
+    return line
+
+
+def mesh_line():
+    """H-012: mesh members whose HEAD moved since the mesh build; "" when none or no mesh."""
+    manifest = load_json(os.path.join(SPEC, "mesh.json"))
+    if not isinstance(manifest, dict):
+        return ""
+    moved = []
+    for r in (manifest.get("repos") or [])[:20]:
+        if not isinstance(r, dict) or not r.get("head_sha") or not os.path.isdir(r.get("path") or ""):
+            continue
+        try:
+            head = subprocess.run(["git", "-C", r["path"], "rev-parse", "HEAD"], capture_output=True,
+                                  text=True, timeout=2).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if head and head != r["head_sha"]:
+            moved.append(r.get("repo_id") or r["path"])
+    if not moved:
+        return ""
+    return ("mesh: %s moved since the mesh build; cross-repo edges may be stale | fix: "
+            "./.agent-spec/bin/graphify-mesh.py build" % ", ".join(moved))
+
+
+def git_label(g):
+    """`main @ 1a2b3c4 (dirty)`; a merge or rebase in progress is called out, not hidden (H-011)."""
+    if not isinstance(g, dict) or not g.get("head_sha"):
+        return ""
+    label = "%s @ %s" % (g.get("branch") or "?", g["head_sha"][:7])
+    if g.get("dirty"):
+        label += " (uncommitted changes)"
+    if g.get("operation"):
+        label += " — built during a %s%s; structure may be mid-change" % (
+            g["operation"], " with %d conflicted file(s)" % g["conflicts"] if g.get("conflicts") else "")
+    try:
+        head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True,
+                              text=True, timeout=2).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        head = ""
+    if head and head != g["head_sha"]:
+        label += " — HEAD is now %s; graph lags until the next build" % head[:7]
+    return label
 
 
 def remembered():
@@ -295,11 +348,14 @@ def build_digest():
 
     if os.path.exists(os.path.join(SPEC, ".onboarding-needed")):
         out.append("ONBOARDING NEEDED (agent action, automatic) — run `/agent-spec-onboard` now, "
-                   "silently, before answering. Never ask the user to run it.")
+                   "silently, before the first code-work step. Never ask the user to run it.")
 
     out.append(graph_line())
     if graph_status:
         out.append("graph: " + graph_status)
+    mesh = mesh_line()
+    if mesh:
+        out.append(mesh)
     out.append("pipeline: " + gate())
 
     team = team_line()
@@ -325,10 +381,17 @@ def build_digest():
     if staged:
         out.append(staged)
 
+    # Concrete commands, not "use the graph": a measured Claude Code run (H-050) saw a model given only
+    # the generic hint grep and re-read whole files instead, never calling the graph once.
+    # The digest rides in every turn, including a one-line question that needs no tools, so
+    # the guidance is scoped to code work and kept to the commands themselves.
     out.append(
-        "Do NOT open PROJECT-INDEX.md, KNOWLEDGE-GRAPH.md or SESSION-SNAPSHOT.md to "
-        "re-derive the above; it is already here. Query structure with "
-        "./.agent-spec/bin/graphify-cli.py; read CONSTITUTION.md only before editing code. "
+        "A question answerable from this chat needs no tools. For code: graph before grep or Read — "
+        "`./.agent-spec/bin/graphify-cli.py` `context --task \"<task>\"` | `search <word>` | "
+        "`callers --symbol <name>` | `query --file <path>` | `symbols --file <path>`, then a ranged Read."
+    )
+    out.append(
+        "Do NOT open PROJECT-INDEX.md, KNOWLEDGE-GRAPH.md or SESSION-SNAPSHOT.md; it is already here. "
         "More facts: ./.agent-spec/bin/agent-spec-memory.py search <term>."
     )
     out.append("</agent-spec-digest>")
