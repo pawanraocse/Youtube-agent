@@ -1,0 +1,164 @@
+[
+  {
+    "id": "s1",
+    "tier": "statistical_agency",
+    "title": "Advisory to Shipping A-04-2024: Monthly Canal Operations Summary - January 2024",
+    "url": "https://pancanal.com/wp-content/uploads/2024/01/ADV04-2024-Monthly-Canal-Operations-Summary-\u2013-January-2024.pdf",
+    "publisher": "Panama Canal Authority (ACP)",
+    "year": 2024,
+    "supports": "In January 2024 the canal averaged 22.65 oceangoing transits per day (702 total) against a normal capacity of 34-36 Panamax plus 9-11 Neopanamax and a maximum sustainable 36-38 per day; ACP cut transits from the usual 36 to 22 for December 2023, raised to 24 from 16 January 2024; Neopanamax drafts were capped at 44 ft; October 2023 was the driest October on record (lowest since 1950, a 41% shortfall)."
+  },
+  {
+    "id": "s2",
+    "tier": "statistical_agency",
+    "title": "Advisory to Shipping A-23-2026: Monthly Canal Operations Summary - June 2026",
+    "url": "https://pancanal.com/wp-content/uploads/2026/07/ADV-23-2026-Monthly-Canal-Operations-Summary-June-2026.pdf",
+    "publisher": "Panama Canal Authority (ACP)",
+    "year": 2026,
+    "supports": "In June 2026 the canal averaged 32.50 oceangoing transits per day (975 total, 30.26% Neopanamax), with 290 auctioned booking slots available and 230 used; 8,593 transits were recorded in the first eight months of FY2026 (Oct 2025-May 2026)."
+  },
+  {
+    "id": "s3",
+    "tier": "statistical_agency",
+    "title": "Panama Canal Reports Higher Transits and Tonnage While Preparing to Meet Demand Amid Expected El Nino Conditions",
+    "url": "https://pancanal.com/en/panama-canal-reports-higher-transits-and-tonnage-while-preparing-to-meet-demand-amid-expected-el-nino-conditions/",
+    "publisher": "Panama Canal Authority (ACP)",
+    "year": 2026,
+    "supports": "For October 2025-June 2026 (nine months of FY2026) the canal recorded 10,726 transits, up 5.2% from 10,191 a year earlier, averaging 35 per day, with 389.96m PC/UMS tons (+7.2%); ACP stated the probability of a severe El Nino rose from 25% in April to 81% as of July 2026 and that capacity restrictions would likely follow; Rio Indio fieldwork was complete ahead of a planned 2027 tender."
+  },
+  {
+    "id": "s4",
+    "tier": "statistical_agency",
+    "title": "U.S. Trade and the Impact of Low Water Levels in Gatun Lake and the Panama Canal (Data Spotlight)",
+    "url": "https://rosap.ntl.bts.gov/view/dot/79849/dot_79849_DS1.pdf",
+    "publisher": "US Bureau of Transportation Statistics",
+    "year": 2023,
+    "supports": "Gatun Lake hovered near 80 ft from June to November 2023 versus about 88 ft normally at the end of the rainy season; container vessels that normally draft 50 ft were restricted to 44 ft; in 2023 US east coast ports exported 125.6 million long tons via the canal, 64% destined for Asia (ACP data); some carriers unloaded containers onto rail across Panama or diverted via Suez."
+  },
+  {
+    "id": "s5",
+    "tier": "statistical_agency",
+    "title": "Red Sea Attacks Disrupt Global Trade (IMF blog, PortWatch analysis)",
+    "url": "https://www.imf.org/en/blogs/articles/2024/03/07/red-sea-attacks-disrupt-global-trade/index.md",
+    "publisher": "International Monetary Fund",
+    "year": 2024,
+    "supports": "IMF PortWatch estimates: Panama Canal trade volume fell by almost 32% year on year in early 2024, Suez Canal volume fell 50% in the first two months of 2024, and transits around the Cape of Good Hope rose an estimated 74% above the prior year."
+  },
+  {
+    "id": "s6",
+    "tier": "statistical_agency",
+    "title": "Panama Canal traffic recovering from drought restrictions (Today in Energy)",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=62408",
+    "publisher": "US Energy Information Administration",
+    "year": 2024,
+    "supports": "ACP cut traffic to 24 crossings per day on 7 November 2023 from a typical 34-36; Gatun Lake was the lowest 'since at least 1965' per this article; delays pushed some ships to Suez or the Cape; ACP planned 35 booking slots per day from August 2024."
+  },
+  {
+    "id": "s7",
+    "tier": "statistical_agency",
+    "title": "Panama Canal drought disrupts LPG exports (Today in Energy, 31 Oct 2023)",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=60842",
+    "publisher": "US Energy Information Administration",
+    "year": 2023,
+    "supports": "Transit cap was 32/day from 30 July 2023 and 24/day from 7 November 2023 versus a typical 36; over 160 vessels were waiting in August 2023 and Neopanamax ships waited at least 17 days; petroleum, HGL and chemical vessels are about one-third of canal trade; Houston-Chiba VLGC rate hit $250/ton in the week to 29 September 2023, highest since 2016."
+  },
+  {
+    "id": "s8",
+    "tier": "academic",
+    "title": "Panama Canal Drought and Supply Chain Disruptions in Asia-United States Trade (ADB Economics Working Paper No. 822)",
+    "url": "https://www.adb.org/sites/default/files/publication/1100531/ewp-822-panama-canal-drought-asia-us-trade.pdf",
+    "publisher": "Asian Development Bank (Jung, Kim, Jo, Cho)",
+    "year": 2023,
+    "supports": "Using 29.6m 2022-2023 US customs filings matched to AIS vessel tracks, canal voyages of containerised shipments took 133.8 hours longer, spent 33.6 hours more stopped and sailed 2.3 km/h slower with unchanged route distance during the 2022-2023 drought; no significant effect on food shipments; Gatun Lake hit its lowest wet-season level in nearly three decades. Working paper, published November 2025, data 2022-2023."
+  },
+  {
+    "id": "s9",
+    "tier": "reputable_press",
+    "title": "Companies are paying millions to cross Panama Canal during Strait of Hormuz chokehold (AP via PBS NewsHour)",
+    "url": "https://www.pbs.org/newshour/amp/world/companies-are-paying-millions-to-cross-panama-canal-during-strait-of-hormuz-chokehold",
+    "publisher": "Associated Press / PBS NewsHour",
+    "year": 2026,
+    "supports": "In April 2026, with the Iran war effectively closing the Strait of Hormuz, last-minute canal auction bids reached up to $4 million per ACP, versus a flat crossing fee of $300,000-$400,000 and a prior premium of $250,000-$300,000; the canal normally carries about 6% of global trade (Syracuse University's Patrick Penfield)."
+  },
+  {
+    "id": "s10",
+    "tier": "reputable_press",
+    "title": "Supertanker Pays Record $4.6 Million to Skip Panama Canal Line (Bloomberg via gCaptain)",
+    "url": "https://gcaptain.com/supertanker-pays-record-4-6-million-to-skip-panama-canal-line/",
+    "publisher": "Bloomberg / gCaptain",
+    "year": 2026,
+    "supports": "On 14 August 2026 Bloomberg reported the empty LPG supertanker G. Arete (SK Shipping) paid a record $4.6 million at auction to skip the Panama Canal queue, beating a $4.2 million record set earlier in 2026."
+  },
+  {
+    "id": "s11",
+    "tier": "reputable_press",
+    "title": "LPG Tanker Pays Record $4 Million for Panama Canal Slot (Bloomberg via gCaptain)",
+    "url": "https://gcaptain.com/lpg-tanker-pays-record-4-million-for-panama-canal-slot/",
+    "publisher": "Bloomberg / gCaptain",
+    "year": 2023,
+    "supports": "On 8 November 2023 an LPG tanker (Eneos Group) paid about $3.975 million for a canal slot, a record at the time, during the drought; ACP held 140 auctions the previous month, three above $1 million."
+  },
+  {
+    "id": "s12",
+    "tier": "reputable_press",
+    "title": "Panama Canal raises daily transit capacity as water conditions improve (gCaptain)",
+    "url": "https://gcaptain.com/panama-canal-raises-daily-transit-capacity-as-water-conditions-improve/",
+    "publisher": "gCaptain",
+    "year": 2026,
+    "supports": "Per an ACP advisory of 9 November 2026, reservation slots rose from 33 to 34 per day (24 Panamax, 10 Neopanamax) and the Neopanamax draft limit was raised to 15.24 m (50 ft) 'until further notice', from 49 ft, citing improving lake levels, favourable hydrological forecasts and water-saving measures; published 11 November 2026."
+  },
+  {
+    "id": "s13",
+    "tier": "reputable_press",
+    "title": "Panama Canal Begins Reducing Daily Transits Due to Declining Water Levels (Maritime Executive)",
+    "url": "https://maritime-executive.com/article/panama-canal-begins-reducing-daily-transits-due-to-declining-water-levels",
+    "publisher": "The Maritime Executive",
+    "year": 2026,
+    "supports": "Published 20 August 2026: ACP to cut transits from 34 to 32 per day from 3 September with two more Panamax cuts mid-month; Gatun Lake just over 84 ft, about one foot below the five-year August average; ACP cited a 34% drop in accumulated rainfall and 44% drop in watershed inflows this hydrological year; Neopanamax draft step to 48 ft delayed to 2 September and 47.5 ft to 1 October."
+  },
+  {
+    "id": "s14",
+    "tier": "reputable_press",
+    "title": "Panama Canal rules out 2026 transit restrictions despite El Nino (Tico Times)",
+    "url": "https://ticotimes.net/2026/05/16/panama-canal-rules-out-2026-transit-restrictions-despite-el-nino",
+    "publisher": "The Tico Times",
+    "year": 2026,
+    "supports": "On 15 May 2026 ACP said monitoring 'do not indicate transit restrictions through December 31, 2026' and kept 38 daily transits, with traffic above 38 on some days since the Hormuz blockade; Rio Indio reservoir: $1.6bn, construction from 2027, completion 2032, 9 km tunnel to Gatun Lake."
+  },
+  {
+    "id": "s15",
+    "tier": "reputable_press",
+    "title": "Panama Canal May Slash Ship Traffic Further as Powerful El Nino Intensifies (Newsfirst, 8 Sep 2026)",
+    "url": "https://newsfirst.lk/2026/09/08/panama-canal-may-slash-ship-traffic-further-as-powerful-el-ni%c3%b1o-intensifies",
+    "publisher": "Newsfirst (wire republication)",
+    "year": 2026,
+    "supports": "As of 8 September 2026 ACP Administrator Ilya Espino de Marotta warned of further cuts: 36 to 34 vessels/day on 4 September, 32 on 15 September, around 29 by February-March if drought persists, versus 22 at the 2023-24 low; Panama declared a national emergency on 26 August; each transit uses roughly 200 million litres of water; the canal handles about 5% of global maritime trade."
+  },
+  {
+    "id": "s16",
+    "tier": "reputable_press",
+    "title": "US exports record annual number of LNG cargoes to Asia via Cape of Good Hope (S&P Global via Hellenic Shipping News)",
+    "url": "https://www.hellenicshippingnews.com/?p=1041411",
+    "publisher": "S&P Global Commodity Insights / Hellenic Shipping News",
+    "year": 2024,
+    "supports": "As of 27 May 2024, 123 US LNG cargoes had gone to Asia via the Cape of Good Hope in 2024, already the most for any full year since records began in 2010 (prior high 120 in 2021), against 16 via Panama and under half that via Suez; Jan-May 2023 comparison was 64 via Panama and 33 via Suez; Suez LNG transits halted in January 2024 due to Houthi attacks."
+  },
+  {
+    "id": "s17",
+    "tier": "reputable_press",
+    "title": "US LNG arbitrage to Asia open via Panama Canal; laden flows limited (S&P Global Platts via Hellenic Shipping News)",
+    "url": "https://www.hellenicshippingnews.com/us-lng-arbitrage-to-asia-open-via-panama-canal-laden-flows-limited/",
+    "publisher": "S&P Global Platts / Hellenic Shipping News",
+    "year": 2026,
+    "supports": "As of 28 April 2026, of 34 US LNG cargoes to Asia-Pacific, 31 went around the Cape of Good Hope and 3 via Panama (CERA data); April 2026 Panama LNG transits were 12 (8 unladen returning, 4 laden westbound); the Cape route was uneconomic at -67.7 c/MMBtu versus +53.3 c/MMBtu via Panama on the arbitrage."
+  },
+  {
+    "id": "s18",
+    "tier": "reputable_press",
+    "title": "Panama Canal transits drop 29.3% due to severe drought in fiscal year 2024 (FreshPlaza, citing ACP and MercoPress)",
+    "url": "https://www.freshplaza.com/europe/article/9670105/panama-canal-transits-drop-29-3-due-to-severe-drought-in-fiscal-year-2024",
+    "publisher": "FreshPlaza (trade press; secondary to ACP)",
+    "year": 2024,
+    "supports": "ACP fiscal year 2024 (Oct 2023-Sep 2024) recorded 9,944 transits versus 14,080 in FY2023, a 29.3% fall; daily passages fell from 38 to 22 between July 2023 and May 2024. Secondary report of an ACP figure; not checked against the ACP table."
+  }
+]

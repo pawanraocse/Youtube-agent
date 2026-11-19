@@ -1,0 +1,12 @@
+{
+  "title": "What the Panama Canal drought showed about supply chains",
+  "description": "The 2023 Panama Canal restrictions were a water problem, not a hardware one. The canal's locks run on fresh water from rain-fed lakes, so a dry season cut daily crossings from 36 to as low as 22. More than 160 ships were waiting by August 2023. A single point of dependency, even a quiet one like rainfall, can reroute global trade.\n\n#SupplyChain #Logistics\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "caption": "The 2023 Panama Canal restrictions were a water problem, not a hardware one. The canal's locks run on fresh water from rain-fed lakes, so a dry season cut daily crossings from 36 to as low as 22. More than 160 ships were waiting by August 2023. A single point of dependency, even a quiet one like rainfall, can reroute global trade.\n\n#SupplyChain #Logistics\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "hashtags": [
+    "#SupplyChain",
+    "#Logistics"
+  ],
+  "privacy": "unlisted",
+  "synthetic": true,
+  "hook": "Hook for linkedin: By August 2023, more than 160 ships were"
+}

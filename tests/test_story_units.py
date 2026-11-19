@@ -45,6 +45,17 @@ def test_storyboard_catches_an_uncovered_chunk_and_unregistered_face():
     assert "no shot" in found and "ravana" in found
 
 
+def test_storyboard_refuses_a_still_prompt_that_names_lettering_even_negated():
+    """Found by the first real run: 'unnumbered depth bands' drew fake numbers, a date drew a caption."""
+    for prompt in ("unnumbered depth bands on a lock wall", "ships at anchor in September 2026",
+                   "a world map, no labels"):
+        board = _board(shots=[{"chunk": i, "prompt": prompt} for i in range(len(SCRIPT))])
+        assert any(f.check == "lettering" for f in check_storyboard(board, SCRIPT, set(), FMT)), prompt
+    chart = _board(shots=[{"chunk": i, "prompt": "transits fell 36 to 22", "motion": "chart"}
+                          for i in range(len(SCRIPT))])
+    assert not any(f.check == "lettering" for f in check_storyboard(chart, SCRIPT, set(), FMT))
+
+
 def test_storyboard_catches_hero_budget_overrun():
     board = _board(shots=[{"chunk": i % 3, "prompt": "battle on the shore", "motion": "aivideo"}
                           for i in range(FMT.hero_shot_budget + 1)])
@@ -91,6 +102,16 @@ def test_prompt_takes_appearance_from_the_registry_only():
     p = compose("miniature painting", {"prompt": "kneels by the river", "framing": "close",
                                         "character_ids": ["rama"]}, cast)
     assert "blue skin" in p and "kneels by the river" in p and p.startswith("miniature painting")
+    assert "on the face" in p and "No person's face" not in p
+
+
+def test_a_shot_that_casts_no_one_asks_for_no_face():
+    """Found by the first real run: an uncast 'close' shot of an empty lock drew a stranger's face."""
+    from studio.render.shotplan import compose
+    p = compose("painted", {"prompt": "An empty lock chamber at night", "framing": "close",
+                            "character_ids": []}, {})
+    assert "on the face" not in p and "No person's face in frame" in p
+    assert "waist up" not in compose("painted", {"prompt": "the Red Sea", "framing": "medium"}, {})
 
 
 def test_expand_creates_every_season_with_series_steps_recorded(tmp_path, monkeypatch):
@@ -121,10 +142,11 @@ def test_expand_creates_every_season_with_series_steps_recorded(tmp_path, monkey
 
 def test_prompt_never_carries_a_name_and_always_forbids_lettering():
     """A distilled model draws a name it is given as text on the picture."""
-    from studio.render.shotplan import NO_TEXT, compose
+    from studio.render.shotplan import CLEAN_FRAME, compose
     cast = {c["id"]: c for c in CAST}
     p = compose("miniature painting", {"prompt": "kneels by the river", "character_ids": ["rama"]}, cast)
-    assert "Rama" not in p and NO_TEXT in p
+    assert "Rama" not in p and CLEAN_FRAME in p and "watermark" not in p
+    assert "insert" not in compose("x", {"prompt": "a culvert", "framing": "insert"}, {})
 
 
 CHART = {"kind": "bar", "source_ids": ["s1"], "source_label": "Source: s1", "labels": ["A", "B"],
@@ -212,3 +234,73 @@ def test_clause_snap_never_breaks_a_cap_when_no_gap_fits():
     shots = plan_shots(FMT.mean_shot_seconds_max, timeline, {"shots": [{"chunk": 0, "prompt": "held note"}]}, words)
     assert all(s["end_ms"] - s["start_ms"] <= 4000 for s in shots)
     assert shots[0]["start_ms"] == 0 and shots[-1]["end_ms"] == 9000
+
+
+def test_pace_counts_the_words_the_voice_says_not_the_digits_written():
+    from studio.checks import check_durations
+    line = [{"text": "In January 2024, the canal handled 702 ocean-going transits.", "start_ms": 0, "end_ms": 5400}]
+    assert check_durations([], line) == []          # 14 spoken words in 5.4 s is 156 wpm, not 100
+
+
+def test_a_format_sets_the_voice_speed():
+    from studio.core.config import Format
+    from studio.providers import _tts
+    assert _tts("kokoro-82m", float(Format.load("data-explainer").providers["tts_speed"])).speed == 0.9
+    assert _tts("kokoro-82m").speed == 1.0
+
+
+def test_the_long_form_description_lists_its_sources_and_keeps_the_ai_notice():
+    from types import SimpleNamespace
+    from studio.stages.publish import _meta
+    src = [{"publisher": "Panama Canal Authority", "title": "Advisory A-04-2024", "year": 2024,
+            "url": "https://pancanal.com/a.pdf"}, {"title": "no link"}]
+    ctx = SimpleNamespace(read_json=lambda name, default=None: src if name == "sources.json" else default,
+                          policy=SimpleNamespace(visibility="public"))
+    long = _meta(ctx, "youtube-long", "T", "Caption.", ["#Shipping"], "Made with AI.")["description"]
+    assert "Sources:\n- Panama Canal Authority, Advisory A-04-2024 (2024): https://pancanal.com/a.pdf" in long
+    assert "no link" not in long and long.endswith("Made with AI.")
+    short = _meta(ctx, "tiktok", "T", "Caption.", [], "Made with AI.")["description"]
+    assert "Sources:" not in short
+
+
+def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):
+    from types import SimpleNamespace
+    import numpy as np
+    import soundfile as sf
+    from studio.stages.media import _paced
+
+    class Tts:                                  # 4 words a second at speed 1.0 = 240 wpm
+        speed = 1.0
+        calls = []
+
+        def speak(self, text, out, *, voice, lang="en", speed=None):
+            self.calls.append(speed)
+            sf.write(str(out), np.zeros(int(16000 * len(text.split()) / (4 * (speed or 1.0)))), 16000)
+            return out
+
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "k"}))
+    (tmp_path / "vo").mkdir()
+    tts, line = Tts(), "the oceans were never what ran short"
+    fast = tts.speak(line, tmp_path / "vo" / "a.wav", voice="v")
+    slow = _paced(ctx, tts, line, "v", "en", fast)
+    assert slow != fast and tts.calls[-1] == round(170 / 240, 3)
+    assert _paced(ctx, tts, line, "v", "en", slow) == slow          # in the band now: kept
+    assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == fast   # no speed control: untouched
+
+
+def test_storyboard_refuses_a_still_that_asks_for_the_shape_of_the_world():
+    from studio.checks import GEOGRAPHY
+    assert GEOGRAPHY.search("The Earth seen from space, a route to Japan")
+    assert GEOGRAPHY.search("a glowing globe") and GEOGRAPHY.search("an old world map on the wall")
+    assert not GEOGRAPHY.search("a container ship on a vast open ocean, seen from the lock wall")
+
+
+def test_a_remix_with_room_tone_writes_the_same_bytes(tmp_path):
+    import subprocess
+    from studio.render.assemble import mix_audio
+    vo = tmp_path / "vo.wav"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:d=1.5", "-ar", "48000", str(vo)],
+                   check=True)
+    a = mix_audio(vo, None, tmp_path / "a.wav", room_tone_db=-60)
+    b = mix_audio(vo, None, tmp_path / "b.wav", room_tone_db=-60)
+    assert a.read_bytes() == b.read_bytes()

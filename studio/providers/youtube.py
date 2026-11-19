@@ -22,23 +22,31 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Callable
+from typing import BinaryIO, Callable
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
               "?uploadType=resumable&part=snippet,status")
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+#: upload to publish; readonly only so `studio doctor --live` can read the channel (channels.list
+#: refuses an upload-only token). A token made before readonly was added must be re-consented.
+SCOPE = ("https://www.googleapis.com/auth/youtube.upload "
+         "https://www.googleapis.com/auth/youtube.readonly")
+CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
+STATS_URL = "https://www.googleapis.com/youtube/v3/videos?part=statistics&id="
+COMMENTS_URL = ("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=time"
+                "&textFormat=plainText")
 
 #: (method, url, headers, body) -> (status, headers, body). Injected in tests.
-Transport = Callable[[str, str, dict, bytes | None], tuple[int, dict, bytes]]
+#: The body is bytes, or an open binary file for the upload, which urllib streams by Content-Length.
+Transport = Callable[[str, str, dict, bytes | BinaryIO | None], tuple[int, dict, bytes]]
 
 
 class PublishError(RuntimeError):
     pass
 
 
-def urllib_transport(method: str, url: str, headers: dict, body: bytes | None) -> tuple[int, dict, bytes]:
+def urllib_transport(method: str, url: str, headers: dict, body: bytes | BinaryIO | None) -> tuple[int, dict, bytes]:
     req = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=600) as r:
@@ -80,11 +88,93 @@ class YouTubePublish:
         self.token_store.write_text(json.dumps(tok))
         return tok["access_token"]
 
+    # -- read (0.5: the live readiness check; a GET, never an upload) --------
+    def channel_title(self) -> str:
+        token = self._access_token()
+        status, _, raw = self.transport("GET", CHANNELS_URL, {"Authorization": f"Bearer {token}"}, None)
+        if status == 403:
+            raise PublishError(f"YouTube 403 while reading the channel: the token lacks the read scope — "
+                               f"run `studio youtube-auth` again to grant it. {raw[:200]!r}")
+        self._raise_for(status, raw, "reading the channel")
+        items = json.loads(raw).get("items", [])
+        if not items:
+            raise PublishError("the token reads no channel — sign in with the Google account that owns it")
+        return items[0]["snippet"]["title"]
+
+    def statistics(self, video_ids: list[str]) -> dict[str, dict]:
+        """videos.list statistics for up to 50 ids: {id: {viewCount, likeCount, ...}}."""
+        if not video_ids:
+            return {}
+        token = self._access_token()
+        url = STATS_URL + urllib.parse.quote(",".join(video_ids[:50]))
+        status, _, raw = self.transport("GET", url, {"Authorization": f"Bearer {token}"}, None)
+        self._raise_for(status, raw, "reading video statistics")
+        return {i["id"]: i.get("statistics", {}) for i in json.loads(raw).get("items", [])}
+
+    def insights(self, video_ids: list[str]) -> dict[str, dict]:
+        """The same shape every publisher returns for `studio metrics`."""
+        out = {}
+        for i in range(0, len(video_ids), 50):
+            for vid, s in self.statistics(video_ids[i:i + 50]).items():
+                out[vid] = {"views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
+                            "comments": int(s.get("commentCount", 0))}
+        return out
+
+    def comments(self, video_id: str, limit: int = 50) -> list[dict]:
+        """Newest top-level comments, for the analyst to read. Never answered automatically."""
+        token = self._access_token()
+        url = f"{COMMENTS_URL}&maxResults={min(limit, 100)}&videoId={urllib.parse.quote(video_id)}"
+        status, _, raw = self.transport("GET", url, {"Authorization": f"Bearer {token}"}, None)
+        self._raise_for(status, raw, "reading comments")
+        return [{"text": s.get("textOriginal", ""), "at": s.get("publishedAt")}
+                for s in (i["snippet"]["topLevelComment"]["snippet"] for i in json.loads(raw).get("items", []))]
+
     # -- upload -------------------------------------------------------------
     def publish(self, video: Path, meta: dict) -> str:
-        if not Path(video).exists():
+        """Upload `video` through one resumable session and return its video id.
+
+        DEBT-008: the session URI is written to `<video>.yt-session.json` before any byte is
+        sent. A retry asks that session how far it got (`bytes */size`) and either takes the
+        finished video's id or sends only the missing bytes, so a lost response never makes a
+        second copy. The file is streamed from disk, never read into memory."""
+        video = Path(video)
+        if not video.exists():
             raise PublishError(f"nothing to upload: {video} is missing")
         token = self._access_token()
+        size = video.stat().st_size
+        sidecar = video.with_name(video.name + ".yt-session.json")
+        location, offset = None, 0
+        if sidecar.exists():
+            saved = json.loads(sidecar.read_text())
+            if saved.get("size") == size:
+                location = saved["location"]
+                vid, offset = self._query(location, size, token, sidecar)
+                if vid:
+                    sidecar.unlink(missing_ok=True)
+                    return vid
+            else:  # the master was re-rendered: the old session holds a different file
+                sidecar.unlink(missing_ok=True)
+        if location is None:
+            location = self._open_session(token, size, meta)
+            sidecar.write_text(json.dumps({"location": location, "size": size, "title": meta["title"],
+                                           "opened_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+        headers = {"Authorization": f"Bearer {token}", "Content-Type": "video/mp4",
+                   "Content-Length": str(size - offset)}
+        if offset:
+            headers["Content-Range"] = f"bytes {offset}-{size - 1}/{size}"
+        with video.open("rb") as fh:
+            fh.seek(offset)
+            status, _, raw = self.transport("PUT", location, headers, fh)
+        if status == 308:
+            raise PublishError("YouTube kept the upload open (308) — run publish again to send the rest")
+        self._raise_for(status, raw, "uploading the file")
+        vid = json.loads(raw).get("id")
+        if not vid:
+            raise PublishError(f"upload returned no video id: {raw[:200]!r}")
+        sidecar.unlink(missing_ok=True)
+        return vid
+
+    def _open_session(self, token: str, size: int, meta: dict) -> str:
         resource = {
             "snippet": {"title": meta["title"][:100], "description": meta.get("description", "")[:5000],
                         "tags": meta.get("tags", [])[:30], "categoryId": meta.get("category_id", "27")},
@@ -92,7 +182,6 @@ class YouTubePublish:
                        "selfDeclaredMadeForKids": False,
                        "containsSyntheticMedia": bool(meta.get("synthetic", True))},
         }
-        size = Path(video).stat().st_size
         status, headers, raw = self.transport(
             "POST", UPLOAD_URL,
             {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
@@ -102,14 +191,33 @@ class YouTubePublish:
         location = {k.lower(): v for k, v in headers.items()}.get("location")
         if not location:
             raise PublishError("YouTube opened no upload session (no Location header)")
-        status, _, raw = self.transport("PUT", location, {"Content-Type": "video/mp4",
-                                                          "Content-Length": str(size)},
-                                        Path(video).read_bytes())
-        self._raise_for(status, raw, "uploading the file")
-        vid = json.loads(raw).get("id")
-        if not vid:
-            raise PublishError(f"upload returned no video id: {raw[:200]!r}")
-        return vid
+        return location
+
+    def _query(self, location: str, size: int, token: str, sidecar: Path) -> tuple[str | None, int]:
+        """Ask an open session how far it got. Returns (video id, 0) when it finished, or
+        (None, next byte) when it is still open. Anything else raises and keeps the sidecar,
+        because only a definite answer may lead to another upload."""
+        status, headers, raw = self.transport(
+            "PUT", location, {"Authorization": f"Bearer {token}", "Content-Range": f"bytes */{size}",
+                              "Content-Length": "0"}, b"")
+        if status in (200, 201):
+            vid = json.loads(raw).get("id")
+            if vid:
+                return vid, 0
+            raise PublishError(f"the earlier session finished but named no video id: {raw[:200]!r}")
+        if status == 308:
+            rng = {k.lower(): v for k, v in headers.items()}.get("range", "")
+            return None, (int(rng.rsplit("-", 1)[1]) + 1 if rng.startswith("bytes=") else 0)
+        if status in (404, 410):
+            # The session expired (Google keeps one for about a week). Whether its upload
+            # completed first cannot be asked any more, so a person decides.
+            saved = json.loads(sidecar.read_text())
+            raise PublishError(
+                f"the upload session opened {saved.get('opened_at', '?')} has expired, and whether it "
+                f"finished is unknown. Look in YouTube Studio for a video titled {saved.get('title')!r}; "
+                f"if there is none, delete {sidecar} and publish again")
+        self._raise_for(status, raw, "asking the earlier upload session how far it got")
+        raise PublishError(f"unexpected {status} from the upload session")  # _raise_for returns on 2xx only
 
     @staticmethod
     def _raise_for(status: int, raw: bytes, doing: str) -> None:

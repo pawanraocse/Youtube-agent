@@ -33,6 +33,7 @@ class WhisperAlign:
         return self._model
 
     def align(self, audio: Path, text: str) -> list[dict]:
+        self.last_wer = None
         if not text.strip():
             return []
         if not Path(audio).exists():
@@ -42,6 +43,10 @@ class WhisperAlign:
                                                   initial_prompt=text[:200], vad_filter=False)
             words = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)}
                      for seg in segments for w in (seg.words or []) if w.word.strip()]
+            # What was heard against what was written, for LOCK 3's mispronunciation check.
+            # Read by b5_voice straight after this call, under the same single caller.
+            from studio.checks.policy import word_error_rate
+            self.last_wer = round(word_error_rate(text, " ".join(w["word"] for w in words)), 3)
         return retime_to_script(words, text)
 
 

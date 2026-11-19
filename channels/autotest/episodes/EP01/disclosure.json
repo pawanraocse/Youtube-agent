@@ -1,0 +1,19 @@
+{
+  "ai_generated": true,
+  "models": [
+    "flux2-klein-4b",
+    "kenburns",
+    "kokoro-82m"
+  ],
+  "voices": [
+    "kokoro-82m:af_heart"
+  ],
+  "platform_flags": {
+    "youtube-long": true,
+    "youtube_shorts": true,
+    "instagram_reels": true,
+    "facebook_reels": true,
+    "tiktok": true,
+    "linkedin": true
+  }
+}

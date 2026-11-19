@@ -1,0 +1,6 @@
+# Test channel for the first real autonomous run (2026-11-18). STUDIO_PROVIDERS=local
+# renders with real models and drops the files; it never posts to a platform.
+lock_policy: auto
+platforms: [youtube-long, youtube_shorts, instagram_reels, facebook_reels, tiktok, linkedin]
+veto_hours: 0
+min_gap_minutes: 0

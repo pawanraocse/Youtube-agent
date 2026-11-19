@@ -1,0 +1,19 @@
+[
+  {
+    "id": "host-01",
+    "name": "Mara",
+    "role": "host",
+    "version": 1,
+    "canon": {
+      "look": "woman in her late 30s, medium athletic build, oval face with defined cheekbones and a slightly squared jaw, warm olive-brown skin, dark brown eyes, shoulder-length wavy black hair tucked behind the left ear, thin silver-rimmed rectangular glasses, small silver stud earrings, a faint freckle cluster across the nose bridge",
+      "wardrobe": "deep teal crew-neck knit sweater with sleeves pushed to the forearm, over a crisp white collar just visible at the neckline, plain charcoal trousers, slim brass-cased wristwatch on the left wrist",
+      "palette": "deep teal and charcoal against warm sand and ochre backgrounds; brass and silver accents; never red or bright yellow, which are reserved for chart highlights",
+      "setting": "standing beside a large wall map of the Panama isthmus in a quiet map room with soft window light from the left, shallow depth of field, chest-up or waist-up framing for host bumpers"
+    },
+    "ref_image_shas": [],
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "af_heart",
+    "likeness_checked_at": null
+  }
+]

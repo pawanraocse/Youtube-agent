@@ -10,11 +10,110 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+from studio.core.config import FFMPEG
 
 
 def _run(args: list[str]) -> None:
     subprocess.run(args, check=True, capture_output=True)
+
+
+#: Length of each transition in seconds. A dissolve overlaps the two shots, so it is held
+#: half before and half after the cut. A dip to black fades out over the last half of the
+#: outgoing shot and in over the first half of the incoming one, so black falls on the cut.
+TRANSITION_S = {"dissolve": 0.5, "dip_black": 0.4}
+
+
+def concat_with_transitions(clips: list[Path], transitions: list[str], out: Path, *, fps: int = 30,
+                            lut: Path | None = None, graded: list[bool] | None = None) -> Path:
+    """Join shot clips, with a dissolve or dip where `transitions[i]` says so (clip 0's entry is
+    ignored). Every transition is centred on its cut, so total length and each cut stay where
+    the voice-over puts them. Dissolves are xfade overlaps; a dip is two fades that meet at the
+    cut. V-4: `lut` (a .cube file) grades every clip whose `graded` entry is true (all when
+    `graded` is None). All-cut, ungraded input is a stream copy; anything else re-encodes."""
+    if len(transitions) != len(clips):
+        raise ValueError(f"{len(transitions)} transitions for {len(clips)} clips")
+    unknown = sorted({t for t in transitions[1:] if t != "cut" and t not in TRANSITION_S})
+    if unknown:
+        raise ValueError(f"unknown transition {', '.join(map(repr, unknown))}; use cut, dissolve or dip_black")
+    kinds = ["cut", *transitions[1:]]
+    if graded is not None and len(graded) != len(clips):
+        raise ValueError(f"{len(graded)} grade flags for {len(clips)} clips")
+    if lut is not None and not Path(lut).is_file():
+        raise FileNotFoundError(f"grade LUT {lut} is missing")
+    grade = [lut is not None and (graded is None or graded[i]) for i in range(len(clips))]
+    if all(k == "cut" for k in kinds) and not any(grade):
+        return concat_clips(clips, out)
+    durs = [float(probe(c)["format"]["duration"]) for c in clips]
+    head, tail = [0.0] * len(clips), [0.0] * len(clips)
+    fade_in, fade_out = [0.0] * len(clips), [0.0] * len(clips)
+    for i in range(1, len(clips)):
+        kind = kinds[i]
+        if kind == "dissolve":
+            d = TRANSITION_S[kind]
+            if durs[i - 1] < d or durs[i] < d:
+                raise ValueError(f"shot {i} is shorter than its {kind} ({d:.1f} s): make it longer or cut")
+            tail[i - 1], head[i] = d / 2, d / 2
+        elif kind == "dip_black":
+            half = TRANSITION_S[kind] / 2
+            if durs[i - 1] < half or durs[i] < half:
+                raise ValueError(f"shot {i} is shorter than its {kind} ({half * 2:.1f} s): make it longer or cut")
+            fade_out[i - 1], fade_in[i] = half, half
+    streams = probe(clips[0])["streams"]
+    w, h = next((s["width"], s["height"]) for s in streams if s.get("codec_type") == "video")
+    # Groups of clips joined by transitions; cuts separate groups and are concatenated.
+    groups, cur = [], [0]
+    for i in range(1, len(clips)):
+        if kinds[i] != "dissolve":  # cuts and dips join by concat; only dissolves overlap
+            groups.append(cur)
+            cur = []
+        cur.append(i)
+    groups.append(cur)
+    filters, labels, lengths = [], [], []
+    for i in range(len(clips)):
+        fades = []
+        if fade_in[i]:
+            fades.append(f"fade=t=in:st=0:d={fade_in[i]:.4f}:color=black")
+        if fade_out[i]:
+            fades.append(f"fade=t=out:st={durs[i] - fade_out[i]:.4f}:d={fade_out[i]:.4f}:color=black")
+        pads = []
+        if head[i]:
+            pads.append(f"tpad=start_duration={head[i]:.4f}:start_mode=clone")
+        if tail[i]:
+            pads.append(f"tpad=stop_duration={tail[i]:.4f}:stop_mode=clone")
+        look = [f"lut3d=file={_filter_path(lut)}"] if grade[i] else []
+        chain = ",".join([*look, *fades, *pads, f"scale={w}:{h}", f"fps={fps}", "format=yuv420p", "setsar=1"])
+        filters.append(f"[{i}:v]{chain}[v{i}]")
+        lengths.append(durs[i] + head[i] + tail[i])
+    n_xf = 0
+    for g in groups:
+        acc, acc_len = f"[v{g[0]}]", lengths[g[0]]
+        for j in g[1:]:
+            d = TRANSITION_S["dissolve"]
+            n_xf += 1
+            label = f"[x{n_xf}]"
+            filters.append(f"{acc}[v{j}]xfade=transition=fade:duration={d:.4f}:offset={acc_len - d:.4f}{label}")
+            acc, acc_len = label, acc_len + lengths[j] - d
+        labels.append((acc, acc_len))
+    if len(labels) == 1:
+        final = labels[0][0]
+    else:
+        final = "[vout]"
+        filters.append("".join(lbl for lbl, _ in labels) + f"concat=n={len(labels)}:v=1:a=0{final}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    args = FFMPEG + [*sum((["-i", str(c)] for c in clips), []), "-filter_complex", ";".join(filters),
+                     "-map", final, "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                     "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)]
+    _run(args)
+    return out
+
+
+def _filter_path(p: Path) -> str:
+    """A path as an ffmpeg filter argument, quoted so ':' and ',' are literal. A quote in the
+    path cannot be escaped portably through both filtergraph levels, so it is refused."""
+    path = str(Path(p).resolve())
+    if "'" in path:
+        raise ValueError(f"rename {path}: a quote in a filter path is not supported")
+    return f"'{path}'"
 
 
 def concat_clips(clips: list[Path], out: Path) -> Path:
@@ -79,7 +178,8 @@ def mix_audio(vo: Path, music: Path | None, out: Path, *, duck_db: float = 12.0,
     if music is not None:
         inputs += ["-i", str(music)]
     if room_tone_db is not None:
-        inputs += ["-f", "lavfi", "-i", "anoisesrc=color=brown:amplitude=0.5:r=48000"]
+        # Seeded: anoisesrc picks a random seed by default, and a remix must write the same bytes.
+        inputs += ["-f", "lavfi", "-i", "anoisesrc=seed=7:color=brown:amplitude=0.5:r=48000"]
     if ambience is not None:
         inputs += ["-i", str(ambience)]
     _run(FFMPEG + inputs + ["-filter_complex", chain, "-map", "[out]",
@@ -126,3 +226,22 @@ def probe(path: Path) -> dict:
     )
     import json as _json
     return _json.loads(out.stdout)
+
+
+def concat_with_silence(parts: list[tuple[Path, int]], out: Path) -> Path:
+    """Join voice chunks, each followed by its authored pause, into one 48 kHz mono track.
+    REQ-013/014: the pauses are exact to ±10 ms and the timeline to ±20 ms (E-2)."""
+    inputs, filters = [], []
+    for i, (wav, pause_ms) in enumerate(parts):
+        inputs += ["-i", str(wav)]
+        # apad with pad_dur=0 pads forever and ffmpeg never exits: a zero pause passes through.
+        pad = f"apad=pad_dur={pause_ms / 1000:.3f}" if pause_ms > 0 else "anull"
+        filters.append(f"[{i}:a]{pad}[a{i}]")
+    chain = ";".join(filters) + ";" + "".join(f"[a{i}]" for i in range(len(parts)))
+    chain += f"concat=n={len(parts)}:v=0:a=1[out]"
+    subprocess.run(
+        [*FFMPEG, *inputs,
+         "-filter_complex", chain, "-map", "[out]", "-ar", "48000", "-ac", "1", str(out)],
+        check=True, capture_output=True,
+    )
+    return out

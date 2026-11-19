@@ -29,9 +29,11 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
+from studio.core.config import FFMPEG as _FFMPEG
 from studio.core.schemas import ChartSpec
+from studio.render.captions import caption_band_top
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y"]
+FFMPEG = [*_FFMPEG, "-nostats"]
 FPS = 30
 DPI = 100
 BUILD_SECONDS = 1.4
@@ -93,7 +95,9 @@ class _Frame:
 
     @property
     def bottom(self) -> float:
-        return self.height - self.safe.get("bottom", 0.12) * self.height
+        # The burned-in caption rises two lines above the safe area; data stays clear of it.
+        return min(self.height - self.safe.get("bottom", 0.12) * self.height,
+                   caption_band_top(self.width, self.height, self.safe))
 
     def fx(self, x: float) -> float:
         return x / self.canvas_w
@@ -299,7 +303,7 @@ def _place(label, path: np.ndarray, bounds, renderer, *, gap: tuple[float, float
            pad: float) -> None:
     """Put a callout where it covers neither its own line nor the edge of the chart.
 
-    Tries the four diagonals around the point and keeps the first clean one. This is
+    Tries the diagonals around the point, near then steep, and keeps the first clean one. This is
     measured rather than ruled: "label late points to the left" put EP01's 85 ft
     callout straight onto a curve falling towards it.
     """
@@ -310,7 +314,10 @@ def _place(label, path: np.ndarray, bounds, renderer, *, gap: tuple[float, float
         return label.get_window_extent(renderer)
 
     clear_of_line = None
-    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+    # The near diagonals first; then steeper ones, for a flat curve in a short plot
+    # where every near diagonal lands on the line or past the edge.
+    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1),
+                   *((x, k * y) for k in range(2, 7) for x, y in ((-1, 1), (1, 1), (-1, -1), (1, -1)))):
         box = aim(sx, sy)
         g = box.padded(pad)
         on_line = ((path[:, 0] >= g.x0) & (path[:, 0] <= g.x1)

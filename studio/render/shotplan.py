@@ -8,7 +8,14 @@ from __future__ import annotations
 CAMERAS = ["push_in", "pan_right", "pull_out", "pan_left", "tilt_up", "drift", "tilt_down"]
 FRAMING = {"establishing": "establishing shot, vast scale, distant figures",
            "wide": "wide shot, full figures in their setting", "medium": "medium shot, waist up",
-           "close": "close-up on the face, shallow depth of field", "insert": "detail insert shot"}
+           "close": "close-up on the face, shallow depth of field",
+           # "insert" in the prompt drew inset panels: a collage with white gutters (A/B, real run)
+           "insert": "extreme close-up detail filling the whole frame"}
+# A shot that casts no one is framed on its setting: "close-up on the face" with no
+# character drew a stranger who reads as a second presenter, and an unchecked face.
+SCENE_FRAMING = {**FRAMING, "wide": "wide shot of the setting", "medium": "medium shot of the setting",
+                 "close": "close detail shot, shallow depth of field"}
+NO_FACES = "No person's face in frame; any people are small distant figures or seen from behind"
 
 
 CLAUSE_END = (",", ";", ":", "—", "–")
@@ -55,10 +62,21 @@ def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
                               "framing": plan.get("framing", "medium"), "camera": cam,
                               "motion": motion if k == 0 or motion != "aivideo" else "kenburns",
                               "asset": plan.get("asset"), "chart": plan.get("chart"),
+                              # V-1: the join into the planned shot; its later splits are cuts.
+                              "transition": plan.get("transition", "cut") if k == 0 else "cut",
                               "ambience": plan.get("ambience") or board.get("ambience") or "none",
                               "still_key": f"{ci}.{pi}"})
                 idx += 1
     return _snap_to_clauses(shots, words or [], max_ms) if words else shots
+
+
+def slideshow_risk(shots: list[dict]) -> float:
+    """F-5: the share of runtime that is a still with no camera move, a supplied asset shown
+    flat. Ken Burns, parallax and AI clips all move, so they do not count. A number to report;
+    the threshold that blocks LOCK 3 is the operator's decision."""
+    total = sum(s["end_ms"] - s["start_ms"] for s in shots)
+    still = sum(s["end_ms"] - s["start_ms"] for s in shots if s.get("motion") == "asset")
+    return still / total if total else 0.0
 
 
 def _snap_to_clauses(shots: list[dict], words: list[dict], max_ms: int) -> list[dict]:
@@ -104,13 +122,24 @@ def _snap_to_clauses(shots: list[dict], words: list[dict], max_ms: int) -> list[
 # its absence. Names are never sent for the same reason — a model given a name
 # writes it on the picture (seen in the first real render: "THE NARRATER").
 NO_TEXT = "No text, letters, captions, signs, logos or watermarks anywhere in the image"
+# Shots ask for the clean frame without naming lettering: in an A/B on the real run the
+# NO_TEXT list drew watermarks and captions on 3 of 6 stills, this drew them on none.
+# NO_TEXT stays on the reference portraits, whose prompt (and so whose face) must not move.
+CLEAN_FRAME = "One single continuous full-frame image, plain unmarked surfaces"
+
+
+def appearance(character: dict) -> str:
+    """What a character looks like: the canon without its `setting`. A setting is where a shot
+    stands, not who is in it. In the portrait it was drawn behind the face ("a large wall map"),
+    and every shot conditioned on that portrait copied the map, its lettering, and at times a
+    second copy of the person."""
+    return ", ".join(v for k, v in character.get("canon", {}).items() if k != "setting")
 
 
 def compose(style: str, shot: dict, cast: dict[str, dict]) -> str:
     """The only place a prompt is assembled. Appearance comes from the registry."""
-    people = "; ".join(", ".join(cast[c].get("canon", {}).values())
-                       for c in shot.get("character_ids", []) if c in cast)
-    parts = [style, FRAMING.get(shot.get("framing", "medium"), ""), shot["prompt"]]
-    if people:
-        parts.append(f"On screen — {people}")
-    return ". ".join([*(p for p in parts if p), NO_TEXT]) + "."
+    people = "; ".join(appearance(cast[c]) for c in shot.get("character_ids", []) if c in cast)
+    framing = FRAMING if people else SCENE_FRAMING
+    parts = [style, framing.get(shot.get("framing", "medium"), ""), shot["prompt"]]
+    parts.append(f"On screen — {people}" if people else NO_FACES)
+    return ". ".join([*(p for p in parts if p), CLEAN_FRAME]) + "."

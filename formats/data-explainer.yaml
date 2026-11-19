@@ -1,7 +1,7 @@
 # Production shape, not subject matter. Declares which stages run and in what order.
 name: data-explainer
 description: Charts, maps and comparisons over narration. Cheapest format that still pays.
-stages: [A1, A2, A3, A4, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11]
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
 length_minutes: [6, 8]
 gpu_budget_hours: 1.0        # [LOW] estimate; replaced by measured wall time after M0
 providers:
@@ -9,6 +9,9 @@ providers:
   video: kenburns
   stock: none
   tts: kokoro-82m
+  # Kokoro at 1.0 read a median 183 wpm and short lines at 254 (real run, 2026-11-19);
+  # 0.9 puts the median near 165, a broadcast explainer's pace.
+  tts_speed: "0.9"
   align: faster-whisper
   music: procedural
   narrator_voice: am_michael

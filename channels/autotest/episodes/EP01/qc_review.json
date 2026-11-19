@@ -1,0 +1,14 @@
+{
+  "target_sha": "1e9df5debc23f9d7",
+  "score": 96.0,
+  "issues": [
+    "-3 artefact, shots 102-103 (~312.1-316.9 s, 'The canal planned 35 booking slots a day from August that year'): two small background figures stand upright on the open water between the moored ships, left of the climbing pilot. They show in both shots and are easy to see at full frame. The previous master (a9d6d28ff1c2de9b) was flagged for this and it has not been fixed. Regenerate the still behind shots 102-103, or replace it with one where the water is clear.",
+    "-1 artefact, shots 102-103: the rest of the B-roll and every host shot are painterly illustration, but these two shots are rendered photoreal. The break in style lasts about five seconds. Regenerating them in the house style fixes this and the issue above together.",
+    "promise: paid off, no cap. The lead title '36 Ships a Day Became 22: The Panama Canal's Missing Rain' and the promise 'How missing rain cut canal crossings to 22' are answered on screen by these cards: the 36 vs 22 bar (shot 4), the -41% October rainfall card (44), the Gatun ~88 ft vs ~80 ft bar (47), the 'Daily crossing cap, 2023' line ending at '22 a day' (59), the 22.65 card (83) and FY2023 14,080 vs FY2024 9,944 (84). Line 48, 'The canal runs on its lakes, and its lakes run on rain', states the payoff over a host shot.",
+    "host: checked, no points off. I took frames from master.mp4 for host shots 2, 3, 9, 38, 39, 79, 80, 120, 126 and 127. All show the same face: shoulder-length wavy black hair, thin rectangular glasses, teal crew-neck sweater with a white collar. No warping at the jaw. Shots 126-127 put her against a teal wall, but the prompt asks for that, so it is not drift. disclosure.json lists no lip-sync model (flux2-klein-4b, kenburns, kokoro-82m), so these are host bumpers and I did not mark down closed mouths. lipsync.json and identity.json are absent, so no measured cap applies.",
+    "artefacts: checked, no points off apart from shots 102-103. ffmpeg blackdetect and freezedetect over the whole master found no black or frozen stretch. I read the burned-in text on every chart and stat card (shots 4, 5, 12, 23, 28, 32, 44, 47, 59, 65, 77, 83, 84, 86, 90, 97, 105, 109, 124), including Gatun, Neopanamax, Chiba, PortWatch, FreshPlaza, gCaptain and the source lines. It is all spelt correctly. Captions sit at the host's chest and never cover her face. No watermarks.",
+    "voice: checked, no points off. WER is 0.0 on all 75 chunks. The only advisory is chunk 60 at 115 wpm, just under the 120-185 band. That is about pace, not a mispronunciation.",
+    "runtime: the master runs 6:33 (393.2 s), inside the 6-8 minute band for data-explainer."
+  ],
+  "passed": true
+}

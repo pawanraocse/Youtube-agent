@@ -1,0 +1,1549 @@
+{
+  "style": "Contemporary editorial illustration with a painted, lightly textured finish, muted sand, ochre, deep teal and slate palette, soft natural daylight, present-day Panama and world shipping, 35mm lens with gentle depth of field and a clear foreground, middle ground and background.",
+  "negative": "text, letters, numbers, labels, watermark, logo, extra fingers, deformed hands, blurry, photorealistic news footage",
+  "music_mood": "tense",
+  "music": null,
+  "sfx": false,
+  "ambience": "water",
+  "shots": [
+    {
+      "chunk": 0,
+      "prompt": "Dawn over the Pacific approach to the Panama Canal: dozens of container ships, tankers and bulk carriers anchored in loose rows to the horizon, a channel buoy sharp in the foreground, the green hills of the isthmus behind, low gold haze over flat water",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 0,
+      "prompt": "From the deck rail of an anchored tanker in the foreground, a long line of waiting ships stretches across the bay toward the distant canal entrance, idle deck cranes in the middle ground, flat calm sea, heat haze",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 1,
+      "prompt": "The host alone in a quiet room, framed from the waist up, turning toward camera with a questioning look, standing before a bare, smooth, warm sand-coloured plaster wall, soft window light from the left",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 2,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s1"
+        ],
+        "source_label": "Panama Canal Authority (ACP), Advisory A-04-2024",
+        "title": "Daily canal crossings",
+        "subtitle": "",
+        "unit": "",
+        "labels": [
+          "Typical day",
+          "December 2023 cap"
+        ],
+        "values": [
+          36.0,
+          22.0
+        ],
+        "display": null,
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 3,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s15"
+        ],
+        "source_label": "ACP, as reported by Newsfirst, Sep 2026",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "~5%",
+        "caption": "of the world's maritime trade passes through the Panama Canal"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 4,
+      "prompt": "Aerial view of Gatun Lake in drought: a wide pale band of cracked, exposed bank between the old high-water line and the shrunken lake edge in the foreground, a single container ship crossing the narrowed channel in the middle distance, dry forest beyond",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 5,
+      "prompt": "Looking straight down on the narrow green isthmus from very high altitude, deep blue ocean filling both sides of the frame, the thin silver thread of the canal crossing the green land between them, scattered white cumulus clouds drifting across the whole frame and over every corner",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 6,
+      "prompt": "The host alone, turned three-quarters toward the camera with a thoughtful expression, framed from the shoulders up before a bare, smooth, warm sand-coloured plaster wall, soft window light from the left, nobody else in the room",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 7,
+      "prompt": "A loaded container ship inside a lock chamber, concrete walls rising on both sides, white water churning as the chamber fills, the edge of a lock gate in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 8,
+      "prompt": "Scale comparison: a single container ship standing beside a towering translucent block of fresh water of similar size on a still lake, the block catching the light, open sky behind",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 8,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s15"
+        ],
+        "source_label": "ACP, as reported by Newsfirst, Sep 2026",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "~200 million litres",
+        "caption": "of fresh water used for each crossing"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 9,
+      "prompt": "High aerial view of central Panama: two fresh-water lakes glowing blue among green hills, a large branching lake along the canal and a smaller one upstream in the hills, rivers feeding both, thin cloud drifting below the viewpoint",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 9,
+      "prompt": "Gatun Lake at water level: forested islands, still fresh water, a ship's hull passing far off, morning mist, reeds sharp in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 10,
+      "prompt": "Low aerial over the larger lake, its many arms and islands spreading through the rainforest, a ship's wake tracing the channel between them",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 11,
+      "prompt": "A canal control tower above the locks, wide windows overlooking two parallel lock chambers and the lake beyond, ship masts in the middle distance, afternoon light",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 12,
+      "prompt": "Seen low along an empty lock chamber, water surging up from a culvert opening at the foot of the concrete lock wall, foam and spray on the wet concrete in the foreground, the far wall and the closed steel gate soft in the background",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 13,
+      "prompt": "A lake shoreline in the dry season: the waterline has retreated, leaving stranded tree stumps and cracked mud in the foreground, the low lake in the middle distance, hazy pale sky",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 14,
+      "prompt": "Ships moving through paired lock chambers, one ship in each chamber and the next waiting behind tall steel mitre gates whose two leaves meet in a shallow V, a squat, boxy electric towing locomotive on a cog rail along the top of the lock wall in the foreground holding the ship on taut steel cables, clear morning light",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 14,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s1"
+        ],
+        "source_label": "Panama Canal Authority (ACP), Advisory A-04-2024",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "36-38",
+        "caption": "crossings a day: the most the canal can sustain"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 15,
+      "prompt": "A wet concrete lock wall rising out of the water, plain horizontal stain lines marking old water heights, the water standing below the upper stain lines, the dark shape of a ship's hull in the chamber behind",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 15,
+      "prompt": "Gatun Lake from a forested hillside, channel buoys leading a line of ships across the water, the far shore low and pale",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 16,
+      "prompt": "A deeply laden container ship crossing the lake channel, containers stacked high in many colours, forested shore in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 17,
+      "prompt": "A US east coast container port at dusk, gantry cranes loading a ship bound for Panama, stacked containers in the foreground, harbour lights coming on",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 17,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s4"
+        ],
+        "source_label": "US Bureau of Transportation Statistics, 2023 (ACP data)",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "125.6M long tons",
+        "caption": "shipped through the canal from US east coast ports in 2023"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 17,
+      "prompt": "Looking down from the top of the lock wall onto the deck of a container ship rising in a filling lock chamber, rows of plain weathered container roofs in muted colours filling the middle ground, the wet concrete wall edge and an iron mooring bollard sharp in the foreground, warm afternoon light",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 18,
+      "prompt": "A loaded container ship heading out past a rocky breakwater toward the open sea at late afternoon, small in the middle distance and seen side-on, sailing west into a low golden sun, long calm swells catching the light, wet dark rocks and lapping water sharp in the foreground, an empty horizon beyond",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 19,
+      "prompt": "A gas carrier with spherical cargo tanks and a chemical tanker behind it entering the canal approach, refinery towers faint on the far shore, water in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 19,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s7"
+        ],
+        "source_label": "US Energy Information Administration, Oct 2023",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "~1/3",
+        "caption": "of canal trade moves on tankers carrying fuel, gas and chemicals"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 20,
+      "prompt": "Seen from a small boat alongside, lake water lapping against a ship's dark red and black steel hull at the waterline, the line between the two paint colours just above the ripples, reflections rippling",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 21,
+      "prompt": "From the top of the lock wall looking down along the plain dark side of a container ship sitting deep in the water, the waterline high on its hull, a narrow strip of calm green water between the hull and the wet concrete wall, soft daylight",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 22,
+      "prompt": "Looking down the length of a lock chamber from high on the lock wall, a container ship broadside in the middle distance riding high, a broad band of bare red hull side exposed above the lowered waterline, gaps in its stacks of plain container roofs, a dark stain high on the wet concrete wall where the water used to reach, the lake and dry hills beyond filling the frame to its edges, flat dry-season light",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 23,
+      "prompt": "The host standing alone, hands loosely clasped, rain streaking a window at the edge of frame, before a bare, smooth, warm sand-coloured plaster wall, pull out to reveal the quiet, empty room",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "rain"
+    },
+    {
+      "chunk": 24,
+      "prompt": "A hard, cloudless sky over the dry hills of the canal watershed, sun high, heat shimmer above brown grass in the foreground, the low lake glinting far below",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "dip_black",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 25,
+      "prompt": "A dry riverbed that should feed the lake, cracked stones and dead leaves in the foreground, a thin trickle of water in the middle ground, parched forest behind under a pale sky",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 26,
+      "prompt": "A dry clearing on a watershed hillside, a simple metal rain collector on a wooden post, cracked earth and dry leaves around it, a weather mast behind, flat dry-season light",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 27,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s1"
+        ],
+        "source_label": "Panama Canal Authority (ACP), Advisory A-04-2024",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "-41%",
+        "caption": "rainfall below normal in October 2023, the driest October on record"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 28,
+      "prompt": "Gatun Lake at its normal end-of-season height, water brimming to the forest edge, green islands, a ship in the channel, soft light",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 29,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s4"
+        ],
+        "source_label": "US Bureau of Transportation Statistics, 2023 (ACP data)",
+        "title": "Gatun Lake level",
+        "subtitle": "",
+        "unit": "ft",
+        "labels": [
+          "Normal, end of rainy season",
+          "June to November 2023"
+        ],
+        "values": [
+          88.0,
+          80.0
+        ],
+        "display": [
+          "~88 ft",
+          "~80 ft"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 30,
+      "prompt": "The lake shore in drought: a wide pale band of bare, exposed bank between the old dark waterline on the rocks in the foreground and the water far below, a container ship passing in the distance",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 31,
+      "prompt": "The Pacific entrance to the canal seen from the hills: ships passing through the locks one at a time while others wait at anchor beyond the breakwater",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 32,
+      "prompt": "A steady procession of ships moving through paired lock chambers, one following another, a tug in the foreground, late afternoon light",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 33,
+      "prompt": "The anchorage in the Bay of Panama in high summer: more ships at anchor than before, spread across the water, a pilot boat crossing in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 34,
+      "prompt": "Ships at anchor stretching in rows to the horizon off the Caribbean entrance at dusk, anchor lights coming on, a channel marker in the foreground",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 35,
+      "prompt": "An empty lock chamber at night with its gates closed, wet walls lit by floodlights, still water, one ship waiting far beyond",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "night"
+    },
+    {
+      "chunk": 36,
+      "prompt": "Dusk over the dry watershed, the low lake reflecting the last light, a lone lock tower lit in the distance, bare branches in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 37,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "line",
+        "source_ids": [
+          "s7",
+          "s1"
+        ],
+        "source_label": "US EIA, Oct 2023; Panama Canal Authority (ACP), Jan 2024",
+        "title": "Daily crossing cap, 2023",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [
+          "Typical",
+          "From 30 Jul",
+          "From 7 Nov",
+          "December"
+        ],
+        "y": [
+          36.0,
+          32.0,
+          24.0,
+          22.0
+        ],
+        "x_label": "",
+        "callouts": [
+          {
+            "x": "December",
+            "text": "22 a day"
+          }
+        ],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 38,
+      "prompt": "January light over the lock approach, a few more ships moving into the chamber than before, a tug nudging one forward, calm water",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 39,
+      "prompt": "Seen from high above, a giant container ship filling almost the full width of a huge modern lock chamber, only a sliver of water along each side of its hull, plain container roofs in muted colours, sheer concrete walls and a massive steel sliding gate in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 40,
+      "prompt": "A huge container ship alone in a Neopanamax lock chamber seen from the lock wall, its plain dark hull filling the frame, the waterline sitting low on the hull, the wet concrete lock wall close alongside in the foreground",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 41,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s4",
+          "s1"
+        ],
+        "source_label": "US Bureau of Transportation Statistics, 2023; ACP, Jan 2024",
+        "title": "Container-ship draft",
+        "subtitle": "",
+        "unit": "ft",
+        "labels": [
+          "Normal draft",
+          "Neopanamax limit, 2023-24"
+        ],
+        "values": [
+          50.0,
+          44.0
+        ],
+        "display": null,
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 42,
+      "prompt": "The older, narrower Panamax locks beside the newer ones, a smaller ship passing through the old chamber, squat, boxy electric towing locomotives on cog rails along the tops of the lock walls",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 43,
+      "prompt": "A gantry crane lifting containers off a ship at a canal-side port onto a waiting train, stacked containers in the foreground",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 43,
+      "prompt": "A long container train running beside the canal through rainforest, the lake visible between the trees, ferns in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "forest"
+    },
+    {
+      "chunk": 44,
+      "prompt": "A gas carrier's row of large spherical cargo tanks seen from its own deck, morning light glinting on the steel domes, pipework in the foreground",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 45,
+      "prompt": "A ship channel on the US Gulf Coast at dawn, a very large gas carrier loading at a terminal, tank farms and flare stacks behind, water in the foreground",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 45,
+      "prompt": "A very large gas carrier with a row of round cargo domes under way on open ocean swell, seen side-on at a distance and small against a wide empty horizon, long rolling blue-grey swells filling the foreground, scattered cloud and soft daylight, no land in sight, the long voyage across open water",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 46,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s7"
+        ],
+        "source_label": "US Energy Information Administration, Oct 2023",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "$250/ton",
+        "caption": "Houston to Chiba on very large gas carriers, late September 2023: the highest since 2016"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 47,
+      "prompt": "Both oceans at once from high above the isthmus at dawn, the Caribbean and the Pacific full and calm, the thin canal crossing the green land between them",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 48,
+      "prompt": "The host turning toward camera mid-thought, rain streaking a window at the edge of frame, standing alone before a bare, smooth, warm sand-coloured plaster wall",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "rain"
+    },
+    {
+      "chunk": 49,
+      "prompt": "The lock approach in the dry season, fewer ships than lock space, a short orderly line moving through under clear skies",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 50,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s1"
+        ],
+        "source_label": "Panama Canal Authority (ACP), Advisory A-04-2024",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "22.65",
+        "caption": "average ocean-going transits a day in January 2024, 702 in the month"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 51,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s18"
+        ],
+        "source_label": "FreshPlaza, citing the Panama Canal Authority",
+        "title": "Canal transits by fiscal year",
+        "subtitle": "",
+        "unit": "",
+        "labels": [
+          "FY2023",
+          "FY2024"
+        ],
+        "values": [
+          14080.0,
+          9944.0
+        ],
+        "display": [
+          "14,080",
+          "9,944"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 52,
+      "prompt": "The canal in a normal year: ships lined up in both lanes of the locks under bright skies, tugs and pilot boats in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 53,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s18"
+        ],
+        "source_label": "FreshPlaza, citing the Panama Canal Authority",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "-29.3%",
+        "caption": "fall in canal transits, FY2023 to FY2024"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 54,
+      "prompt": "An empty lock lane beside an occupied one, still water where a ship should be, the lake stretching away beyond the open gate",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 55,
+      "prompt": "A wide, quiet canal approach in hazy daylight, open calm water stretching back to low green hills on the horizon, only a handful of distant cargo ships scattered far apart and seen side-on, small against the water, long empty stretches of sea where a busy line of waiting ships would normally stand, a mangrove shoreline and still shallows in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 55,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s5"
+        ],
+        "source_label": "IMF PortWatch, Mar 2024",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "-32%",
+        "caption": "Panama Canal trade volume, early 2024, on a year earlier. A modelled estimate, not a count"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 56,
+      "prompt": "Dusk over a hazy anchorage seen from a low headland, a scatter of ships at anchor far out on the water, softened by sea haze into indistinct shapes with blurred deck lights, too faint and distant to tell apart, tall grass and dark rocks in the foreground, a dim violet sky",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 57,
+      "prompt": "A single container ship alone on a vast open ocean, small in the middle distance and seen side-on, its stacked containers catching soft daylight, long rolling grey-blue swells filling the foreground, an empty horizon with no land in sight under a wide sky of scattered cloud, the scale of a long detour at sea",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 58,
+      "prompt": "The Suez Canal from above, a straight blue line through desert, a few ships spaced far apart along it, harsh light",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 59,
+      "prompt": "The Red Sea at dusk, a lone container ship far out under naval escort, an empty shipping lane, haze on the horizon",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 59,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s5"
+        ],
+        "source_label": "IMF PortWatch estimates, Mar 2024",
+        "title": "Estimated trade volume, early 2024, on a year earlier",
+        "subtitle": "",
+        "unit": "%",
+        "labels": [
+          "Panama Canal",
+          "Suez Canal"
+        ],
+        "values": [
+          -32.0,
+          -50.0
+        ],
+        "display": [
+          "-32%",
+          "-50%"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 60,
+      "prompt": "Rain clouds gathering over the green watershed hills, the first heavy drops striking the lake surface in the foreground",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "rain"
+    },
+    {
+      "chunk": 60,
+      "prompt": "Ships moving through the locks again in a steady stream, wet decks shining after rain, a tug in the foreground",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 61,
+      "prompt": "A canal pilot climbing a rope ladder up a ship's hull at the canal entrance, more ships lined up behind for their slots",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 62,
+      "prompt": "A busy canal: ships in both lock lanes and a line moving smoothly across the full lake under bright clouds",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 62,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s3"
+        ],
+        "source_label": "Panama Canal Authority (ACP), 2026",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "35 a day",
+        "caption": "average crossings, October 2025 to June 2026"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 63,
+      "prompt": "Raindrops falling into the lake seen from water level, rings spreading across dark water, the dark shape of a ship far off in the rain",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "rain"
+    },
+    {
+      "chunk": 64,
+      "prompt": "The canal watershed in a new dry spell: brown hills and a shrunken river winding toward the lake under a white sky, dry grass in the foreground",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "wind"
+    },
+    {
+      "chunk": 64,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s13"
+        ],
+        "source_label": "Panama Canal Authority, via The Maritime Executive, Aug 2026",
+        "title": "Hydrological year to August 2026",
+        "subtitle": "",
+        "unit": "%",
+        "labels": [
+          "Rainfall",
+          "Watershed inflows"
+        ],
+        "values": [
+          -34.0,
+          -44.0
+        ],
+        "display": null,
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 65,
+      "prompt": "A weathered concrete lock wall above still lake water, the water standing a little below its usual dark stain line, a strip of bright dry stone just above the waterline",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 66,
+      "prompt": "Open sea anchorage off the canal entrance under an overcast sky, far from any port, a short line of ships riding at anchor small in the distance, seen from the deck of a pilot boat, a red channel buoy in the foreground, calm grey water out to every edge, green hills on the horizon",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 67,
+      "prompt": "Fresh rain over the canal watershed, the lake visibly fuller, green hills under moving clouds",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "rain"
+    },
+    {
+      "chunk": 67,
+      "prompt": "A Neopanamax ship sliding into the big lock, more ships following in line, gates opening, a clear morning after rain",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 68,
+      "prompt": "Looking down from the top of a huge modern lock wall along the side of a deeply loaded container ship, plain container roofs stacked high, its dark hull side riding deep with the water high against the wet concrete wall in the foreground, clear morning light",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 69,
+      "prompt": "The host standing alone in the quiet, empty room, before a bare, smooth, warm sand-coloured plaster wall, evening window light",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 70,
+      "prompt": "Dusk over calm open sea off the canal entrance: dozens of cargo ships and tankers riding at anchor, scattered across the water toward the horizon and small with distance, one ship under way cutting a pale wake toward the distant shore, a small pilot boat racing alongside it",
+      "character_ids": [],
+      "framing": "wide",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 71,
+      "prompt": "An LPG tanker with spherical tanks entering the lock ahead of the waiting line, tugs at its flanks",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 71,
+      "prompt": "Animated data chart on a clean dark slate background.",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s11"
+        ],
+        "source_label": "Bloomberg via gCaptain, Nov 2023",
+        "title": "",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "~$4M",
+        "caption": "paid by one LPG tanker for a single crossing slot, November 2023"
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 72,
+      "prompt": "Seen from high above, the long deck of a gas tanker with large round cargo domes and pipework sliding through an open lock gate, churned water along its hull side, the anchored ships tiny on the distant sea behind",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": null
+    },
+    {
+      "chunk": 73,
+      "prompt": "The host alone, framed from the chest up before a bare, smooth, deep teal painted plaster wall, warm interior light",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 74,
+      "prompt": "Night over open sea off the canal entrance: the deck lights of many ships at anchor scattered across dark water to the horizon, their reflections rippling across the water all the way to the bottom of the frame, the shore glowing faintly far off under a deep blue night sky",
+      "character_ids": [],
+      "framing": "establishing",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "ambience": "night"
+    }
+  ]
+}

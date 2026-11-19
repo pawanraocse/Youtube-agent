@@ -58,9 +58,25 @@ def test_licence_audit_blocks_forbidden_weights():
     assert "licence" in [f.check for f in check_licences({"video": "hunyuanvideo"})]
 
 
-def test_licence_audit_flags_unverified():
+def test_licence_audit_flags_unverified(monkeypatch):
+    # Its own licence data: the real licenses.yaml changes when a person verifies a model.
+    monkeypatch.setattr("studio.checks.licences",
+                        lambda: {"allowed": {"flux-schnell": {"verified_on": None}}})
     findings = check_licences({"image": "flux-schnell"})
     assert findings and "unverified" in findings[0].detail
+
+
+def test_licence_audit_reads_media_weights_not_voice_names(monkeypatch, capsys):
+    """A narrator voice is a name inside the TTS model, not a weight with a licence."""
+    import argparse
+
+    from studio.__main__ import cmd_licence_audit
+    fmt = Format.load("data-explainer")
+    media = {k: v for k, v in fmt.providers.items() if k not in ("narrator_voice", "stock")}
+    monkeypatch.setattr("studio.checks.licences", lambda: {"allowed": {
+        v: {"verified_on": "2026-11-19"} for v in media.values()}})
+    assert cmd_licence_audit(argparse.Namespace(format="data-explainer", json=True)) == 0, \
+        capsys.readouterr().out
 
 
 def test_cohort_verdicts():

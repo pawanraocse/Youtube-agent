@@ -1,0 +1,531 @@
+{
+  "script_sha": "9b950310a2621f08",
+  "claims": [
+    {
+      "chunk": 0,
+      "claim": "More than 160 ships waiting by August 2023",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 1,
+      "claim": "Canal turning ships away with an ocean at each end",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question; no fact at stake."
+    },
+    {
+      "chunk": 2,
+      "claim": "By December, cut from typical 36 a day to 22",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 3,
+      "claim": "About 5% of world sea trade goes through the canal",
+      "source_id": "s15",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 4,
+      "claim": "Missing rain cut crossings to 22",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 5,
+      "claim": "Two full oceans did not help",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Framing."
+    },
+    {
+      "chunk": 6,
+      "claim": "It starts with what every crossing uses up",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition."
+    },
+    {
+      "chunk": 7,
+      "claim": "Every ship that crosses uses water",
+      "source_id": "s15",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 8,
+      "claim": "Sept 2026 news report: roughly 200 million litres per crossing",
+      "source_id": "s15",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 9,
+      "claim": "Canal relies on fresh water from Gatun and Alajuela",
+      "source_id": "s15",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 10,
+      "claim": "Gatun is the larger of the two lakes",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 11,
+      "claim": "Canal authority calls the lakes crucial to its operation",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "ACP advisory text: 'water scarcity in the lakes crucial for its seamless operation, namely Gatun Lake and Alajuela Lake'."
+    },
+    {
+      "chunk": 12,
+      "claim": "Lake water supplies the locks and channels",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 13,
+      "claim": "Rain shortfall lowers lake levels",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 14,
+      "claim": "Canal can sustain at most 36-38 crossings a day",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 15,
+      "claim": "Capacity depends in part on lake water",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 16,
+      "claim": "A lot of cargo rides on that water",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition; the figures follow in cited lines."
+    },
+    {
+      "chunk": 17,
+      "claim": "2023: US east coast ports shipped 125.6m long tons via the canal",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "Source says 'exported' 125.6 million long tons."
+    },
+    {
+      "chunk": 18,
+      "claim": "Nearly two thirds headed for Asia",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "Source: 64 percent destined for Asia; 'nearly two thirds' is an honest rounding."
+    },
+    {
+      "chunk": 19,
+      "claim": "About a third of canal trade on fuel, gas and chemical tankers",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 20,
+      "claim": "The water does a second job",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition."
+    },
+    {
+      "chunk": 21,
+      "claim": "Lake level decides allowed ship draft",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 22,
+      "claim": "Low lake lowers the draft limit",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 23,
+      "claim": "Canal between two oceans rationed by rain on two lakes",
+      "source_id": "s4",
+      "verdict": "opinion",
+      "note": "Summary metaphor; the facts are carried by chunks 12-15."
+    },
+    {
+      "chunk": 24,
+      "claim": "Then came 2023",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition."
+    },
+    {
+      "chunk": 25,
+      "claim": "October 2023 driest October on record",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 26,
+      "claim": "Lowest since 1950",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 27,
+      "claim": "Rainfall 41% below normal",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "Source: '41% shortfall from the expected values'."
+    },
+    {
+      "chunk": 28,
+      "claim": "Gatun normally about 88 ft at end of rainy season",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 29,
+      "claim": "June-November 2023 Gatun near 80 ft",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 30,
+      "claim": "About eight feet below normal",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "Arithmetic from 88 and 80 ft."
+    },
+    {
+      "chunk": 31,
+      "claim": "Canal rationed crossings step by step",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 32,
+      "claim": "Typical day around 36 crossings",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 33,
+      "claim": "From 30 July 2023 cap was 32",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": "Article dated 31 Oct 2023 gives 'July 30' without a year; restrictions began January 2023."
+    },
+    {
+      "chunk": 34,
+      "claim": "From 7 November cap was 24",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 35,
+      "claim": "22 for the whole of December",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 36,
+      "claim": "Bracing for a worst case in the months ahead",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 37,
+      "claim": "36 to 22 cuts more than a third",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "14/36 = 38.9%."
+    },
+    {
+      "chunk": 38,
+      "claim": "Mid-January 2024 cap back up to 24",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "Source: starting on 16 January."
+    },
+    {
+      "chunk": 39,
+      "claim": "Biggest ships squeezed a second way",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition to draft limits, which chunk 40 cites."
+    },
+    {
+      "chunk": 40,
+      "claim": "Neopanamax draft limited to 44 ft",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 41,
+      "claim": "Container ships normally 50 ft draft, riding six feet higher",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "Source: normally 50 ft, restricted to 44 ft."
+    },
+    {
+      "chunk": 42,
+      "claim": "Panamax locks had no draft restriction",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 43,
+      "claim": "Some carriers moved containers across Panama by rail to cut draft",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 44,
+      "claim": "Squeeze showed up in prices",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 45,
+      "claim": "Late Sept 2023 EIA tracked Houston-Chiba gas shipping rate",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": "EIA article reports the rate for the week ending 29 September; its data source line credits Argus Freight."
+    },
+    {
+      "chunk": 46,
+      "claim": "VLGC rate hit $250/ton, highest since 2016",
+      "source_id": "s7",
+      "verdict": "supported",
+      "note": "Source: 'the highest since rates were first published in 2016', i.e. a series record."
+    },
+    {
+      "chunk": 47,
+      "claim": "The oceans were never what ran short",
+      "source_id": "s15",
+      "verdict": "opinion",
+      "note": "Framing."
+    },
+    {
+      "chunk": 48,
+      "claim": "Canal runs on its lakes, lakes run on rain",
+      "source_id": "s4",
+      "verdict": "opinion",
+      "note": "Summary metaphor."
+    },
+    {
+      "chunk": 49,
+      "claim": "January 2024: 702 oceangoing transits",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 50,
+      "claim": "Average 22.65 a day",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 51,
+      "claim": "Trade press citing ACP: 9,944 transits FY2024",
+      "source_id": "s18",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 52,
+      "claim": "14,080 the year before",
+      "source_id": "s18",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 53,
+      "claim": "Fall of 29.3%",
+      "source_id": "s18",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 54,
+      "claim": "Nearly three in ten crossings gone",
+      "source_id": "s18",
+      "verdict": "supported",
+      "note": "Rounding of 29.3%."
+    },
+    {
+      "chunk": 55,
+      "claim": "IMF PortWatch: Panama trade volume early 2024 down almost 32% y/y",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": "Fetched via WebFetch (direct curl 403)."
+    },
+    {
+      "chunk": 56,
+      "claim": "Modelled estimate, not a count",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": "Source: 'data from the PortWatch platform to show high-frequency transit estimates'."
+    },
+    {
+      "chunk": 57,
+      "claim": "Delays pushed some ships via Suez or Cape of Good Hope",
+      "source_id": "s6",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 58,
+      "claim": "Panama not the only chokepoint in trouble",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Transition; the fact is carried by chunk 59."
+    },
+    {
+      "chunk": 59,
+      "claim": "IMF: Suez volume down 50% in first two months of 2024 after Red Sea attacks",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 60,
+      "claim": "By 2024 EIA reported canal traffic recovering from drought restrictions",
+      "source_id": "s6",
+      "verdict": "supported",
+      "note": "Actual page title (27 June 2024): 'Panama Canal traffic to increase as drought conditions ease'; sources.json title differs."
+    },
+    {
+      "chunk": 61,
+      "claim": "Canal planned 35 booking slots a day from August 2024",
+      "source_id": "s6",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 62,
+      "claim": "Oct 2025-June 2026 averaged 35 crossings a day",
+      "source_id": "s3",
+      "verdict": "supported",
+      "note": "Source: 'As of June 30, FY2026, the Panama Canal averaged 35 daily transits'."
+    },
+    {
+      "chunk": 63,
+      "claim": "Lakes still depend on the rain",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 64,
+      "claim": "Aug 2026: rainfall down 34%, inflows down 44%",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "Source: 'during the current hydrological year'."
+    },
+    {
+      "chunk": 65,
+      "claim": "Gatun just over 84 ft, a foot below five-year August average",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 66,
+      "claim": "Cut from 34 to 32 a day starting September",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "Source: effective 3 September."
+    },
+    {
+      "chunk": 67,
+      "claim": "9 Nov 2026 slots raised 33 to 34, citing lake levels, from transits on the 12th",
+      "source_id": "s12",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 68,
+      "claim": "Neopanamax draft limit back at 50 ft",
+      "source_id": "s12",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 69,
+      "claim": "A cap does not make the cargo disappear",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Framing."
+    },
+    {
+      "chunk": 70,
+      "claim": "2023 queue: wait or bid for a faster slot",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 71,
+      "claim": "Nov 2023 tanker paid about $4m for a slot",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "Source: $3.975 million, 8 Nov 2023 auction."
+    },
+    {
+      "chunk": 72,
+      "claim": "Bloomberg called it a record at the time",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "chunk": 73,
+      "claim": "Who pays $4m to cross a canal?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question."
+    },
+    {
+      "chunk": 74,
+      "claim": "What did waiting ships lose?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question."
+    }
+  ],
+  "passed": true
+}

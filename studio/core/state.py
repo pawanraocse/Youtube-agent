@@ -218,20 +218,63 @@ class Store:
         ).fetchone()
         return row["n"]
 
-    def gate_is_open(self, episode_id: str, gate: str, *, human_only: bool = False) -> bool:
-        """A lock opens only on a recorded human decision. Never on a score alone.
+    def gate_is_open(self, episode_id: str, gate: str, *, human_only: bool = False,
+                     allow_gates: bool = False) -> bool:
+        """A lock opens only on a recorded decision. Never on a score alone.
 
         `--auto-approve` decisions are stored as `auto:<name>` so that they stay
         distinguishable forever: a real publish asks with human_only=True, and a dev
-        run's stand-in decision can then never carry an episode onto a platform."""
+        run's stand-in decision can then never carry an episode onto a platform.
+        `gates:<agents>` is the decision an `auto` channel records when every check
+        passed; a real publish counts it only when the channel's policy says so
+        (allow_gates). A `veto:` row is the operator stopping one, and never opens."""
+        excl = ""
+        if human_only:
+            excl += " AND decided_by NOT LIKE 'auto:%'"
+            if not allow_gates:
+                excl += " AND decided_by NOT LIKE 'gates:%'"
         row = self.conn.execute(
             "SELECT 1 FROM gates WHERE episode_id = ? AND gate = ?"
             " AND decided_by IS NOT NULL AND decided_by != 'agent'"
-            " AND decided_by NOT LIKE 'superseded:%'"
-            + (" AND decided_by NOT LIKE 'auto:%'" if human_only else "") + " LIMIT 1",
+            " AND decided_by NOT LIKE 'superseded:%' AND decided_by NOT LIKE 'veto:%'"
+            + excl + " LIMIT 1",
             (episode_id, gate),
         ).fetchone()
         return row is not None
+
+    def gate_vetoed(self, episode_id: str, gate: str) -> bool:
+        """True once the operator has vetoed this lock: the gates may not reopen it."""
+        return self.conn.execute(
+            "SELECT 1 FROM gates WHERE episode_id = ? AND gate = ? AND decided_by LIKE 'veto:%' LIMIT 1",
+            (episode_id, gate)).fetchone() is not None
+
+    def gate_decision(self, episode_id: str, gate: str) -> tuple[str, str] | None:
+        """(decided_by, decided_at) of the latest decision that holds the lock open."""
+        row = self.conn.execute(
+            "SELECT decided_by, decided_at FROM gates WHERE episode_id = ? AND gate = ?"
+            " AND decided_by IS NOT NULL AND decided_by != 'agent'"
+            " AND decided_by NOT LIKE 'superseded:%' AND decided_by NOT LIKE 'veto:%'"
+            " ORDER BY iteration DESC LIMIT 1", (episode_id, gate)).fetchone()
+        return (row[0], row[1]) if row else None
+
+    def veto(self, episode_id: str, gate: str, by: str, note: str = "") -> None:
+        """Stop an automatically opened lock: its open decisions are superseded and a
+        `veto:` row stays, so the gates cannot open it again. A person still can."""
+        self.conn.execute(
+            "UPDATE gates SET decided_by = 'superseded:' || decided_by WHERE episode_id = ?"
+            " AND gate = ? AND decided_by IS NOT NULL AND decided_by NOT LIKE 'superseded:%'"
+            " AND decided_by NOT LIKE 'veto:%'", (episode_id, gate))
+        self.record_gate(episode_id, gate, self.gate_iterations(episode_id, gate) + 1,
+                         {"total": None, "veto": True}, decided_by=f"veto:{by}", notes=note)
+
+    def channel_status(self, channel_id: str) -> str | None:
+        row = self.conn.execute("SELECT status FROM channels WHERE id = ?", (channel_id,)).fetchone()
+        return row[0] if row else None
+
+    def set_channel_status(self, channel_id: str, status: str) -> bool:
+        n = self.conn.execute("UPDATE channels SET status = ? WHERE id = ?", (status, channel_id)).rowcount
+        self.conn.commit()
+        return n > 0
 
     def supersede(self, episode_id: str, stages: list[str], gates: list[str]) -> int:
         """Make these steps run again and these locks need a fresh decision.
@@ -272,12 +315,40 @@ class Store:
             " AND external_id IS NOT NULL", (episode_id, platform, asset_sha)).fetchone()
         return row[0] if row else None
 
-    def record_post(self, episode_id: str, platform: str, asset_sha: str, external_id: str) -> None:
-        """Written only on a confirmed id, never before the upload returns."""
+    def next_post_slot(self, channel_id: str, platform: str, cap: int, gap_minutes: float) -> str | None:
+        """None when the channel may post to `platform` now; otherwise the local time
+        (`%Y-%m-%dT%H:%M:%S`) it may next post, under at most `cap` posts in any 24 hours
+        and at least `gap_minutes` between two posts. Counts every episode of the channel."""
+        rows = [r[0] for r in self.conn.execute(
+            "SELECT p.posted_at FROM posts p JOIN episodes e ON e.id = p.episode_id"
+            " JOIN series s ON s.id = e.series_id WHERE s.channel_id = ? AND p.platform = ?"
+            " AND p.external_id IS NOT NULL AND p.posted_at >= ? ORDER BY p.posted_at DESC",
+            (channel_id, platform, _at(time.time() - 86400)))]
+        if cap <= 0:
+            return "never (daily cap is 0)"
+        now, due = time.time(), 0.0
+        if rows:
+            due = time.mktime(time.strptime(rows[0], "%Y-%m-%dT%H:%M:%S")) + gap_minutes * 60
+        if len(rows) >= cap:
+            due = max(due, time.mktime(time.strptime(rows[cap - 1], "%Y-%m-%dT%H:%M:%S")) + 86400)
+        return _at(due) if due > now else None
+
+    def record_post(self, episode_id: str, platform: str, asset_sha: str, external_id: str,
+                    slot: str | None = None) -> None:
+        """Written only on a confirmed id, never before the upload returns. `slot` names the
+        file's place in the episode (master.mp4, v00.mp4) and is kept in `variant`."""
         self.conn.execute(
-            "INSERT OR REPLACE INTO posts(episode_id, platform, asset_sha, posted_at, external_id)"
-            " VALUES (?,?,?,?,?)", (episode_id, platform, asset_sha, _now(), external_id))
+            "INSERT OR REPLACE INTO posts(episode_id, platform, asset_sha, posted_at, external_id, variant)"
+            " VALUES (?,?,?,?,?,?)", (episode_id, platform, asset_sha, _now(), external_id, slot))
         self.conn.commit()
+
+    def slot_post(self, episode_id: str, platform: str, slot: str) -> str | None:
+        """The external id already live in this slot, whatever cut it was: a re-cut master
+        has a new sha, and posting it again would put the same video on the channel twice."""
+        row = self.conn.execute(
+            "SELECT external_id FROM posts WHERE episode_id=? AND platform=? AND variant=?"
+            " AND external_id IS NOT NULL ORDER BY posted_at LIMIT 1", (episode_id, platform, slot)).fetchone()
+        return row[0] if row else None
 
     def upsert_character(self, c: dict) -> None:
         self.conn.execute(
@@ -303,3 +374,7 @@ def gate_for(stage: Stage) -> str | None:
 
 def _now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def _at(epoch: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(epoch))

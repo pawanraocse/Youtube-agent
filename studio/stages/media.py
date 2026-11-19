@@ -1,0 +1,335 @@
+"""B5 to B10: voice, picture, post and verticals — the stages that make media.
+
+Each takes the episode `Context` and returns the path of its principal artefact.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from studio.checks import check_durations
+from studio.core.cas import hash_inputs, sha256_file
+from studio.core.config import ROOT as ROOT_DIR
+from studio.core.config import PlatformSpec
+from studio.core.context import Context
+from studio.core.likeness import (PLATE_PROMPT, plate_path, portrait_path, portrait_prompt, record_style,
+                                   signed_names)
+from studio.core.likeness import status as likeness_status
+from studio.providers import MUSIC_LIBRARY
+from studio.providers.music import LibraryMusic
+from studio.render.ambience import scene_track
+from studio.render.assemble import (concat_with_silence, concat_with_transitions, match_levels, mix_audio,
+                                    mux, probe)
+from studio.render.captions import caption_band_top
+from studio.render.sfx import layer, sfx_track
+from studio.render.shotplan import compose, plan_shots
+from studio.render.verticals import cut_vertical
+
+
+def b5_voice(ctx: Context) -> Path:
+    """Narration first. Picture is cut to it, never the reverse.
+
+    Each chunk is spoken in its speaker's registered voice (the narrator's when no
+    speaker is set), after T-8 turns written forms into spoken ones. Chunks are
+    level-matched before the concat (REQ-015), and the measured speaking rate is
+    reported against the band as advice to LOCK 1 (REQ-020).
+    """
+    from studio.text.normalise import to_spoken
+    chunks = ctx.read_json("script.json")
+    cast = {c["id"]: c for c in ctx.register_cast()}
+    host = next((c for c in cast.values() if c["role"] == "host"), None)
+    narrator = (host or {}).get("voice_id") or ctx.fmt.providers.get("narrator_voice", "am_michael")
+    tts, align = ctx.providers["tts"], ctx.providers["align"]
+    wavs, voices = [], set()
+    for c in chunks:
+        voice = cast.get(c.get("speaker") or "", {}).get("voice_id") or narrator
+        lang = ctx.fmt.providers.get("lang", "en")
+        voices.add(voice)
+        spoken = to_spoken(c["text"], lang=lang)
+        # REQ-017: keyed by everything that changes the sound, so an unchanged chunk
+        # is never synthesised again — after a script edit only the edited lines are.
+        key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""),
+                          getattr(tts, "speed", 1.0))[:16]
+        wav = ctx.path("vo", f"{key}.wav")
+        wav = wav if wav.exists() else tts.speak(spoken, wav, voice=voice, lang=lang)
+        wavs.append(_paced(ctx, tts, spoken, voice, lang, wav))
+    match_levels(wavs, target_lufs=-20.0)
+    parts, cursor_ms, timeline = [], 0, []
+    for c, wav in zip(chunks, wavs):
+        dur_ms = int(float(probe(wav)["format"]["duration"]) * 1000)
+        timeline.append({"beat_id": c["beat_id"], "start_ms": cursor_ms, "end_ms": cursor_ms + dur_ms,
+                         "text": c["text"], "speaker": c.get("speaker")})
+        cursor_ms += dur_ms + c["pause_ms"]
+        parts.append((wav, c["pause_ms"]))
+    vo = concat_with_silence(parts, ctx.path("vo_en.wav"))
+    ctx.write_json("vo_timeline.json", timeline)
+    # Aligned per chunk, then offset by the chunk's exact start. One pass over the
+    # whole voice-over let proportional re-timing drift by seconds across a minute,
+    # which put the authored pauses mid-sentence and split captions there ("He
+    # caught ‖ him", seen in the first film). Per chunk, drift is bounded by one
+    # sentence and every gap between chunks is exact.
+    alignment, wers = [], []
+    for c, wav, t in zip(chunks, wavs, timeline):
+        off = t["start_ms"] / 1000
+        words = align.align(wav, c["text"])
+        # Heard-vs-written, per line, when the aligner transcribes (Whisper does; the mock
+        # does not, and reports None). LOCK 3 reads it to catch a mispronounced line.
+        wers.append(getattr(align, "last_wer", None))
+        alignment += [{**w, "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3)}
+                      for w in words]
+    ctx.write_json("alignment.json", alignment)
+    ctx.write_json("voice_report.json", {
+        "voices": sorted(voices), "wer": wers,
+        "advisory": [str(f) for f in check_durations(alignment, timeline)]})
+    return vo
+
+
+PACE_MAX, PACE_TARGET, SLOWEST = 185.0, 170.0, 0.7
+
+
+def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> Path:
+    """REQ-020: a line over the pace band is voiced again, slower in proportion. One speed for
+    the whole voice left short lines at 224-237 wpm while long ones sat in the band (real run,
+    2026-11-19). A provider with no speed control is left as it is."""
+    base, words = getattr(tts, "speed", None), len(spoken.split())
+    if base is None or words < 4:
+        return wav
+    wpm = words / (float(probe(wav)["format"]["duration"]) / 60)
+    if wpm <= PACE_MAX:
+        return wav
+    speed = round(max(SLOWEST, base * PACE_TARGET / wpm), 3)
+    key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""), speed)[:16]
+    slow = ctx.path("vo", f"{key}.wav")
+    return slow if slow.exists() else tts.speak(spoken, slow, voice=voice, lang=lang, speed=speed)
+
+
+def _ensure_references(ctx: Context, style: str, cast: list[dict]) -> dict[str, Path]:
+    """One reference portrait per character, generated once and reused by every shot
+    that character appears in. This is the face lock: shots are conditioned on the
+    portrait, not re-imagined from prose (TODO H2)."""
+    image = ctx.providers["image"]
+    refs = {}
+    for c in cast:
+        out = portrait_path(ctx.root.parent.parent / "characters" / c["id"], c, style)
+        if not out.exists():
+            # Same version, same person: a portrait redrawn without a version bump (the canon's
+            # wording or the prompt changed) is drawn from the signed one, so the face carries over.
+            signed = [out.parent / n for n in sorted(signed_names(out.parent, c.get("version", 1)))
+                      if (out.parent / n).exists()]
+            image.generate(portrait_prompt(style, c), out, width=1024, height=1024,
+                           reference=signed[:1] or None)
+            record_style(out, style)
+        refs[c["id"]] = out
+    return refs
+
+
+def _plates(image, refs: dict[str, Path]) -> dict[str, Path]:
+    """Each portrait with its background painted out, drawn once from the portrait itself."""
+    plates = {}
+    for cid, ref in refs.items():
+        plate = plate_path(ref)
+        if not plate.exists():
+            image.generate(PLATE_PROMPT, plate, width=1280, height=720, reference=[ref])
+        plates[cid] = plate
+    return plates
+
+
+def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
+             refs: dict[str, Path]) -> list[tuple[int, Path]]:
+    """H-2: re-draw the mouth of every presenter shot to its slice of the voice-over, one
+    at a time (the lip-sync model takes the GPU), and record what was measured: the
+    sync confidence, and the face against the host's reference portrait (H-3)."""
+    by_idx = {s["idx"]: s for s in shots}
+    presenters = [i for i, _ in rendered if by_idx[i]["motion"] == "presenter"]
+    if not presenters:
+        return rendered
+    from studio.providers.lipsync import cut_audio
+    lips, ident = ctx.providers.get("lipsync"), ctx.providers.get("identity")
+    if lips is None:
+        raise RuntimeError(f"{len(presenters)} presenter shot(s) but the format names no lip-sync model "
+                           "— set providers.lipsync (formats/presenter.yaml uses musetalk)")
+    synced, sync_log, id_log = dict(rendered), [], []
+    for i in presenters:
+        s, clip = by_idx[i], synced[i]
+        out = clip.with_name(f"{clip.stem}.{getattr(lips, 'VERSION', 'lips')}.lips.mp4")
+        audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
+                          start_ms=s["start_ms"], end_ms=s["end_ms"])
+        measure = lips.sync(clip, audio, out)
+        sync_log.append({"idx": i, **measure})
+        host = next((c for c in s["character_ids"] if c in refs), None) if refs else None
+        id_log.append({"idx": i, "similarity": ident.similarity(out, refs.get(host) if host else None)
+                       if ident else None})
+        synced[i] = out
+    ctx.write_json("lipsync.json", sync_log)
+    ctx.write_json("identity.json", id_log)
+    return sorted(synced.items())
+
+
+def b6_shots(ctx: Context) -> Path:
+    """Shot durations fall out of the narration rather than being guessed. Stills
+    are content-addressed by their prompt and references, so a crashed render
+    resumes at the first missing still instead of starting again."""
+    timeline = ctx.read_json("vo_timeline.json")
+    board = ctx.read_json("storyboard.json", {"style": "", "shots": []})
+    cast_list = ctx.register_cast()
+    cast = {c["id"]: c for c in cast_list}
+    words = ctx.read_json("alignment.json", None)
+    shots = plan_shots(ctx.fmt.mean_shot_seconds_max, timeline, board, words)
+    ctx.write_json("shots.json", shots)
+
+    image, video = ctx.providers["image"], ctx.providers["video"]
+    refs = _ensure_references(ctx, board.get("style", ""), [c for c in cast_list
+                              if any(c["id"] in s["character_ids"] for s in shots)]) if ctx.providers.get("_real") else {}
+    ctx.write_json("likeness.json", likeness_status(refs))     # read by compliance at B9C
+    plates = _plates(image, refs)
+
+    # Pass 1: stills (GPU image model resident). One per storyboard entry.
+    stills: dict[str, Path] = {}
+    for s in shots:
+        key = s["still_key"]
+        if key in stills or s["motion"] == "chart":     # a chart is drawn, not imagined
+            continue
+        if s["motion"] == "asset":
+            stills[key] = ROOT_DIR / s["asset"]
+            continue
+        prompt = compose(board.get("style", ""), s, cast)
+        ref = [plates[c] for c in s["character_ids"] if c in plates]
+        sha = hash_inputs(prompt, *[str(r) for r in ref])[:16]
+        out = ctx.path("stills", f"{sha}.png")
+        if not out.exists():
+            image.generate(prompt, out, width=1920, height=1080, reference=ref or None)
+        out.with_suffix(".motion.txt").write_text(s["prompt"], encoding="utf-8")
+        stills[key] = out
+
+    # Pass 2: motion. Camera moves are CPU subprocesses and run in parallel; hero
+    # clips take the GPU lock inside their provider and so run one at a time.
+    # A presenter shot's base clip is an ordinary camera move; its mouth is re-drawn after.
+    motion = {s["idx"]: f"{ {'asset': 'flat', 'presenter': 'kenburns'}.get(s['motion'], s['motion'])}:{s['camera']}"
+              for s in shots}
+    plat = PlatformSpec.load("youtube-long")
+    renderer = f"{ctx.fmt.providers.get('video', '')}/{getattr(video, 'VERSION', '')}" if ctx.providers.get("_real") else "mock"
+
+    def frame_ms(s: dict) -> int:
+        # Whole frames between the shot's absolute edges, so per-clip rounding never
+        # accumulates: after 150 shots the cuts are still on the voice's timeline.
+        return round((round(s["end_ms"] * 30 / 1000) - round(s["start_ms"] * 30 / 1000)) * 1000 / 30)
+
+    def clip_path(s: dict) -> Path:
+        # Content-addressed like the stills: a re-planned storyboard renumbers shots,
+        # and a clip keyed by its index would be reused with the wrong picture.
+        # The renderer is part of the key too: a clip made by the mock, or by an older
+        # camera, must not stand in for one the current renderer would make.
+        if s["motion"] == "chart":
+            ident = json.dumps(s["chart"], sort_keys=True)
+            return ctx.path("clips", f"{hash_inputs(ident, 'chart', frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
+        still = stills[s["still_key"]]
+        ident = still.name if still.parent.name == "stills" else sha256_file(still)
+        return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
+
+    prepare = getattr(video, "prepare", None)
+    if prepare is not None:
+        prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in shots
+                 if s["motion"] != "chart" and not clip_path(s).exists()])
+
+    def render(s: dict) -> tuple[int, Path]:
+        clip = clip_path(s)
+        if not clip.exists() and s["motion"] == "chart":
+            # REQ-023: the cited numbers, plotted — never an image model's idea of a chart.
+            from studio.core.schemas import ChartSpec
+            from studio.render.charts import render_chart
+            render_chart(ChartSpec.model_validate(s["chart"]), clip, duration_ms=frame_ms(s),
+                         width=plat.width, height=plat.height, safe_area=plat.caption_safe_area)
+        elif not clip.exists():
+            video.animate(stills[s["still_key"]], clip, duration_ms=frame_ms(s),
+                          motion=motion[s["idx"]])
+        return s["idx"], clip
+
+    with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 4)) as pool:
+        rendered = sorted(pool.map(render, shots))
+    rendered = _lipsync(ctx, shots, rendered, refs)
+    # V-1: all-cut picture stays a stream copy; a dissolve or dip re-encodes, centred on its cut.
+    # V-4: a channel's grade.cube grades every shot except charts and product screens,
+    # whose colours carry data or must match the real product.
+    # The LUT is not in the step hash: after changing it, `studio redo --from B6`.
+    by_idx = {s["idx"]: s for s in shots}
+    lut = ctx.root.parent.parent / "grade.cube"
+    return concat_with_transitions([c for _, c in rendered],
+                                   [by_idx[i].get("transition", "cut") for i, _ in rendered],
+                                   ctx.path("picture.mp4"), lut=lut if lut.is_file() else None,
+                                   graded=[by_idx[i]["motion"] not in ("chart", "asset") for i, _ in rendered])
+
+
+def b8_post(ctx: Context) -> Path:
+    """Captions burned on picture, music scored to length, the mix, the master and
+    the disclosure record. `master_clean.mp4` keeps the uncaptioned picture for the
+    verticals, which carry captions in their own geometry."""
+    from studio.render.captions import burn_captions
+    spec = PlatformSpec.load("youtube-long")
+    vo = ctx.path("vo_en.wav")
+    duration_ms = int(float(probe(vo)["format"]["duration"]) * 1000)
+    board = ctx.read_json("storyboard.json", {})
+    # A-3: a track the storyboard pins (the operator's choice at LOCK 2) comes from the
+    # library whatever the format's default; otherwise the format's provider picks by mood.
+    pinned = board.get("music")
+    music = LibraryMusic(MUSIC_LIBRARY) if pinned else ctx.providers["music"]
+    track = music.score(board.get("music_mood", "calm"), duration_ms, ctx.path("music_bed.wav"),
+                        track=pinned, key=ctx.episode_id)
+    ctx.write_json("music.json", track)
+    shots = ctx.read_json("shots.json")
+    amb = scene_track(shots, ctx.path("ambience.wav"))
+    if board.get("sfx"):  # A-4: opt-in per storyboard
+        amb = layer(amb, sfx_track(shots, duration_ms, ctx.path("sfx.wav"), key=ctx.episode_id),
+                    ctx.path("beds.wav"))
+    mixed = mix_audio(vo, Path(track["file"]) if track else None, ctx.path("mix.wav"),
+                      room_tone_db=-60.0 if ctx.providers.get("_real") else None, ambience=amb)
+    mux(ctx.path("picture.mp4"), mixed, ctx.path("master_clean.mp4"))
+    captioned, cues = burn_captions(ctx.path("picture.mp4"), ctx.read_json("alignment.json"),
+                                    ctx.path("picture_captioned.mp4"), spec=spec)
+    ctx.write_json("captions.json", cues)
+    _write_disclosure(ctx)
+    return mux(captioned, mixed, ctx.path("master.mp4"))
+
+
+def _write_disclosure(ctx: Context) -> Path:
+    """REQ-036. Written from what actually ran, not from what an agent says ran."""
+    real = bool(ctx.providers.get("_real"))
+    want = ctx.fmt.providers
+    voice_report = ctx.read_json("voice_report.json", {})
+    models = ([want.get("image"), want.get("video"), want.get("hero_video"), want.get("tts")]
+              if real else ["mock"])
+    return ctx.write_json("disclosure.json", {
+        "ai_generated": True,
+        "models": [m for m in models if m],
+        "voices": [f"{want.get('tts', 'mock') if real else 'mock'}:{v}" for v in voice_report.get("voices", ["mock"])],
+        # Every platform the channel posts to: each carries the AI label at B11 (YouTube's
+        # synthetic-media flag, TikTok's is_aigc, the caption notice everywhere).
+        "platform_flags": {pl: True for pl in ctx.policy.platforms},
+    })
+
+
+def b10_multiply(ctx: Context) -> Path:
+    """Six to eight verticals from moments that were designed to stand alone, cut
+    from the uncaptioned master and captioned in vertical geometry."""
+    from studio.render.captions import burn_captions
+    spec = PlatformSpec.load("vertical")
+    beats = {b["id"]: b for b in ctx.read_json("beats.json")}
+    timeline = ctx.read_json("vo_timeline.json")
+    words = ctx.read_json("alignment.json", [])
+    source = ctx.path("master_clean.mp4") if (ctx.root / "master_clean.mp4").exists() else ctx.path("master.mp4")
+    clippable = [t for t in timeline if beats[t["beat_id"]]["clippable"]]
+    made = []
+    for i, seg in enumerate(clippable[:8]):
+        end = min(seg["end_ms"], seg["start_ms"] + spec.max_seconds * 1000)
+        raw = cut_vertical(source, ctx.path("verticals", f"v{i:02d}.raw.mp4"),
+                           start_ms=seg["start_ms"], end_ms=end, width=spec.width, height=spec.height)
+        t0, t1 = seg["start_ms"] / 1000, end / 1000
+        local = [{"word": w["word"], "start": round(w["start"] - t0, 3), "end": round(w["end"] - t0, 3)}
+                 for w in words if t0 <= w["start"] < t1]
+        out, _ = burn_captions(raw, local, ctx.path("verticals", f"v{i:02d}.mp4"), spec=spec)
+        raw.unlink(missing_ok=True)
+        made.append({"file": str(out), "beat_id": seg["beat_id"],
+                     "hooks": {t: f"Hook for {t}: {seg['text'][:40]}" for t in spec.targets}})
+    return ctx.write_json("verticals.json", made)

@@ -33,6 +33,14 @@ class Stage(StrEnum):
     B9_MASTER_QC = "B9"
     B10_MULTIPLY = "B10"
     B11_DISTRIBUTE = "B11"
+    # Reviews that feed a lock on an `auto` channel (AUTONOMY-PLAN §3). They are gate
+    # inputs, like the critique: never in a format's stage list, never a step.
+    B4F_FACTCHECK = "B4F"
+    B4C_COMPLIANCE = "B4C"
+    B7E_EDIT_REVIEW = "B7E"
+    B9Q_QC_REVIEW = "B9Q"
+    B9C_COMPLIANCE = "B9C"
+    B10P_PUBLISH_PLAN = "B10P"
 
 
 #: The three gates. Only a recorded human decision advances past one.
@@ -80,6 +88,8 @@ class Demand(BaseModel):
     evidence: list[str] = Field(
         default_factory=list, description="What the estimates above are based on."
     )
+    sensitive_category: Literal["none", "health", "legal", "finance", "politics"] = Field(
+        default="none", description="YouTube refuses to monetise an AI persona giving advice on these.")
     # Computed at ingest, never supplied by the agent.
     niche_score: float | None = None
     revenue_per_gpu_hour: float | None = None
@@ -315,7 +325,11 @@ class StoryboardShot(BaseModel):
     framing: Literal["establishing", "wide", "medium", "close", "insert"] = "medium"
     camera: Literal["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down",
                     "drift"] = "push_in"
-    motion: Literal["kenburns", "aivideo", "chart", "asset"] = "kenburns"
+    motion: Literal["kenburns", "aivideo", "chart", "asset", "presenter"] = Field(
+        default="kenburns", description="'presenter': the host speaks this line on camera, lip-synced.")
+    transition: Literal["cut", "dissolve", "dip_black"] = Field(
+        default="cut", description="The join into this shot. A cut is the default; a dissolve or dip "
+        "is centred on the cut and never moves it, so the voice-over stays in sync.")
     asset: str | None = Field(
         default=None, description="For motion='asset': a supplied image path, e.g. a product screenshot.")
     chart: ChartSpec | None = Field(
@@ -338,6 +352,11 @@ class Storyboard(BaseModel):
     style: str = Field(min_length=8, description="The look of every frame: medium, palette, era, lens.")
     negative: str = Field(default="text, watermark, logo, extra fingers, deformed hands, blurry")
     music_mood: Literal["devotional", "epic", "tense", "calm", "upbeat"] = "calm"
+    music: str | None = Field(
+        default=None, description="A-3: a track id from music/manifest.json to use instead of picking "
+        "by mood. Leave empty unless the operator chose a track.")
+    sfx: bool = Field(default=False, description="A-4: whooshes on dissolves and dips, clicks on product "
+                      "screens, impacts on hero clips, from the CC0 sfx library.")
     ambience: Ambience = Field(default="none", description="The default bed under every shot (REQ-027).")
     shots: list[StoryboardShot] = Field(min_length=1)
 
@@ -347,6 +366,9 @@ class Packaging(BaseModel):
 
     titles: list[str] = Field(min_length=1)
     thumbnail_concept: str
+    thumbnail_text: str | None = Field(
+        default=None, description="The three words or fewer printed on the thumbnail; none of them "
+        "from the lead title. Optional here so older packaging still loads; B1 ingest requires it.")
     promise: str
 
     @field_validator("promise")
@@ -364,3 +386,55 @@ class GateScore(BaseModel):
     total: float
     passed: bool
     notes: list[str] = Field(default_factory=list)
+
+
+Sensitive = Literal["none", "health", "legal", "finance", "politics"]
+
+
+class ClaimCheck(BaseModel):
+    """One checkable claim in the script, re-read against the source it cites."""
+
+    chunk: int = Field(ge=0)
+    claim: str = Field(min_length=3)
+    source_id: str | None = None
+    verdict: Literal["supported", "unsupported", "contradicted", "opinion"]
+    note: str = ""
+
+
+class FactCheck(BaseModel):
+    """B4F, studio-factcheck. Names the script it read, like the critique."""
+
+    script_sha: str
+    claims: list[ClaimCheck] = Field(min_length=1)
+    passed: bool
+
+
+class PolicyReview(BaseModel):
+    """B4C (the script) and B9C (the master), studio-compliance."""
+
+    target_sha: str
+    category: Sensitive
+    platforms: dict[str, Literal["pass", "fail"]] = Field(min_length=1)
+    issues: list[str] = Field(default_factory=list)
+    passed: bool
+
+
+class PictureReview(BaseModel):
+    """B7E (studio-editor, the picture) and B9Q (studio-qc, the master)."""
+
+    target_sha: str
+    score: float = Field(ge=0, le=100)
+    issues: list[str] = Field(default_factory=list)
+    passed: bool
+
+
+class PlatformPost(BaseModel):
+    title: str | None = Field(default=None, max_length=100)
+    caption: str = Field(min_length=1, max_length=2200)
+    hashtags: list[str] = Field(default_factory=list, max_length=10)
+
+
+class PublishPlan(BaseModel):
+    """B10P, studio-publisher: what each platform's post says. Upload stays in code."""
+
+    posts: dict[str, PlatformPost] = Field(min_length=1)

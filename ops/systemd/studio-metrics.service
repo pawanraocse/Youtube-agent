@@ -1,0 +1,7 @@
+[Unit]
+Description=Pull YouTube view counts for the studio report
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/personal/content-creation-ai
+ExecStart=/usr/bin/env python -m studio --json metrics

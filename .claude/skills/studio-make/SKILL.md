@@ -21,6 +21,7 @@ You never write an artefact yourself and never open a lock yourself.
 | A feature of our own product ("gst-buddy invoice matching") | `product-story` | `product` | Research reads the product repo; real screens as `asset` shots |
 | A short film idea with characters | `ai-film` | the closest pack | Every shot is Wan 2.2 video; short; GPU-hours measured |
 | A data/economics topic | `data-explainer` | `geography-economics` | Charts over narration |
+| Any topic, explained by an AI host to camera | `presenter` | `general` | Lip-synced host shots (MuseTalk); `--kind talk` |
 
 Pick a channel slug once (`--channel ramayana`) and keep it for the series.
 
@@ -29,6 +30,9 @@ Pick a channel slug once (`--channel ramayana`) and keep it for the series.
 ```bash
 python -m studio --json run --topic "<topic>" --channel <slug> --format <f> --pack <p> --providers local
 ```
+
+`python -m studio --json make "<topic>" --kind epic|product|film|data|talk` is the same call with
+the table above applied (and the channel slug taken from the topic unless `--channel` is given).
 
 Exit 4 names the stage and agent. For each: `brief` → dispatch the named agent with the brief
 verbatim → `ingest` → re-run. Agents: A1/A3 `studio-producer`, A2 `studio-researcher`,
@@ -64,12 +68,32 @@ For each episode id `expand` printed, in order:
    parallax moves, plotted charts and Wan hero clips), and stops at **LOCK 2 — picture**
    with `picture.mp4`. B8 adds the scene ambience the storyboard names under every shot.
    To change something after a lock, `studio redo --episode <id> --from <stage>`; unchanged
-   stills, clips and voice lines are reused. `studio audition --voices a,b,c` plays one
+   stills, clips and voice lines are reused. `studio audition --voices a,b,c` (or `--all`, with an index page) plays one
    passage in candidate voices before casting.
 5. After LOCK 2 is approved, the run makes B8 (captions, music, mix, master, disclosure) and
    stops at **LOCK 3 — master** with `master.mp4` and the QC findings.
 6. Publishing: re-run with `--providers youtube` after LOCK 3. Uploads are `unlisted`, flagged
    as synthetic media, and never repeated for the same file.
+
+## 3a. An `auto` channel
+
+A channel whose `channels/<slug>/channel.yaml` says `lock_policy: auto` does not stop at the
+locks for a person. Each lock opens on the gates' own decision (`gates:<agents>`), and only when
+every check behind it passed. The review stages that decide it are:
+
+| Lock | Stages |
+|---|---|
+| LOCK 1 | B4F `studio-factcheck` and B4C `studio-compliance` |
+| LOCK 2 | B7E `studio-editor` |
+| LOCK 3 | B9Q `studio-qc` and B9C `studio-compliance` |
+| Before B11 | B10P `studio-publisher` |
+
+Dispatch each one the same way: `brief`, then the agent, then `ingest`.
+
+Such a channel is run by `/studio-autopilot <slug>` from its backlog, not by this skill. If the
+operator asks you to make an episode on one, it is the same loop. A lock that does not open is
+still theirs (`studio approve`), and `studio veto <episode> --as <name>` stops a master during
+its `veto_hours`.
 
 ## 4. What only the operator can do
 

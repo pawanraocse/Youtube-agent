@@ -1,0 +1,31 @@
+{
+  "topic": "How the Panama Canal drought reshaped world shipping",
+  "rights_verdict": "clear",
+  "rights_notes": "Checked: (1) No remix/cover of existing music; score must be original AI music. (2) No recreation of film or TV scenes; the format vocabulary is chart, map, comparison and host_bumper, all original. (3) Not made for kids: adult geography/economics subject, general audience, mark not-made-for-kids. (4) No screen recordings of software required; charts and maps are rendered from public data. (5) No living private individual is central; named figures are public officials (Panama Canal Authority administrators) quoted only via published statements. (6) Data sources are public factual statistics (Panama Canal Authority advisories, US BTS, US EIA) - facts are not copyrightable, but every chart must be redrawn, not screenshotted. Do NOT use broadcaster news footage or aerial stills from Reuters/AP/CBS/DW; use original map animation instead. (7) Sensitive category checked: this is shipping and trade geography, not investment advice. Keep it there - no 'which shipping stocks to buy' or freight-rate trading framing, which would read as finance.",
+  "paying_alternative": null,
+  "projected_rpm": 6.0,
+  "demand_volume": 4000,
+  "competition_density": 0.7,
+  "angle": "The 2023-24 drought as a dress rehearsal, re-examined in late 2026 as El Nino returns: a data-first scorecard of what world shipping permanently changed (US LNG for Asia moved to the Cape of Good Hope, record slot-auction bids, draft cuts from 50 to 44 ft, transits cut to 24/day) versus what snapped back (transits up 5.2% in FY2026), and whether the canal is ready for the Dec 2026-Apr 2027 dry season with Rio Indio not delivering water before 2031-32. Incumbents (RealLifeLore, The B1M, Valuetainment, DW) made 'is the canal dying' or 'how they will save it' videos in 2023-24; none has done the before/after trade-flow comparison told through charts and maps with the 2026 rerun as the hook.",
+  "affiliate_angle": "A downloadable data pack (Gatun Lake level vs daily transits vs draft limit, 2019-2026, compiled from Panama Canal Authority and BTS public figures) sold as a low-price spreadsheet/chart template on Gumroad; secondary option is a referral to a freight-quote/tracking platform aimed at small importers.",
+  "competitors": [
+    "RealLifeLore (Why the Panama Canal is Dying)",
+    "The B1M (The Race to Save the Panama Canal)",
+    "Valuetainment (Panama Canal Crisis - How it Impacts the World Economy)",
+    "DW Documentary (Panama - Navigating crises at the canal)",
+    "World Economic Forum video (Drought at the Panama Canal poses unprecedented challenges to global trade)",
+    "CBS News / broadcast news clips on the drought"
+  ],
+  "evidence": [
+    "demand_volume 4000: comparable topic videos from incumbents get far more - RealLifeLore 'Why the Panama Canal is Dying' ~5.4M views (rosetta.to listing), The B1M 'The Race to Save the Panama Canal' ~2.1M (theb1m.com), Valuetainment ~790K, DW Documentary ~298K - but those are multi-million-subscriber channels and are outliers for a channel with no audience. Estimate for a zero-subscriber data-explainer is low thousands per video at steady state; 4000 is set above the floor of the range because the topic has a live 2026 news hook (El Nino return, Al Jazeera 2026-09-08, newsfirst.lk 2026-09-08) that drives search traffic. Not measured from analytics; a human should treat it as the weakest number here.",
+    "projected_rpm 6.0: AIR Media-Tech dataset of 300 channels (May 2025-May 2026) puts Education & Science median RPM at $10.22 with an interquartile range of ~$2.31 to ~$19.50; all-niche median ~$2.30. FluxNote education guide gives $4-$15. Geography/trade explainer sits inside education but a new AI-produced channel is unlikely to reach the median, so $6.0 is set below median and inside the FluxNote range. Shorts RPM for the same niche is far lower ($0.04-$0.15, FluxNote) and is not included.",
+    "competition_density 0.7: the exact topic was covered in 2023-24 by at least four large channels (RealLifeLore, The B1M, Valuetainment, DW Documentary) plus institutional/news video (WEF, CBS). Not 0.9+ because none of them covers the 2026 rerun or the permanent trade-flow shifts with a data-first chart format.",
+    "Angle facts: Gatun Lake near 80 ft Jun-Nov 2023 vs ~88 ft normal; 2023 rainfall ~41% below normal; draft cut from 50 ft to ~44 ft; transits cut to 24/day in Nov 2023, back to 27 in Mar 2024 (maritime-executive.com, waterwaysjournal.net, pancanal.com ADV04-2024, newsroompanama.com). Lowest Gatun level since at least 1965 (79.71 ft vs 85.68 ft on 1 Nov). EIA reported traffic recovering June 2024 (eia.gov TodayinEnergy 62408). US BTS data spotlight on trade impact of low Gatun levels (bts.gov).",
+    "2026 hook: FY2026 first nine months 10,726 transits, +5.2% y/y; ACP ruled out 2026 restrictions in May (ticotimes.net 2026-05-16) but by September the administrator warned of renewed cuts, with one report of ~29/day by Feb-Mar 2027 (aljazeera.com 2026-09-08); watershed rainfall May-Aug ~34% below normal (industrialinfo.com); Rio Indio reservoir not expected to supply Gatun before 2031-32 (thecivilengineer.org). A weathernews item claimed cuts to 34 then 32/day in Sept 2026 - unconfirmed against ACP publications, must be verified at research stage before use.",
+    "Rerouting: The Business Year reports that in 2024 drought plus security concerns pushed much of US LNG bound for Asia around the Cape of Good Hope; gCaptain reports a supertanker paying a record $4.6M slot-auction bid. Both to be confirmed against primary sources at research stage.",
+    "affiliate_angle: no measured conversion data; judged plausible because the format is data-first and the underlying series (lake level, transits, draft) are public and chartable, which makes a compiled dataset a natural product."
+  ],
+  "sensitive_category": "none",
+  "niche_score": 7.2,
+  "revenue_per_gpu_hour": 24.0
+}

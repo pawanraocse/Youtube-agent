@@ -11,10 +11,20 @@ import math
 import subprocess
 from pathlib import Path
 
-from studio.core.config import PlatformSpec
+from studio.core.config import FFMPEG, PlatformSpec
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
 GLYPH_WIDTH = 0.52      # mean advance of DejaVu Sans Bold as a fraction of its size
+LINE_HEIGHT = 1.3       # a cue line's height, outline included, as a multiple of its size
+
+
+def caption_font_px(width: int) -> int:
+    return math.ceil(56 * width / 1080)
+
+
+def caption_band_top(width: int, height: int, safe: dict) -> float:
+    """The highest pixel row a burned-in cue reaches: two lines stacked up from its
+    baseline. A chart keeps its data above this row, so a caption never covers it."""
+    return height * (1 - safe.get("bottom", 0.1) - 0.02) - 2 * caption_font_px(width) * LINE_HEIGHT
 MAX_GAP_S = 0.6         # a pause this long ends a cue: captions breathe with the voice
 SENTENCE_END = (".", "!", "?", "।")
 
@@ -82,7 +92,7 @@ def _split(phrase: list[dict], max_chars: int) -> list[list[dict]]:
 
 def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = None) -> list[dict]:
     """Group aligned words into cues of at most two lines inside the safe area."""
-    size = font_px or math.ceil(56 * spec.width / 1080)
+    size = font_px or caption_font_px(spec.width)
     safe = spec.caption_safe_area
     usable = spec.width * (1 - safe.get("left", 0.05) - safe.get("right", 0.05))
     max_chars = max(8, int(usable / (GLYPH_WIDTH * size)))

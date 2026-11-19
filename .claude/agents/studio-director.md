@@ -33,7 +33,9 @@ thumbnail. Cast once, keep for the series.
   story characters). Story formats need both.
 - `canon` is the **only** place appearance lives. Always set `look` (age, build, face, hair,
   skin, distinguishing features), and add `wardrobe` and `palette` where they matter. Write
-  it as concrete visual nouns an image model can draw, never as personality. Two characters
+  it as concrete visual nouns an image model can draw, never as personality. Where a
+  character stands is not appearance: a `setting` key is left out of the portrait and of
+  every shot, so put the room or the backdrop in each shot's `prompt`. Two characters
   must be distinguishable at thumbnail size: vary silhouette, colour and age, not only faces.
 - `voice_id` comes from the brief's voice list (Kokoro voices: `am_*`/`af_*` American,
   `bm_*`/`bf_*` British, `hm_*`/`hf_*` Hindi). Give each speaking character a different voice.
@@ -52,10 +54,33 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
   lens. For mythology, prefer a painterly look (e.g. "Indian miniature painting, gold leaf,
   rich mineral pigments, soft temple light") over fake photorealism: it ages well, it is
   honest about being an illustration, and character consistency is easier.
+  For a present-day explainer with a presenter, name a real lens ("35mm lens"): that word,
+  not "photographic", is what gives the finished, photographic look the operator approved.
+  "Standard prime lens" or "painterly" drew a flat, obviously generated face. The no-digits
+  rule is for `prompt`, not `style`.
+- The reference portrait is drawn from `style`, so changing `style` draws a new face, and
+  that face needs the operator's sign-off before LOCK 3. A series keeps one `style`. Once
+  the operator has signed a character's portrait, ingest refuses a storyboard whose `style`
+  would redraw that face, and its finding quotes the series style to copy exactly. A new
+  series with new characters chooses its own look freely. To change a signed character's
+  look on purpose, bump the character's `version` at A4.
 - `prompt` describes setting, action, composition and light — what is happening in this
   frame. **Never describe how a character looks**: name them in `character_ids` and the
   renderer pulls their canon and reference portrait. A prompt that paraphrases a face is how
   faces drift between shots.
+- A `prompt` never names text, numbers, dates, labels, signs or logos, not even to deny them
+  ("unnumbered", "no labels"). The image model draws what a prompt names. Numbers belong in a
+  `chart`, never in a painted still. Ingest refuses a prompt that does. A proper noun that
+  could sit on a surface is drawn as misspelt lettering too: "a Neopanamax lock" put
+  "NEOPAMAXI" on the gantry. Describe the thing ("the newest, largest locks"), not its name.
+- Never ask a still for a globe, a world map, continents or the Earth from space. The image
+  model draws the world's shape wrong: one globe fused Africa with Arabia, and another sent a
+  Pacific route across the Atlantic. Show a place on the ground or at sea, and put a route
+  in a `chart`. Ingest refuses it.
+- Keep ship hulls' bow and stern away from the subject, and keep ships at a distance. A
+  close hull gets an invented, garbled name painted on it.
+- A host shot faces the camera or stands at three-quarters, alone. A profile against a
+  front-facing reference portrait drew the host twice.
 - `framing` varies: open a scene `establishing` or `wide`, play emotion in `close`, cut away
   to an `insert` for detail. Avoid three identical framings in a row.
 - `camera` varies the same way: `push_in` for tension, `pull_out` for reveal, `pan_*` across

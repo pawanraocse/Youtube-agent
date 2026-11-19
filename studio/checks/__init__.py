@@ -9,12 +9,27 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import statistics
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
 from studio.core.config import Format, PlatformSpec, licences
+from studio.core.likeness import signed_names, style_of
+from studio.text.normalise import to_spoken
+
+
+# Words a still prompt must not carry, even negated ("unnumbered", "no labels"): the image
+# model draws what a prompt names. Seen on the first real run as garbled hull names,
+# fake depth numbers and "September 2026" painted across a harbour.
+LETTERING = re.compile(r"\d|\b(?:un)?(?:texts?|labels?|labell?ed|signs?|signage|captions?|logos?|letters?|"
+                       r"lettering|numbers?|numbered|writing|written|words?|watermarks?|headlines?|banners?)\b",
+                       re.IGNORECASE)
+# The image model cannot draw the world's geography: three globes on the real run fused Africa
+# with Arabia, sent a Pacific route across the Atlantic and painted a ship the size of a continent.
+GEOGRAPHY = re.compile(r"\b(?:globes?|world maps?|maps? of the world|continents?|earth (?:seen )?from "
+                       r"(?:space|orbit)|seen from (?:space|orbit)|orbital view)\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -211,6 +226,20 @@ def check_licences(active_providers: dict[str, str]) -> list[Finding]:
     return out
 
 
+def check_real_media(disclosure: dict | None) -> list[Finding]:
+    """F-4. A human's lock decision on a mock master is still a decision on a placeholder,
+    so a real publish asks what rendered the picture and voice. Only disclosure.json,
+    written from what actually ran, can answer that."""
+    if disclosure is None:
+        return [Finding("real_media", "no disclosure.json — cannot show the master was rendered from real media")]
+    placeholders = sorted({m for m in disclosure.get("models", []) if m == "mock"}
+                          | {v for v in disclosure.get("voices", []) if v.startswith("mock:")})
+    if placeholders:
+        return [Finding("real_media", f"master was rendered with placeholder media {placeholders} — "
+                        "re-render it with --providers local or youtube before it can be published")]
+    return []
+
+
 def check_cohort(rows: list[dict]) -> dict:
     """The ninety-day verdict. A channel's fate is a query result, not an argument."""
     verdicts = {}
@@ -335,7 +364,8 @@ def check_durations(alignment: list[dict], script: list[dict], *,
         start, end = c.get("start_ms"), c.get("end_ms")
         if start is None or end is None or end <= start:
             continue
-        words = len(c["text"].split())
+        # Spoken words, as the voice says them: "702" is three words aloud, not one.
+        words = len(to_spoken(c["text"]).split())
         wpm = words / ((end - start) / 60000)
         if words >= 4 and not lo <= wpm <= hi:
             out.append(Finding("duration", f"chunk {i} speaks at {wpm:.0f} wpm, band is {lo:.0f}-{hi:.0f}"))
@@ -370,6 +400,22 @@ def check_cast(cast: list[dict], fmt: Format, voices: set[str] | None = None) ->
     return out
 
 
+def check_series_look(style: str, cast: list[dict], characters_dir: Path) -> list[Finding]:
+    """A series keeps its faces. A character's portrait is drawn from the storyboard's style, so
+    once a person has signed that portrait, a style that would draw a different one is refused:
+    every episode would otherwise re-cast the whole cast and need a new sign-off. The way to
+    change the look on purpose is to bump the character's version."""
+    out: list[Finding] = []
+    for c in cast:
+        cdir, version = characters_dir / c["id"], c.get("version", 1)
+        kept = sorted({s for n in signed_names(cdir, version) if (s := style_of(cdir / n))})
+        if kept and style not in kept:
+            out.append(Finding("look", f"style would draw a new face for {c['id']!r}, whose version {version} "
+                                       f"portrait the operator signed; keep the series style exactly: "
+                                       f"{kept[0]!r}, or bump its version to change the look on purpose"))
+    return out
+
+
 def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: Format,
                      *, root: Path | None = None, sources: set[str] | None = None) -> list[Finding]:
     """B4S's exit. Every line of narration has a picture, every face on screen is
@@ -391,6 +437,15 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
             missing = [x for x in (s.get("chart") or {}).get("source_ids", []) if x not in sources]
             if missing:
                 out.append(Finding("chart", f"storyboard shot {i} chart cites unknown sources {missing}"))
+        if s.get("motion") not in ("chart", "asset") and (m := LETTERING.search(s.get("prompt", ""))):
+            out.append(Finding("lettering", f"storyboard shot {i} prompt names {m.group(0)!r}: the image model "
+                                            "draws it. Describe the scene with no text, numbers or dates"))
+        if s.get("motion") not in ("chart", "asset") and (m := GEOGRAPHY.search(s.get("prompt", ""))):
+            out.append(Finding("geography", f"storyboard shot {i} prompt asks for {m.group(0)!r}: the image "
+                                            "model draws the world's shape wrong. Show a place on the "
+                                            "ground or at sea, or put the route in a chart"))
+        if s.get("motion") == "presenter" and not s.get("character_ids"):
+            out.append(Finding("presenter", f"storyboard shot {i} is a presenter shot with no host named"))
         if s.get("motion") == "asset" and root is not None and not (root / s["asset"]).exists():
             out.append(Finding("asset", f"storyboard shot {i} asset {s['asset']!r} does not exist"))
     hero = sum(1 for s in shots if s.get("motion") == "aivideo")

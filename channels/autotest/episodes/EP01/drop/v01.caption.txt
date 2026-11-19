@@ -1,0 +1,14 @@
+{
+  "title": "Panama Canal drought",
+  "description": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "caption": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "hashtags": [
+    "#PanamaCanal",
+    "#Shipping",
+    "#Geography",
+    "#Drought"
+  ],
+  "privacy": "unlisted",
+  "synthetic": true,
+  "hook": "Hook for tiktok: So why was the canal turning ships away,"
+}

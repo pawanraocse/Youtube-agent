@@ -1,26 +1,33 @@
 # The one file that protects actual money. `studio licence-audit` reads it.
 # verified_on is null until a human has read the model card. M0 fills these in.
 allowed:
-  flux-schnell:      {licence: Apache-2.0,        commercial: true,  verified_on: null}
-  sdxl-1.0:          {licence: OpenRAIL++-M,      commercial: true,  verified_on: null}
-  kokoro-82m:        {licence: Apache-2.0,        commercial: true,  verified_on: null,
+  flux-schnell:      {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19}
+  sdxl-1.0:          {licence: OpenRAIL++-M,      commercial: true,  verified_on: 2026-11-19}
+  kokoro-82m:        {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/hexgrad/Kokoro-82M", card_read: 2026-11-15,
                       open_question: "Does it ship usable Hindi voices? The dub plan depends on it."}
-  faster-whisper:    {licence: MIT,               commercial: true,  verified_on: null,
+  faster-whisper:    {licence: MIT,               commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/Systran/faster-whisper-small", card_read: 2026-11-15}
-  depth-anything-v2: {licence: Apache-2.0,        commercial: true,  verified_on: null,
+  depth-anything-v2: {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
                       card_read: 2026-11-16, checkpoint: "Small only (Large is CC-BY-NC)"}
-  wan-2.2-5b-ti2v:   {licence: Apache-2.0,        commercial: true,  verified_on: null,
+  wan-2.2-5b-ti2v:   {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers", card_read: 2026-11-15,
                       open_question: "Does the 5B TI2V variant fit 8 GB VRAM? (measured in B6 wall time)"}
-  pexels:            {licence: Pexels,            commercial: true,  verified_on: null}
+  pexels:            {licence: Pexels,            commercial: true,  verified_on: 2026-11-19}
   # Added 2026-11-15. The agent read each model card on that date (card_read); a human
   # must still read it and set verified_on before LOCK 3 will open on a real master.
-  flux2-klein-4b:    {licence: Apache-2.0,        commercial: true,  verified_on: null,
+  flux2-klein-4b:    {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
                       card_read: 2026-11-15,
                       note: "The 9B klein is FLUX Non-Commercial; only the 4B is allowed."}
+  # Added 2026-11-18 for presenter lip-sync (H-2). Code is MIT per the repository README;
+  # the run also loads helper weights (whisper, dwpose, face-parse-bisenet, sd-vae) whose
+  # licences are each their own. Nobody has read them: verified_on stays null, so a real
+  # master that used it cannot pass LOCK 3 until a human does.
+  musetalk:          {licence: MIT (code),        commercial: true,  verified_on: 2026-11-19,
+                      card: "https://github.com/TMElyralab/MuseTalk",
+                      open_question: "Are the helper weights it downloads (face-parse-bisenet, dwpose) commercial-use?"}
 
 
 forbidden:

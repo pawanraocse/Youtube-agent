@@ -1,0 +1,53 @@
+{
+  "topic": "How the Panama Canal drought reshaped world shipping",
+  "episodes": [
+    {
+      "season": 1,
+      "number": 1,
+      "title": "36 Ships a Day Became 22: The Panama Canal's Missing Rain",
+      "promise": "How missing rain cut canal crossings to 22",
+      "arc_position": "establishes: the mechanism. The canal relies heavily on fresh water from Gatun and Alajuela lakes, not sea water [s15]. October 2023 was the driest on record, 41% short [s1]. The lake sat near 80 ft against about 88 ft normal [s4]. Daily transits were cut from the usual 36 to 22 for December 2023 [s1], and the container draft fell from 50 to 44 ft [s4]. Each transit uses roughly 200 million litres of water [s15, single source, attribute it]. Cold open on the lake-level chart against the transit cap.",
+      "cliffhanger": "By August 2023 more than 160 ships were waiting at the entrances [s7]. One tanker paid about $4 million just to cut the line [s11]. Who pays that, and what did everyone else lose?"
+    },
+    {
+      "season": 1,
+      "number": 2,
+      "title": "17 Days in Line: What the Drought Queue Cost",
+      "promise": "What the drought queue cost every waiting ship",
+      "arc_position": "complicates: scarcity turns into time and money. Neopanamax ships waited at least 17 days [s7]. ADB customs-plus-AIS data shows containerised voyages taking 133.8 hours longer and 33.6 more hours stopped, with route distance unchanged [s8, working paper]. The slot auction becomes the escape valve: about $3.975M in Nov 2023, with 140 auctions the previous month and three above $1M [s11]. This episode stays on the drought-era cost of delay. The 2026 price story is held back for episode 5.",
+      "cliffhanger": "Most ships did not pay to jump the line, and they did not wait either. Early in 2024, traffic around the southern tip of Africa rose an estimated 74% [s5]. Where did the Panama traffic actually go?"
+    },
+    {
+      "season": 1,
+      "number": 3,
+      "title": "Where the Ships Went When Panama Shrank",
+      "promise": "Where the ships went when Panama shrank",
+      "arc_position": "complicates: the map redraws, and a second chokepoint fails at the same time. The IMF PortWatch estimate (modelled, not counted) has Panama volume down almost 32%, Suez down 50% and Cape of Good Hope transits up 74% in early 2024 [s5]. Some carriers railed containers across Panama or diverted via Suez [s4]. US LNG to Asia: 123 cargoes via the Cape by late May 2024, the most for any year since 2010, against 16 via Panama [s16]. Suez closed to LNG in January 2024 [s16], so the drought is not the only cause and the script must say so. Comparison maps of the routes.",
+      "cliffhanger": "In 2024 the rain came back and the caps were lifted. Yet in April 2026, 31 of 34 US LNG cargoes bound for Asia still took the long way round [s17]. Why would a ship skip a working canal?"
+    },
+    {
+      "season": 1,
+      "number": 4,
+      "title": "Why LNG Tankers Kept Taking the Long Way",
+      "promise": "Why LNG kept sailing the long way",
+      "arc_position": "reverses: the viewer expects a snap-back when the water returns, and for one cargo it did not happen. Overall traffic recovered: Oct 2025-Jun 2026 was up 5.2% at 35 a day [s3], and June 2026 averaged 32.5 a day [s2]. LNG still ran 31 of 34 via the Cape in April 2026 [s17]. The puzzle the episode answers: the Cape route was priced at -67.7 c/MMBtu against +53.3 via Panama [s17], so the long way was not the cheap way. Research must check the unverified report of 11 laden LNG transits in July 2026 before the script says 'never came back'. It frames the shift as sticky, not permanent.",
+      "cliffhanger": "In August 2026, with the canal running about 30% above its drought-era pace, a ship paid a record $4.6 million to skip the queue [s1, s2, s10]. If the water was back, why was the line pricier than ever?"
+    },
+    {
+      "season": 1,
+      "number": 5,
+      "title": "The $4.6M Record Set After the Drought Ended",
+      "promise": "Why the record queue bid came after drought",
+      "arc_position": "reverses: the series' own assumption that drought means scarcity means high prices. January 2024 ran at 22.65 a day [s1] and June 2026 at 32.5 [s2], yet the 2026 bids were higher. The Strait of Hormuz disruption in April 2026 diverted demand to Panama, with bids up to $4M against a flat fee of $300-400k [s9]. ACP held 38 a day through spring because the lake was high [s14]. Then came $4.2M and then $4.6M (G. Arete, reported 14 Aug 2026) [s10]. The lesson is that the auction, a drought invention, now prices any shock. Attribute 'record' to the press. ACP publishes no full auction ledger.",
+      "cliffhanger": "That same month the lake started falling again. Rainfall was down 34%, transits were cut to 32, and on 26 August Panama declared a national emergency [s13, s15]. Was 2023 about to happen all over again?"
+    },
+    {
+      "season": 1,
+      "number": 6,
+      "title": "The 2026 Rerun: What the Canal Learned",
+      "promise": "What the 2026 dry spell proved about 2023",
+      "arc_position": "pays off: the scorecard. The 2026 rerun was 34 then 32 a day in early September, Gatun just over 84 ft, inflows down 44% and draft stepped to 48 ft [s13, s15]. The worst case of about 29 a day by Feb-Mar was a warning, not an outcome [s15]. On 9 Nov 2026 slots rose from 33 to 34 a day and the draft returned to 50 ft [s12]. Temporary: caps, draft, queues. Structural: the auction as a price signal, LNG's Cape habit, and the water ceiling per transit. The El Nino probability is presented as ACP's forecast (25% to 81%) [s3], not as settled.",
+      "cliffhanger": "The fix, the Rio Indio reservoir, will not be finished until 2032 [s14]. Until then every season is a bet on rain falling on one lake, the lake from episode one. Next series: the other chokepoints that broke in the same years, Suez and Hormuz."
+    }
+  ]
+}

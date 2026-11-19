@@ -81,7 +81,17 @@ with a commercial licence (InsightFace/ArcFace weights are non-commercial; DINOv
 Apache-2.0 but is not a face model) and a threshold calibrated on real stills. Until then
 LOCK 2 is the identity check, by eye.
 
-## DEBT-006 — OPEN 2026-11-15: pipeline.py exceeds the 400-line ceiling
+## DEBT-006 — RESOLVED 2026-11-16: pipeline.py exceeds the 400-line ceiling
+
+Resolved: `Context` moved to `studio/core/context.py` (with `read_json(name, default)` and
+`register_cast()`, which replaced eight copies of read-if-exists and the `_cast` helpers),
+`GateBlocked` and `AwaitingAgent` to `studio/core/errors.py`, B5–B10 to
+`studio/stages/media.py`, B11 to `studio/stages/publish.py`, and the voice concat to
+`studio/render/assemble.py:concat_with_silence`. `pipeline.py` is now the runner, the text
+stages and the gates, about 260 lines. `studio.pipeline` still exports `Context`,
+`GateBlocked`, `AwaitingAgent` and every stage function.
+
+Original record:
 
 `studio/pipeline.py` grew to about 550 lines with the real B5/B6/B8/B10/B11 stages. Shot
 planning moved to `studio/render/shotplan.py`; the media stages should follow into their
@@ -95,7 +105,26 @@ screenshots of the product. Capturing them needs the product running locally (ba
 auth, seeded synthetic data). Until an operator captures them into
 `channels/<slug>/assets/`, product stories show people and context, never a screen.
 
-## DEBT-008 — OPEN 2026-11-15: YouTube upload can duplicate after a lost response
+## DEBT-008 — RESOLVED 2026-11-16: YouTube upload can duplicate after a lost response
+
+`publish` writes the session URI (with size, title and opening time) to
+`<video>.yt-session.json` before any byte is sent. A retry asks that session how far it got
+(`Content-Range: bytes */<size>`):
+
+- 200/201: the upload finished; its id is returned and nothing is sent again.
+- 308: the session is still open; only the missing bytes are sent (`Content-Range:
+  bytes <next>-<last>/<size>`), on the same session.
+- 404/410: the session expired, and whether it finished can no longer be asked. `publish`
+  stops with a `PublishError` naming the title and the sidecar, so a person checks YouTube
+  Studio before anything is uploaded again. No automatic second session.
+- Anything else (5xx, 401): raises and keeps the sidecar, so the next retry asks again.
+
+The file is streamed from disk (an open file handle with `Content-Length`), never read into
+memory. A re-rendered master (different size) never resumes the old session. Tests:
+`tests/test_publish.py` (lost response, partial resume, expired 404/410, 503, streaming,
+changed file).
+
+Original record:
 
 `studio/providers/youtube.py` PUTs the whole file to the resumable session and records
 the video id only from that response. If the connection drops after Google has the bytes,
@@ -103,3 +132,12 @@ no id is recorded and a retry starts a new session — a second, unlisted copy. 
 session URI, and on retry send an empty PUT with `Content-Range: bytes */<size>` (the
 documented status query) to learn whether it completed. Also stream the file instead of
 `read_bytes()`. Severity low while uploads are manual and unlisted.
+
+## DEBT-009 — OPEN 2026-11-19: cast.json likeness fields are dead and read as unchecked
+
+`Character.likeness_checked_at` and `ref_image_shas` (studio/core/schemas.py:158-162) are
+stored in the `characters` table, and nothing reads them. The real sign-off is
+`channels/<slug>/characters/<id>/likeness.json`, written by `studio cast-attest`. Two
+compliance reviews of autotest-EP01 reported the null field as drift. Nothing is
+mis-gated; the cost is a reviewer's confusion. Fix: drop the two fields, or fill them from
+`likeness.status()` at B6. Either is a schema change, so it waits for a calm tree.

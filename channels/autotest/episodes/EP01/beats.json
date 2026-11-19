@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b1_cold_open",
+    "kind": "cold_open",
+    "summary": "Open on the image, with no intro: two lines on one chart. Gatun Lake falls to about 80 ft against about 88 ft normal [s4], and the daily transit cap steps down from the usual 36 to 22 [s1]. The question lands inside 8 seconds: the oceans on both sides of Panama were as full as ever, so why was one of the world's busiest shortcuts turning ships away? The canal carries about 5% of global maritime trade [s15], which sets the stakes in one line.",
+    "target_seconds": 25.0,
+    "clippable": true
+  },
+  {
+    "id": "b2_promise",
+    "kind": "promise",
+    "summary": "The promise expanded into a sentence: this is how missing rain on one lake cut canal crossings from 36 a day to as low as 22 [s1]. Say the counter-intuitive fact plainly and early: the Panama Canal runs on rain, not seawater. Then name the route through the episode in one breath: the water, the dry year, the cut.",
+    "target_seconds": 30.0,
+    "clippable": false
+  },
+  {
+    "id": "b3_escalation_mechanism",
+    "kind": "escalation",
+    "summary": "The mechanism as a map. Gatun Lake is the canal's fresh water, and its level decides how many ships can cross and how deep they can sit [s4]. Each transit uses roughly 200 million litres of water. Attribute that figure to the canal authority as reported by Newsfirst [s15], because it is a single source. Make it physical with a comparison graphic of one ship against its water. The point to land: capacity is set by rainfall, not by lock hardware. Research has no design source (Britannica returned 403), so the script must not describe how the locks work beyond what s4 and s15 support. Stands alone as a 'the canal runs on rain' clip.",
+    "target_seconds": 110.0,
+    "clippable": true
+  },
+  {
+    "id": "b4_escalation_dry_year",
+    "kind": "escalation",
+    "summary": "The 2023 dry year as a staircase chart. October 2023 was the driest October on record, the lowest since 1950, with a 41% shortfall [s1]. The lake sat near 80 ft from June to November against about 88 ft normal [s4]. That was its lowest wet-season level in nearly three decades [s8]; do NOT use EIA's 'since 1965', which research flags as contested. The cap came down step by step: 32 a day from 30 July [s7], 24 from 7 November [s7], then 22 for December [s1]. Container ships that normally draft 50 ft were limited to 44 ft [s4], so the ships that did cross had to load lighter. Stands alone as a clip of the cap falling.",
+    "target_seconds": 120.0,
+    "clippable": true
+  },
+  {
+    "id": "b5_payoff",
+    "kind": "payoff",
+    "summary": "Answer the cold open directly. The oceans did not matter because the canal's capacity is the lake, and the lake is the rain: less rain meant a lower lake, which meant fewer crossings and lighter ships. Show the result with measured numbers. January 2024 had 702 transits, 22.65 a day, against a normal sustainable maximum of 36 to 38 [s1]. Fiscal year 2024 had 9,944 transits against 14,080 the year before, a 29.3% fall. That figure is a press report of an ACP number [s18], so attribute it. Stands alone as a 'rain, not steel, sets the limit' clip.",
+    "target_seconds": 100.0,
+    "clippable": true
+  },
+  {
+    "id": "b6_loop",
+    "kind": "loop",
+    "summary": "Turn from capacity to the line outside it. By August 2023 more than 160 vessels were waiting at the entrances [s7]. In November 2023 one LPG tanker paid about $3.975 million just for a slot [s11]; say 'about $4 million'. End on a real open question that episode 2 answers: who pays that, and what did every ship that waited lose? Do not ask viewers to subscribe.",
+    "target_seconds": 35.0,
+    "clippable": false
+  }
+]

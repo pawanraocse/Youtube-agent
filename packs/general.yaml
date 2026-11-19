@@ -1,0 +1,21 @@
+# Any topic a person can explain honestly from sources: science, history, how things
+# work. Not advice: a topic in health, legal, finance or politics is refused at A1 on a
+# monetised channel with an AI host (checks/policy.py), whatever this pack says.
+name: general
+research:
+  strategy: data_first
+  min_sources: 4
+  tiers: [statistical_agency, academic, reputable_press, encyclopedia]
+narrative:
+  arc_template: question_then_evidence
+  cold_open: strongest_image_plus_question
+  end_hook: required
+critic:
+  rubric: rubrics/explainer-v1.yaml
+  pass_threshold: 80
+sensitivity:
+  reverence_required: false
+  banned_depictions: [real_person_likeness]
+  disclaimers: []
+demand:
+  min_revenue_per_gpu_hour: 5.0

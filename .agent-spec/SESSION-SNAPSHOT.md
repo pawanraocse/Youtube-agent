@@ -1,163 +1,96 @@
-# Session Snapshot — 2026-10-25
-
+# Session Snapshot — 2026-11-16 (later still: review, cleanup, remaining agent items, appended)
 ## Session Summary
-Built, reviewed, tested and validated the first M1.5 unit (the T-8 normaliser), turned four
-reference products into a TODO list, assessed a fifth, and installed REA under a
-manual-use-only guard.
+Reviewed every uncommitted change, cleaned up duplication, and built every remaining IMPROVEMENT-PLAN item that needs no licence read, GPU run, sourced media or operator decision. Full suite on the final tree: 261 passed, 2 skipped, exit 0 (282 s).
 
-- **T-8 normaliser, gates 5–8** (`b62c2dc` feat, `ea7539e` review, `6d9598e` test,
-  `58fc072` validation). `studio/text/normalise.py` is a pure `to_spoken(text, *, lang)`:
-  money, percent, decimals, ordinals, years and comma-grouped integers become words; names
-  and ids pass through. Suite 89 → 108 (build) → 110 (review) → **112 passed** (testing).
-  - Gate 6 found two MINOR defects by executing edge cases: `IndexError` on numbers ≥ 10¹⁵,
-    and `1,234.5` read as "onetwo hundred…". Both fixed with regression tests.
-  - Gate 8 verdict **DO NOT SHIP**, as an interim state: 16 M1.5 MUST units are unbuilt or
-    mock-only, so no episode can be produced (AC-001 unmet). No requirement was silently
-    dropped: the trace's 13 "DROPPED" were the built M1 spine plus PRD §5 deferrals.
-- **References, read-only.** claudecowork.im "Youtube Strategy" (only a plugin listing) and
-  `Jakeschincariol/youtube-agent-skill` (MIT; I read `yt-package`, `yt-script`, `yt-plan`,
-  `hooks.json`, `title.py`). Everything useful is in `.agent-spec/TODO.md` (**uncommitted**),
-  groups A–G, with a "not adopting" table. The strongest item is A1–A3: a `thumbnail_text`
-  field of 3 words or fewer, a blocking `check_packaging` wired into B1, and craft notes in
-  `studio-writer.md`. It amends REQ-004 and is **not started**.
-- **Eromify** (eromify.com): a cloud "AI influencer studio" with face-locked photoreal
-  models, paid third-party generators, and fan subscriptions. Its workflow shape matches our
-  design (character registry, config-driven stages, agents, MCP); it conflicts with NFR-001/
-  002, REQ-026 (stylised look), REQ-036 (disclosure) and constitution §6 (own tooling).
-  Possibly an adult product (unconfirmed); I said I would not build explicit-content
-  generation or real-person face cloning. **The operator has not chosen** among: studio
-  shape for our own channels / a SaaS for other creators / the fans business.
-- **REA installed** (outside this repo). `rea-agents` 6.8.0 as user-scope MCP server `rea`
-  plus the `reverse-engineer-anything` skill; Node upgraded to 22.23.4 via nvm (default
-  alias 22) because REA's engine check refused 22.23.0. Hopper declined. `claude mcp list`
-  → `✓ Connected`. `rea doctor` says `healthy: False` only because no analysis engine
-  (Ghidra, IDA, JADX, Kuna) is configured. Its 229 tools appeared in this session and
-  were not used.
+Review findings fixed:
+- OAuth scope bug: the consent asked only for `youtube.upload`, but `studio doctor --live` reads the channel with `channels.list`, which refuses an upload-only token. SCOPE now adds `youtube.readonly`; a 403 on the channel read says to re-run `studio youtube-auth`.
+- DEBT-008 `_resume` opened a fresh session on any non-200 status query, including a 5xx, which could duplicate an upload that had in fact finished. Replaced by `_query`: 200/201 takes the id, 308 resumes the same session from the reported byte, 404/410 stops for a person, anything else raises and keeps the sidecar.
+- `concat_with_transitions`: removed the raise-inside-a-comprehension helper and a variable shadowing the frame height.
+- b11 read `disclosure.json` twice; `_music_meta` duplicated the read-if-exists pattern.
 
 ## Current Pipeline Gate
-Gate 8 recorded for the T-8 cycle ("pipeline complete"). The next cycle returns to gate 5
-with **LLD §2.2, KokoroTTS**. That needs a torch-free `kokoro-onnx` install (an M0
-prerequisite) and touches Q-006 (Kokoro Hindi).
-
-## Corrections to My Own Earlier Work
-- **Gate 5 self-review said "no fixes needed" and was wrong.** Reading the code missed two
-  defects that executing adversarial inputs found at gate 6. For pure functions, run
-  edge-case inputs at G6 rather than tracing by eye.
-- **Gate 8:** I first cited "23 cases" for the T-8 table without seeing the runner print
-  that number; I replaced it with a description of what the tests cover before recording.
-- **Unpushed count:** I told the operator "~11" and "about 12" local commits. The real
-  number is **9** (`git log origin/main..HEAD`).
-- **REA plan:** I asked for approval without querying the package's `engines` field. The
-  first dry run then refused on Node 22.23.0 (needs ≥ 22.23.4). One
-  `npm view rea-agents engines` would have caught it before the approval request. Nothing
-  was written when it refused.
-- **Stale-PATH worry:** I flagged that the MCP server might start on the old Node. Tested:
-  it connects on 22.23.0 too. Whether its native tools run correctly on the old Node is
-  untested.
-
-## Decisions Locked
-- **REA is manual-use only** (operator, 2026-10-25): "it should use it when required and I
-  say so". Enforced in config, not by discipline: `permissions.ask: ["mcp__rea"]` in
-  `~/.claude/settings.json`, and `disable-model-invocation: true` in the skill's `SKILL.md`
-  (a later `rea setup`/`update` may overwrite that line; `rea doctor` shows it as "stale").
-  Recorded in auto-memory as `rea-use-only-on-request`.
-- Nothing else locked this session.
-
-## Files Changed
-- Repo, committed: `studio/text/__init__.py`, `studio/text/normalise.py`,
-  `tests/test_normalise.py`, `.agent-spec/sdlc/{06-REVIEW,07-TEST-REPORT,08-VALIDATION}.md`,
-  `STATE.json`
-- Repo, **uncommitted**: `.agent-spec/TODO.md` (new)
-- Outside the repo: `~/.claude.json` (adds `mcpServers.rea`; backup
-  `~/.claude.json.rea.backup`), `~/.claude/settings.json` (`permissions.ask`),
-  `~/.claude/skills/reverse-engineer-anything/`, nvm Node 22.23.4 and default alias, and the
-  auto-memory files under `~/.claude/projects/-home-pawan-personal-content-creation-ai/memory/`
-
-## Open Items
-- `.agent-spec/TODO.md` is uncommitted. **9 commits** are unpushed on `main`.
-- **The REA guard is unproven:** the `mcp__rea` rule syntax is [MEDIUM] confidence. The
-  first time the operator asks for an REA tool, confirm a permission prompt appears. If a
-  tool runs without one, fix the rule.
-- Carried over: 91 MB of committed mock renders and throwaway channels; DEBT-002 (four SQL
-  leaks outside `core/`); `studio prune` does not exist; M0 environment tasks (Kokoro and
-  faster-whisper installs, a verified weight in `licenses.yaml`, torch `sm_120`).
-
-## Next Session: Load These Files
-- `.agent-spec/sdlc/05-LLD.md` §2.2 — KokoroTTS, the next build unit
-- `.agent-spec/sdlc/08-VALIDATION.md` — its FAIL list is the M1.5 build queue
-- `.agent-spec/TODO.md` — group A if the packaging change is approved
-- `.agent-spec/CONSTITUTION.md` — before the first code edit
-
-## Open Decisions Requiring Developer Input
-- **Eromify direction:** studio shape for our own channels (recommended), a SaaS for other
-  creators (needs a new decision against §6), or the fans business (conflicts with REQ-026).
-- **Build TODO A1–A3 now or park it.** It amends REQ-004, so it goes through the pipeline.
-- Commit `TODO.md`, and push the 9 commits.
-- Still unanswered from the 2026-09-27 grill-me list: shorts-first vs long-form-first,
-  whether `trade-atlas` is still the first real topic, the visual style, narrator voice
-  count, music source, the YouTube brand account and OAuth credentials, the spend ceiling,
-  publishing rhythm, and the 91 MB history rewrite.
-
-# Session Snapshot — 2026-11-16 (planning: improvements after the real-media studio)
-
-## Session Summary
-A question-and-planning session with no code changes. The operator asked which models make
-the video, how big they are, and what it would take to get better VFX, a choice of audio,
-speaking AI humans for a supplied story, and marketing videos for gst-buddy. Everything was
-answered from the code and `08-VALIDATION.md`, then written up as
-`.agent-spec/IMPROVEMENT-PLAN.md` (7 workstreams, about 45 items, 6 phases). The plan was
-reviewed against the code and corrected before commit.
-
-Models found in use, all local, sizes measured with `du -L` in `data/models/`:
-- FLUX.2 [klein] 4B stills: HF cache 23 GB
-- Wan 2.2 TI2V-5B hero clips: HF cache 32 GB, plus NF4 copies 8.5 GB
-- Depth-Anything-V2-Small: 95 MB
-- Kokoro-82M ONNX: 311 MB, plus voices 27 MB
-- faster-whisper small: 464 MB
-
-## Current Pipeline Gate
-Gate 8: VALIDATION, complete for the real-media studio (verdict SHIP to the operator,
-2026-11-16). No new feature has entered gate 0 yet; the improvement plan is input to one.
+Gate 8: VALIDATION (story-to-video-creator), unchanged. A real publish is still blocked by plan steps 0.1 and 0.2.
 
 ## Last Task Completed
-Reviewed `IMPROVEMENT-PLAN.md` against the code and committed the working tree on
-`feat/real-media-studio`.
+DEBT-008 closed (streaming upload, partial resume, expired-session stop), DEBT-006 closed (pipeline split), E-4, F-3, A-3, D-5, V-4, and the code halves of A-2 and A-4.
 
 ## Files Changed
-- .agent-spec/IMPROVEMENT-PLAN.md — new: gaps, improvements, sequence and decisions
-- .agent-spec/SESSION-SNAPSHOT.md — this section
-- Committed alongside, but changed before this session: the agent-spec tooling update under
-  `.agent-spec/` and `.cursor/`, and the gstbuddy and Ramayana channel artefacts
-
-## Corrections to this session's own earlier answers
-- Said whether Wan was wired end to end into `ai-film` was unverified. `08-VALIDATION.md`
-  shows it proven: `fablelab-EP01`, 22 Wan shots, master at LOCK 3.
-- The plan first listed 6 stale rows in `01-REQUIREMENTS.md`; the real count is 18
-  (gate 8 passed them, the table still says Missing, Partial or Specified).
-- "Masters are 1080p from smaller sources" was made precise: stills 1280x720, Wan clips
-  1280x704, Lanczos-scaled to 1920x1080 (`studio/providers/gpu.py`).
-- V-1 transitions: `xfade` shortens the total, so clips must be rendered longer by the
-  overlap; the first draft said only "length taken from the shot's pause".
+- studio/providers/youtube.py — `publish` streams the file; `_open_session`, `_query`; read scope added
+- studio/core/context.py (new) — `Context` with `read_json(name, default)` and `register_cast()`
+- studio/core/errors.py — `GateBlocked`, `AwaitingAgent` moved here
+- studio/stages/media.py (new) — B5, B6, B8, disclosure, B10; B8 pinned music track and opt-in sfx; B6 channel grade
+- studio/stages/publish.py (new) — B11
+- studio/pipeline.py — runner, text stages and gates only (about 260 lines)
+- studio/render/assemble.py — `concat_with_silence` moved in; LUT grading in `concat_with_transitions`
+- studio/render/sfx.py (new) — A-4 manifest validation, cue placement, track, layering
+- studio/providers/music.py — A-2 `validate_manifest`, A-3 `LibraryMusic.pick`
+- studio/checks/packaging.py (new) — D-5 `check_packaging`, `check_opening`, `check_script_length`
+- studio/core/briefs.py — B1 and B3 ingest run the D-5 checks; B1 brief names `thumbnail_text`
+- studio/core/schemas.py — Storyboard `music`, `sfx`; Packaging `thumbnail_text` (optional)
+- studio/core/config.py — the one `FFMPEG` prefix; ten modules now import it
+- studio/__main__.py — `studio make`, `studio music-check [--sfx]`
+- studio/doctor.py — music library check for library formats
+- music/manifest.json, sfx/manifest.json — field rules in `_note`
+- pyproject.toml — `slow` marker
+- tests: test_publish.py (6 new), test_agent_mode.py (make), test_transitions.py (grade), new test_music_library.py, test_sfx.py, test_packaging_checks.py, test_regeneration.py
+- .agent-spec: IMPROVEMENT-PLAN.md, TECH-DEBT-REGISTER.md (DEBT-006, DEBT-008 resolved), CONSTITUTION.md (SQL-leak debt now one site); .claude/skills/studio-make/SKILL.md
 
 ## Open Items
-- Phase 0: the operator verifies licences, creates the OAuth client, opens the locks;
-  DEBT-008 (duplicate upload after a lost response) should be fixed before the first upload.
-- Licences not yet read: ACE-Step 1.5, LTX-Video Open Weights License 0.X, any upscaler,
-  MuseTalk's helper weights (sd-vae-ft-mse, DWPose, face-parsing, S3FD).
-- MuseTalk VRAM fit on 8 GB is from a third-party report, not measured here.
-- `01-REQUIREMENTS.md` status column and `TODO.md` H1, H3, H4, H8 are stale.
+- Operator: 0.1 licences, 0.2 OAuth (do it after the scope change), 0.3 locks; then 0.5 `studio doctor --live` on the GPU.
+- Operator: source 30–50 music tracks (A-2) and CC0 effects (A-4); `studio music-check [--sfx]` validates them.
+- Licence reads: upscaler (V-7), LTX (V-8), ACE-Step (A-6), MuseTalk helper weights (H-2).
+- Not built: V-2 (Node 22 decision), F-1 contact sheet (needs low-res stills, a GPU stage), F-2 (decision), D-1/2/3/4/6/7, E-3 (GPU), E-5 (operator yes), TODO A4 hype-word warning (needs a Finding severity).
+- Dissolves hold a cloned frame for 0.25 s either side of the cut (tpad clone) rather than rendering clips longer; visible only on moving shots. Not changed.
+- The grade LUT and a pinned music track are not in the step hash: changing either needs `studio redo --from B6` / `--from B8`.
 
 ## Next Session: Load These Files
 - .agent-spec/IMPROVEMENT-PLAN.md
-- .agent-spec/CONSTITUTION.md (before the first code edit)
-- studio/providers/youtube.py (if Phase 0 / DEBT-008)
-- studio/render/assemble.py, studio/providers/music.py, music/manifest.json (if Phase 1)
+- studio/stages/media.py
+- studio/providers/youtube.py
 
 ## Open Decisions Requiring Developer Input
-- Start with Phase 0 (upload fix and first real publish) or Phase 1 (audio and graphics).
-- Lock policy per channel: manual, notify or auto (plan F-2).
-- First channel to polish: gst-buddy or a story channel.
-- Cloud spend stays at zero unless explicitly approved.
+- Node 22 for HyperFrames (V-2), lock policy (F-2), slideshow-risk threshold (F-5), first channel to polish.
+
+# Session Snapshot — 2026-11-19 (later: re-cut to final master, appended)
+## Session Summary
+After the 17:05 publish run, the operator rejected a painterly host portrait; the 35mm
+photographic portrait `ref-v1-3bd216cdee2a.png` was restored and signed (cast-attest).
+The episode was then re-cut for pace and re-reviewed. Final: LOCK1 85.1, LOCK2 editor 100,
+LOCK3 QC 96 (two independent reviews) with compliance passing on all six platforms.
+Master 6:33, 1920x1080, rebuilds byte-identical.
+## Current Pipeline Gate
+Gate 8: VALIDATION (autonomy cycle) — outcome recorded in `.agent-spec/sdlc/08-VALIDATION-AUTONOMY.md`.
+## Last Task Completed
+Full suite on the final tree: 327 passed, 2 skipped, 680.13 s, exit 0 (an earlier run that started before the last test was added: 326 passed).
+## Files Changed
+- studio/core/likeness.py — portrait_prompt/portrait_path, clean plate (PLATE_PROMPT, plate_path), record_style/style_of, signed_names
+- studio/render/shotplan.py — appearance(): canon without `setting`, used by compose()
+- studio/stages/media.py — portraits keyed by prompt and redrawn from the signed one; shots conditioned on the clean plate; per-line re-voicing `_paced` (target 170 wpm, max 185, slowest 0.7); disclosure flags every platform
+- studio/checks/__init__.py — GEOGRAPHY refusal in check_storyboard; check_series_look; check_durations counts spoken words
+- studio/core/briefs.py — B4S series-look check; B9C needs likeness.json; B10P inputs widened
+- studio/providers/__init__.py, studio/providers/kokoro.py, formats/data-explainer.yaml — per-format tts_speed (0.9), per-call speed
+- studio/render/ambience.py, studio/render/assemble.py — every anoisesrc seeded (seed=7): master is reproducible
+- studio/stages/publish.py, studio/core/state.py — source list in the YouTube description; posts.variant holds the slot, slot_post() stops a re-cut double-posting
+- studio/pipeline.py — check_disclosure covers every policy platform
+- tests: test_likeness.py (new), test_story_units.py, test_m15_checks.py, test_autonomy.py
+- .claude/agents/studio-director.md — lens term, series style lock, no setting in canon, no proper nouns, no globes, hull and host-pose rules
+## What broke, and corrections to earlier work
+- A painterly "style" drew a face the operator called obviously AI; "35mm lens" is the approved look.
+- A portrait prompt without `setting` came out illustrated; reverted to the full canon and painted the background out instead (clean plate).
+- The first series lock compared file names and broke when the prompt changed; it now compares recorded styles.
+- Two unseeded noise sources made rebuilds differ and voided reviews; both seeded and tested.
+- I ran a B6 render while the suite ran, against the GPU rule; the suite still passed.
+## Open Items
+- Shots 102-103: small figures on water, photographic among painted shots (QC −4).
+- DEBT-009: cast.json likeness_checked_at and ref_image_shas are dead fields.
+- The local drop holds the earlier 5:47 cut (slot guard kept it); final 6:33 master is channels/autotest/episodes/EP01/master.mp4. Swapping needs the 12 local post records cleared — operator's call.
+- Unused portraits ref-v1-6cf71c1865d3.png and ref-v1-26ab56349522.png(+.json) — delete only on confirmation.
+- Real posting needs platform tokens and app reviews. Nothing is committed.
+## Next Session: Load These Files
+- .agent-spec/sdlc/08-VALIDATION-AUTONOMY.md
+- studio/stages/media.py, studio/stages/publish.py, studio/core/likeness.py
+## Open Decisions Requiring Developer Input
+- Swap the local drop to the 6:33 cut? Commit? Delete the unused portraits?
 
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20260912-183938.md`. Nothing is deleted.
@@ -176,3 +109,17 @@ Reviewed `IMPROVEMENT-PLAN.md` against the code and committed the working tree o
 - **2026-11-16 (close)** — The operator asked for a commit, and the work is committed as `92e0852` on `feat/real-media-studio`. It is not
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261116-135333.md`. Nothing is deleted.
 - **2026-09-27** — Ran the SDLC from gate 0 through gate 4 for the story-to-video-creator feature, fixed three defects found revi
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261116-140120.md`. Nothing is deleted.
+- **2026-10-25** — Built, reviewed, tested and validated the first M1.5 unit (the T-8 normaliser), turned four reference products
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261116-143722.md`. Nothing is deleted.
+- **2026-11-16 (Phase 0 and Phase 1 agent work from IMPROVEMENT-PLAN)** — Built the agent-owned items of the improvement plan that need no licence read, GPU run or operator decision. F
+- **2026-11-16 (planning: improvements after the real-media studio)** — A question-and-planning session with no code changes. The operator asked which models make the video, how big 
+- **2026-11-16 (research: outside projects and Claude plugins)** — The operator asked whether any outside project or Claude plugin is worth adopting, naming darkzOGx/youtube-aut
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261116-151200.md`. Nothing is deleted.
+- **2026-11-16** — Implemented the plan-review items that are Phase 0 agent work in IMPROVEMENT-PLAN.md: F-4 (real-media gate) an
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261119-170053.md`. Nothing is deleted.
+- **2026-11-19 17:05 (real run to publish: autotest-EP01)** — The real run of "How the Panama Canal drought reshaped world shipping" (channel `autotest`, real local models)
+- **2026-11-18 22:10 (first real autonomous run)** — Ran the first real, unattended episode on a new test channel `channels/autotest` (`lock_policy: auto`, `STUDIO
+- **2026-11-18 (autonomous channels: topic in, result out)** — Wrote `AUTONOMY-PLAN.md` and built everything in it that needs no operator action: `lock_policy: auto` channel
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261119-180304.md`. Nothing is deleted.
+- **2026-11-16 (later: Phase 0 and Phase 1 agent items, appended)** — Worked the agent-owned items of IMPROVEMENT-PLAN.md that need no licence read, GPU run or operator decision. F

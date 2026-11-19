@@ -1,0 +1,9 @@
+{
+  "target_sha": "ef1c3d44309e8a14",
+  "score": 100.0,
+  "issues": [
+    "shot 22: minor, no points off - pseudo-lettering on the ship hulls is visible only at full resolution, and the towing locomotive sits on a bridge across the gates instead of a rail along the lock wall",
+    "shot 119: minor, no points off - repeats the 'container ship deep against a lock wall' composition of shots 35 and 64; the three are not adjacent, so this is not a slideshow"
+  ],
+  "passed": true
+}

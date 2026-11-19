@@ -71,7 +71,7 @@ non-empty source files.
 **Pydantic is the boundary layer, dataclasses are internal.** `BaseModel` appears only
 in `core/schemas.py` (6 models) — the artefacts agents produce. Internal structures use
 `@dataclass`, frozen where they are config (`core/config.py`, `core/state.py`,
-`pipeline.py`, `checks/__init__.py`).
+`core/context.py`, `checks/__init__.py`).
 
 **Provider interfaces are `Protocol`, and callers never branch on the implementation.**
 8 protocols in `providers/base.py`. The active chain is chosen by config, so swapping a
@@ -91,6 +91,15 @@ rejects `NULL` and rejects `'agent'` explicitly. A critic score, however high, i
 decision. This is both the quality mechanism and the evidence trail that keeps channels
 monetisable. (`core/state.py:gate_is_open`.)
 
+*Amended 2026-11-18 by the operator's decision (topic in, result out; `AUTONOMY-PLAN.md`
+§1).* On a channel whose `channels/<slug>/channel.yaml` says `lock_policy: auto`, a lock
+also opens on a `gates:<owners>` decision, recorded only when every check and review in
+`AUTONOMY-PLAN.md` §3.2 passes (`allow_gates=True`). That is still a recorded decision
+with its owners named, never a bare score. `veto:` never opens and stops the gates from
+reopening; only a person's `studio approve` does. A channel without `channel.yaml` is
+manual, and the rule above applies to it unchanged. The refusals in §3.3 of the plan
+apply under every policy.
+
 **No agent reviews its own output, and rubrics are agent-immutable.** Writer ≠ critic,
 visual-director ≠ reviewer, producer ≠ compliance. (plan §Nine agents; `rubrics/`.)
 
@@ -109,9 +118,12 @@ behind. The 3 analysis probes in `checks/__init__.py` (`_loudness`, `_mono_loudn
 writes its measurement to stderr — but they raise a clear error naming the file when the
 encode fails, rather than swallowing it (DEBT-001, resolved 2026-09-16).
 
-**Errors propagate.** One broad `except` exists in the codebase, in
-`core/state.py:step`, and it records the failure to the step ledger and re-raises. There
-is no swallowing anywhere.
+**Errors propagate.** Four broad `except`s exist. `core/state.py:step` records the
+failure to the step ledger and re-raises. `stages/publish.py:b11_distribute` catches one
+platform's upload error so the other platforms still post, collects it, and raises
+`GateBlocked` naming every failure once the loop ends. `autopilot.py:cmd_metrics` does
+the same for one platform's counts and comments: it names each failure in `errors` and
+exits 1. There is no swallowing anywhere.
 
 **Output goes through the CLI, not through `print`.** Zero `print()` calls outside
 `__main__.py`. `_emit()` is the single output surface and honours `--json`.
@@ -139,15 +151,19 @@ is no swallowing anywhere.
 - **Never let appearance prose reach a renderer.** Shot lists carry `character_ids`;
   rendering resolves canon from the registry. A shot naming an unregistered character
   fails validation and the episode cannot advance. (`checks.check_picture`.)
-- **Never auto-publish.** `--auto-approve` exists for mock and dev runs only and records
-  the operator name; it must never be wired into a real publish path.
-  (`pipeline.Context.auto_approve_as`.)
+- **Never auto-publish from a dev shortcut.** `--auto-approve` exists for mock and dev
+  runs only and records the operator name; it must never be wired into a real publish
+  path, and B11 refuses a real publish on such a run. (`pipeline.Context.auto_approve_as`.)
+  Unattended publishing exists only on a `lock_policy: auto` channel, through locks the
+  gates opened (§3 amendment of 2026-11-18), with `studio pause` and `studio veto` as the
+  operator's stops.
 
 ## 5. Known debt
 
-- **SQL leaks outside `core/`.** `pipeline.py` (3 sites) and `__main__.py` (1 site) call
-  `store.conn.execute` directly rather than going through a `Store` method. The boundary
-  is otherwise clean; these four should become named methods.
+- **SQL leaks outside `core/`.** `__main__.py` (1 site) calls `store.conn.execute`
+  directly rather than going through a `Store` method. `pipeline.py` and `studio/stages/`
+  have none (checked 2026-11-16). The boundary is otherwise clean; that one should become a
+  named method.
 - **No logging at all.** Zero `import logging`. Acceptable while the CLI is the only
   surface, but long unattended renders will eventually need it. [INFERRED]
 - `comfy/`, `characters/` and `shows/` are empty directories the plan names but M0 did

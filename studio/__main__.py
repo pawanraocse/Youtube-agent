@@ -18,7 +18,7 @@ from studio.checks import Finding, check_cohort, check_licences
 from studio.core import briefs
 from studio.core.briefs import SPECS
 from studio.core.cas import AssetStore
-from studio.core.config import ROOT, Format, Pack, PlatformSpec
+from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PlatformSpec
 from studio.core.schemas import GATES, ChartSpec, Stage
 from studio.core.state import Store
 from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
@@ -26,9 +26,9 @@ from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
 DB = ROOT / "data" / "studio.db"
 
 
-def _providers(kind: str, fmt: Format, drop_dir: Path) -> dict:
+def _providers(kind: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = ()) -> dict:
     from studio.providers import build
-    return build(kind, fmt, drop_dir)
+    return build(kind, fmt, drop_dir, platforms)
 
 
 def episode_paths(slug: str, season: int, number: int) -> tuple[str, str, Path]:
@@ -48,13 +48,17 @@ def cmd_run(a: argparse.Namespace) -> int:
     cas = AssetStore(ROOT / "data" / "assets", store.conn)
     fmt, pack = Format.load(a.format), Pack.load(a.pack)
 
-    store.upsert_channel(id=slug, name=slug, pack=pack.name, format=fmt.name, status="live")
+    # A paused channel stays paused: `studio pause` is the operator's, not the run's.
+    store.upsert_channel(id=slug, name=slug, pack=pack.name, format=fmt.name,
+                         status=store.channel_status(slug) or "live")
     store.upsert_series(id=series_id, channel_id=slug, topic=a.topic)
     store.create_episode(episode_id, series_id, a.episode, a.topic)
 
+    policy = ChannelPolicy.load(ROOT / "channels" / slug)
     ctx = Context(episode_id=episode_id, topic=a.topic, root=ep_root, store=store, cas=cas,
-                  fmt=fmt, pack=pack, providers=_providers(a.providers, fmt, ep_root / "drop"),
-                  auto_approve_as=a.auto_approve,
+                  fmt=fmt, pack=pack,
+                  providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms),
+                  auto_approve_as=a.auto_approve, policy=policy,
                   text_mode="mock" if a.providers == "mock" else "agent")
     if a.auto_approve and ctx.providers.get("_publish_real"):
         store.close()
@@ -83,6 +87,27 @@ def cmd_run(a: argparse.Namespace) -> int:
     }
     _emit(a, payload)
     return 0
+
+
+#: F-3: what the operator gives, as the studio-make skill's §1 table, in one place.
+MAKE_KINDS = {
+    "epic": ("character-narrative", "mythology"),        # an epic, myth, history or book
+    "product": ("product-story", "product"),             # a feature of our own product
+    "film": ("ai-film", "mythology"),                    # a short film idea with characters
+    "data": ("data-explainer", "geography-economics"),   # a data or economics topic
+    "talk": ("presenter", "general"),                    # an AI host explains any topic to camera
+}
+
+
+def cmd_make(a: argparse.Namespace) -> int:
+    """F-3: one line from an idea to the first decision. The CLI cannot think, so it walks
+    as far as determinism goes and stops where an agent or a person is owed something:
+    exit 4 names the agent and the `brief` to hand it (the studio-make skill dispatches
+    it), exit 2 names the lock. Re-running the same line resumes; nothing is redone."""
+    fmt, pack = MAKE_KINDS[a.kind]
+    return cmd_run(argparse.Namespace(
+        json=a.json, topic=a.idea, channel=a.channel or _slug(a.idea), episode=a.episode, season=a.season,
+        format=fmt, pack=pack, providers=a.providers, auto_approve=None))
 
 
 SERIES_ARTEFACTS = {"A1": "demand.json", "A2": "sources.json", "A3": "series.json", "A4": "cast.json"}
@@ -300,6 +325,20 @@ def cmd_approve(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cast_attest(a: argparse.Namespace) -> int:
+    """A person's sign-off that a character's portrait resembles no real person. No agent
+    calls this path: the autopilot skill is told never to."""
+    from studio.core.likeness import attest
+    char_dir = ROOT / "channels" / a.channel / "characters" / a.character
+    refs = sorted(char_dir.glob("ref-*.png"), key=lambda p: p.stat().st_mtime)
+    ref = Path(a.ref) if a.ref else (refs[-1] if refs else None)
+    if ref is None or not ref.exists():
+        _emit(a, {"ok": False, "error": f"no reference portrait in {char_dir}; render B6 first"})
+        return 1
+    _emit(a, {"ok": True, "character": a.character, **attest(ref, a.as_, a.note), "ref": str(ref)})
+    return 0
+
+
 def cmd_redo(a: argparse.Namespace) -> int:
     """Re-run an episode from one stage on: after a rejected picture, a changed
     storyboard or a fixed renderer. Later locks need a person again; files are
@@ -333,7 +372,16 @@ def cmd_audition(a: argparse.Namespace) -> int:
     fmt = Format.load(a.format)
     tts = build(a.providers, fmt, Path(a.out))["tts"]
     known = briefs._tts_voices(fmt)
-    voices = [v.strip() for v in a.voices.split(",") if v.strip()]
+    if a.all:
+        if not known:
+            _emit(a, {"ok": False, "error": "--all needs the Kokoro voices; load the weights first"})
+            return 1
+        voices = sorted(known)
+    else:
+        voices = [v.strip() for v in (a.voices or "").split(",") if v.strip()]
+        if not voices:
+            _emit(a, {"ok": False, "error": "name voices with --voices, or pass --all"})
+            return 1
     unknown = [v for v in voices if known is not None and v not in known]
     if unknown:
         _emit(a, {"ok": False, "error": f"unknown voices {unknown}"})
@@ -341,7 +389,11 @@ def cmd_audition(a: argparse.Namespace) -> int:
     text = to_spoken(a.text or AUDITION_TEXT)
     out = Path(a.out)
     files = {v: str(tts.speak(text, out / f"audition-{v}.wav", voice=v)) for v in voices}
-    _emit(a, {"ok": True, "text": text, "files": files})
+    result = {"ok": True, "text": text, "files": files}
+    if a.all:
+        from studio.providers.kokoro import write_voice_index
+        result["index"] = str(write_voice_index(files, out))
+    _emit(a, result)
     return 0
 
 
@@ -383,17 +435,39 @@ def cmd_youtube_auth(a: argparse.Namespace) -> int:
 
 
 def cmd_licence_audit(a: argparse.Namespace) -> int:
+    from studio.doctor import MEDIA_ROLES
     fmt = Format.load(a.format)
-    findings = check_licences(fmt.providers)
+    findings = check_licences({k: v for k, v in fmt.providers.items() if k in MEDIA_ROLES})
     _emit(a, {"ok": not findings, "format": fmt.name,
               "findings": [str(f) for f in findings]})
     return 0 if not findings else 3
+
+
+def cmd_music_check(a: argparse.Namespace) -> int:
+    from studio.providers import MUSIC_LIBRARY
+    from studio.providers.music import validate_manifest
+    from studio.render import sfx
+    manifest = Path(a.manifest) if a.manifest else (sfx.SFX_LIBRARY if a.sfx else MUSIC_LIBRARY)
+    problems = (sfx.validate if a.sfx else validate_manifest)(manifest)
+    tracks = (len(json.loads(manifest.read_text()).get("sfx" if a.sfx else "tracks", []))
+              if manifest.exists() else 0)
+    _emit(a, {"ok": not problems, "manifest": str(manifest), "tracks": tracks, "problems": problems})
+    return 0 if not problems else 3
 
 
 def cmd_check_cohort(a: argparse.Namespace) -> int:
     rows = json.loads(Path(a.input).read_text())
     _emit(a, {"verdicts": check_cohort(rows)})
     return 0
+
+
+def cmd_doctor(a: argparse.Namespace) -> int:
+    from studio.doctor import run_doctor
+    platforms = ChannelPolicy.load(ROOT / "channels" / a.channel).platforms if a.channel else ()
+    checks = run_doctor(Format.load(a.format), live=a.live, platforms=platforms)
+    ok = all(c.ok for c in checks)
+    _emit(a, {"ok": ok, "format": a.format, "checks": [str(c) for c in checks]})
+    return 0 if ok else 3
 
 
 def _slug(text: str) -> str:
@@ -424,6 +498,17 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--auto-approve", metavar="NAME",
                    help="mock/dev only: record locks as decided by NAME")
     r.set_defaults(fn=cmd_run)
+
+    mk = sub.add_parser("make", help="one idea to the first decision: picks format and pack, then runs")
+    mk.add_argument("idea", help='e.g. "Ramayana" or "gst-buddy invoice matching"')
+    mk.add_argument("--kind", required=True, choices=sorted(MAKE_KINDS),
+                    help="epic: myth/history/book; product: our product; film: short film; data: economics; "
+                         "talk: an AI host on any topic")
+    mk.add_argument("--channel", help="slug kept for the whole series; default from the idea")
+    mk.add_argument("--episode", type=int, default=1)
+    mk.add_argument("--season", type=int, default=1)
+    mk.add_argument("--providers", default="local", help="local renders; youtube also publishes after LOCK 3")
+    mk.set_defaults(fn=cmd_make)
 
     b = sub.add_parser("brief", help="what an agent needs to do one stage")
     b.add_argument("--episode", required=True)
@@ -457,7 +542,8 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(fn=cmd_status)
 
     au = sub.add_parser("audition", help="one passage in several voices, to choose by ear")
-    au.add_argument("--voices", required=True, help="comma-separated voice ids")
+    au.add_argument("--voices", default=None, help="comma-separated voice ids")
+    au.add_argument("--all", action="store_true", help="every Kokoro voice, with an index page (A-1)")
     au.add_argument("--text", default=None)
     au.add_argument("--format", default="character-narrative")
     au.add_argument("--providers", default="local")
@@ -476,13 +562,37 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--note", default="")
     ap.set_defaults(fn=cmd_approve)
 
+    ca = sub.add_parser("cast-attest", help="sign off, after looking, that a character's portrait "
+                                             "resembles no real person (operator only)")
+    ca.add_argument("--channel", required=True)
+    ca.add_argument("--character", required=True)
+    ca.add_argument("--as", dest="as_", required=True)
+    ca.add_argument("--ref", help="the portrait to sign; default the newest ref-*.png")
+    ca.add_argument("--note", default="")
+    ca.set_defaults(fn=cmd_cast_attest)
+
     la = sub.add_parser("licence-audit", help="fail if any non-commercial weight is reachable")
     la.add_argument("--format", default="data-explainer")
     la.set_defaults(fn=cmd_licence_audit)
 
+    mc = sub.add_parser("music-check", help="validate every track in the music (A-2) or sfx (A-4) library")
+    mc.add_argument("--sfx", action="store_true", help="check sfx/manifest.json instead")
+    mc.add_argument("--manifest", default=None, help="default: music/manifest.json or sfx/manifest.json")
+    mc.set_defaults(fn=cmd_music_check)
+
     cc = sub.add_parser("check-cohort", help="ninety-day keep/extend/kill verdicts")
     cc.add_argument("--input", required=True)
     cc.set_defaults(fn=cmd_check_cohort)
+
+    dr = sub.add_parser("doctor", help="is this machine ready to make and publish")
+    dr.add_argument("--format", default="data-explainer")
+    dr.add_argument("--channel", help="also check the token of every platform this channel posts to")
+    dr.add_argument("--live", action="store_true",
+                    help="load each model once, make a voice line and clips, read the channel; uploads nothing")
+    dr.set_defaults(fn=cmd_doctor)
+
+    from studio.autopilot import register
+    register(sub)
 
     a = p.parse_args(argv)
     return a.fn(a)

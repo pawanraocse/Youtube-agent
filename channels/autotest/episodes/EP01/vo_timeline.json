@@ -1,0 +1,527 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 0,
+    "end_ms": 6122,
+    "text": "By August 2023, more than 160 ships were waiting to cross the Panama Canal.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 6472,
+    "end_ms": 11762,
+    "text": "So why was the canal turning ships away, with an ocean at each end?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 12462,
+    "end_ms": 17475,
+    "text": "By December, it would cut crossings from a typical 36 a day to 22.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 17825,
+    "end_ms": 22283,
+    "text": "And about five percent of the world's sea trade goes through it.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 22983,
+    "end_ms": 26417,
+    "text": "This is how missing rain cut canal crossings to 22.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 26767,
+    "end_ms": 30500,
+    "text": "And why two full oceans did not help at all.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 31100,
+    "end_ms": 34150,
+    "text": "It starts with what every crossing uses up.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 34850,
+    "end_ms": 37474,
+    "text": "Every ship that crosses Panama uses water.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 37774,
+    "end_ms": 43790,
+    "text": "A September 2026 news report puts it at roughly 200 million litres per crossing.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 44390,
+    "end_ms": 50960,
+    "text": "And the canal relies heavily not on seawater, but on fresh water from two lakes, Gatun and Alajuela.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 51310,
+    "end_ms": 53784,
+    "text": "Gatun is the larger of the two.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 54084,
+    "end_ms": 57945,
+    "text": "The canal authority calls those lakes crucial to its operation.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 58295,
+    "end_ms": 62561,
+    "text": "That water supplies the locks and the channels the ships sail through.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 62911,
+    "end_ms": 66857,
+    "text": "When the rain falls short, the lake levels fall too.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 67457,
+    "end_ms": 72107,
+    "text": "At most, the canal can sustain 36 to 38 crossings a day.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 72457,
+    "end_ms": 79411,
+    "text": "So the canal's capacity depends, in part, on how much of that lake water there is to spend.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 80111,
+    "end_ms": 83119,
+    "text": "A lot of cargo rides on that water.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 83419,
+    "end_ms": 92123,
+    "text": "In 2023, ports on the US east coast shipped 125.6 million long tons of cargo through the canal.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 92423,
+    "end_ms": 95836,
+    "text": "Nearly two thirds of it was headed for Asia.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 96186,
+    "end_ms": 101604,
+    "text": "About a third of the canal's trade moves on tankers carrying fuel, gas and chemicals.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 102304,
+    "end_ms": 104885,
+    "text": "The water does a second job, too.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 105185,
+    "end_ms": 109323,
+    "text": "Its level decides how deep a ship is allowed to sit.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 109623,
+    "end_ms": 113015,
+    "text": "When the lake runs low, that limit comes down.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_mechanism",
+    "start_ms": 113715,
+    "end_ms": 118685,
+    "text": "A canal between two oceans is rationed by the rain that falls on two lakes.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 119485,
+    "end_ms": 121234,
+    "text": "Then came 2023.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 121834,
+    "end_ms": 125887,
+    "text": "October 2023 was the driest October on record.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 126187,
+    "end_ms": 129728,
+    "text": "The canal authority called it the lowest since 1950.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 130028,
+    "end_ms": 132865,
+    "text": "Rainfall came in 41 percent below normal.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 133565,
+    "end_ms": 138407,
+    "text": "At the end of the rainy season, Gatun Lake normally sits around 88 feet.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 138707,
+    "end_ms": 142589,
+    "text": "From June to November 2023, it hovered near 80.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 142939,
+    "end_ms": 146523,
+    "text": "That is about eight feet below where it should be.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 147223,
+    "end_ms": 150529,
+    "text": "So the canal rationed crossings, one step at a time.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 150829,
+    "end_ms": 153815,
+    "text": "A typical day saw around 36 ships cross.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 154115,
+    "end_ms": 158232,
+    "text": "From the 30th of July 2023, the cap was 32.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 158532,
+    "end_ms": 161220,
+    "text": "From the 7th of November, it was 24.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 161520,
+    "end_ms": 165466,
+    "text": "Then the canal authority set 22 for the whole of December.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 165766,
+    "end_ms": 169606,
+    "text": "It was bracing for a worst case in the months ahead.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 170206,
+    "end_ms": 175518,
+    "text": "Going from 36 to 22 cuts more than a third of the canal's daily crossings.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 175868,
+    "end_ms": 180518,
+    "text": "In mid-January 2024, the cap edged back up, to 24.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 181218,
+    "end_ms": 184332,
+    "text": "The biggest ships were squeezed a second way.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 184632,
+    "end_ms": 189645,
+    "text": "In the larger Neopanamax locks, ships were limited to a 44-foot draft.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 189945,
+    "end_ms": 195833,
+    "text": "For container ships that normally draft 50 feet, that meant riding six feet higher in the water.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 196133,
+    "end_ms": 199951,
+    "text": "Ships in the older Panamax locks had no draft restriction.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 200301,
+    "end_ms": 208194,
+    "text": "To get under the new limit, some carriers took containers off their ships and moved them across Panama by rail.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 208894,
+    "end_ms": 211603,
+    "text": "The squeeze showed up in prices, too.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 211903,
+    "end_ms": 221652,
+    "text": "In late September 2023, the US Energy Information Administration tracked the rate for shipping gas from Houston to Chiba, in Japan.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_dry_year",
+    "start_ms": 221952,
+    "end_ms": 228501,
+    "text": "On very large gas carriers, it hit 250 dollars a ton, the highest since 2016.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 229301,
+    "end_ms": 231669,
+    "text": "The oceans were never what ran short.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 231969,
+    "end_ms": 236427,
+    "text": "The canal runs on its lakes, and its lakes run on rain.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 237227,
+    "end_ms": 242944,
+    "text": "In January 2024, the canal handled 702 ocean-going transits.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 243244,
+    "end_ms": 247361,
+    "text": "That is an average of 22.65 a day.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 247961,
+    "end_ms": 256238,
+    "text": "Trade press, citing the canal authority, reported 9,944 transits for fiscal year 2024.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 256538,
+    "end_ms": 259759,
+    "text": "The year before, the figure was 14,080.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 260059,
+    "end_ms": 263429,
+    "text": "That is a fall of 29.3 percent.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 263779,
+    "end_ms": 266253,
+    "text": "Nearly three in every ten crossings, gone.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 266953,
+    "end_ms": 277833,
+    "text": "The International Monetary Fund's PortWatch estimates that Panama Canal trade volume in early 2024 was down almost 32 percent on a year earlier.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 278133,
+    "end_ms": 281311,
+    "text": "That is a modelled estimate, not a count.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 281661,
+    "end_ms": 288039,
+    "text": "And delays pushed some ships to go via Suez or around the Cape of Good Hope instead.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 288739,
+    "end_ms": 291533,
+    "text": "Panama was not the only chokepoint in trouble.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 291833,
+    "end_ms": 302755,
+    "text": "The same IMF analysis estimates Suez Canal volume fell 50 percent in the first two months of 2024, after attacks on ships in the Red Sea.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 303455,
+    "end_ms": 311796,
+    "text": "By 2024, the US Energy Information Administration reported canal traffic recovering from the drought restrictions.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 312096,
+    "end_ms": 316170,
+    "text": "The canal planned 35 booking slots a day from August that year.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 316870,
+    "end_ms": 323696,
+    "text": "From October 2025 to June 2026, the canal averaged 35 crossings a day.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 324396,
+    "end_ms": 327190,
+    "text": "But the lakes still depend on the rain.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 327490,
+    "end_ms": 336663,
+    "text": "In August 2026, the canal authority reported rainfall down 34 percent for the year, and watershed inflows down 44.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 336963,
+    "end_ms": 342851,
+    "text": "Gatun Lake stood just over 84 feet, about a foot below its five-year August average.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 343151,
+    "end_ms": 348441,
+    "text": "So it announced a cut from 34 to 32 crossings a day, starting in September.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 348791,
+    "end_ms": 360225,
+    "text": "On the 9th of November 2026, citing improving lake levels, the canal authority raised daily slots from 33 to 34, starting with transits on the 12th.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 360575,
+    "end_ms": 363967,
+    "text": "And the Neopanamax draft limit was back at 50 feet.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 364767,
+    "end_ms": 368180,
+    "text": "A cap on crossings does not make the cargo disappear.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 368530,
+    "end_ms": 374396,
+    "text": "Ships in that 2023 queue could wait their turn, or bid for a faster slot.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 374746,
+    "end_ms": 381060,
+    "text": "In November 2023, one tanker paid about four million dollars for a single crossing slot.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 381410,
+    "end_ms": 384183,
+    "text": "Bloomberg called it a record at the time.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 384883,
+    "end_ms": 388787,
+    "text": "So who pays four million dollars to cross a canal?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 389187,
+    "end_ms": 393112,
+    "text": "And what did every ship still waiting in that line lose?",
+    "speaker": null
+  }
+]

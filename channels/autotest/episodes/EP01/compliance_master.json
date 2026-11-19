@@ -1,0 +1,20 @@
+{
+  "target_sha": "1e9df5debc23f9d7",
+  "category": "none",
+  "platforms": {
+    "youtube-long": "pass",
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass",
+    "linkedin": "pass"
+  },
+  "issues": [
+    "Category is 'none', based on what the master says: the geography and trade history of shipping. The freight rate (frame 12, '$250/ton', the EIA Houston-Chiba chunks) and the roughly $4M slot auction (b6_loop, frame 20 'Bloomberg called it a record') are sourced historical facts. Nothing is framed as buy, sell or invest, so this is not finance. The Red Sea attacks get one sourced clause (b5_payoff, the IMF Suez line) and nothing is depicted, so this is not politics. No sensitive category, so the AI host (Mara) is allowed on this monetised channel.",
+    "Likeness: frame 1 is the only face in the sheet, and it matches cast host-01 (silver-rimmed glasses, wavy black shoulder-length hair, teal crew-neck over a white collar). likeness.json attests ref-v1-3bd216cdee2a.png (by pawan, 2026-11-19), and I re-hashed the file: its sha256 a8ec266a...8ef0 matches the attested value. I compared it with the reference portrait and it does not resemble an identifiable real person. No uncast face appears in close-up. The figures in frames 6, 9, 11, 16 and 18 are small and distant and cannot be identified.",
+    "Deception: all three titles, the thumbnail text '8 ft short' and the promise 'How missing rain cut canal crossings to 22' are paid off by the b1 lines (160 ships waiting, 36 to 22 crossings) and the b4 lines (Gatun at about 80 ft against a normal 88 ft, the December cap of 22). The chart cards (frames 5, 12, 13, 17) carry source lines (BTS, EIA, ACP). The attributed statements ('The canal authority called it the lowest since 1950', 'Bloomberg called it a record at the time') are paraphrases tied to s1 and s11, not invented direct quotes. The generated stills are illustration-styled. The near-photographic ones (frames 15, 18, 19, 20) are generic ship and sea scenes that never claim to be footage of the 2023 drought, and the AI disclosure covers them.",
+    "Disclosure: disclosure.json is complete. ai_generated is true, the models are flux2-klein-4b, kenburns and kokoro-82m, the voice is kokoro-82m:af_heart, and platform_flags is true for all six platforms in the brief, tiktok included (B11 sets is_aigc). 'Made with AI' is added to the description in code at B11.",
+    "Platform rules: Instagram and Facebook have no engagement bait, because the closing questions in b6_loop ('So who pays four million dollars...', 'And what did every ship still waiting in that line lose?') are a series hook, not a call to comment. The LinkedIn titles are factual and number-led, not clickbait. No platform has violence, minors, weapons or dangerous acts. The host claims no expertise and gives no advice. Nothing is medical or financial misinformation, and every figure in the script is tied to a source_id."
+  ],
+  "passed": true
+}

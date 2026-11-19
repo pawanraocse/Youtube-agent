@@ -20,7 +20,8 @@ import json
 import subprocess
 from pathlib import Path
 
-FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+from studio.core.config import FFMPEG
+
 ALL_PLATFORMS = ["youtube-long", "youtube_shorts", "facebook_reels", "instagram_reels", "tiktok"]
 LOOP_S = 32          # four chords of eight seconds; every frequency is periodic in it
 
@@ -57,7 +58,10 @@ def _loop_expr(chords: list[list[int]]) -> str:
 
 
 class ProceduralMusic:
-    def score(self, mood: str, duration_ms: int, out: Path) -> dict | None:
+    def score(self, mood: str, duration_ms: int, out: Path, *, track: str | None = None,
+              key: str = "") -> dict | None:
+        """`track` names a library track, so it cannot be honoured here: b8 routes a pinned
+        track to `LibraryMusic`. `key` is unused; the bed depends on the mood alone."""
         chords = MOODS.get(mood, MOODS["calm"])
         out.parent.mkdir(parents=True, exist_ok=True)
         loop = out.with_suffix(".loop.wav")
@@ -79,37 +83,90 @@ class ProceduralMusic:
                 "licence": "own work", "credit": None, "cleared_for": list(ALL_PLATFORMS)}
 
 
+#: A-2. Licences a library track may carry. An allow-list, so an unknown licence is refused
+#: rather than guessed at. NC (no commercial use), ND (no derivatives; a mix is one) and SA
+#: (the whole video would inherit the licence) are never allowed.
+ALLOWED_LICENCES = {"CC0-1.0", "PDM-1.0", "CC-BY-3.0", "CC-BY-4.0", "Pixabay", "own work"}
+NEEDS_CREDIT = {"CC-BY-3.0", "CC-BY-4.0"}
+
+
+def validate_manifest(manifest: Path) -> list[str]:
+    """Every reason a track in `music/manifest.json` may not be used. Empty means usable."""
+    if not manifest.exists():
+        return [f"no music manifest at {manifest}"]
+    problems, seen = [], set()
+    for i, t in enumerate(json.loads(manifest.read_text()).get("tracks", [])):
+        tid = t.get("id") or f"#{i}"
+        if tid in seen:
+            problems.append(f"{tid}: duplicate id")
+        seen.add(tid)
+        lic = t.get("licence")
+        if lic not in ALLOWED_LICENCES:
+            problems.append(f"{tid}: licence {lic!r} is not one of {sorted(ALLOWED_LICENCES)}")
+        if lic in NEEDS_CREDIT and not t.get("credit"):
+            problems.append(f"{tid}: {lic} needs a `credit` line for the description")
+        if not t.get("source"):
+            problems.append(f"{tid}: no `source` URL — where the track and its licence were taken from")
+        moods = t.get("moods") or []
+        if not moods or set(moods) - set(MOODS):
+            problems.append(f"{tid}: moods {moods} must be a non-empty subset of {sorted(MOODS)}")
+        if set(t.get("cleared_for", [])) - set(ALL_PLATFORMS):
+            problems.append(f"{tid}: cleared_for names an unknown platform; use {ALL_PLATFORMS}")
+        if not (manifest.parent / t.get("file", "")).is_file():
+            problems.append(f"{tid}: file {t.get('file')!r} is missing")
+    return problems
+
+
 class LibraryMusic:
-    """A human-curated library. Tracks carry `moods`, `licence` and `cleared_for`."""
+    """A human-curated library (A-2) with a picker (A-3). Tracks carry `moods`, `licence`,
+    `credit`, `source` and `cleared_for`; `validate_manifest` refuses a library with any
+    unusable track rather than skipping it, so a bad entry is fixed, not hidden."""
 
-    def __init__(self, manifest: Path) -> None:
-        self.manifest = manifest
+    def __init__(self, manifest: Path, platform: str = "youtube-long") -> None:
+        self.manifest, self.platform = manifest, platform
 
-    def score(self, mood: str, duration_ms: int, out: Path) -> dict | None:
+    def pick(self, mood: str, *, track: str | None = None, key: str = "") -> dict | None:
+        """The pinned `track` if the storyboard names one; otherwise a track of this mood,
+        cleared for the platform, chosen by `key` (the episode id) so a series rotates
+        through its matches instead of repeating one. None when nothing fits."""
         if not self.manifest.exists():
+            if track:
+                raise FileNotFoundError(f"music track {track!r} is pinned but there is no {self.manifest}")
             return None
+        problems = validate_manifest(self.manifest)
+        if problems:
+            raise ValueError("music library is not usable: " + "; ".join(problems))
         tracks = json.loads(self.manifest.read_text()).get("tracks", [])
-        match = [t for t in tracks if mood in t.get("moods", [])] or tracks
+        if track:
+            found = next((t for t in tracks if t["id"] == track), None)
+            if found is None:
+                raise ValueError(f"music track {track!r} is pinned but not in {self.manifest}")
+            return dict(found)
+        match = sorted((t for t in tracks if mood in t["moods"] and self.platform in t.get("cleared_for", [])),
+                       key=lambda t: t["id"])
         if not match:
             return None
-        track = dict(match[0])
-        src = Path(track["file"])
-        if not src.is_absolute():
-            src = self.manifest.parent / src
-        if not src.exists():
-            raise FileNotFoundError(f"music track {track.get('id')!r} is listed but missing at {src}")
+        return dict(match[int(hashlib.sha256(key.encode()).hexdigest(), 16) % len(match)])
+
+    def score(self, mood: str, duration_ms: int, out: Path, *, track: str | None = None,
+              key: str = "") -> dict | None:
+        chosen = self.pick(mood, track=track, key=key)
+        if chosen is None:
+            return None
+        src = self.manifest.parent / chosen["file"]
         seconds = max(duration_ms / 1000, 1.0)
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(FFMPEG + ["-stream_loop", "-1", "-i", str(src), "-t", f"{seconds:.3f}",
                                  "-af", f"afade=t=out:st={max(seconds - 3, 0):.3f}:d=3",
                                  "-ar", "48000", "-ac", "2", str(out)],
                        check=True, capture_output=True)
-        track["file"] = str(out)
-        return track
+        chosen["file"] = str(out)
+        return chosen
 
 
 class MockMusic:
     """Silence. The default suite never synthesises a bed."""
 
-    def score(self, mood: str, duration_ms: int, out: Path) -> dict | None:
+    def score(self, mood: str, duration_ms: int, out: Path, *, track: str | None = None,
+              key: str = "") -> dict | None:
         return None

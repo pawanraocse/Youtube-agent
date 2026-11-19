@@ -1,0 +1,4447 @@
+[
+  {
+    "word": "By",
+    "start": 0.0,
+    "end": 0.16
+  },
+  {
+    "word": "August",
+    "start": 0.16,
+    "end": 0.54
+  },
+  {
+    "word": "2023,",
+    "start": 0.54,
+    "end": 1.52
+  },
+  {
+    "word": "more",
+    "start": 2.04,
+    "end": 2.38
+  },
+  {
+    "word": "than",
+    "start": 2.38,
+    "end": 2.58
+  },
+  {
+    "word": "160",
+    "start": 2.58,
+    "end": 3.26
+  },
+  {
+    "word": "ships",
+    "start": 3.26,
+    "end": 3.84
+  },
+  {
+    "word": "were",
+    "start": 3.84,
+    "end": 4.08
+  },
+  {
+    "word": "waiting",
+    "start": 4.08,
+    "end": 4.3
+  },
+  {
+    "word": "to",
+    "start": 4.3,
+    "end": 4.56
+  },
+  {
+    "word": "cross",
+    "start": 4.56,
+    "end": 4.82
+  },
+  {
+    "word": "the",
+    "start": 4.82,
+    "end": 5.12
+  },
+  {
+    "word": "Panama",
+    "start": 5.12,
+    "end": 5.42
+  },
+  {
+    "word": "Canal.",
+    "start": 5.42,
+    "end": 5.9
+  },
+  {
+    "word": "So",
+    "start": 6.472,
+    "end": 6.772
+  },
+  {
+    "word": "why",
+    "start": 6.772,
+    "end": 7.152
+  },
+  {
+    "word": "was",
+    "start": 7.152,
+    "end": 7.392
+  },
+  {
+    "word": "the",
+    "start": 7.392,
+    "end": 7.532
+  },
+  {
+    "word": "canal",
+    "start": 7.532,
+    "end": 7.992
+  },
+  {
+    "word": "turning",
+    "start": 7.992,
+    "end": 8.492
+  },
+  {
+    "word": "ships",
+    "start": 8.492,
+    "end": 8.952
+  },
+  {
+    "word": "away,",
+    "start": 8.952,
+    "end": 9.372
+  },
+  {
+    "word": "with",
+    "start": 9.972,
+    "end": 10.112
+  },
+  {
+    "word": "an",
+    "start": 10.112,
+    "end": 10.272
+  },
+  {
+    "word": "ocean",
+    "start": 10.272,
+    "end": 10.732
+  },
+  {
+    "word": "at",
+    "start": 10.732,
+    "end": 11.032
+  },
+  {
+    "word": "each",
+    "start": 11.032,
+    "end": 11.212
+  },
+  {
+    "word": "end?",
+    "start": 11.212,
+    "end": 11.492
+  },
+  {
+    "word": "By",
+    "start": 12.462,
+    "end": 12.642
+  },
+  {
+    "word": "December,",
+    "start": 12.642,
+    "end": 13.062
+  },
+  {
+    "word": "it",
+    "start": 13.562,
+    "end": 13.682
+  },
+  {
+    "word": "would",
+    "start": 13.682,
+    "end": 13.782
+  },
+  {
+    "word": "cut",
+    "start": 13.782,
+    "end": 14.002
+  },
+  {
+    "word": "crossings",
+    "start": 14.002,
+    "end": 14.602
+  },
+  {
+    "word": "from",
+    "start": 14.602,
+    "end": 14.822
+  },
+  {
+    "word": "a",
+    "start": 14.822,
+    "end": 14.922
+  },
+  {
+    "word": "typical",
+    "start": 14.922,
+    "end": 15.262
+  },
+  {
+    "word": "36",
+    "start": 15.262,
+    "end": 15.842
+  },
+  {
+    "word": "a",
+    "start": 15.842,
+    "end": 16.442
+  },
+  {
+    "word": "day",
+    "start": 16.442,
+    "end": 16.642
+  },
+  {
+    "word": "to",
+    "start": 16.642,
+    "end": 16.802
+  },
+  {
+    "word": "22.",
+    "start": 16.802,
+    "end": 17.142
+  },
+  {
+    "word": "And",
+    "start": 17.825,
+    "end": 18.085
+  },
+  {
+    "word": "about",
+    "start": 18.085,
+    "end": 18.345
+  },
+  {
+    "word": "five",
+    "start": 18.345,
+    "end": 18.905
+  },
+  {
+    "word": "percent",
+    "start": 18.905,
+    "end": 19.485
+  },
+  {
+    "word": "of",
+    "start": 19.485,
+    "end": 19.685
+  },
+  {
+    "word": "the",
+    "start": 19.685,
+    "end": 19.805
+  },
+  {
+    "word": "world's",
+    "start": 19.805,
+    "end": 20.325
+  },
+  {
+    "word": "sea",
+    "start": 20.325,
+    "end": 20.585
+  },
+  {
+    "word": "trade",
+    "start": 20.585,
+    "end": 21.105
+  },
+  {
+    "word": "goes",
+    "start": 21.105,
+    "end": 21.425
+  },
+  {
+    "word": "through",
+    "start": 21.425,
+    "end": 21.825
+  },
+  {
+    "word": "it.",
+    "start": 21.825,
+    "end": 22.105
+  },
+  {
+    "word": "This",
+    "start": 22.983,
+    "end": 23.223
+  },
+  {
+    "word": "is",
+    "start": 23.223,
+    "end": 23.383
+  },
+  {
+    "word": "how",
+    "start": 23.383,
+    "end": 23.543
+  },
+  {
+    "word": "missing",
+    "start": 23.543,
+    "end": 23.843
+  },
+  {
+    "word": "rain",
+    "start": 23.843,
+    "end": 24.203
+  },
+  {
+    "word": "cut",
+    "start": 24.203,
+    "end": 24.603
+  },
+  {
+    "word": "canal",
+    "start": 24.603,
+    "end": 24.943
+  },
+  {
+    "word": "crossings",
+    "start": 24.943,
+    "end": 25.483
+  },
+  {
+    "word": "to",
+    "start": 25.483,
+    "end": 25.703
+  },
+  {
+    "word": "22.",
+    "start": 25.703,
+    "end": 26.063
+  },
+  {
+    "word": "And",
+    "start": 26.767,
+    "end": 27.007
+  },
+  {
+    "word": "why",
+    "start": 27.007,
+    "end": 27.267
+  },
+  {
+    "word": "two",
+    "start": 27.267,
+    "end": 27.627
+  },
+  {
+    "word": "full",
+    "start": 27.627,
+    "end": 27.947
+  },
+  {
+    "word": "oceans",
+    "start": 27.947,
+    "end": 28.607
+  },
+  {
+    "word": "did",
+    "start": 28.607,
+    "end": 29.167
+  },
+  {
+    "word": "not",
+    "start": 29.167,
+    "end": 29.407
+  },
+  {
+    "word": "help",
+    "start": 29.407,
+    "end": 29.707
+  },
+  {
+    "word": "at",
+    "start": 29.707,
+    "end": 29.927
+  },
+  {
+    "word": "all.",
+    "start": 29.927,
+    "end": 30.267
+  },
+  {
+    "word": "It",
+    "start": 31.1,
+    "end": 31.28
+  },
+  {
+    "word": "starts",
+    "start": 31.28,
+    "end": 31.64
+  },
+  {
+    "word": "with",
+    "start": 31.64,
+    "end": 31.96
+  },
+  {
+    "word": "what",
+    "start": 31.96,
+    "end": 32.16
+  },
+  {
+    "word": "every",
+    "start": 32.16,
+    "end": 32.6
+  },
+  {
+    "word": "crossing",
+    "start": 32.6,
+    "end": 33.16
+  },
+  {
+    "word": "uses",
+    "start": 33.16,
+    "end": 33.56
+  },
+  {
+    "word": "up.",
+    "start": 33.56,
+    "end": 33.92
+  },
+  {
+    "word": "Every",
+    "start": 34.85,
+    "end": 35.09
+  },
+  {
+    "word": "ship",
+    "start": 35.09,
+    "end": 35.39
+  },
+  {
+    "word": "that",
+    "start": 35.39,
+    "end": 35.61
+  },
+  {
+    "word": "crosses",
+    "start": 35.61,
+    "end": 35.95
+  },
+  {
+    "word": "Panama",
+    "start": 35.95,
+    "end": 36.39
+  },
+  {
+    "word": "uses",
+    "start": 36.39,
+    "end": 36.77
+  },
+  {
+    "word": "water.",
+    "start": 36.77,
+    "end": 37.19
+  },
+  {
+    "word": "A",
+    "start": 37.774,
+    "end": 37.874
+  },
+  {
+    "word": "September",
+    "start": 37.874,
+    "end": 38.254
+  },
+  {
+    "word": "2026",
+    "start": 38.254,
+    "end": 39.294
+  },
+  {
+    "word": "news",
+    "start": 39.294,
+    "end": 39.794
+  },
+  {
+    "word": "report",
+    "start": 39.794,
+    "end": 40.214
+  },
+  {
+    "word": "puts",
+    "start": 40.214,
+    "end": 40.794
+  },
+  {
+    "word": "it",
+    "start": 40.794,
+    "end": 40.974
+  },
+  {
+    "word": "at",
+    "start": 40.974,
+    "end": 41.114
+  },
+  {
+    "word": "roughly",
+    "start": 41.114,
+    "end": 41.374
+  },
+  {
+    "word": "200",
+    "start": 41.374,
+    "end": 41.814
+  },
+  {
+    "word": "million",
+    "start": 41.814,
+    "end": 42.454
+  },
+  {
+    "word": "litres",
+    "start": 42.454,
+    "end": 42.854
+  },
+  {
+    "word": "per",
+    "start": 42.854,
+    "end": 43.154
+  },
+  {
+    "word": "crossing.",
+    "start": 43.154,
+    "end": 43.534
+  },
+  {
+    "word": "And",
+    "start": 44.39,
+    "end": 44.51
+  },
+  {
+    "word": "the",
+    "start": 44.51,
+    "end": 44.61
+  },
+  {
+    "word": "canal",
+    "start": 44.61,
+    "end": 44.93
+  },
+  {
+    "word": "relies",
+    "start": 44.93,
+    "end": 45.45
+  },
+  {
+    "word": "heavily",
+    "start": 45.45,
+    "end": 45.83
+  },
+  {
+    "word": "not",
+    "start": 45.83,
+    "end": 46.15
+  },
+  {
+    "word": "on",
+    "start": 46.15,
+    "end": 46.31
+  },
+  {
+    "word": "seawater,",
+    "start": 46.31,
+    "end": 46.89
+  },
+  {
+    "word": "but",
+    "start": 47.25,
+    "end": 47.47
+  },
+  {
+    "word": "on",
+    "start": 47.47,
+    "end": 47.59
+  },
+  {
+    "word": "fresh",
+    "start": 47.59,
+    "end": 47.93
+  },
+  {
+    "word": "water",
+    "start": 47.93,
+    "end": 48.25
+  },
+  {
+    "word": "from",
+    "start": 48.25,
+    "end": 48.49
+  },
+  {
+    "word": "two",
+    "start": 48.49,
+    "end": 48.73
+  },
+  {
+    "word": "lakes,",
+    "start": 48.73,
+    "end": 48.99
+  },
+  {
+    "word": "Gatun",
+    "start": 49.43,
+    "end": 49.95
+  },
+  {
+    "word": "and",
+    "start": 49.95,
+    "end": 50.17
+  },
+  {
+    "word": "Alajuela.",
+    "start": 50.17,
+    "end": 50.75
+  },
+  {
+    "word": "Gatun",
+    "start": 51.31,
+    "end": 51.97
+  },
+  {
+    "word": "is",
+    "start": 51.97,
+    "end": 52.31
+  },
+  {
+    "word": "the",
+    "start": 52.31,
+    "end": 52.47
+  },
+  {
+    "word": "larger",
+    "start": 52.47,
+    "end": 52.83
+  },
+  {
+    "word": "of",
+    "start": 52.83,
+    "end": 53.11
+  },
+  {
+    "word": "the",
+    "start": 53.11,
+    "end": 53.21
+  },
+  {
+    "word": "two.",
+    "start": 53.21,
+    "end": 53.43
+  },
+  {
+    "word": "The",
+    "start": 54.084,
+    "end": 54.224
+  },
+  {
+    "word": "canal",
+    "start": 54.224,
+    "end": 54.524
+  },
+  {
+    "word": "authority",
+    "start": 54.524,
+    "end": 55.064
+  },
+  {
+    "word": "calls",
+    "start": 55.064,
+    "end": 55.644
+  },
+  {
+    "word": "those",
+    "start": 55.644,
+    "end": 55.984
+  },
+  {
+    "word": "lakes",
+    "start": 55.984,
+    "end": 56.224
+  },
+  {
+    "word": "crucial",
+    "start": 56.224,
+    "end": 56.564
+  },
+  {
+    "word": "to",
+    "start": 56.564,
+    "end": 56.964
+  },
+  {
+    "word": "its",
+    "start": 56.964,
+    "end": 57.124
+  },
+  {
+    "word": "operation.",
+    "start": 57.124,
+    "end": 57.604
+  },
+  {
+    "word": "That",
+    "start": 58.295,
+    "end": 58.535
+  },
+  {
+    "word": "water",
+    "start": 58.535,
+    "end": 58.915
+  },
+  {
+    "word": "supplies",
+    "start": 58.915,
+    "end": 59.275
+  },
+  {
+    "word": "the",
+    "start": 59.275,
+    "end": 59.675
+  },
+  {
+    "word": "locks",
+    "start": 59.675,
+    "end": 60.075
+  },
+  {
+    "word": "and",
+    "start": 60.075,
+    "end": 60.675
+  },
+  {
+    "word": "the",
+    "start": 60.675,
+    "end": 60.775
+  },
+  {
+    "word": "channels",
+    "start": 60.775,
+    "end": 61.155
+  },
+  {
+    "word": "the",
+    "start": 61.155,
+    "end": 61.455
+  },
+  {
+    "word": "ships",
+    "start": 61.455,
+    "end": 61.675
+  },
+  {
+    "word": "sail",
+    "start": 61.675,
+    "end": 61.995
+  },
+  {
+    "word": "through.",
+    "start": 61.995,
+    "end": 62.275
+  },
+  {
+    "word": "When",
+    "start": 62.911,
+    "end": 63.151
+  },
+  {
+    "word": "the",
+    "start": 63.151,
+    "end": 63.291
+  },
+  {
+    "word": "rain",
+    "start": 63.291,
+    "end": 63.571
+  },
+  {
+    "word": "falls",
+    "start": 63.571,
+    "end": 63.991
+  },
+  {
+    "word": "short,",
+    "start": 63.991,
+    "end": 64.491
+  },
+  {
+    "word": "the",
+    "start": 65.011,
+    "end": 65.091
+  },
+  {
+    "word": "lake",
+    "start": 65.091,
+    "end": 65.351
+  },
+  {
+    "word": "levels",
+    "start": 65.351,
+    "end": 65.731
+  },
+  {
+    "word": "fall",
+    "start": 65.731,
+    "end": 66.131
+  },
+  {
+    "word": "too.",
+    "start": 66.131,
+    "end": 66.511
+  },
+  {
+    "word": "At",
+    "start": 67.457,
+    "end": 67.597
+  },
+  {
+    "word": "most,",
+    "start": 67.597,
+    "end": 67.957
+  },
+  {
+    "word": "the",
+    "start": 68.197,
+    "end": 68.297
+  },
+  {
+    "word": "canal",
+    "start": 68.297,
+    "end": 68.577
+  },
+  {
+    "word": "can",
+    "start": 68.577,
+    "end": 68.857
+  },
+  {
+    "word": "sustain",
+    "start": 68.857,
+    "end": 69.217
+  },
+  {
+    "word": "36",
+    "start": 69.217,
+    "end": 69.737
+  },
+  {
+    "word": "to",
+    "start": 69.737,
+    "end": 70.497
+  },
+  {
+    "word": "38",
+    "start": 70.497,
+    "end": 70.997
+  },
+  {
+    "word": "crossings",
+    "start": 70.997,
+    "end": 71.617
+  },
+  {
+    "word": "a",
+    "start": 71.617,
+    "end": 71.737
+  },
+  {
+    "word": "day.",
+    "start": 71.737,
+    "end": 71.917
+  },
+  {
+    "word": "So",
+    "start": 72.457,
+    "end": 72.637
+  },
+  {
+    "word": "the",
+    "start": 72.637,
+    "end": 72.757
+  },
+  {
+    "word": "canal's",
+    "start": 72.757,
+    "end": 73.397
+  },
+  {
+    "word": "capacity",
+    "start": 73.397,
+    "end": 74.017
+  },
+  {
+    "word": "depends,",
+    "start": 74.017,
+    "end": 74.697
+  },
+  {
+    "word": "in",
+    "start": 75.057,
+    "end": 75.137
+  },
+  {
+    "word": "part,",
+    "start": 75.137,
+    "end": 75.497
+  },
+  {
+    "word": "on",
+    "start": 76.097,
+    "end": 76.237
+  },
+  {
+    "word": "how",
+    "start": 76.237,
+    "end": 76.517
+  },
+  {
+    "word": "much",
+    "start": 76.517,
+    "end": 76.837
+  },
+  {
+    "word": "of",
+    "start": 76.837,
+    "end": 77.037
+  },
+  {
+    "word": "that",
+    "start": 77.037,
+    "end": 77.237
+  },
+  {
+    "word": "lake",
+    "start": 77.237,
+    "end": 77.437
+  },
+  {
+    "word": "water",
+    "start": 77.437,
+    "end": 77.837
+  },
+  {
+    "word": "there",
+    "start": 77.837,
+    "end": 78.297
+  },
+  {
+    "word": "is",
+    "start": 78.297,
+    "end": 78.537
+  },
+  {
+    "word": "to",
+    "start": 78.537,
+    "end": 78.717
+  },
+  {
+    "word": "spend.",
+    "start": 78.717,
+    "end": 78.977
+  },
+  {
+    "word": "A",
+    "start": 80.111,
+    "end": 80.351
+  },
+  {
+    "word": "lot",
+    "start": 80.351,
+    "end": 80.591
+  },
+  {
+    "word": "of",
+    "start": 80.591,
+    "end": 80.711
+  },
+  {
+    "word": "cargo",
+    "start": 80.711,
+    "end": 81.191
+  },
+  {
+    "word": "rides",
+    "start": 81.191,
+    "end": 81.991
+  },
+  {
+    "word": "on",
+    "start": 81.991,
+    "end": 82.291
+  },
+  {
+    "word": "that",
+    "start": 82.291,
+    "end": 82.451
+  },
+  {
+    "word": "water.",
+    "start": 82.451,
+    "end": 82.771
+  },
+  {
+    "word": "In",
+    "start": 83.419,
+    "end": 83.539
+  },
+  {
+    "word": "2023,",
+    "start": 83.539,
+    "end": 84.319
+  },
+  {
+    "word": "ports",
+    "start": 84.739,
+    "end": 85.219
+  },
+  {
+    "word": "on",
+    "start": 85.219,
+    "end": 85.459
+  },
+  {
+    "word": "the",
+    "start": 85.459,
+    "end": 85.579
+  },
+  {
+    "word": "US",
+    "start": 85.579,
+    "end": 85.899
+  },
+  {
+    "word": "east",
+    "start": 85.899,
+    "end": 86.219
+  },
+  {
+    "word": "coast",
+    "start": 86.219,
+    "end": 86.679
+  },
+  {
+    "word": "shipped",
+    "start": 86.679,
+    "end": 87.279
+  },
+  {
+    "word": "125.6",
+    "start": 87.279,
+    "end": 88.039
+  },
+  {
+    "word": "million",
+    "start": 88.039,
+    "end": 89.199
+  },
+  {
+    "word": "long",
+    "start": 89.199,
+    "end": 89.639
+  },
+  {
+    "word": "tons",
+    "start": 89.639,
+    "end": 90.019
+  },
+  {
+    "word": "of",
+    "start": 90.019,
+    "end": 90.439
+  },
+  {
+    "word": "cargo",
+    "start": 90.439,
+    "end": 90.599
+  },
+  {
+    "word": "through",
+    "start": 90.599,
+    "end": 90.879
+  },
+  {
+    "word": "the",
+    "start": 90.879,
+    "end": 91.459
+  },
+  {
+    "word": "canal.",
+    "start": 91.459,
+    "end": 91.899
+  },
+  {
+    "word": "Nearly",
+    "start": 92.423,
+    "end": 92.923
+  },
+  {
+    "word": "two",
+    "start": 92.923,
+    "end": 93.383
+  },
+  {
+    "word": "thirds",
+    "start": 93.383,
+    "end": 93.763
+  },
+  {
+    "word": "of",
+    "start": 93.763,
+    "end": 94.123
+  },
+  {
+    "word": "it",
+    "start": 94.123,
+    "end": 94.283
+  },
+  {
+    "word": "was",
+    "start": 94.283,
+    "end": 94.483
+  },
+  {
+    "word": "headed",
+    "start": 94.483,
+    "end": 94.803
+  },
+  {
+    "word": "for",
+    "start": 94.803,
+    "end": 95.103
+  },
+  {
+    "word": "Asia.",
+    "start": 95.103,
+    "end": 95.503
+  },
+  {
+    "word": "About",
+    "start": 96.186,
+    "end": 96.386
+  },
+  {
+    "word": "a",
+    "start": 96.386,
+    "end": 96.546
+  },
+  {
+    "word": "third",
+    "start": 96.546,
+    "end": 96.746
+  },
+  {
+    "word": "of",
+    "start": 96.746,
+    "end": 96.866
+  },
+  {
+    "word": "the",
+    "start": 96.866,
+    "end": 96.946
+  },
+  {
+    "word": "canal's",
+    "start": 96.946,
+    "end": 97.526
+  },
+  {
+    "word": "trade",
+    "start": 97.526,
+    "end": 97.846
+  },
+  {
+    "word": "moves",
+    "start": 97.846,
+    "end": 98.046
+  },
+  {
+    "word": "on",
+    "start": 98.046,
+    "end": 98.286
+  },
+  {
+    "word": "tankers",
+    "start": 98.286,
+    "end": 98.846
+  },
+  {
+    "word": "carrying",
+    "start": 98.846,
+    "end": 99.226
+  },
+  {
+    "word": "fuel,",
+    "start": 99.226,
+    "end": 99.706
+  },
+  {
+    "word": "gas",
+    "start": 100.206,
+    "end": 100.486
+  },
+  {
+    "word": "and",
+    "start": 100.486,
+    "end": 100.866
+  },
+  {
+    "word": "chemicals.",
+    "start": 100.866,
+    "end": 101.226
+  },
+  {
+    "word": "The",
+    "start": 102.304,
+    "end": 102.524
+  },
+  {
+    "word": "water",
+    "start": 102.524,
+    "end": 102.884
+  },
+  {
+    "word": "does",
+    "start": 102.884,
+    "end": 103.164
+  },
+  {
+    "word": "a",
+    "start": 103.164,
+    "end": 103.324
+  },
+  {
+    "word": "second",
+    "start": 103.324,
+    "end": 103.664
+  },
+  {
+    "word": "job,",
+    "start": 103.664,
+    "end": 104.084
+  },
+  {
+    "word": "too.",
+    "start": 104.084,
+    "end": 104.564
+  },
+  {
+    "word": "Its",
+    "start": 105.185,
+    "end": 105.445
+  },
+  {
+    "word": "level",
+    "start": 105.445,
+    "end": 105.825
+  },
+  {
+    "word": "decides",
+    "start": 105.825,
+    "end": 106.485
+  },
+  {
+    "word": "how",
+    "start": 106.485,
+    "end": 107.165
+  },
+  {
+    "word": "deep",
+    "start": 107.165,
+    "end": 107.545
+  },
+  {
+    "word": "a",
+    "start": 107.545,
+    "end": 107.705
+  },
+  {
+    "word": "ship",
+    "start": 107.705,
+    "end": 107.985
+  },
+  {
+    "word": "is",
+    "start": 107.985,
+    "end": 108.265
+  },
+  {
+    "word": "allowed",
+    "start": 108.265,
+    "end": 108.565
+  },
+  {
+    "word": "to",
+    "start": 108.565,
+    "end": 108.785
+  },
+  {
+    "word": "sit.",
+    "start": 108.785,
+    "end": 109.025
+  },
+  {
+    "word": "When",
+    "start": 109.623,
+    "end": 109.783
+  },
+  {
+    "word": "the",
+    "start": 109.783,
+    "end": 109.903
+  },
+  {
+    "word": "lake",
+    "start": 109.903,
+    "end": 110.163
+  },
+  {
+    "word": "runs",
+    "start": 110.163,
+    "end": 110.523
+  },
+  {
+    "word": "low,",
+    "start": 110.523,
+    "end": 110.923
+  },
+  {
+    "word": "that",
+    "start": 111.423,
+    "end": 111.603
+  },
+  {
+    "word": "limit",
+    "start": 111.603,
+    "end": 111.883
+  },
+  {
+    "word": "comes",
+    "start": 111.883,
+    "end": 112.243
+  },
+  {
+    "word": "down.",
+    "start": 112.243,
+    "end": 112.703
+  },
+  {
+    "word": "A",
+    "start": 113.715,
+    "end": 113.815
+  },
+  {
+    "word": "canal",
+    "start": 113.815,
+    "end": 114.095
+  },
+  {
+    "word": "between",
+    "start": 114.095,
+    "end": 114.435
+  },
+  {
+    "word": "two",
+    "start": 114.435,
+    "end": 114.775
+  },
+  {
+    "word": "oceans",
+    "start": 114.775,
+    "end": 115.255
+  },
+  {
+    "word": "is",
+    "start": 115.255,
+    "end": 115.855
+  },
+  {
+    "word": "rationed",
+    "start": 115.855,
+    "end": 116.435
+  },
+  {
+    "word": "by",
+    "start": 116.435,
+    "end": 116.535
+  },
+  {
+    "word": "the",
+    "start": 116.535,
+    "end": 116.655
+  },
+  {
+    "word": "rain",
+    "start": 116.655,
+    "end": 116.995
+  },
+  {
+    "word": "that",
+    "start": 116.995,
+    "end": 117.275
+  },
+  {
+    "word": "falls",
+    "start": 117.275,
+    "end": 117.595
+  },
+  {
+    "word": "on",
+    "start": 117.595,
+    "end": 117.935
+  },
+  {
+    "word": "two",
+    "start": 117.935,
+    "end": 118.155
+  },
+  {
+    "word": "lakes.",
+    "start": 118.155,
+    "end": 118.375
+  },
+  {
+    "word": "Then",
+    "start": 119.485,
+    "end": 119.725
+  },
+  {
+    "word": "came",
+    "start": 119.725,
+    "end": 119.985
+  },
+  {
+    "word": "2023.",
+    "start": 119.985,
+    "end": 120.645
+  },
+  {
+    "word": "October",
+    "start": 121.834,
+    "end": 122.234
+  },
+  {
+    "word": "2023",
+    "start": 122.234,
+    "end": 123.194
+  },
+  {
+    "word": "was",
+    "start": 123.194,
+    "end": 123.834
+  },
+  {
+    "word": "the",
+    "start": 123.834,
+    "end": 124.014
+  },
+  {
+    "word": "driest",
+    "start": 124.014,
+    "end": 124.534
+  },
+  {
+    "word": "October",
+    "start": 124.534,
+    "end": 124.954
+  },
+  {
+    "word": "on",
+    "start": 124.954,
+    "end": 125.274
+  },
+  {
+    "word": "record.",
+    "start": 125.274,
+    "end": 125.534
+  },
+  {
+    "word": "The",
+    "start": 126.187,
+    "end": 126.287
+  },
+  {
+    "word": "canal",
+    "start": 126.287,
+    "end": 126.547
+  },
+  {
+    "word": "authority",
+    "start": 126.547,
+    "end": 127.107
+  },
+  {
+    "word": "called",
+    "start": 127.107,
+    "end": 127.627
+  },
+  {
+    "word": "it",
+    "start": 127.627,
+    "end": 127.787
+  },
+  {
+    "word": "the",
+    "start": 127.787,
+    "end": 127.927
+  },
+  {
+    "word": "lowest",
+    "start": 127.927,
+    "end": 128.267
+  },
+  {
+    "word": "since",
+    "start": 128.267,
+    "end": 128.647
+  },
+  {
+    "word": "1950.",
+    "start": 128.647,
+    "end": 129.267
+  },
+  {
+    "word": "Rainfall",
+    "start": 130.028,
+    "end": 130.548
+  },
+  {
+    "word": "came",
+    "start": 130.548,
+    "end": 130.788
+  },
+  {
+    "word": "in",
+    "start": 130.788,
+    "end": 130.948
+  },
+  {
+    "word": "41",
+    "start": 130.948,
+    "end": 131.388
+  },
+  {
+    "word": "percent",
+    "start": 131.388,
+    "end": 132.068
+  },
+  {
+    "word": "below",
+    "start": 132.068,
+    "end": 132.308
+  },
+  {
+    "word": "normal.",
+    "start": 132.308,
+    "end": 132.608
+  },
+  {
+    "word": "At",
+    "start": 133.565,
+    "end": 133.685
+  },
+  {
+    "word": "the",
+    "start": 133.685,
+    "end": 133.805
+  },
+  {
+    "word": "end",
+    "start": 133.805,
+    "end": 133.985
+  },
+  {
+    "word": "of",
+    "start": 133.985,
+    "end": 134.105
+  },
+  {
+    "word": "the",
+    "start": 134.105,
+    "end": 134.165
+  },
+  {
+    "word": "rainy",
+    "start": 134.165,
+    "end": 134.385
+  },
+  {
+    "word": "season,",
+    "start": 134.385,
+    "end": 134.905
+  },
+  {
+    "word": "Gatun",
+    "start": 135.425,
+    "end": 135.765
+  },
+  {
+    "word": "Lake",
+    "start": 135.765,
+    "end": 136.005
+  },
+  {
+    "word": "normally",
+    "start": 136.005,
+    "end": 136.365
+  },
+  {
+    "word": "sits",
+    "start": 136.365,
+    "end": 136.905
+  },
+  {
+    "word": "around",
+    "start": 136.905,
+    "end": 137.205
+  },
+  {
+    "word": "88",
+    "start": 137.205,
+    "end": 137.725
+  },
+  {
+    "word": "feet.",
+    "start": 137.725,
+    "end": 138.105
+  },
+  {
+    "word": "From",
+    "start": 138.707,
+    "end": 138.907
+  },
+  {
+    "word": "June",
+    "start": 138.907,
+    "end": 139.247
+  },
+  {
+    "word": "to",
+    "start": 139.247,
+    "end": 139.487
+  },
+  {
+    "word": "November",
+    "start": 139.487,
+    "end": 139.787
+  },
+  {
+    "word": "2023,",
+    "start": 139.787,
+    "end": 140.707
+  },
+  {
+    "word": "it",
+    "start": 141.147,
+    "end": 141.387
+  },
+  {
+    "word": "hovered",
+    "start": 141.387,
+    "end": 141.807
+  },
+  {
+    "word": "near",
+    "start": 141.807,
+    "end": 141.967
+  },
+  {
+    "word": "80.",
+    "start": 141.967,
+    "end": 142.267
+  },
+  {
+    "word": "That",
+    "start": 142.939,
+    "end": 143.339
+  },
+  {
+    "word": "is",
+    "start": 143.339,
+    "end": 143.599
+  },
+  {
+    "word": "about",
+    "start": 143.599,
+    "end": 143.859
+  },
+  {
+    "word": "eight",
+    "start": 143.859,
+    "end": 144.379
+  },
+  {
+    "word": "feet",
+    "start": 144.379,
+    "end": 144.759
+  },
+  {
+    "word": "below",
+    "start": 144.759,
+    "end": 145.179
+  },
+  {
+    "word": "where",
+    "start": 145.179,
+    "end": 145.579
+  },
+  {
+    "word": "it",
+    "start": 145.579,
+    "end": 145.719
+  },
+  {
+    "word": "should",
+    "start": 145.719,
+    "end": 145.939
+  },
+  {
+    "word": "be.",
+    "start": 145.939,
+    "end": 146.239
+  },
+  {
+    "word": "So",
+    "start": 147.223,
+    "end": 147.383
+  },
+  {
+    "word": "the",
+    "start": 147.383,
+    "end": 147.523
+  },
+  {
+    "word": "canal",
+    "start": 147.523,
+    "end": 147.823
+  },
+  {
+    "word": "rationed",
+    "start": 147.823,
+    "end": 148.383
+  },
+  {
+    "word": "crossings,",
+    "start": 148.383,
+    "end": 148.923
+  },
+  {
+    "word": "one",
+    "start": 149.203,
+    "end": 149.483
+  },
+  {
+    "word": "step",
+    "start": 149.483,
+    "end": 149.723
+  },
+  {
+    "word": "at",
+    "start": 149.723,
+    "end": 149.903
+  },
+  {
+    "word": "a",
+    "start": 149.903,
+    "end": 149.983
+  },
+  {
+    "word": "time.",
+    "start": 149.983,
+    "end": 150.323
+  },
+  {
+    "word": "A",
+    "start": 150.829,
+    "end": 150.989
+  },
+  {
+    "word": "typical",
+    "start": 150.989,
+    "end": 151.349
+  },
+  {
+    "word": "day",
+    "start": 151.349,
+    "end": 151.669
+  },
+  {
+    "word": "saw",
+    "start": 151.669,
+    "end": 152.029
+  },
+  {
+    "word": "around",
+    "start": 152.029,
+    "end": 152.309
+  },
+  {
+    "word": "36",
+    "start": 152.309,
+    "end": 152.829
+  },
+  {
+    "word": "ships",
+    "start": 152.829,
+    "end": 153.169
+  },
+  {
+    "word": "cross.",
+    "start": 153.169,
+    "end": 153.469
+  },
+  {
+    "word": "From",
+    "start": 154.115,
+    "end": 154.295
+  },
+  {
+    "word": "the",
+    "start": 154.295,
+    "end": 154.435
+  },
+  {
+    "word": "30th",
+    "start": 154.435,
+    "end": 154.935
+  },
+  {
+    "word": "of",
+    "start": 154.935,
+    "end": 155.015
+  },
+  {
+    "word": "July",
+    "start": 155.015,
+    "end": 155.315
+  },
+  {
+    "word": "2023,",
+    "start": 155.315,
+    "end": 156.115
+  },
+  {
+    "word": "the",
+    "start": 156.115,
+    "end": 156.875
+  },
+  {
+    "word": "cap",
+    "start": 156.875,
+    "end": 157.115
+  },
+  {
+    "word": "was",
+    "start": 157.115,
+    "end": 157.395
+  },
+  {
+    "word": "32.",
+    "start": 157.395,
+    "end": 157.815
+  },
+  {
+    "word": "From",
+    "start": 158.532,
+    "end": 158.712
+  },
+  {
+    "word": "the",
+    "start": 158.712,
+    "end": 158.872
+  },
+  {
+    "word": "7th",
+    "start": 158.872,
+    "end": 159.292
+  },
+  {
+    "word": "of",
+    "start": 159.292,
+    "end": 159.352
+  },
+  {
+    "word": "November,",
+    "start": 159.352,
+    "end": 159.752
+  },
+  {
+    "word": "it",
+    "start": 160.132,
+    "end": 160.252
+  },
+  {
+    "word": "was",
+    "start": 160.252,
+    "end": 160.412
+  },
+  {
+    "word": "24.",
+    "start": 160.412,
+    "end": 160.812
+  },
+  {
+    "word": "Then",
+    "start": 161.52,
+    "end": 161.72
+  },
+  {
+    "word": "the",
+    "start": 161.72,
+    "end": 161.9
+  },
+  {
+    "word": "canal",
+    "start": 161.9,
+    "end": 162.16
+  },
+  {
+    "word": "authority",
+    "start": 162.16,
+    "end": 162.74
+  },
+  {
+    "word": "set",
+    "start": 162.74,
+    "end": 163.36
+  },
+  {
+    "word": "22",
+    "start": 163.36,
+    "end": 163.84
+  },
+  {
+    "word": "for",
+    "start": 163.84,
+    "end": 164.34
+  },
+  {
+    "word": "the",
+    "start": 164.34,
+    "end": 164.46
+  },
+  {
+    "word": "whole",
+    "start": 164.46,
+    "end": 164.68
+  },
+  {
+    "word": "of",
+    "start": 164.68,
+    "end": 164.84
+  },
+  {
+    "word": "December.",
+    "start": 164.84,
+    "end": 165.14
+  },
+  {
+    "word": "It",
+    "start": 165.766,
+    "end": 166.006
+  },
+  {
+    "word": "was",
+    "start": 166.006,
+    "end": 166.166
+  },
+  {
+    "word": "bracing",
+    "start": 166.166,
+    "end": 166.806
+  },
+  {
+    "word": "for",
+    "start": 166.806,
+    "end": 167.146
+  },
+  {
+    "word": "a",
+    "start": 167.146,
+    "end": 167.306
+  },
+  {
+    "word": "worst",
+    "start": 167.306,
+    "end": 167.646
+  },
+  {
+    "word": "case",
+    "start": 167.646,
+    "end": 168.026
+  },
+  {
+    "word": "in",
+    "start": 168.026,
+    "end": 168.446
+  },
+  {
+    "word": "the",
+    "start": 168.446,
+    "end": 168.566
+  },
+  {
+    "word": "months",
+    "start": 168.566,
+    "end": 168.886
+  },
+  {
+    "word": "ahead.",
+    "start": 168.886,
+    "end": 169.206
+  },
+  {
+    "word": "Going",
+    "start": 170.206,
+    "end": 170.486
+  },
+  {
+    "word": "from",
+    "start": 170.486,
+    "end": 170.746
+  },
+  {
+    "word": "36",
+    "start": 170.746,
+    "end": 171.166
+  },
+  {
+    "word": "to",
+    "start": 171.166,
+    "end": 171.606
+  },
+  {
+    "word": "22",
+    "start": 171.606,
+    "end": 172.106
+  },
+  {
+    "word": "cuts",
+    "start": 172.106,
+    "end": 172.866
+  },
+  {
+    "word": "more",
+    "start": 172.866,
+    "end": 173.166
+  },
+  {
+    "word": "than",
+    "start": 173.166,
+    "end": 173.346
+  },
+  {
+    "word": "a",
+    "start": 173.346,
+    "end": 173.486
+  },
+  {
+    "word": "third",
+    "start": 173.486,
+    "end": 173.726
+  },
+  {
+    "word": "of",
+    "start": 173.726,
+    "end": 173.906
+  },
+  {
+    "word": "the",
+    "start": 173.906,
+    "end": 174.006
+  },
+  {
+    "word": "canal's",
+    "start": 174.006,
+    "end": 174.446
+  },
+  {
+    "word": "daily",
+    "start": 174.446,
+    "end": 174.686
+  },
+  {
+    "word": "crossings.",
+    "start": 174.686,
+    "end": 175.286
+  },
+  {
+    "word": "In",
+    "start": 175.868,
+    "end": 176.048
+  },
+  {
+    "word": "mid-January",
+    "start": 176.048,
+    "end": 176.208
+  },
+  {
+    "word": "2024,",
+    "start": 176.208,
+    "end": 176.748
+  },
+  {
+    "word": "the",
+    "start": 176.748,
+    "end": 177.248
+  },
+  {
+    "word": "cap",
+    "start": 177.248,
+    "end": 178.188
+  },
+  {
+    "word": "edged",
+    "start": 178.188,
+    "end": 178.448
+  },
+  {
+    "word": "back",
+    "start": 178.448,
+    "end": 178.888
+  },
+  {
+    "word": "up,",
+    "start": 178.888,
+    "end": 179.088
+  },
+  {
+    "word": "to",
+    "start": 179.088,
+    "end": 179.388
+  },
+  {
+    "word": "24.",
+    "start": 179.388,
+    "end": 180.148
+  },
+  {
+    "word": "The",
+    "start": 181.218,
+    "end": 181.438
+  },
+  {
+    "word": "biggest",
+    "start": 181.438,
+    "end": 181.778
+  },
+  {
+    "word": "ships",
+    "start": 181.778,
+    "end": 182.238
+  },
+  {
+    "word": "were",
+    "start": 182.238,
+    "end": 182.538
+  },
+  {
+    "word": "squeezed",
+    "start": 182.538,
+    "end": 182.958
+  },
+  {
+    "word": "a",
+    "start": 182.958,
+    "end": 183.338
+  },
+  {
+    "word": "second",
+    "start": 183.338,
+    "end": 183.698
+  },
+  {
+    "word": "way.",
+    "start": 183.698,
+    "end": 184.038
+  },
+  {
+    "word": "In",
+    "start": 184.632,
+    "end": 184.752
+  },
+  {
+    "word": "the",
+    "start": 184.752,
+    "end": 184.872
+  },
+  {
+    "word": "larger",
+    "start": 184.872,
+    "end": 185.232
+  },
+  {
+    "word": "Neopanamax",
+    "start": 185.232,
+    "end": 186.252
+  },
+  {
+    "word": "locks,",
+    "start": 186.252,
+    "end": 186.592
+  },
+  {
+    "word": "ships",
+    "start": 186.892,
+    "end": 187.312
+  },
+  {
+    "word": "were",
+    "start": 187.312,
+    "end": 187.552
+  },
+  {
+    "word": "limited",
+    "start": 187.552,
+    "end": 187.772
+  },
+  {
+    "word": "to",
+    "start": 187.772,
+    "end": 188.052
+  },
+  {
+    "word": "a",
+    "start": 188.052,
+    "end": 188.192
+  },
+  {
+    "word": "44-foot",
+    "start": 188.192,
+    "end": 188.572
+  },
+  {
+    "word": "draft.",
+    "start": 188.572,
+    "end": 189.372
+  },
+  {
+    "word": "For",
+    "start": 189.945,
+    "end": 190.105
+  },
+  {
+    "word": "container",
+    "start": 190.105,
+    "end": 190.505
+  },
+  {
+    "word": "ships",
+    "start": 190.505,
+    "end": 190.925
+  },
+  {
+    "word": "that",
+    "start": 190.925,
+    "end": 191.265
+  },
+  {
+    "word": "normally",
+    "start": 191.265,
+    "end": 191.625
+  },
+  {
+    "word": "draft",
+    "start": 191.625,
+    "end": 192.085
+  },
+  {
+    "word": "50",
+    "start": 192.085,
+    "end": 192.485
+  },
+  {
+    "word": "feet,",
+    "start": 192.485,
+    "end": 192.785
+  },
+  {
+    "word": "that",
+    "start": 193.345,
+    "end": 193.485
+  },
+  {
+    "word": "meant",
+    "start": 193.485,
+    "end": 193.665
+  },
+  {
+    "word": "riding",
+    "start": 193.665,
+    "end": 194.045
+  },
+  {
+    "word": "six",
+    "start": 194.045,
+    "end": 194.465
+  },
+  {
+    "word": "feet",
+    "start": 194.465,
+    "end": 194.725
+  },
+  {
+    "word": "higher",
+    "start": 194.725,
+    "end": 194.985
+  },
+  {
+    "word": "in",
+    "start": 194.985,
+    "end": 195.245
+  },
+  {
+    "word": "the",
+    "start": 195.245,
+    "end": 195.325
+  },
+  {
+    "word": "water.",
+    "start": 195.325,
+    "end": 195.585
+  },
+  {
+    "word": "Ships",
+    "start": 196.133,
+    "end": 196.473
+  },
+  {
+    "word": "in",
+    "start": 196.473,
+    "end": 196.673
+  },
+  {
+    "word": "the",
+    "start": 196.673,
+    "end": 196.773
+  },
+  {
+    "word": "older",
+    "start": 196.773,
+    "end": 197.053
+  },
+  {
+    "word": "Panamax",
+    "start": 197.053,
+    "end": 197.753
+  },
+  {
+    "word": "locks",
+    "start": 197.753,
+    "end": 198.073
+  },
+  {
+    "word": "had",
+    "start": 198.073,
+    "end": 198.613
+  },
+  {
+    "word": "no",
+    "start": 198.613,
+    "end": 198.853
+  },
+  {
+    "word": "draft",
+    "start": 198.853,
+    "end": 199.193
+  },
+  {
+    "word": "restriction.",
+    "start": 199.193,
+    "end": 199.613
+  },
+  {
+    "word": "To",
+    "start": 200.301,
+    "end": 200.441
+  },
+  {
+    "word": "get",
+    "start": 200.441,
+    "end": 200.641
+  },
+  {
+    "word": "under",
+    "start": 200.641,
+    "end": 200.821
+  },
+  {
+    "word": "the",
+    "start": 200.821,
+    "end": 200.981
+  },
+  {
+    "word": "new",
+    "start": 200.981,
+    "end": 201.181
+  },
+  {
+    "word": "limit,",
+    "start": 201.181,
+    "end": 201.481
+  },
+  {
+    "word": "some",
+    "start": 202.161,
+    "end": 202.361
+  },
+  {
+    "word": "carriers",
+    "start": 202.361,
+    "end": 202.801
+  },
+  {
+    "word": "took",
+    "start": 202.801,
+    "end": 203.361
+  },
+  {
+    "word": "containers",
+    "start": 203.361,
+    "end": 204.001
+  },
+  {
+    "word": "off",
+    "start": 204.001,
+    "end": 204.401
+  },
+  {
+    "word": "their",
+    "start": 204.401,
+    "end": 204.741
+  },
+  {
+    "word": "ships",
+    "start": 204.741,
+    "end": 205.041
+  },
+  {
+    "word": "and",
+    "start": 205.041,
+    "end": 205.681
+  },
+  {
+    "word": "moved",
+    "start": 205.681,
+    "end": 205.921
+  },
+  {
+    "word": "them",
+    "start": 205.921,
+    "end": 206.261
+  },
+  {
+    "word": "across",
+    "start": 206.261,
+    "end": 206.501
+  },
+  {
+    "word": "Panama",
+    "start": 206.501,
+    "end": 207.161
+  },
+  {
+    "word": "by",
+    "start": 207.161,
+    "end": 207.581
+  },
+  {
+    "word": "rail.",
+    "start": 207.581,
+    "end": 207.941
+  },
+  {
+    "word": "The",
+    "start": 208.894,
+    "end": 209.074
+  },
+  {
+    "word": "squeeze",
+    "start": 209.074,
+    "end": 209.434
+  },
+  {
+    "word": "showed",
+    "start": 209.434,
+    "end": 209.834
+  },
+  {
+    "word": "up",
+    "start": 209.834,
+    "end": 210.054
+  },
+  {
+    "word": "in",
+    "start": 210.054,
+    "end": 210.154
+  },
+  {
+    "word": "prices,",
+    "start": 210.154,
+    "end": 210.474
+  },
+  {
+    "word": "too.",
+    "start": 210.474,
+    "end": 211.254
+  },
+  {
+    "word": "In",
+    "start": 211.903,
+    "end": 212.063
+  },
+  {
+    "word": "late",
+    "start": 212.063,
+    "end": 212.303
+  },
+  {
+    "word": "September",
+    "start": 212.303,
+    "end": 212.683
+  },
+  {
+    "word": "2023,",
+    "start": 212.683,
+    "end": 213.763
+  },
+  {
+    "word": "the",
+    "start": 214.323,
+    "end": 214.543
+  },
+  {
+    "word": "US",
+    "start": 214.543,
+    "end": 214.943
+  },
+  {
+    "word": "Energy",
+    "start": 214.943,
+    "end": 215.443
+  },
+  {
+    "word": "Information",
+    "start": 215.443,
+    "end": 216.063
+  },
+  {
+    "word": "Administration",
+    "start": 216.063,
+    "end": 216.883
+  },
+  {
+    "word": "tracked",
+    "start": 216.883,
+    "end": 217.883
+  },
+  {
+    "word": "the",
+    "start": 217.883,
+    "end": 217.933
+  },
+  {
+    "word": "rate",
+    "start": 217.933,
+    "end": 218.123
+  },
+  {
+    "word": "for",
+    "start": 218.123,
+    "end": 218.343
+  },
+  {
+    "word": "shipping",
+    "start": 218.343,
+    "end": 218.663
+  },
+  {
+    "word": "gas",
+    "start": 218.663,
+    "end": 219.063
+  },
+  {
+    "word": "from",
+    "start": 219.063,
+    "end": 219.343
+  },
+  {
+    "word": "Houston",
+    "start": 219.343,
+    "end": 219.743
+  },
+  {
+    "word": "to",
+    "start": 219.743,
+    "end": 220.003
+  },
+  {
+    "word": "Chiba,",
+    "start": 220.003,
+    "end": 220.383
+  },
+  {
+    "word": "in",
+    "start": 220.843,
+    "end": 221.003
+  },
+  {
+    "word": "Japan.",
+    "start": 221.003,
+    "end": 221.343
+  },
+  {
+    "word": "On",
+    "start": 221.952,
+    "end": 222.092
+  },
+  {
+    "word": "very",
+    "start": 222.092,
+    "end": 222.392
+  },
+  {
+    "word": "large",
+    "start": 222.392,
+    "end": 222.792
+  },
+  {
+    "word": "gas",
+    "start": 222.792,
+    "end": 223.192
+  },
+  {
+    "word": "carriers,",
+    "start": 223.192,
+    "end": 223.572
+  },
+  {
+    "word": "it",
+    "start": 224.092,
+    "end": 224.192
+  },
+  {
+    "word": "hit",
+    "start": 224.192,
+    "end": 224.352
+  },
+  {
+    "word": "250",
+    "start": 224.352,
+    "end": 225.012
+  },
+  {
+    "word": "dollars",
+    "start": 225.012,
+    "end": 225.652
+  },
+  {
+    "word": "a",
+    "start": 225.652,
+    "end": 225.892
+  },
+  {
+    "word": "ton,",
+    "start": 225.892,
+    "end": 226.172
+  },
+  {
+    "word": "the",
+    "start": 226.712,
+    "end": 226.812
+  },
+  {
+    "word": "highest",
+    "start": 226.812,
+    "end": 227.192
+  },
+  {
+    "word": "since",
+    "start": 227.192,
+    "end": 227.492
+  },
+  {
+    "word": "2016.",
+    "start": 227.492,
+    "end": 227.932
+  },
+  {
+    "word": "The",
+    "start": 229.301,
+    "end": 229.461
+  },
+  {
+    "word": "oceans",
+    "start": 229.461,
+    "end": 229.901
+  },
+  {
+    "word": "were",
+    "start": 229.901,
+    "end": 230.321
+  },
+  {
+    "word": "never",
+    "start": 230.321,
+    "end": 230.581
+  },
+  {
+    "word": "what",
+    "start": 230.581,
+    "end": 230.781
+  },
+  {
+    "word": "ran",
+    "start": 230.781,
+    "end": 231.001
+  },
+  {
+    "word": "short.",
+    "start": 231.001,
+    "end": 231.321
+  },
+  {
+    "word": "The",
+    "start": 231.969,
+    "end": 232.169
+  },
+  {
+    "word": "canal",
+    "start": 232.169,
+    "end": 232.589
+  },
+  {
+    "word": "runs",
+    "start": 232.589,
+    "end": 233.089
+  },
+  {
+    "word": "on",
+    "start": 233.089,
+    "end": 233.349
+  },
+  {
+    "word": "its",
+    "start": 233.349,
+    "end": 233.489
+  },
+  {
+    "word": "lakes,",
+    "start": 233.489,
+    "end": 233.869
+  },
+  {
+    "word": "and",
+    "start": 234.289,
+    "end": 234.549
+  },
+  {
+    "word": "its",
+    "start": 234.549,
+    "end": 234.689
+  },
+  {
+    "word": "lakes",
+    "start": 234.689,
+    "end": 235.069
+  },
+  {
+    "word": "run",
+    "start": 235.069,
+    "end": 235.429
+  },
+  {
+    "word": "on",
+    "start": 235.429,
+    "end": 235.689
+  },
+  {
+    "word": "rain.",
+    "start": 235.689,
+    "end": 236.009
+  },
+  {
+    "word": "In",
+    "start": 237.227,
+    "end": 237.367
+  },
+  {
+    "word": "January",
+    "start": 237.367,
+    "end": 237.827
+  },
+  {
+    "word": "2024,",
+    "start": 237.827,
+    "end": 238.787
+  },
+  {
+    "word": "the",
+    "start": 239.287,
+    "end": 239.507
+  },
+  {
+    "word": "canal",
+    "start": 239.507,
+    "end": 239.827
+  },
+  {
+    "word": "handled",
+    "start": 239.827,
+    "end": 240.287
+  },
+  {
+    "word": "702",
+    "start": 240.287,
+    "end": 241.367
+  },
+  {
+    "word": "ocean-going",
+    "start": 241.367,
+    "end": 241.827
+  },
+  {
+    "word": "transits.",
+    "start": 241.827,
+    "end": 242.747
+  },
+  {
+    "word": "That",
+    "start": 243.244,
+    "end": 243.584
+  },
+  {
+    "word": "is",
+    "start": 243.584,
+    "end": 243.924
+  },
+  {
+    "word": "an",
+    "start": 243.924,
+    "end": 244.044
+  },
+  {
+    "word": "average",
+    "start": 244.044,
+    "end": 244.504
+  },
+  {
+    "word": "of",
+    "start": 244.504,
+    "end": 244.864
+  },
+  {
+    "word": "22.65",
+    "start": 244.864,
+    "end": 245.424
+  },
+  {
+    "word": "a",
+    "start": 245.424,
+    "end": 246.524
+  },
+  {
+    "word": "day.",
+    "start": 246.524,
+    "end": 247.164
+  },
+  {
+    "word": "Trade",
+    "start": 247.961,
+    "end": 248.221
+  },
+  {
+    "word": "press,",
+    "start": 248.221,
+    "end": 248.701
+  },
+  {
+    "word": "citing",
+    "start": 248.881,
+    "end": 249.161
+  },
+  {
+    "word": "the",
+    "start": 249.161,
+    "end": 249.421
+  },
+  {
+    "word": "canal",
+    "start": 249.421,
+    "end": 249.661
+  },
+  {
+    "word": "authority,",
+    "start": 249.661,
+    "end": 250.161
+  },
+  {
+    "word": "reported",
+    "start": 250.721,
+    "end": 251.181
+  },
+  {
+    "word": "9,944",
+    "start": 251.181,
+    "end": 251.581
+  },
+  {
+    "word": "transits",
+    "start": 251.581,
+    "end": 252.921
+  },
+  {
+    "word": "for",
+    "start": 252.921,
+    "end": 253.821
+  },
+  {
+    "word": "fiscal",
+    "start": 253.821,
+    "end": 254.341
+  },
+  {
+    "word": "year",
+    "start": 254.341,
+    "end": 254.661
+  },
+  {
+    "word": "2024.",
+    "start": 254.661,
+    "end": 255.461
+  },
+  {
+    "word": "The",
+    "start": 256.538,
+    "end": 256.678
+  },
+  {
+    "word": "year",
+    "start": 256.678,
+    "end": 256.858
+  },
+  {
+    "word": "before,",
+    "start": 256.858,
+    "end": 257.198
+  },
+  {
+    "word": "the",
+    "start": 257.638,
+    "end": 257.758
+  },
+  {
+    "word": "figure",
+    "start": 257.758,
+    "end": 258.018
+  },
+  {
+    "word": "was",
+    "start": 258.018,
+    "end": 258.318
+  },
+  {
+    "word": "14,080.",
+    "start": 258.318,
+    "end": 259.478
+  },
+  {
+    "word": "That",
+    "start": 260.059,
+    "end": 260.299
+  },
+  {
+    "word": "is",
+    "start": 260.299,
+    "end": 260.519
+  },
+  {
+    "word": "a",
+    "start": 260.519,
+    "end": 260.619
+  },
+  {
+    "word": "fall",
+    "start": 260.619,
+    "end": 260.959
+  },
+  {
+    "word": "of",
+    "start": 260.959,
+    "end": 261.199
+  },
+  {
+    "word": "29.3",
+    "start": 261.199,
+    "end": 261.799
+  },
+  {
+    "word": "percent.",
+    "start": 261.799,
+    "end": 263.019
+  },
+  {
+    "word": "Nearly",
+    "start": 263.779,
+    "end": 263.959
+  },
+  {
+    "word": "three",
+    "start": 263.959,
+    "end": 264.379
+  },
+  {
+    "word": "in",
+    "start": 264.379,
+    "end": 264.539
+  },
+  {
+    "word": "every",
+    "start": 264.539,
+    "end": 264.779
+  },
+  {
+    "word": "ten",
+    "start": 264.779,
+    "end": 265.019
+  },
+  {
+    "word": "crossings,",
+    "start": 265.019,
+    "end": 265.619
+  },
+  {
+    "word": "gone.",
+    "start": 265.779,
+    "end": 265.979
+  },
+  {
+    "word": "The",
+    "start": 266.953,
+    "end": 267.093
+  },
+  {
+    "word": "International",
+    "start": 267.093,
+    "end": 267.633
+  },
+  {
+    "word": "Monetary",
+    "start": 267.633,
+    "end": 268.433
+  },
+  {
+    "word": "Fund's",
+    "start": 268.433,
+    "end": 269.153
+  },
+  {
+    "word": "PortWatch",
+    "start": 269.153,
+    "end": 269.813
+  },
+  {
+    "word": "estimates",
+    "start": 269.813,
+    "end": 270.133
+  },
+  {
+    "word": "that",
+    "start": 270.133,
+    "end": 270.833
+  },
+  {
+    "word": "Panama",
+    "start": 270.833,
+    "end": 271.233
+  },
+  {
+    "word": "Canal",
+    "start": 271.233,
+    "end": 271.593
+  },
+  {
+    "word": "trade",
+    "start": 271.593,
+    "end": 272.113
+  },
+  {
+    "word": "volume",
+    "start": 272.113,
+    "end": 272.493
+  },
+  {
+    "word": "in",
+    "start": 272.493,
+    "end": 272.833
+  },
+  {
+    "word": "early",
+    "start": 272.833,
+    "end": 273.093
+  },
+  {
+    "word": "2024",
+    "start": 273.093,
+    "end": 273.973
+  },
+  {
+    "word": "was",
+    "start": 273.973,
+    "end": 274.773
+  },
+  {
+    "word": "down",
+    "start": 274.773,
+    "end": 275.053
+  },
+  {
+    "word": "almost",
+    "start": 275.053,
+    "end": 275.473
+  },
+  {
+    "word": "32",
+    "start": 275.473,
+    "end": 276.053
+  },
+  {
+    "word": "percent",
+    "start": 276.053,
+    "end": 276.673
+  },
+  {
+    "word": "on",
+    "start": 276.673,
+    "end": 276.993
+  },
+  {
+    "word": "a",
+    "start": 276.993,
+    "end": 277.113
+  },
+  {
+    "word": "year",
+    "start": 277.113,
+    "end": 277.253
+  },
+  {
+    "word": "earlier.",
+    "start": 277.253,
+    "end": 277.593
+  },
+  {
+    "word": "That",
+    "start": 278.133,
+    "end": 278.433
+  },
+  {
+    "word": "is",
+    "start": 278.433,
+    "end": 278.693
+  },
+  {
+    "word": "a",
+    "start": 278.693,
+    "end": 278.813
+  },
+  {
+    "word": "modelled",
+    "start": 278.813,
+    "end": 279.413
+  },
+  {
+    "word": "estimate,",
+    "start": 279.413,
+    "end": 279.973
+  },
+  {
+    "word": "not",
+    "start": 280.453,
+    "end": 280.533
+  },
+  {
+    "word": "a",
+    "start": 280.533,
+    "end": 280.773
+  },
+  {
+    "word": "count.",
+    "start": 280.773,
+    "end": 280.973
+  },
+  {
+    "word": "And",
+    "start": 281.661,
+    "end": 281.901
+  },
+  {
+    "word": "delays",
+    "start": 281.901,
+    "end": 282.281
+  },
+  {
+    "word": "pushed",
+    "start": 282.281,
+    "end": 282.741
+  },
+  {
+    "word": "some",
+    "start": 282.741,
+    "end": 283.021
+  },
+  {
+    "word": "ships",
+    "start": 283.021,
+    "end": 283.321
+  },
+  {
+    "word": "to",
+    "start": 283.321,
+    "end": 283.661
+  },
+  {
+    "word": "go",
+    "start": 283.661,
+    "end": 283.801
+  },
+  {
+    "word": "via",
+    "start": 283.801,
+    "end": 284.121
+  },
+  {
+    "word": "Suez",
+    "start": 284.121,
+    "end": 284.861
+  },
+  {
+    "word": "or",
+    "start": 284.861,
+    "end": 285.501
+  },
+  {
+    "word": "around",
+    "start": 285.501,
+    "end": 285.881
+  },
+  {
+    "word": "the",
+    "start": 285.881,
+    "end": 286.081
+  },
+  {
+    "word": "Cape",
+    "start": 286.081,
+    "end": 286.261
+  },
+  {
+    "word": "of",
+    "start": 286.261,
+    "end": 286.481
+  },
+  {
+    "word": "Good",
+    "start": 286.481,
+    "end": 286.781
+  },
+  {
+    "word": "Hope",
+    "start": 286.781,
+    "end": 287.081
+  },
+  {
+    "word": "instead.",
+    "start": 287.081,
+    "end": 287.461
+  },
+  {
+    "word": "Panama",
+    "start": 288.739,
+    "end": 289.139
+  },
+  {
+    "word": "was",
+    "start": 289.139,
+    "end": 289.579
+  },
+  {
+    "word": "not",
+    "start": 289.579,
+    "end": 289.759
+  },
+  {
+    "word": "the",
+    "start": 289.759,
+    "end": 289.939
+  },
+  {
+    "word": "only",
+    "start": 289.939,
+    "end": 290.179
+  },
+  {
+    "word": "chokepoint",
+    "start": 290.179,
+    "end": 290.779
+  },
+  {
+    "word": "in",
+    "start": 290.779,
+    "end": 290.999
+  },
+  {
+    "word": "trouble.",
+    "start": 290.999,
+    "end": 291.319
+  },
+  {
+    "word": "The",
+    "start": 291.833,
+    "end": 292.013
+  },
+  {
+    "word": "same",
+    "start": 292.013,
+    "end": 292.313
+  },
+  {
+    "word": "IMF",
+    "start": 292.313,
+    "end": 293.353
+  },
+  {
+    "word": "analysis",
+    "start": 293.353,
+    "end": 293.913
+  },
+  {
+    "word": "estimates",
+    "start": 293.913,
+    "end": 294.493
+  },
+  {
+    "word": "Suez",
+    "start": 294.493,
+    "end": 295.133
+  },
+  {
+    "word": "Canal",
+    "start": 295.133,
+    "end": 295.353
+  },
+  {
+    "word": "volume",
+    "start": 295.353,
+    "end": 295.953
+  },
+  {
+    "word": "fell",
+    "start": 295.953,
+    "end": 296.473
+  },
+  {
+    "word": "50",
+    "start": 296.473,
+    "end": 296.873
+  },
+  {
+    "word": "percent",
+    "start": 296.873,
+    "end": 297.333
+  },
+  {
+    "word": "in",
+    "start": 297.333,
+    "end": 297.793
+  },
+  {
+    "word": "the",
+    "start": 297.793,
+    "end": 297.893
+  },
+  {
+    "word": "first",
+    "start": 297.893,
+    "end": 298.193
+  },
+  {
+    "word": "two",
+    "start": 298.193,
+    "end": 298.473
+  },
+  {
+    "word": "months",
+    "start": 298.473,
+    "end": 298.693
+  },
+  {
+    "word": "of",
+    "start": 298.693,
+    "end": 298.873
+  },
+  {
+    "word": "2024,",
+    "start": 298.873,
+    "end": 299.633
+  },
+  {
+    "word": "after",
+    "start": 300.033,
+    "end": 300.613
+  },
+  {
+    "word": "attacks",
+    "start": 300.613,
+    "end": 300.993
+  },
+  {
+    "word": "on",
+    "start": 300.993,
+    "end": 301.353
+  },
+  {
+    "word": "ships",
+    "start": 301.353,
+    "end": 301.693
+  },
+  {
+    "word": "in",
+    "start": 301.693,
+    "end": 302.013
+  },
+  {
+    "word": "the",
+    "start": 302.013,
+    "end": 302.093
+  },
+  {
+    "word": "Red",
+    "start": 302.093,
+    "end": 302.253
+  },
+  {
+    "word": "Sea.",
+    "start": 302.253,
+    "end": 302.533
+  },
+  {
+    "word": "By",
+    "start": 303.455,
+    "end": 303.595
+  },
+  {
+    "word": "2024,",
+    "start": 303.595,
+    "end": 304.175
+  },
+  {
+    "word": "the",
+    "start": 304.175,
+    "end": 305.215
+  },
+  {
+    "word": "US",
+    "start": 305.215,
+    "end": 305.675
+  },
+  {
+    "word": "Energy",
+    "start": 305.675,
+    "end": 306.135
+  },
+  {
+    "word": "Information",
+    "start": 306.135,
+    "end": 306.835
+  },
+  {
+    "word": "Administration",
+    "start": 306.835,
+    "end": 307.395
+  },
+  {
+    "word": "reported",
+    "start": 307.395,
+    "end": 308.415
+  },
+  {
+    "word": "canal",
+    "start": 308.415,
+    "end": 308.915
+  },
+  {
+    "word": "traffic",
+    "start": 308.915,
+    "end": 309.495
+  },
+  {
+    "word": "recovering",
+    "start": 309.495,
+    "end": 310.095
+  },
+  {
+    "word": "from",
+    "start": 310.095,
+    "end": 310.475
+  },
+  {
+    "word": "the",
+    "start": 310.475,
+    "end": 310.595
+  },
+  {
+    "word": "drought",
+    "start": 310.595,
+    "end": 310.815
+  },
+  {
+    "word": "restrictions.",
+    "start": 310.815,
+    "end": 311.335
+  },
+  {
+    "word": "The",
+    "start": 312.096,
+    "end": 312.236
+  },
+  {
+    "word": "canal",
+    "start": 312.236,
+    "end": 312.536
+  },
+  {
+    "word": "planned",
+    "start": 312.536,
+    "end": 313.016
+  },
+  {
+    "word": "35",
+    "start": 313.016,
+    "end": 313.756
+  },
+  {
+    "word": "booking",
+    "start": 313.756,
+    "end": 314.216
+  },
+  {
+    "word": "slots",
+    "start": 314.216,
+    "end": 314.536
+  },
+  {
+    "word": "a",
+    "start": 314.536,
+    "end": 314.796
+  },
+  {
+    "word": "day",
+    "start": 314.796,
+    "end": 314.956
+  },
+  {
+    "word": "from",
+    "start": 314.956,
+    "end": 315.176
+  },
+  {
+    "word": "August",
+    "start": 315.176,
+    "end": 315.456
+  },
+  {
+    "word": "that",
+    "start": 315.456,
+    "end": 315.796
+  },
+  {
+    "word": "year.",
+    "start": 315.796,
+    "end": 315.996
+  },
+  {
+    "word": "From",
+    "start": 316.87,
+    "end": 317.03
+  },
+  {
+    "word": "October",
+    "start": 317.03,
+    "end": 317.41
+  },
+  {
+    "word": "2025",
+    "start": 317.41,
+    "end": 317.99
+  },
+  {
+    "word": "to",
+    "start": 317.99,
+    "end": 318.89
+  },
+  {
+    "word": "June",
+    "start": 318.89,
+    "end": 319.19
+  },
+  {
+    "word": "2026,",
+    "start": 319.19,
+    "end": 320.17
+  },
+  {
+    "word": "the",
+    "start": 320.41,
+    "end": 320.89
+  },
+  {
+    "word": "canal",
+    "start": 320.89,
+    "end": 321.21
+  },
+  {
+    "word": "averaged",
+    "start": 321.21,
+    "end": 321.91
+  },
+  {
+    "word": "35",
+    "start": 321.91,
+    "end": 322.49
+  },
+  {
+    "word": "crossings",
+    "start": 322.49,
+    "end": 323.19
+  },
+  {
+    "word": "a",
+    "start": 323.19,
+    "end": 323.31
+  },
+  {
+    "word": "day.",
+    "start": 323.31,
+    "end": 323.53
+  },
+  {
+    "word": "But",
+    "start": 324.396,
+    "end": 324.636
+  },
+  {
+    "word": "the",
+    "start": 324.636,
+    "end": 324.776
+  },
+  {
+    "word": "lakes",
+    "start": 324.776,
+    "end": 325.156
+  },
+  {
+    "word": "still",
+    "start": 325.156,
+    "end": 325.596
+  },
+  {
+    "word": "depend",
+    "start": 325.596,
+    "end": 326.036
+  },
+  {
+    "word": "on",
+    "start": 326.036,
+    "end": 326.376
+  },
+  {
+    "word": "the",
+    "start": 326.376,
+    "end": 326.496
+  },
+  {
+    "word": "rain.",
+    "start": 326.496,
+    "end": 326.796
+  },
+  {
+    "word": "In",
+    "start": 327.49,
+    "end": 327.65
+  },
+  {
+    "word": "August",
+    "start": 327.65,
+    "end": 328.01
+  },
+  {
+    "word": "2026,",
+    "start": 328.01,
+    "end": 329.01
+  },
+  {
+    "word": "the",
+    "start": 329.73,
+    "end": 329.79
+  },
+  {
+    "word": "canal",
+    "start": 329.79,
+    "end": 330.05
+  },
+  {
+    "word": "authority",
+    "start": 330.05,
+    "end": 330.55
+  },
+  {
+    "word": "reported",
+    "start": 330.55,
+    "end": 331.09
+  },
+  {
+    "word": "rainfall",
+    "start": 331.09,
+    "end": 331.63
+  },
+  {
+    "word": "down",
+    "start": 331.63,
+    "end": 332.03
+  },
+  {
+    "word": "34",
+    "start": 332.03,
+    "end": 332.63
+  },
+  {
+    "word": "percent",
+    "start": 332.63,
+    "end": 333.23
+  },
+  {
+    "word": "for",
+    "start": 333.23,
+    "end": 333.39
+  },
+  {
+    "word": "the",
+    "start": 333.39,
+    "end": 333.47
+  },
+  {
+    "word": "year,",
+    "start": 333.47,
+    "end": 333.79
+  },
+  {
+    "word": "and",
+    "start": 334.27,
+    "end": 334.43
+  },
+  {
+    "word": "watershed",
+    "start": 334.43,
+    "end": 334.87
+  },
+  {
+    "word": "inflows",
+    "start": 334.87,
+    "end": 335.61
+  },
+  {
+    "word": "down",
+    "start": 335.61,
+    "end": 335.81
+  },
+  {
+    "word": "44.",
+    "start": 335.81,
+    "end": 336.25
+  },
+  {
+    "word": "Gatun",
+    "start": 336.963,
+    "end": 337.403
+  },
+  {
+    "word": "Lake",
+    "start": 337.403,
+    "end": 337.583
+  },
+  {
+    "word": "stood",
+    "start": 337.583,
+    "end": 337.823
+  },
+  {
+    "word": "just",
+    "start": 337.823,
+    "end": 338.183
+  },
+  {
+    "word": "over",
+    "start": 338.183,
+    "end": 338.463
+  },
+  {
+    "word": "84",
+    "start": 338.463,
+    "end": 339.003
+  },
+  {
+    "word": "feet,",
+    "start": 339.003,
+    "end": 339.463
+  },
+  {
+    "word": "about",
+    "start": 340.063,
+    "end": 340.283
+  },
+  {
+    "word": "a",
+    "start": 340.283,
+    "end": 340.443
+  },
+  {
+    "word": "foot",
+    "start": 340.443,
+    "end": 340.683
+  },
+  {
+    "word": "below",
+    "start": 340.683,
+    "end": 341.043
+  },
+  {
+    "word": "its",
+    "start": 341.043,
+    "end": 341.263
+  },
+  {
+    "word": "five-year",
+    "start": 341.263,
+    "end": 341.583
+  },
+  {
+    "word": "August",
+    "start": 341.583,
+    "end": 341.783
+  },
+  {
+    "word": "average.",
+    "start": 341.783,
+    "end": 342.523
+  },
+  {
+    "word": "So",
+    "start": 343.151,
+    "end": 343.331
+  },
+  {
+    "word": "it",
+    "start": 343.331,
+    "end": 343.431
+  },
+  {
+    "word": "announced",
+    "start": 343.431,
+    "end": 343.671
+  },
+  {
+    "word": "a",
+    "start": 343.671,
+    "end": 343.851
+  },
+  {
+    "word": "cut",
+    "start": 343.851,
+    "end": 344.071
+  },
+  {
+    "word": "from",
+    "start": 344.071,
+    "end": 344.311
+  },
+  {
+    "word": "34",
+    "start": 344.311,
+    "end": 344.731
+  },
+  {
+    "word": "to",
+    "start": 344.731,
+    "end": 345.251
+  },
+  {
+    "word": "32",
+    "start": 345.251,
+    "end": 345.691
+  },
+  {
+    "word": "crossings",
+    "start": 345.691,
+    "end": 346.311
+  },
+  {
+    "word": "a",
+    "start": 346.311,
+    "end": 346.451
+  },
+  {
+    "word": "day,",
+    "start": 346.451,
+    "end": 346.731
+  },
+  {
+    "word": "starting",
+    "start": 347.051,
+    "end": 347.511
+  },
+  {
+    "word": "in",
+    "start": 347.511,
+    "end": 347.731
+  },
+  {
+    "word": "September.",
+    "start": 347.731,
+    "end": 347.991
+  },
+  {
+    "word": "On",
+    "start": 348.791,
+    "end": 348.931
+  },
+  {
+    "word": "the",
+    "start": 348.931,
+    "end": 349.051
+  },
+  {
+    "word": "9th",
+    "start": 349.051,
+    "end": 349.371
+  },
+  {
+    "word": "of",
+    "start": 349.371,
+    "end": 349.451
+  },
+  {
+    "word": "November",
+    "start": 349.451,
+    "end": 349.871
+  },
+  {
+    "word": "2026,",
+    "start": 349.871,
+    "end": 350.971
+  },
+  {
+    "word": "citing",
+    "start": 351.571,
+    "end": 351.951
+  },
+  {
+    "word": "improving",
+    "start": 351.951,
+    "end": 352.471
+  },
+  {
+    "word": "lake",
+    "start": 352.471,
+    "end": 352.831
+  },
+  {
+    "word": "levels,",
+    "start": 352.831,
+    "end": 353.191
+  },
+  {
+    "word": "the",
+    "start": 353.791,
+    "end": 353.851
+  },
+  {
+    "word": "canal",
+    "start": 353.851,
+    "end": 354.171
+  },
+  {
+    "word": "authority",
+    "start": 354.171,
+    "end": 354.671
+  },
+  {
+    "word": "raised",
+    "start": 354.671,
+    "end": 355.231
+  },
+  {
+    "word": "daily",
+    "start": 355.231,
+    "end": 355.651
+  },
+  {
+    "word": "slots",
+    "start": 355.651,
+    "end": 356.171
+  },
+  {
+    "word": "from",
+    "start": 356.171,
+    "end": 356.391
+  },
+  {
+    "word": "33",
+    "start": 356.391,
+    "end": 356.911
+  },
+  {
+    "word": "to",
+    "start": 356.911,
+    "end": 357.191
+  },
+  {
+    "word": "34,",
+    "start": 357.191,
+    "end": 357.671
+  },
+  {
+    "word": "starting",
+    "start": 358.071,
+    "end": 358.611
+  },
+  {
+    "word": "with",
+    "start": 358.611,
+    "end": 358.831
+  },
+  {
+    "word": "transits",
+    "start": 358.831,
+    "end": 359.351
+  },
+  {
+    "word": "on",
+    "start": 359.351,
+    "end": 359.571
+  },
+  {
+    "word": "the",
+    "start": 359.571,
+    "end": 359.651
+  },
+  {
+    "word": "12th.",
+    "start": 359.651,
+    "end": 360.191
+  },
+  {
+    "word": "And",
+    "start": 360.575,
+    "end": 360.715
+  },
+  {
+    "word": "the",
+    "start": 360.715,
+    "end": 360.815
+  },
+  {
+    "word": "Neopanamax",
+    "start": 360.815,
+    "end": 361.695
+  },
+  {
+    "word": "draft",
+    "start": 361.695,
+    "end": 361.915
+  },
+  {
+    "word": "limit",
+    "start": 361.915,
+    "end": 362.255
+  },
+  {
+    "word": "was",
+    "start": 362.255,
+    "end": 362.655
+  },
+  {
+    "word": "back",
+    "start": 362.655,
+    "end": 362.895
+  },
+  {
+    "word": "at",
+    "start": 362.895,
+    "end": 363.135
+  },
+  {
+    "word": "50",
+    "start": 363.135,
+    "end": 363.415
+  },
+  {
+    "word": "feet.",
+    "start": 363.415,
+    "end": 363.715
+  },
+  {
+    "word": "A",
+    "start": 364.767,
+    "end": 364.867
+  },
+  {
+    "word": "cap",
+    "start": 364.867,
+    "end": 365.127
+  },
+  {
+    "word": "on",
+    "start": 365.127,
+    "end": 365.327
+  },
+  {
+    "word": "crossings",
+    "start": 365.327,
+    "end": 366.007
+  },
+  {
+    "word": "does",
+    "start": 366.007,
+    "end": 366.507
+  },
+  {
+    "word": "not",
+    "start": 366.507,
+    "end": 366.727
+  },
+  {
+    "word": "make",
+    "start": 366.727,
+    "end": 366.907
+  },
+  {
+    "word": "the",
+    "start": 366.907,
+    "end": 367.047
+  },
+  {
+    "word": "cargo",
+    "start": 367.047,
+    "end": 367.327
+  },
+  {
+    "word": "disappear.",
+    "start": 367.327,
+    "end": 367.707
+  },
+  {
+    "word": "Ships",
+    "start": 368.53,
+    "end": 368.93
+  },
+  {
+    "word": "in",
+    "start": 368.93,
+    "end": 369.17
+  },
+  {
+    "word": "that",
+    "start": 369.17,
+    "end": 369.35
+  },
+  {
+    "word": "2023",
+    "start": 369.35,
+    "end": 370.17
+  },
+  {
+    "word": "queue",
+    "start": 370.17,
+    "end": 370.75
+  },
+  {
+    "word": "could",
+    "start": 370.75,
+    "end": 371.01
+  },
+  {
+    "word": "wait",
+    "start": 371.01,
+    "end": 371.17
+  },
+  {
+    "word": "their",
+    "start": 371.17,
+    "end": 371.45
+  },
+  {
+    "word": "turn,",
+    "start": 371.45,
+    "end": 371.75
+  },
+  {
+    "word": "or",
+    "start": 372.23,
+    "end": 372.59
+  },
+  {
+    "word": "bid",
+    "start": 372.59,
+    "end": 372.93
+  },
+  {
+    "word": "for",
+    "start": 372.93,
+    "end": 373.23
+  },
+  {
+    "word": "a",
+    "start": 373.23,
+    "end": 373.37
+  },
+  {
+    "word": "faster",
+    "start": 373.37,
+    "end": 373.67
+  },
+  {
+    "word": "slot.",
+    "start": 373.67,
+    "end": 374.07
+  },
+  {
+    "word": "In",
+    "start": 374.746,
+    "end": 374.866
+  },
+  {
+    "word": "November",
+    "start": 374.866,
+    "end": 375.226
+  },
+  {
+    "word": "2023,",
+    "start": 375.226,
+    "end": 376.266
+  },
+  {
+    "word": "one",
+    "start": 376.826,
+    "end": 377.086
+  },
+  {
+    "word": "tanker",
+    "start": 377.086,
+    "end": 377.526
+  },
+  {
+    "word": "paid",
+    "start": 377.526,
+    "end": 377.766
+  },
+  {
+    "word": "about",
+    "start": 377.766,
+    "end": 378.026
+  },
+  {
+    "word": "four",
+    "start": 378.026,
+    "end": 378.446
+  },
+  {
+    "word": "million",
+    "start": 378.446,
+    "end": 378.786
+  },
+  {
+    "word": "dollars",
+    "start": 378.786,
+    "end": 379.226
+  },
+  {
+    "word": "for",
+    "start": 379.226,
+    "end": 379.646
+  },
+  {
+    "word": "a",
+    "start": 379.646,
+    "end": 379.786
+  },
+  {
+    "word": "single",
+    "start": 379.786,
+    "end": 380.026
+  },
+  {
+    "word": "crossing",
+    "start": 380.026,
+    "end": 380.466
+  },
+  {
+    "word": "slot.",
+    "start": 380.466,
+    "end": 380.806
+  },
+  {
+    "word": "Bloomberg",
+    "start": 381.41,
+    "end": 381.91
+  },
+  {
+    "word": "called",
+    "start": 381.91,
+    "end": 382.51
+  },
+  {
+    "word": "it",
+    "start": 382.51,
+    "end": 382.69
+  },
+  {
+    "word": "a",
+    "start": 382.69,
+    "end": 382.77
+  },
+  {
+    "word": "record",
+    "start": 382.77,
+    "end": 383.11
+  },
+  {
+    "word": "at",
+    "start": 383.11,
+    "end": 383.37
+  },
+  {
+    "word": "the",
+    "start": 383.37,
+    "end": 383.47
+  },
+  {
+    "word": "time.",
+    "start": 383.47,
+    "end": 383.79
+  },
+  {
+    "word": "So",
+    "start": 384.883,
+    "end": 385.143
+  },
+  {
+    "word": "who",
+    "start": 385.143,
+    "end": 385.303
+  },
+  {
+    "word": "pays",
+    "start": 385.303,
+    "end": 385.663
+  },
+  {
+    "word": "four",
+    "start": 385.663,
+    "end": 386.163
+  },
+  {
+    "word": "million",
+    "start": 386.163,
+    "end": 386.583
+  },
+  {
+    "word": "dollars",
+    "start": 386.583,
+    "end": 387.103
+  },
+  {
+    "word": "to",
+    "start": 387.103,
+    "end": 387.543
+  },
+  {
+    "word": "cross",
+    "start": 387.543,
+    "end": 387.883
+  },
+  {
+    "word": "a",
+    "start": 387.883,
+    "end": 388.103
+  },
+  {
+    "word": "canal?",
+    "start": 388.103,
+    "end": 388.423
+  },
+  {
+    "word": "And",
+    "start": 389.187,
+    "end": 389.487
+  },
+  {
+    "word": "what",
+    "start": 389.487,
+    "end": 389.707
+  },
+  {
+    "word": "did",
+    "start": 389.707,
+    "end": 389.887
+  },
+  {
+    "word": "every",
+    "start": 389.887,
+    "end": 390.267
+  },
+  {
+    "word": "ship",
+    "start": 390.267,
+    "end": 390.687
+  },
+  {
+    "word": "still",
+    "start": 390.687,
+    "end": 391.167
+  },
+  {
+    "word": "waiting",
+    "start": 391.167,
+    "end": 391.547
+  },
+  {
+    "word": "in",
+    "start": 391.547,
+    "end": 391.867
+  },
+  {
+    "word": "that",
+    "start": 391.867,
+    "end": 392.047
+  },
+  {
+    "word": "line",
+    "start": 392.047,
+    "end": 392.367
+  },
+  {
+    "word": "lose?",
+    "start": 392.367,
+    "end": 392.707
+  }
+]

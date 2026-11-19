@@ -1,0 +1,57 @@
+{
+  "posts": {
+    "youtube-long": {
+      "title": "36 Ships a Day Became 22: The Panama Canal's Missing Rain",
+      "caption": "The Panama Canal runs on fresh rain water, so when the rain failed in 2023, daily crossings were cut from 36 to as low as 22 and more than 160 ships were left waiting by August. This video walks through the numbers, the lake behind them, and what it did to shipping routes. Sources: Panama Canal Authority advisories, US BTS, US EIA, IMF PortWatch and an ADB working paper, all listed in the description.",
+      "hashtags": [
+        "#PanamaCanal",
+        "#Shipping",
+        "#SupplyChain",
+        "#Drought"
+      ]
+    },
+    "youtube_shorts": {
+      "title": "160 Ships Stuck at Panama",
+      "caption": "The canal ran short of rain, not seawater.",
+      "hashtags": [
+        "#PanamaCanal",
+        "#Shipping"
+      ]
+    },
+    "instagram_reels": {
+      "title": "The canal that ran out of rain",
+      "caption": "By August 2023, more than 160 ships were waiting at the Panama Canal.\nThe reason was not a blockage. The canal runs on fresh water from rain-fed lakes, and the rain did not come, so daily crossings were cut from 36 to as low as 22.",
+      "hashtags": [
+        "#PanamaCanal",
+        "#Shipping",
+        "#SupplyChain",
+        "#Geography"
+      ]
+    },
+    "facebook_reels": {
+      "title": "Why ships queued at Panama",
+      "caption": "More than 160 ships were stuck waiting at the Panama Canal in August 2023, and the cause was missing rain. Here is how a drought slowed a piece of world trade.",
+      "hashtags": [
+        "#PanamaCanal"
+      ]
+    },
+    "tiktok": {
+      "title": "Panama Canal drought",
+      "caption": "wait, the Panama Canal runs on RAIN? 160 ships got stuck",
+      "hashtags": [
+        "#PanamaCanal",
+        "#Shipping",
+        "#Geography",
+        "#Drought"
+      ]
+    },
+    "linkedin": {
+      "title": "What the Panama Canal drought showed about supply chains",
+      "caption": "The 2023 Panama Canal restrictions were a water problem, not a hardware one. The canal's locks run on fresh water from rain-fed lakes, so a dry season cut daily crossings from 36 to as low as 22. More than 160 ships were waiting by August 2023. A single point of dependency, even a quiet one like rainfall, can reroute global trade.",
+      "hashtags": [
+        "#SupplyChain",
+        "#Logistics"
+      ]
+    }
+  }
+}
