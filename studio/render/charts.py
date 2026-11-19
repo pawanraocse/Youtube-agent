@@ -38,6 +38,8 @@ FPS = 30
 DPI = 100
 BUILD_SECONDS = 1.4
 MAX_DRIFT_PX = 90
+# Part of every chart clip's cache key: bump it whenever a change alters the pixels.
+VERSION = "2"
 
 
 @dataclass(frozen=True)
@@ -152,6 +154,9 @@ def _bar(fig: Figure, spec: ChartSpec, style: ChartStyle, f: _Frame) -> Draw:
     lo, hi = min(0.0, *spec.values), max(0.0, *spec.values)
     span = (hi - lo) or 1.0
     ax.set_ylim(lo - (0.18 * span if lo < 0 else 0), hi + 0.18 * span)
+    if lo < 0:   # a fall hangs from zero; without the line it reads as a short rise
+        ax.spines["bottom"].set_visible(False)
+        ax.axhline(0, color=style.muted, linewidth=f.pt(4), zorder=3)
     ax.set_xlim(-0.6, n - 0.4)
     ax.set_xticks(range(n), [_lit(t) for t in labels])
     ax.tick_params(axis="x", colors=style.text, labelsize=f.pt(28),

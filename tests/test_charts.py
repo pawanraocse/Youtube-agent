@@ -185,3 +185,18 @@ def test_a_chart_without_a_source_is_refused(ids):
 ])
 def test_numbers_are_formatted_for_broadcast(value, unit, expected):
     assert _fmt(value, unit) == expected
+
+
+def test_a_bar_chart_with_a_fall_draws_its_zero_line():
+    """QC read EP01's -32%/-50% bars as rises: they hung from a zero nobody drew."""
+    def zero_lines(values):
+        spec = ChartSpec(kind="bar", title="t", labels=["a", "b"], values=values, unit="%", **SRC)
+        f = charts._Frame(1920, 1080, drift=90)
+        fig = Figure(figsize=((f.canvas_w + 0.5) / charts.DPI, (f.height + 0.5) / charts.DPI), dpi=charts.DPI)
+        charts._bar(fig, spec, ChartStyle(), f)(1.0)
+        ax = fig.axes[-1]
+        return [ln for ln in ax.get_lines() if list(ln.get_ydata()) == [0, 0]], ax.spines["bottom"].get_visible()
+    lines, floor = zero_lines([-32.0, -50.0])
+    assert len(lines) == 1 and not floor
+    lines, floor = zero_lines([36.0, 22.0])
+    assert not lines and floor
