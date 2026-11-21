@@ -13,7 +13,8 @@ imports MuseTalk from its clone (`--src`). Two parts of MuseTalk are replaced be
   same job with no model at all. Its resnet18 backbone is not loaded either.
 
 Usage: python scripts/musetalk_run.py --src <clone> --video in.mp4 --audio in.wav --out out.mp4
-Writes `<out>.json` with the peak VRAM and the wall time beside the video.
+Writes `<out>.json` beside the video with the peak VRAM, the wall time and the SyncNet
+score of the finished clip (`syncnet_score.py`): `confidence` and `offset_ms`.
 """
 from __future__ import annotations
 
@@ -29,6 +30,13 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
+
+# MuseTalk 1.5's mouth runs ahead of its audio. SyncNet put the lead at 3 frames (120 ms) on
+# a 5 s host-01 clip on 2026-11-21: delayed 0/1/2/3/4 frames it scored 0.0/0.5/0.96/1.0/0.54.
+# The video is delayed by this much, and the score is taken after, so a clip whose lead
+# differs still fails the floor at LOCK 3.
+LEAD_FRAMES = 3
 
 
 class DWPoseOnnx:
@@ -94,6 +102,23 @@ def _stub_mmpose(pose: DWPoseOnnx) -> None:
     sys.modules.update({"mmpose": root, "mmpose.apis": apis, "mmpose.structures": structures})
 
 
+def prepare(src: Path, vram_fraction: float = 0.9) -> Path:
+    """Cap VRAM and make MuseTalk's clone importable with the two replacements in place."""
+    import torch
+    # WDDM spills silently to system RAM instead of failing; a cap makes it fail loudly.
+    torch.cuda.set_per_process_memory_fraction(vram_fraction)
+    torch.cuda.reset_peak_memory_stats()
+    os.chdir(src)                                   # MuseTalk resolves ./models/... from here
+    sys.path[:0] = [str(src), str(src / "musetalk" / "utils")]
+    _stub_mmpose(DWPoseOnnx(src / "models" / "dwpose" / "dw-ll_ucoco_384.onnx"))
+    sfd = src / "musetalk/utils/face_detection/detection/sfd/s3fd.pth"
+    if not sfd.exists():                            # MuseTalk downloads it otherwise
+        sfd.symlink_to(src / "models" / "s3fd" / "s3fd-619a316812.pth")
+    import musetalk.utils.face_parsing as parsing
+    parsing.FaceParsing = JawMask
+    return src
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, type=Path)
@@ -105,20 +130,16 @@ def main() -> int:
     src, video, audio, out = a.src.resolve(), a.video.resolve(), a.audio.resolve(), a.out.resolve()
 
     import torch
-    # WDDM spills silently to system RAM instead of failing; a cap makes it fail loudly.
-    torch.cuda.set_per_process_memory_fraction(a.vram_fraction)
-    torch.cuda.reset_peak_memory_stats()
-
-    os.chdir(src)                                   # MuseTalk resolves ./models/... from here
-    sys.path[:0] = [str(src), str(src / "musetalk" / "utils")]
-    _stub_mmpose(DWPoseOnnx(src / "models" / "dwpose" / "dw-ll_ucoco_384.onnx"))
-    sfd = src / "musetalk/utils/face_detection/detection/sfd/s3fd.pth"
-    if not sfd.exists():                            # MuseTalk downloads it otherwise
-        sfd.symlink_to(src / "models" / "s3fd" / "s3fd-619a316812.pth")
-    import musetalk.utils.face_parsing as parsing
-    parsing.FaceParsing = JawMask
+    prepare(src, a.vram_fraction)
     import scripts.inference as mt
     mt.FaceParsing = JawMask
+    boxes: list = []                                # MuseTalk's face boxes, kept for scoring
+
+    def record(*args, **kwargs):
+        coords, frames = detect(*args, **kwargs)
+        boxes[:] = coords
+        return coords, frames
+    detect, mt.get_landmark_and_bbox = mt.get_landmark_and_bbox, record
 
     work = Path(tempfile.mkdtemp(prefix="musetalk-"))
     try:
@@ -137,10 +158,27 @@ def main() -> int:
         produced = work / "results" / "v15" / "out.mp4"
         if not produced.exists():                   # MuseTalk prints its errors and exits 0
             raise SystemExit(f"MuseTalk wrote no video for {video.name}; see its output above")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(produced, out)
         report = {"wall_seconds": round(time.time() - start, 1),
-                  "peak_vram_mib_torch": round(torch.cuda.max_memory_allocated() / 2**20)}
+                  "peak_vram_mib_torch": round(torch.cuda.max_memory_allocated() / 2**20),
+                  "lead_frames_corrected": LEAD_FRAMES}
+
+        import gc
+        import subprocess
+        from syncnet_score import SyncScorer, read_video, read_wav16k
+        n = len(read_video(produced)[0])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(produced), "-vf",
+                        f"tpad=start={LEAD_FRAMES}:start_mode=clone,trim=end_frame={n}",
+                        "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", str(out)],
+                       check=True)
+        gc.collect()                                # MuseTalk's models go out of scope with main()
+        torch.cuda.empty_cache()
+        frames, fps = read_video(out)
+        cycle = boxes + boxes[::-1]                 # MuseTalk plays the input forwards then back
+        shifted = [cycle[max(i - LEAD_FRAMES, 0) % len(cycle)] for i in range(len(frames))]
+        report |= SyncScorer(src).score(frames, shifted, read_wav16k(audio),
+                                        extra_margin=args.extra_margin, fps=fps)
+        report["wall_seconds_with_score"] = round(time.time() - start, 1)
         out.with_suffix(".json").write_text(json.dumps(report, indent=2))
     finally:
         shutil.rmtree(work, ignore_errors=True)

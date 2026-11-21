@@ -40,7 +40,7 @@ allowed:
                       note: "Repo is also Apache-2.0. Trained on COCO-WholeBody and UBody; no UBody terms were found."}
   musetalk-syncnet:  {licence: CreativeML OpenRAIL++-M, commercial: true, verified_on: 2026-11-21, card_read: 2026-11-21,
                       card: "https://huggingface.co/ByteDance/LatentSync",
-                      note: "Commercial use is allowed under the RAIL use restrictions. Code is Apache-2.0. MuseTalk may need it only for training; the spike confirms."}
+                      note: "Commercial use is allowed under the RAIL use restrictions. Code is Apache-2.0. Used at inference to score lip-sync (scripts/syncnet_score.py), downloaded at revision 405eda8."}
   musetalk-resnet18: {licence: BSD-3-Clause (code), commercial: true, verified_on: 2026-11-21, card_read: 2026-11-21,
                       card: "https://github.com/pytorch/vision#pre-trained-model-license",
                       note: "Weights are ImageNet-trained, and torchvision says pre-trained models may carry their dataset's terms. The operator allowed them on 2026-11-21."}
