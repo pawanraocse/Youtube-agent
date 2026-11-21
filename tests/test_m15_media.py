@@ -33,6 +33,51 @@ def test_a_long_pause_ends_a_cue():
     assert len(build_cues(words, YT)) == 2
 
 
+def _dialogues(ass: Path) -> list[list[str]]:
+    rows = [ln for ln in ass.read_text(encoding="utf-8").splitlines() if ln.startswith("Dialogue:")]
+    return [ln.split(",", 9) for ln in rows]
+
+
+def _plain(text: str) -> str:
+    import re
+    return re.sub(r"\{[^}]*\}", "", text)
+
+
+def test_the_spoken_word_is_highlighted_one_event_per_word(tmp_path: Path):
+    from studio.render.captions import HIGHLIGHT, _ts, write_ass
+    words = _words(4)
+    cues = build_cues(words, YT)
+    assert len(cues) == 1
+    rows = _dialogues(write_ass(cues, YT, tmp_path / "c.ass"))
+    assert len(rows) == 4
+    for k, row in enumerate(rows):
+        text = row[9]
+        assert row[1] == _ts(words[k]["start"])
+        assert text.count(HIGHLIGHT) == 1
+        assert f"{HIGHLIGHT}}}word{k}{{" in text
+        assert _plain(text) == r"\N".join(cues[0]["lines"])
+    assert rows[-1][2] == _ts(cues[0]["end"])
+    assert all(a[2] == b[1] for a, b in zip(rows, rows[1:]))   # no flicker between words
+
+
+def test_a_two_line_cue_keeps_its_line_break_when_highlighted(tmp_path: Path):
+    from studio.render.captions import write_ass
+    words = [{"word": w, "start": i * 0.3, "end": i * 0.3 + 0.25}
+             for i, w in enumerate("the canal runs on its lakes and its lakes run on rain".split())]
+    cues = build_cues(words, VERT)
+    two = [c for c in cues if len(c["lines"]) == 2]
+    assert two, "fixture must produce a two-line cue"
+    rows = _dialogues(write_ass(two, VERT, tmp_path / "c.ass"))
+    assert {_plain(r[9]) for r in rows} == {r"\N".join(c["lines"]) for c in two}
+
+
+def test_no_highlight_keeps_one_static_event_per_cue(tmp_path: Path):
+    from studio.render.captions import write_ass
+    cues = build_cues(_words(20), YT)
+    rows = _dialogues(write_ass(cues, YT, tmp_path / "c.ass", highlight=None))
+    assert len(rows) == len(cues) and not any("{" in r[9] for r in rows)
+
+
 def test_burn_captions_renders_a_file(tmp_path: Path):
     src = tmp_path / "in.mp4"
     subprocess.run(FF + ["-f", "lavfi", "-i", "color=c=navy:s=640x360:d=3", "-r", "30",

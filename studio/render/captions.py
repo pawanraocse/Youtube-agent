@@ -104,7 +104,9 @@ def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = N
             lines = _two_lines([str(w["word"]).strip() for w in part], max_chars) \
                 or [str(w["word"]).strip() for w in part][:2]
             cues.append({"start": part[0]["start"], "end": part[-1]["end"], "lines": lines,
-                         "size_px": size, "y_frac": y_frac})
+                         "size_px": size, "y_frac": y_frac,
+                         "words": [{"word": str(w["word"]).strip(), "start": w["start"]}
+                                   for w in part]})
     return cues
 
 
@@ -120,7 +122,32 @@ def _escape(text: str) -> str:
     return text.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
 
 
-def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "DejaVu Sans") -> Path:
+# The word being spoken is drawn in gold (#FFD700; ASS colours are &HBBGGRR&): the
+# eye follows the voice, the way short-form captions are read.
+HIGHLIGHT = r"\c&H00D7FF&"
+
+
+def _events(c: dict, highlight: str | None) -> list[tuple[float, float, str]]:
+    """One event per spoken word, each the whole cue with that word coloured. The
+    cue's text and line break are unchanged, so the frame never reflows mid-cue.
+    A cue whose words do not rebuild its lines exactly is burned static."""
+    lines, words = c["lines"], c.get("words") or []
+    tokens = [w["word"] for w in words]
+    brk = next((i for i in range(1, len(tokens) + 1) if " ".join(tokens[:i]) == lines[0]), None)
+    if not highlight or brk is None or " ".join(tokens) != " ".join(lines):
+        return [(c["start"], c["end"], r"\N".join(_escape(ln) for ln in lines))]
+    out = []
+    for k, w in enumerate(words):
+        marked = [f"{{{highlight}}}{_escape(t)}{{\\r}}" if j == k else _escape(t)
+                  for j, t in enumerate(tokens)]
+        text = " ".join(marked[:brk]) + (r"\N" + " ".join(marked[brk:]) if brk < len(marked) else "")
+        end = words[k + 1]["start"] if k + 1 < len(words) else c["end"]
+        out.append((w["start"], end, text))
+    return out
+
+
+def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "DejaVu Sans",
+              highlight: str | None = HIGHLIGHT) -> Path:
     size = cues[0]["size_px"] if cues else math.ceil(56 * spec.width / 1080)
     margin_v = round(spec.height * (1 - (cues[0]["y_frac"] if cues else 0.88)))
     margin_h = round(spec.width * spec.caption_safe_area.get("left", 0.05))
@@ -136,9 +163,8 @@ def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "D
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     body = "".join(
-        f"Dialogue: 0,{_ts(c['start'])},{_ts(c['end'])},Cap,,0,0,0,,"
-        + r"\N".join(_escape(ln) for ln in c["lines"]) + "\n"
-        for c in cues
+        f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{text}\n"
+        for c in cues for start, end, text in _events(c, highlight)
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(head + body, encoding="utf-8")
