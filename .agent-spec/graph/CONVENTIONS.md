@@ -7,9 +7,9 @@
 ## Observed conventions
 | Topic | Convention | Evidence |
 |-------|-----------|----------|
-| test framework | pytest | 74 occurrences |
-| error handling | custom exception types | 1 occurrences |
-| typing | type hints | 265 occurrences |
+| test framework | pytest | 94 occurrences |
+| typing | type hints | 224 occurrences |
+| typing | generics | 1 occurrences |
 | logging | Python logging | 3 occurrences |
 
 ## Services

@@ -1,12 +1,10 @@
 {
-  "title": "Panama Canal drought",
-  "description": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
-  "caption": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "title": "What the Panama Canal drought showed about supply chains",
+  "description": "The 2023 Panama Canal restrictions were a water problem, not a hardware one. The canal's locks run on fresh water from rain-fed lakes, so a dry season cut daily crossings from 36 to as low as 22. More than 160 ships were waiting by August 2023. A single point of dependency, even a quiet one like rainfall, can reroute global trade.\n\n#SupplyChain #Logistics\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "caption": "The 2023 Panama Canal restrictions were a water problem, not a hardware one. The canal's locks run on fresh water from rain-fed lakes, so a dry season cut daily crossings from 36 to as low as 22. More than 160 ships were waiting by August 2023. A single point of dependency, even a quiet one like rainfall, can reroute global trade.\n\n#SupplyChain #Logistics\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
   "hashtags": [
-    "#PanamaCanal",
-    "#Shipping",
-    "#Geography",
-    "#Drought"
+    "#SupplyChain",
+    "#Logistics"
   ],
   "privacy": "unlisted",
   "synthetic": true,

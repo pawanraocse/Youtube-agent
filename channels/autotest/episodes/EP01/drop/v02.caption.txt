@@ -1,12 +1,12 @@
 {
-  "title": "Panama Canal drought",
-  "description": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
-  "caption": "wait, the Panama Canal runs on RAIN? 160 ships got stuck\n\n#PanamaCanal #Shipping #Geography #Drought\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "title": "The canal that ran out of rain",
+  "description": "By August 2023, more than 160 ships were waiting at the Panama Canal.\nThe reason was not a blockage. The canal runs on fresh water from rain-fed lakes, and the rain did not come, so daily crossings were cut from 36 to as low as 22.\n\n#PanamaCanal #Shipping #SupplyChain #Geography\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
+  "caption": "By August 2023, more than 160 ships were waiting at the Panama Canal.\nThe reason was not a blockage. The canal runs on fresh water from rain-fed lakes, and the rain did not come, so daily crossings were cut from 36 to as low as 22.\n\n#PanamaCanal #Shipping #SupplyChain #Geography\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m).",
   "hashtags": [
     "#PanamaCanal",
     "#Shipping",
-    "#Geography",
-    "#Drought"
+    "#SupplyChain",
+    "#Geography"
   ],
   "privacy": "unlisted",
   "synthetic": true,

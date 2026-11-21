@@ -1188,7 +1188,7 @@
     },
     {
       "chunk": 59,
-      "prompt": "The Red Sea at dusk, a lone container ship far out under naval escort, an empty shipping lane, haze on the horizon",
+      "prompt": "The Red Sea at dusk, calm open water stretching to the horizon, a container ship stacked high with containers at middle distance, a grey naval frigate sailing alongside it a short way off, both whole hulls seen side-on from afar, warm low sunlight, haze on the horizon",
       "character_ids": [],
       "framing": "medium",
       "camera": "pan_right",
@@ -1466,7 +1466,7 @@
     },
     {
       "chunk": 71,
-      "prompt": "An LPG tanker with spherical tanks entering the lock ahead of the waiting line, tugs at its flanks",
+      "prompt": "Three-quarter view from water level, a whole gas tanker seen at middle distance: a long, low, ship-shaped dark hull in full from its pointed front to its squared back end, the waterline and a band of red underside visible, a row of several large round white cargo domes set in a line along its flat deck, the ship gliding between the high concrete walls of an open canal lock, two small tugboats pressed against its flanks pushing white foam, more anchored ships faint on the hazy sea beyond",
       "character_ids": [],
       "framing": "medium",
       "camera": "push_in",

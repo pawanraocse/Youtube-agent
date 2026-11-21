@@ -1,10 +1,11 @@
 {
-  "target_sha": "375a3b70af80ecff",
+  "target_sha": "3ebaec22661a714a",
   "score": 100.0,
   "issues": [
-    "shot 22: minor, no points off - the towing locomotive sits on a bridge over the lock gates instead of on a rail along the lock wall, and the gates read like a building with open doors; it still fits the '36 to 38 crossings a day' line",
-    "shot 125: minor, no points off - a loose hose or net hangs from the gas carrier's side into the sea; odd, but it is not a malformed hand, face or text",
-    "shot 126: minor, no points off - the host's backdrop changes from the sand plaster wall (shots 2-120) to a deep teal wall, as the storyboard asks; face, hair, glasses, teal sweater and white collar match every earlier presenter shot"
+    "shot 22: (note, no deduction) the towing locomotive sits on a bridge spanning open portal-frame gates rather than on a cog rail along the lock wall, and the mitre gates the storyboard asked for are not there; a viewer who knows the canal may notice",
+    "shot 8: (note, no deduction) asked for a straight-down view of land between two oceans; it renders as an oblique view of a causeway-like strip in open sea, but still fits the 'two full oceans did not help' line",
+    "shot 38: (note, no deduction) the presenter wears a wristwatch here and in shot 39; no watch shows in the other presenter shots, where her hands are mostly at her sides or out of frame. Face, hair, glasses and clothing match across shots 2, 9, 38, 79, 120 and 126",
+    "shot 84: (note, no deduction) the one shot over eight seconds (8.6 s) is the 'Canal transits by fiscal year' bar chart; it drifts and the bars grow, so it is not static, but the chart fills only the top half of the frame and leaves the lower half empty slate"
   ],
   "passed": true
 }

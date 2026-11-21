@@ -2,61 +2,139 @@
   {
     "platform": "youtube-long",
     "file": "master.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/master.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "youtube_shorts",
     "file": "v00.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "facebook_reels",
     "file": "v00.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "instagram_reels",
     "file": "v00.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "tiktok",
     "file": "v00.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "linkedin",
     "file": "v00.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v00.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "youtube_shorts",
     "file": "v01.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "facebook_reels",
     "file": "v01.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "instagram_reels",
     "file": "v01.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "tiktok",
     "file": "v01.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "linkedin",
+    "file": "v01.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v01.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "youtube_shorts",
     "file": "v02.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "facebook_reels",
+    "file": "v02.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "instagram_reels",
+    "file": "v02.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4",
+    "earlier_cut": true
   },
   {
     "platform": "tiktok",
     "file": "v02.mp4",
-    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4"
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v02.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "youtube_shorts",
+    "file": "v03.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v03.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "facebook_reels",
+    "file": "v03.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v03.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "instagram_reels",
+    "file": "v03.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v03.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "tiktok",
+    "file": "v03.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v03.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "youtube_shorts",
+    "file": "v04.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v04.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "tiktok",
+    "file": "v04.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v04.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "youtube_shorts",
+    "file": "v05.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v05.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "tiktok",
+    "file": "v05.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/autotest/episodes/EP01/drop/v05.mp4",
+    "earlier_cut": true
   }
 ]
