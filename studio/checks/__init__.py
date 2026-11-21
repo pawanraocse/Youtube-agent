@@ -36,9 +36,11 @@ GEOGRAPHY = re.compile(r"\b(?:globes?|world maps?|maps? of the world|continents?
 class Finding:
     check: str
     detail: str
+    #: A warning is reported but does not stop the stage being recorded (TODO A4).
+    warn: bool = False
 
     def __str__(self) -> str:
-        return f"{self.check}: {self.detail}"
+        return f"{self.check}{' (warning)' if self.warn else ''}: {self.detail}"
 
 
 def check_demand(demand: dict, pack: Pack, fmt: Format) -> list[Finding]:

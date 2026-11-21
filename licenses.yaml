@@ -21,13 +21,32 @@ allowed:
                       card: "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
                       card_read: 2026-11-15,
                       note: "The 9B klein is FLUX Non-Commercial; only the 4B is allowed."}
-  # Added 2026-11-18 for presenter lip-sync (H-2). Code is MIT per the repository README;
-  # the run also loads helper weights (whisper, dwpose, face-parse-bisenet, sd-vae) whose
-  # licences are each their own. Nobody has read them: verified_on stays null, so a real
-  # master that used it cannot pass LOCK 3 until a human does.
-  musetalk:          {licence: MIT (code),        commercial: true,  verified_on: 2026-11-19,
-                      card: "https://github.com/TMElyralab/MuseTalk",
-                      open_question: "Are the helper weights it downloads (face-parse-bisenet, dwpose) commercial-use?"}
+  # Added 2026-11-18 for presenter lip-sync (H-2). Code is MIT per the repository README,
+  # and the README says the trained model is "available for any purpose, even commercially".
+  # A human verified that on 2026-11-19. The helper weights it loads are listed below, one
+  # row each, because each has its own licence.
+  musetalk:          {licence: MIT,               commercial: true,  verified_on: 2026-11-19,
+                      card: "https://huggingface.co/TMElyralab/MuseTalk",
+                      note: "Helper weights: see the musetalk-* rows; face-parse-bisenet is forbidden. The repository NOTICE (commit 2536eaf, read 2026-11-21) says the weights were trained on HDTF and a private dataset, and to ask the HDTF owner about commercial use. HDTF is CC BY 4.0, which allows commercial use with attribution."}
+  # MuseTalk helper weights. The agent read each licence on 2026-11-21 (card_read), and the
+  # operator confirmed each verdict the same day (verified_on).
+  musetalk-sd-vae-ft-mse: {licence: MIT,          commercial: true,  verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://huggingface.co/stabilityai/sd-vae-ft-mse"}
+  musetalk-whisper-tiny: {licence: Apache-2.0,    commercial: true,  verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://huggingface.co/openai/whisper-tiny",
+                      note: "Weights Apache-2.0 on the card; the openai/whisper code is MIT."}
+  musetalk-dwpose:   {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://huggingface.co/yzd-v/DWPose",
+                      note: "Repo is also Apache-2.0. Trained on COCO-WholeBody and UBody; no UBody terms were found."}
+  musetalk-syncnet:  {licence: CreativeML OpenRAIL++-M, commercial: true, verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://huggingface.co/ByteDance/LatentSync",
+                      note: "Commercial use is allowed under the RAIL use restrictions. Code is Apache-2.0. MuseTalk may need it only for training; the spike confirms."}
+  musetalk-resnet18: {licence: BSD-3-Clause (code), commercial: true, verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://github.com/pytorch/vision#pre-trained-model-license",
+                      note: "Weights are ImageNet-trained, and torchvision says pre-trained models may carry their dataset's terms. The operator allowed them on 2026-11-21."}
+  musetalk-s3fd:     {licence: BSD-3-Clause (code), commercial: true, verified_on: 2026-11-21, card_read: 2026-11-21,
+                      card: "https://github.com/1adrianb/face-alignment",
+                      note: "The detector's weights state no licence of their own, and the WIDER FACE terms were not read. The operator allowed them on 2026-11-21."}
 
 
 forbidden:
@@ -38,4 +57,5 @@ forbidden:
   xtts-v2:       {reason: "Coqui CPML — non-commercial"}
   musicgen:      {reason: "Weights are CC-BY-NC"}
   hunyuanvideo:  {reason: "Tencent community licence, region-restricted"}
+  musetalk-face-parse-bisenet: {reason: "Code is MIT, but the 79999_iter.pth weights are trained on CelebAMask-HQ, whose terms bar commercial use of 'any portion of derived data' (read 2026-11-21)"}
   edge-tts:      {reason: "GPL-3.0 package driving a Microsoft service with no clear commercial redistribution grant"}

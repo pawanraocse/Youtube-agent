@@ -115,33 +115,27 @@ def cmd_veto(a: argparse.Namespace) -> int:
         if store.gate_iterations(a.episode, a.gate) == 0:
             cli._emit(a, {"ok": False, "error": f"no {a.gate} recorded for {a.episode}"})
             return 1
-        posted = store.conn.execute("SELECT platform FROM posts WHERE episode_id = ?", (a.episode,)).fetchall()
+        posted = store.episode_posts(a.episode)
         store.veto(a.episode, a.gate, a.as_, a.note or "")
     finally:
         store.close()
     cli._emit(a, {"ok": True, "episode": a.episode, "gate": a.gate, "vetoed_by": a.as_,
-                  "already_posted": [r[0] for r in posted]})
+                  "already_posted": [r["platform"] for r in posted]})
     return 0
 
 
 def report(store: Store, root: Path, channel: str | None) -> dict:
-    eps = store.conn.execute(
-        "SELECT e.id, e.state, e.updated_at, e.promise, s.channel_id FROM episodes e"
-        " JOIN series s ON s.id = e.series_id" + (" WHERE s.channel_id = ?" if channel else "")
-        + " ORDER BY e.updated_at DESC", (channel,) if channel else ()).fetchall()
+    eps = store.list_episodes(channel)
     out = []
     for e in eps:
         gates = {}
         for g in ("LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER"):
-            row = store.conn.execute(
-                "SELECT score_json, decided_by FROM gates WHERE episode_id = ? AND gate = ?"
-                " ORDER BY iteration DESC LIMIT 1", (e["id"], g)).fetchone()
+            row = store.latest_gate(e["id"], g)
             if row:
                 score = json.loads(row[0] or "{}")
                 gates[g] = {"score": score.get("total"), "decided_by": row[1],
                             "findings": score.get("findings", [])[:3], "reasons": score.get("reasons", [])[:3]}
-        posts = [dict(r) for r in store.conn.execute(
-            "SELECT platform, external_id, views FROM posts WHERE episode_id = ?", (e["id"],))]
+        posts = store.episode_posts(e["id"])
         out.append({"episode": e["id"], "channel": e["channel_id"], "topic": e["promise"], "state": e["state"],
                     "updated": e["updated_at"], "gates": gates, "posts": posts,
                     "status": store.channel_status(e["channel_id"])})
@@ -207,12 +201,9 @@ def cmd_metrics(a: argparse.Namespace, publishers: dict | None = None) -> int:
     `errors` and the others are still read."""
     cli = _cli()
     store = Store(cli.DB)
-    out, errors = [], {}
+    out, errors, views = [], {}, []
     try:
-        rows = [dict(r) for r in store.conn.execute(
-            "SELECT p.episode_id, p.platform, p.external_id, p.posted_at, s.channel_id AS channel FROM posts p"
-            " LEFT JOIN episodes e ON e.id = p.episode_id LEFT JOIN series s ON s.id = e.series_id"
-            " WHERE p.external_id IS NOT NULL AND p.external_id NOT LIKE 'mock://%'")]
+        rows = store.live_posts()
         if publishers is None:
             publishers = _all_publishers(cli.ROOT)
         groups: dict[str, list[dict]] = {}
@@ -231,8 +222,7 @@ def cmd_metrics(a: argparse.Namespace, publishers: dict | None = None) -> int:
             for p in posts:
                 m = stats.get(p["external_id"], {})
                 if m.get("views") is not None:
-                    store.conn.execute("UPDATE posts SET views = ? WHERE external_id = ? AND platform = ?",
-                                       (int(m["views"]), p["external_id"], p["platform"]))
+                    views.append((p["platform"], p["external_id"], int(m["views"])))
                 comments = []
                 if key not in errors and (p["posted_at"] or "") >= since:
                     try:
@@ -240,7 +230,7 @@ def cmd_metrics(a: argparse.Namespace, publishers: dict | None = None) -> int:
                     except Exception as exc:  # comments are optional reading; the counts stand
                         errors[key] = f"comments: {exc}"
                 out.append({**p, "metrics": m, "comments": comments})
-        store.conn.commit()
+        store.set_post_views(views)
     finally:
         store.close()
     dest = cli.ROOT / "data" / "metrics"

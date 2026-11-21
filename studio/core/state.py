@@ -53,8 +53,7 @@ CREATE TABLE IF NOT EXISTS assets (
 
 CREATE TABLE IF NOT EXISTS characters (
     id TEXT PRIMARY KEY, name TEXT, role TEXT, version INTEGER DEFAULT 1,
-    ref_image_shas TEXT, lora_path TEXT, trigger_token TEXT, voice_id TEXT,
-    canon_json TEXT, likeness_checked_at TEXT);
+    lora_path TEXT, trigger_token TEXT, voice_id TEXT, canon_json TEXT);
 
 CREATE TABLE IF NOT EXISTS shots (
     episode_id TEXT, idx INTEGER, beat_id TEXT, character_ids TEXT,
@@ -352,10 +351,10 @@ class Store:
 
     def upsert_character(self, c: dict) -> None:
         self.conn.execute(
-            "INSERT OR REPLACE INTO characters(id, name, role, version, canon_json, voice_id,"
-            " ref_image_shas, likeness_checked_at) VALUES (?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO characters(id, name, role, version, canon_json, voice_id)"
+            " VALUES (?,?,?,?,?,?)",
             (c["id"], c["name"], c["role"], c.get("version", 1), json.dumps(c.get("canon", {})),
-             c.get("voice_id"), json.dumps(c.get("ref_image_shas", [])), c.get("likeness_checked_at")))
+             c.get("voice_id")))
         self.conn.commit()
 
     def character_ids(self) -> set[str]:
@@ -366,6 +365,37 @@ class Store:
             "SELECT stage, status, attempts, wall_seconds, error FROM steps WHERE episode_id = ?",
             (episode_id,),
         ).fetchall()
+
+    def list_episodes(self, channel_id: str | None = None) -> list[sqlite3.Row]:
+        """Every episode, newest first, with its channel; only one channel's when named."""
+        return self.conn.execute(
+            "SELECT e.id, e.series_id, e.number, e.state, e.updated_at, e.promise, s.channel_id"
+            " FROM episodes e LEFT JOIN series s ON s.id = e.series_id"
+            + (" WHERE s.channel_id = ?" if channel_id else "") + " ORDER BY e.updated_at DESC",
+            (channel_id,) if channel_id else ()).fetchall()
+
+    def latest_gate(self, episode_id: str, gate: str) -> sqlite3.Row | None:
+        """The newest iteration of a lock, whatever its decision: score_json and decided_by."""
+        return self.conn.execute(
+            "SELECT score_json, decided_by FROM gates WHERE episode_id = ? AND gate = ?"
+            " ORDER BY iteration DESC LIMIT 1", (episode_id, gate)).fetchone()
+
+    def episode_posts(self, episode_id: str) -> list[dict]:
+        return [dict(r) for r in self.conn.execute(
+            "SELECT platform, external_id, views FROM posts WHERE episode_id = ?", (episode_id,))]
+
+    def live_posts(self) -> list[dict]:
+        """Every post with a real platform id (not a mock), with its channel."""
+        return [dict(r) for r in self.conn.execute(
+            "SELECT p.episode_id, p.platform, p.external_id, p.posted_at, s.channel_id AS channel FROM posts p"
+            " LEFT JOIN episodes e ON e.id = p.episode_id LEFT JOIN series s ON s.id = e.series_id"
+            " WHERE p.external_id IS NOT NULL AND p.external_id NOT LIKE 'mock://%'")]
+
+    def set_post_views(self, views: list[tuple[str, str, int]]) -> None:
+        """(platform, external_id, views) for each post, written in one commit."""
+        self.conn.executemany("UPDATE posts SET views = ? WHERE external_id = ? AND platform = ?",
+                              [(v, ext, plat) for plat, ext, v in views])
+        self.conn.commit()
 
 
 def gate_for(stage: Stage) -> str | None:

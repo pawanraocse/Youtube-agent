@@ -4,11 +4,12 @@ A presenter shot is rendered like any other still-plus-camera clip, then its mou
 re-drawn to the line's audio. Each call returns a measurement, because on an `auto`
 channel LOCK 3 opens only on measured lip-sync and identity (`checks/quality.py`).
 
-MuseTalk is the planned model (code MIT; its weights and helper models are not yet
-verified in `licenses.yaml`, so `check_licences` keeps a real master that used it
-shut). Its inference entry point is not called by name here: the spike that installs
-it writes `data/models/musetalk/command.json` with the exact argv, with `{video}`,
-`{audio}` and `{out}` placeholders, so this module never guesses its interface.
+MuseTalk 1.5 is the model. It and its helper weights were verified in `licenses.yaml` on
+2026-11-21, except face-parse-bisenet, which is forbidden. It runs in its own venv through
+`scripts/musetalk_run.py`, which swaps that parser for a jaw mask and mmpose for DWPose
+ONNX. Its entry point is not called by name here: the H-2 spike wrote
+`data/models/musetalk/command.json` with the exact argv, with `{video}`, `{audio}` and
+`{out}` placeholders, so this module never guesses its interface.
 MuseTalk reports no sync score, so its confidence is `None` until a measuring model is
 wired, and an unmeasured shot is a LOCK 3 finding on a real render.
 """

@@ -145,7 +145,11 @@ class SeriesMap(BaseModel):
 
 
 class Character(BaseModel):
-    """A host or cast member. Registered once at studio level, reused anywhere."""
+    """A host or cast member. Registered once at studio level, reused anywhere.
+
+    The sign-off that a portrait resembles no real person is not stored here: it is
+    `channels/<slug>/characters/<id>/likeness.json`, written by `studio cast-attest` and
+    copied into the episode's `likeness.json` at B6 (DEBT-009)."""
 
     id: str
     name: str
@@ -155,11 +159,9 @@ class Character(BaseModel):
         default_factory=dict,
         description="Appearance, wardrobe, era, manner. Read at render, never re-invented.",
     )
-    ref_image_shas: list[str] = Field(default_factory=list)
     lora_path: str | None = None
     trigger_token: str | None = None
     voice_id: str | None = None
-    likeness_checked_at: str | None = None
 
     @field_validator("id")
     @classmethod

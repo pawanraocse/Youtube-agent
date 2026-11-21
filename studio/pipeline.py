@@ -77,11 +77,10 @@ def a4_look_cast(ctx: Context) -> Path:
     if ctx.fmt.host_required:
         chars.append({"id": "host-01", "name": "The Narrator", "role": "host",
                       "canon": {"look": "mid-30s, neutral studio lighting"},
-                      "voice_id": "am_michael", "likeness_checked_at": "mock"})
+                      "voice_id": "am_michael"})
     if ctx.fmt.cast_required:
         chars.append({"id": "cast-01", "name": "Lead", "role": "cast",
-                      "canon": {"look": "period dress"}, "voice_id": "af_heart",
-                      "likeness_checked_at": "mock"})
+                      "canon": {"look": "period dress"}, "voice_id": "af_heart"})
     path = ctx.write_json("cast.json", chars)
     ctx.register_cast()
     return path

@@ -22,6 +22,12 @@ BANNED_OPENINGS = ("before we get started", "before we begin", "welcome back", "
                    "hello everyone", "my name is", "in today's video", "in this video")
 
 
+#: Hype words (TODO A4). A warning, never a block: "secret" can be literally true.
+HYPE = ("amazing", "insane", "ultimate", "secret", "shocking", "unbelievable", "incredible",
+        "mind-blowing", "epic", "crazy", "jaw-dropping", "game-changer", "game-changing",
+        "you won't believe", "must-see", "life-changing", "revolutionary")
+
+
 def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9']+", text.lower())
 
@@ -46,6 +52,11 @@ def check_packaging(p: dict) -> list[Finding]:
         if shared:
             out.append(Finding("thumbnail_text", f"repeats the lead title ({', '.join(shared)}); "
                                "different words, same promise"))
+    for where, text in [*((f"title {i}", t) for i, t in enumerate(titles)), ("thumbnail_text", thumb)]:
+        hits = [h for h in HYPE if re.search(rf"(?<![a-z]){re.escape(h)}(?![a-z])", text.lower())]
+        if hits:
+            out.append(Finding("hype", f"{where} uses {', '.join(hits)}; a number, name or date "
+                               "says more", warn=True))
     return out
 
 
