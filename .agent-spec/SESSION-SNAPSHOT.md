@@ -1,3 +1,27 @@
+# Session Snapshot — 2026-11-21 (later: SyncNet lip-sync score)
+## Session Summary
+The previous work was committed on the feature branch as 27133e4. The operator asked for it on main, which was refused under the hard stop; main merges are the operator's. The lip-sync score was then built. `scripts/syncnet_score.py` runs LatentSync's SyncNet through MuseTalk's own `musetalk.models.syncnet`, with weights at revision 405eda8. It compares each 16-frame mouth window with the audio shifted ±8 frames. `confidence` is the share of windows whose best audio is the real one, within one frame. SyncNet showed that MuseTalk 1.5's mouth leads its audio by 3 frames (120 ms): delays of 0 to 4 frames scored 0.0, 0.5, 0.96, 1.0 and 0.54, and a still mouth scored 0.125. `musetalk_run.py` now delays its video by 3 frames and scores the result. On a 5 s clip it scored confidence 1.0, offset −40 ms, against the 0.6 floor. `MuseTalkLipSync.sync` returns that score in place of None. Both GPU tests pass: in-sync at or above the floor, and a still mouth below it.
+## Current Pipeline Gate
+Gate 8: VALIDATION (SHIP)
+## Last Task Completed
+Lip-sync score for MuseTalk presenter shots.
+## Files Changed
+- scripts/syncnet_score.py — new: SyncScorer and a CLI to score any video
+- scripts/musetalk_run.py — `prepare()` shared with the scorer, face boxes recorded, 3-frame lead corrected, score written to `<out>.json`
+- studio/providers/lipsync.py — returns the wrapper's confidence and offset_ms
+- tests/test_musetalk.py — 3 s clip; asserts confidence >= LIPSYNC_FLOOR and |offset| <= 40 ms; new known-bad still-mouth test
+- licenses.yaml, IMPROVEMENT-PLAN.md, AUTONOMY-PLAN.md — the score recorded
+- Untracked by design: data/models/musetalk/src/models/syncnet/latentsync_syncnet.pt (1.49 GB)
+## Open Items
+- The lip-sync score is not committed.
+- The 3-frame lead was measured on one host and one clip. A different face or framing that leads by a different amount fails the floor and stops at LOCK 3, rather than passing.
+- Scoring adds about 60 s per clip, mostly loading the SyncNet weights.
+## Next Session: Load These Files
+- scripts/musetalk_run.py, scripts/syncnet_score.py, studio/checks/quality.py
+## Open Decisions Requiring Developer Input
+- Identity check (DEBT-005): now the only LOCK 3 blocker for real presenter masters.
+- Whether the MuseTalk skin softening is acceptable.
+
 # Session Snapshot — 2026-11-21 (MuseTalk licences and the H-2 spike)
 ## Session Summary
 The operator read and confirmed licence verdicts for every MuseTalk helper weight. All are allowed except face-parse-bisenet, which is forbidden because of its CelebAMask-HQ training data. The H-2 spike then ran MuseTalk 1.5 end to end on the RTX 5070: a separate venv (`data/models/musetalk/.venv`, torch 2.11.0+cu128) and a new wrapper, `scripts/musetalk_run.py`, that replaces mmpose with DWPose ONNX on the CPU and the forbidden parser with a jaw-ellipse mask, so mmcv is never needed. A 5 s close-up took 177.5 s and peaked at 7,731 MiB on nvidia-smi. `data/models/musetalk/command.json` is written and `studio doctor --format presenter` passes its musetalk check. Fast suite: 327 passed, 2 skipped. `tests/test_musetalk.py` passed.

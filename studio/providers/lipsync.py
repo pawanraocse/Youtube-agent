@@ -10,8 +10,9 @@ MuseTalk 1.5 is the model. It and its helper weights were verified in `licenses.
 ONNX. Its entry point is not called by name here: the H-2 spike wrote
 `data/models/musetalk/command.json` with the exact argv, with `{video}`, `{audio}` and
 `{out}` placeholders, so this module never guesses its interface.
-MuseTalk reports no sync score, so its confidence is `None` until a measuring model is
-wired, and an unmeasured shot is a LOCK 3 finding on a real render.
+The wrapper scores every clip it makes with LatentSync's SyncNet (`scripts/syncnet_score.py`)
+and writes `<out>.json` beside it; its `confidence` and `offset_ms` are returned here. A clip
+the wrapper could not score returns `None`, which is a LOCK 3 finding on a real render.
 """
 
 from __future__ import annotations
@@ -59,7 +60,10 @@ class MuseTalkLipSync:
         subprocess.run(argv, cwd=cfg.get("cwd"), check=True, capture_output=True)
         if not out.exists():
             raise RuntimeError(f"MuseTalk exited 0 but wrote no {out}")
-        return {"provider": "musetalk", "confidence": None, "offset_ms": None}
+        report = out.with_suffix(".json")
+        score = json.loads(report.read_text()) if report.exists() else {}
+        return {"provider": "musetalk", "confidence": score.get("confidence"),
+                "offset_ms": score.get("offset_ms")}
 
 
 class MockIdentity:
