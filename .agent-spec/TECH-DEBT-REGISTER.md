@@ -9,13 +9,15 @@
 
 | ID | Date Logged | Component | Description | Severity | Fix Effort | Status |
 |----|-------------|-----------|-------------|----------|------------|--------|
-| `DEBT-002` | 2026-09-12 | `studio/pipeline.py`, `studio/__main__.py` | Four call sites reach into `store.conn.execute` directly instead of going through a `Store` method, leaking SQL past the boundary the rest of the code keeps clean. | LOW | Low | OPEN |
+| — | — | — | No open table entries. DEBT-005 and DEBT-007 are open below. | — | — | — |
 
 ## Resolved Debt
 
 | ID | Date Resolved | Component | Resolution |
 |----|---------------|-----------|------------|
 | `DEBT-000` | YYYY-MM-DD | `AuthFilter` | Replaced custom JWT validation with standard Spring Security OAuth2 resource server library. |
+| `DEBT-002` | 2026-11-20 | `studio/autopilot.py`, `studio/__main__.py` | The last seven raw `store.conn.execute` calls outside `studio/core/` (veto, report, metrics, status) now go through named `Store` methods: `list_episodes`, `latest_gate`, `episode_posts`, `live_posts`, `set_post_views`. `rg 'conn\.(execute|commit)' studio --glob '!studio/core/*'` finds nothing. |
+| `DEBT-009` | 2026-11-20 | `studio/core/schemas.py`, `studio/core/state.py` | Dropped the dead `ref_image_shas` and `likeness_checked_at` fields from `Character` and from the `characters` table insert. The sign-off lives only in `likeness.json`. Old `cast.json` files still load, because Pydantic ignores the extra keys, and existing databases keep the unused columns. |
 | `DEBT-001` | 2026-09-16 | `studio/checks/__init__.py` | The three FFmpeg analysis probes no longer swallow failure. `_loudness` and `_mono_loudness` route stderr through a shared `_loudnorm_measurement`, which raises a `RuntimeError` naming the file when the JSON block is absent or the encode exited non-zero; `_freeze_spans` raises on a non-zero exit rather than reporting a broken master as freeze-free. They still parse stderr rather than using `check=True`, because loudnorm exits 0 and writes its measurement there — the swallowing, not the stderr-parsing, was the defect. Covered by `tests/test_checks.py::test_a_failed_loudnorm_probe_names_the_file_not_a_json_error`. |
 
 ---
@@ -133,7 +135,9 @@ session URI, and on retry send an empty PUT with `Content-Range: bytes */<size>`
 documented status query) to learn whether it completed. Also stream the file instead of
 `read_bytes()`. Severity low while uploads are manual and unlisted.
 
-## DEBT-009 — OPEN 2026-11-19: cast.json likeness fields are dead and read as unchecked
+## DEBT-009 — RESOLVED 2026-11-20: cast.json likeness fields are dead and read as unchecked
+
+Resolved by dropping both fields (see the Resolved table). Original record:
 
 `Character.likeness_checked_at` and `ref_image_shas` (studio/core/schemas.py:158-162) are
 stored in the `characters` table, and nothing reads them. The real sign-off is

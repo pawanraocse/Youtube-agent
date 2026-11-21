@@ -123,6 +123,8 @@ line on camera, lip-synced, and every shot of that character passes the identity
 
 V-4 **done 2026-11-16, ahead of the show bible:** a channel's `channels/<slug>/grade.cube` grades every shot at assembly (`lut3d` in `concat_with_transitions`), except charts and product screens, whose colours carry data or must match the product. No file, no grade. The LUT is not in the step hash, so after changing it run `studio redo --from B6`. When H-5 lands, the bible names this file. Tests in `tests/test_transitions.py`.
 
+H-2 **spike done 2026-11-21:** MuseTalk 1.5 (commit 2536eaf) runs in its own venv, `data/models/musetalk/.venv` (torch 2.11.0+cu128), through `scripts/musetalk_run.py`. mmcv is never installed: the wrapper runs DWPose from its Apache-2.0 ONNX export on the CPU in place of mmpose, and draws a jaw ellipse in place of face-parse-bisenet, so neither the forbidden parser nor resnet18 is loaded. On a 5 s 1280x720 close-up of the autotest host it took 177.5 s wall (landmarks 40 s, UNet 49 s, the rest model load and blending), peaked at 7,731 MiB on nvidia-smi (6,934 MiB in torch) and 4.9 GB of host RAM, so it must run alone on the card, after FLUX and Wan unload. There was no visible seam at the jaw, but the lower face loses fine skin texture (freckles) at MuseTalk's 256 px face resolution. `tests/test_musetalk.py` (slow, skipped without the install) checks that only the lower face changes. Still open: a lip-sync score (MuseTalk reports none, so a real presenter master gets a `lipsync` finding at LOCK 3), and the identity check (DEBT-005).
+
 V-1 **done 2026-11-16 (dissolve and dip only):** `shots[].transition` in the storyboard (`cut` default, `dissolve`, `dip_black`). `concat_with_transitions` in `studio/render/assemble.py`: a dissolve is an xfade centred on its cut, a dip is two fades meeting at the cut, and an all-cut picture is still a stream copy. Whip-pan and match-cut are not built. A dip was first tried as an `xfade` to black and measured off-centre, so it was rebuilt as fades. Tests in `tests/test_transitions.py`.
 
 **Done when:** a master carries transitions, a title card, lower-thirds, an end card and
@@ -170,13 +172,13 @@ F-4 **done 2026-11-16.** Audit: a LOCK 3 opened by a person on a mock master rea
 
 E-2 **done 2026-11-16:** `tests/test_timeline_tolerances.py` measures the pause (±10 ms) and timeline (±20 ms) on the real ffmpeg concat. The same work found a hang: a zero pause made `apad` pad forever, so `_concat_with_silence` now passes a zero pause through (`anull`).
 
-D-5 **done 2026-11-16 (TODO A1, A2, B3, B4):** `studio/checks/packaging.py`. B1 ingest refuses a title over 100 characters, a set with none within 60, a title with more than two all-caps words, and a missing `thumbnail_text`, one over three words, or one that repeats a content word of the lead title. B3 ingest refuses a filler opening in the first two chunks ("welcome back", "subscribe", "in this video"…) and a script outside the format's length band at 150 wpm with 15 % slack. `thumbnail_text` is optional in the schema so stored packaging still loads. Tests: `tests/test_packaging_checks.py`. The hype-word warning (TODO A4) is not built: it needs a severity on `Finding`.
+D-5 **done 2026-11-16 (TODO A1, A2, B3, B4):** `studio/checks/packaging.py`. B1 ingest refuses a title over 100 characters, a set with none within 60, a title with more than two all-caps words, and a missing `thumbnail_text`, one over three words, or one that repeats a content word of the lead title. B3 ingest refuses a filler opening in the first two chunks ("welcome back", "subscribe", "in this video"…) and a script outside the format's length band at 150 wpm with 15 % slack. `thumbnail_text` is optional in the schema so stored packaging still loads. Tests: `tests/test_packaging_checks.py`. The hype-word warning (TODO A4) was built 2026-11-20: `Finding.warn` marks a warning, `check_packaging` warns on 17 hype words in a title or the thumbnail text, and `studio ingest` records the stage and returns the warnings under `warnings`.
 
 E-1 **done 2026-11-16:** DEBT-006 resolved; see the debt register.
 
 E-4 **done 2026-11-16:** `tests/test_regeneration.py` walks the same topic twice on the mock providers, in two studio roots, and requires every one of 182 artefacts (JSON, WAV, PNG, MP4) to be byte-identical. Marked `slow` (about two minutes); `pytest -m "not slow"` skips it in a quick loop. Model output stays out of scope, as T-4 decided.
 
-F-5 **partly done 2026-11-16:** `slideshow_risk` in `studio/render/shotplan.py` reports the share of runtime that is a flat asset shot. Not done: the threshold that blocks LOCK 3 (operator decision), and the promise check that every claim in the title or hook appears in the video.
+F-5 **partly done 2026-11-16, completed 2026-11-18 by the autonomy work:** `slideshow_risk` in `studio/render/shotplan.py` reports the share of runtime that is a flat asset shot. On a `lock_policy: auto` channel, `check_picture_quality` blocks LOCK 2 above `max_slideshow_risk` (default 0.6, set per channel in `channel.yaml`), and `policy.check_promise` blocks LOCK 3 when fewer than half the promise's words are said in the script. On a manual channel the operator's own review at each lock is that check.
 
 ### W7. Engineering debt
 
@@ -213,7 +215,7 @@ on, and quantised weights are saved once and loaded after that (see `gpu.py`).
 
 1. **Lock policy** (F-2): keep three manual locks, or allow `notify` for some channels.
 2. **Licences to read before code**: ACE-Step 1.5 (A-6), LTX-Video Open Weights License
-   0.X (V-8), the upscaler (V-7), and MuseTalk's helper weights (H-2).
+   0.X (V-8) and the upscaler (V-7). MuseTalk's helper weights (H-2) were read on 2026-11-21: all are allowed except face-parse-bisenet, which is forbidden (CelebAMask-HQ), so the spike must replace it (`licenses.yaml`).
 3. **Cloud spend**: stays at zero. Cloud video or lip-sync would be a recurring cost and
    needs an explicit yes.
 4. **First channel to polish**: gst-buddy (marketing) or a story channel. Phase 2 and

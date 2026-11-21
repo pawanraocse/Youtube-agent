@@ -41,7 +41,7 @@ and hard limits.
   keep the best three; prefer a number, name or date over an adjective; front-load the
   subject in the first 40 characters (mobile feed cut); write a thumbnail brief covering
   expression, framing, the three words, and contrast at feed size. S
-- [ ] **A4 · Hype-word list** (about 17 words such as "amazing", "insane", "ultimate",
+- [x] **A4 · Hype-word list** (about 17 words such as "amazing", "insane", "ultimate",
   "secret") as a **warning**, not a blocker. Needs a severity on `Finding`, which does not
   exist — decide whether to add one or leave it to the critic. S
 

@@ -1,43 +1,52 @@
-# Session Snapshot — 2026-11-19 (later: re-cut to final master, appended)
+# Session Snapshot — 2026-11-21 (MuseTalk licences and the H-2 spike)
 ## Session Summary
-After the 17:05 publish run, the operator rejected a painterly host portrait; the 35mm
-photographic portrait `ref-v1-3bd216cdee2a.png` was restored and signed (cast-attest).
-The episode was then re-cut for pace and re-reviewed. Final: LOCK1 85.1, LOCK2 editor 100,
-LOCK3 QC 96 (two independent reviews) with compliance passing on all six platforms.
-Master 6:33, 1920x1080, rebuilds byte-identical.
+The operator read and confirmed licence verdicts for every MuseTalk helper weight. All are allowed except face-parse-bisenet, which is forbidden because of its CelebAMask-HQ training data. The H-2 spike then ran MuseTalk 1.5 end to end on the RTX 5070: a separate venv (`data/models/musetalk/.venv`, torch 2.11.0+cu128) and a new wrapper, `scripts/musetalk_run.py`, that replaces mmpose with DWPose ONNX on the CPU and the forbidden parser with a jaw-ellipse mask, so mmcv is never needed. A 5 s close-up took 177.5 s and peaked at 7,731 MiB on nvidia-smi. `data/models/musetalk/command.json` is written and `studio doctor --format presenter` passes its musetalk check. Fast suite: 327 passed, 2 skipped. `tests/test_musetalk.py` passed.
 ## Current Pipeline Gate
-Gate 8: VALIDATION (autonomy cycle) — outcome recorded in `.agent-spec/sdlc/08-VALIDATION-AUTONOMY.md`.
+Gate 8: VALIDATION (SHIP)
 ## Last Task Completed
-Full suite on the final tree: 327 passed, 2 skipped, 680.13 s, exit 0 (an earlier run that started before the last test was added: 326 passed).
+H-2 MuseTalk install spike.
 ## Files Changed
-- studio/core/likeness.py — portrait_prompt/portrait_path, clean plate (PLATE_PROMPT, plate_path), record_style/style_of, signed_names
-- studio/render/shotplan.py — appearance(): canon without `setting`, used by compose()
-- studio/stages/media.py — portraits keyed by prompt and redrawn from the signed one; shots conditioned on the clean plate; per-line re-voicing `_paced` (target 170 wpm, max 185, slowest 0.7); disclosure flags every platform
-- studio/checks/__init__.py — GEOGRAPHY refusal in check_storyboard; check_series_look; check_durations counts spoken words
-- studio/core/briefs.py — B4S series-look check; B9C needs likeness.json; B10P inputs widened
-- studio/providers/__init__.py, studio/providers/kokoro.py, formats/data-explainer.yaml — per-format tts_speed (0.9), per-call speed
-- studio/render/ambience.py, studio/render/assemble.py — every anoisesrc seeded (seed=7): master is reproducible
-- studio/stages/publish.py, studio/core/state.py — source list in the YouTube description; posts.variant holds the slot, slot_post() stops a re-cut double-posting
-- studio/pipeline.py — check_disclosure covers every policy platform
-- tests: test_likeness.py (new), test_story_units.py, test_m15_checks.py, test_autonomy.py
-- .claude/agents/studio-director.md — lens term, series style lock, no setting in canon, no proper nouns, no globes, hull and host-pose rules
-## What broke, and corrections to earlier work
-- A painterly "style" drew a face the operator called obviously AI; "35mm lens" is the approved look.
-- A portrait prompt without `setting` came out illustrated; reverted to the full canon and painted the background out instead (clean plate).
-- The first series lock compared file names and broke when the prompt changed; it now compares recorded styles.
-- Two unseeded noise sources made rebuilds differ and voided reviews; both seeded and tested.
-- I ran a B6 render while the suite ran, against the GPU rule; the suite still passed.
+- scripts/musetalk_run.py — new: MuseTalk runner with the DWPose ONNX and jaw-mask substitutions; writes `<out>.json` with wall time and peak VRAM
+- tests/test_musetalk.py — new slow test, skipped without the install: only the lower face changes
+- studio/providers/lipsync.py — docstring now describes the verified install
+- licenses.yaml — musetalk-* helper rows (operator-verified 2026-11-21), face-parse-bisenet forbidden, HDTF note from MuseTalk's NOTICE
+- .agent-spec/IMPROVEMENT-PLAN.md, AUTONOMY-PLAN.md — spike results
+- Untracked by design: data/models/musetalk/ (clone at 2536eaf, venv, weights, command.json, spike-out.mp4, spike-before-after.jpg)
 ## Open Items
-- Shots 102-103: small figures on water, photographic among painted shots (QC −4).
-- DEBT-009: cast.json likeness_checked_at and ref_image_shas are dead fields.
-- The local drop holds the earlier 5:47 cut (slot guard kept it); final 6:33 master is channels/autotest/episodes/EP01/master.mp4. Swapping needs the 12 local post records cleared — operator's call.
-- Unused portraits ref-v1-6cf71c1865d3.png and ref-v1-26ab56349522.png(+.json) — delete only on confirmation.
-- Real posting needs platform tokens and app reviews. Nothing is committed.
+- Nothing from this or the previous session is committed.
+- The lower face loses fine skin texture (freckles) at MuseTalk's 256 px face resolution; the operator should watch data/models/musetalk/spike-out.mp4.
+- A lip-sync score: MuseTalk reports none, so a real presenter master gets a `lipsync` finding at LOCK 3. LatentSync's SyncNet (OpenRAIL++, allowed) is the candidate scorer.
+- onnxruntime-gpu 1.32 needs CUDA 13; DWPose runs on the CPU (40 s for 125 frames).
+- MuseTalk's NOTICE asks users to contact the HDTF owner about commercial use; HDTF is CC BY 4.0. Recorded in licenses.yaml for the operator.
 ## Next Session: Load These Files
-- .agent-spec/sdlc/08-VALIDATION-AUTONOMY.md
-- studio/stages/media.py, studio/stages/publish.py, studio/core/likeness.py
+- scripts/musetalk_run.py, studio/providers/lipsync.py, studio/checks/quality.py
 ## Open Decisions Requiring Developer Input
-- Swap the local drop to the 6:33 cut? Commit? Delete the unused portraits?
+- Identity check (DEBT-005): wait for a licensed face-embedding model, or set `require_identity_check: false` on presenter channels.
+- Whether the MuseTalk skin softening is acceptable for presenter shots.
+
+# Session Snapshot — 2026-11-20 (closing the agent-doable gaps)
+## Session Summary
+The operator asked for every gap the agent could close to be fixed. Done: DEBT-002 (no raw SQL outside `studio/core/` any more), DEBT-009 (the dead `ref_image_shas` and `likeness_checked_at` fields are dropped; `likeness.json` is the only sign-off), TODO A4 (hype words now warn without blocking, through a new `Finding.warn`), and the gitignore now covers `data/autopilot/`, `data/reports/`, `data/metrics/` and `.idea/`. F-5 turned out to be built already by the autonomy work, so only IMPROVEMENT-PLAN was corrected. Full suite: 330 passed, 2 skipped, in 764.65s.
+## Current Pipeline Gate
+Gate 8: VALIDATION (SHIP)
+## Last Task Completed
+Closing the agent-doable gaps from the debt register, TODO and IMPROVEMENT-PLAN.
+## Files Changed
+- studio/core/state.py — new Store methods list_episodes, latest_gate, episode_posts, live_posts, set_post_views; the characters insert no longer writes the two likeness columns
+- studio/autopilot.py, studio/__main__.py — use those methods; ingest returns `warnings` and records a stage that has warnings only
+- studio/core/schemas.py, studio/pipeline.py — Character loses ref_image_shas and likeness_checked_at
+- studio/checks/__init__.py, studio/checks/packaging.py — Finding.warn, HYPE list, hype warnings in check_packaging
+- tests/test_packaging_checks.py — hype warning test
+- .gitignore; .agent-spec/TECH-DEBT-REGISTER.md, CONSTITUTION.md, IMPROVEMENT-PLAN.md, TODO.md
+## Open Items
+- Not committed yet.
+- Only the operator can do these: merge to main, YouTube/TikTok/LinkedIn/Meta credentials, AUTONOMY phase 0 setup, the licence reads (ACE-Step, LTX-Video, the upscaler, MuseTalk).
+- DEBT-005 needs a face-embedding model with a commercial licence. DEBT-007 needs product screens captured by the operator.
+- QC −1 on autotest-EP01 shot 123 (the tanker drawn as a lone gas dome) needs a GPU re-render.
+## Next Session: Load These Files
+- .agent-spec/TECH-DEBT-REGISTER.md
+## Open Decisions Requiring Developer Input
+- Cloud spend, the first channel to polish, Node 22/HyperFrames versus Pillow-only graphics (IMPROVEMENT-PLAN §5).
 
 # Session Snapshot — 2026-11-19 (later still: second re-cut, appended)
 ## Session Summary
@@ -67,6 +76,36 @@ Full suite: 329 passed, 2 skipped, 663.91 s, exit 0.
 - .agent-spec/sdlc/08-VALIDATION-AUTONOMY.md
 ## Open Decisions Requiring Developer Input
 - Push the feature branch / open a PR.
+
+# Session Snapshot — 2026-11-20 (session end: merge prep, credentials pending, appended)
+## Session Summary
+After the second re-cut (6482d25), the remaining agent-spec harness tooling was committed on
+the feature branch as b7e3e1a (85 files: platform/digest/doctor/memory/run/token scripts,
+Cursor hooks and rule, rebuilt dashboard UI bundle, regenerated graph). The operator asked
+twice to merge everything to main and delete other branches; that was refused under the
+CLAUDE.md hard stop "Commit or push to main/master" and the commands were handed over
+instead. The operator will merge and push. Real YouTube publishing was not done: the operator
+has not yet created the OAuth client and will test later.
+## Current Pipeline Gate
+Gate 8: VALIDATION (autonomy cycle) — outcome in `.agent-spec/sdlc/08-VALIDATION-AUTONOMY.md`.
+## Last Task Completed
+Verified `main` is an ancestor of `feat/real-media-studio` (7 ahead, 0 behind), so
+`git merge --ff-only` is clean. Local `main` is already 9 commits ahead of `origin/main`.
+## Files Changed
+- .agent-spec/bin/**, .agent-spec/graph/**, .cursor/hooks/*, .cursor/rules/agent-spec.mdc — committed as b7e3e1a (tooling update, not authored this session)
+## What broke, and corrections to earlier work
+- `/goal clear` followed by more text on new lines sets a NEW goal with that text instead of clearing; the stop hook then loops on an unsatisfiable condition. Only `/goal clear` on its own clears it.
+- The earlier stop-hook goal ("monetisable, end to end") could not be met by the agent: real publishing needs operator credentials, which the agent must never create. Answering every hook prompt with the same status was the correct response; no work was invented to satisfy it.
+## Open Items
+- Operator to run: `git checkout main`, `git merge --ff-only feat/real-media-studio`, `git branch -d feat/real-media-studio`, `git push origin main`.
+- Real uploads: `data/youtube/client_secret.json` (Desktop-app OAuth client, YouTube Data API v3) and `studio youtube-auth`; TikTok/LinkedIn/Meta token files. `studio doctor` fails on the YouTube two only.
+- Uncommitted on purpose: `data/` (autopilot logs, HTML reports) and `.idea/`. Consider gitignoring both.
+- QC −1 on shot 123 (tanker drawn as a lone gas dome). DEBT-009.
+## Next Session: Load These Files
+- .agent-spec/sdlc/08-VALIDATION-AUTONOMY.md
+- studio/stages/publish.py, studio/providers/youtube.py (first real upload)
+## Open Decisions Requiring Developer Input
+- When credentials exist: publish autotest-EP01 to YouTube for real (needs `--providers` without `local`, and every lock opened by a person or the channel's gates).
 
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20260912-183938.md`. Nothing is deleted.
@@ -101,3 +140,5 @@ Full suite: 329 passed, 2 skipped, 663.91 s, exit 0.
 - **2026-11-16 (later: Phase 0 and Phase 1 agent items, appended)** — Worked the agent-owned items of IMPROVEMENT-PLAN.md that need no licence read, GPU run or operator decision. F
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261119-223837.md`. Nothing is deleted.
 - **2026-11-16 (later still: review, cleanup, remaining agent items, appended)** — Reviewed every uncommitted change, cleaned up duplication, and built every remaining IMPROVEMENT-PLAN item tha
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261120-055839.md`. Nothing is deleted.
+- **2026-11-19 (later: re-cut to final master, appended)** — After the 17:05 publish run, the operator rejected a painterly host portrait; the 35mm photographic portrait `

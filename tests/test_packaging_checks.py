@@ -43,3 +43,13 @@ def test_script_length_follows_the_format_band():
     assert check_script_length(chunk(1050), fmt) == []
     assert "about 2.0 min" in str(check_script_length(chunk(300), fmt)[0])
     assert check_script_length(chunk(1500), fmt)        # 10 min is over 8 + 15 %
+
+
+def test_hype_words_warn_and_do_not_block():
+    found = check_packaging(GOOD | {"titles": ["The secret deal that saved a neutral bank",
+                                               "An INSANE gold run"],
+                                    "thumbnail_text": "Epic vault"})
+    hype = [f for f in found if f.check == "hype"]
+    assert [f.detail.split(" uses ")[0] for f in hype] == ["title 0", "title 1", "thumbnail_text"]
+    assert all(f.warn for f in hype) and "(warning)" in str(hype[0])
+    assert check_packaging(GOOD | {"titles": ["How secretaries kept the epicentre running"]}) == []

@@ -201,9 +201,11 @@ def cmd_ingest(a: argparse.Namespace) -> int:
             findings = _commission(store, a.episode, findings, data, a.auto_approve)
         if spec.stage is Stage.B4_SCRIPT_REVIEW and data is not None:
             findings = _escalate(store, a.episode, findings, data, pack)
+        warnings = [str(f) for f in findings if f.warn]
+        findings = [f for f in findings if not f.warn]
         if findings:
             _emit(a, {"ok": False, "stage": spec.stage.value, "recorded": False,
-                      "findings": [str(f) for f in findings]})
+                      "findings": [str(f) for f in findings], "warnings": warnings})
             return 4
         out = root / spec.artefact
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -213,7 +215,7 @@ def cmd_ingest(a: argparse.Namespace) -> int:
             with store.step(a.episode, spec.stage, ihash) as holder:
                 holder[0] = str(out)
         _emit(a, {"ok": True, "stage": spec.stage.value, "artefact": str(out),
-                  "recorded": spec.records_step,
+                  "recorded": spec.records_step, "warnings": warnings,
                   "computed": {k: data[k] for k in ("niche_score", "revenue_per_gpu_hour")}
                   if spec.stage is Stage.A1_VALIDATE else {}})
         return 0
@@ -293,9 +295,7 @@ def cmd_render_chart(a: argparse.Namespace) -> int:
 
 def cmd_status(a: argparse.Namespace) -> int:
     store = Store(DB)
-    eps = store.conn.execute(
-        "SELECT id, series_id, number, state, updated_at FROM episodes ORDER BY updated_at DESC"
-    ).fetchall()
+    eps = store.list_episodes()
     out = []
     for e in eps:
         steps = store.episode_steps(e["id"])

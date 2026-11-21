@@ -160,10 +160,9 @@ exits 1. There is no swallowing anywhere.
 
 ## 5. Known debt
 
-- **SQL leaks outside `core/`.** `__main__.py` (1 site) calls `store.conn.execute`
-  directly rather than going through a `Store` method. `pipeline.py` and `studio/stages/`
-  have none (checked 2026-11-16). The boundary is otherwise clean; that one should become a
-  named method.
+- ~~SQL leaks outside `core/`~~ — resolved 2026-11-20 (DEBT-002): no `conn.execute`
+  outside `studio/core/`. The `AssetStore(…, store.conn)` handoff in `__main__.py` is a
+  connection share, not SQL.
 - **No logging at all.** Zero `import logging`. Acceptable while the CLI is the only
   surface, but long unattended renders will eventually need it. [INFERRED]
 - `comfy/`, `characters/` and `shows/` are empty directories the plan names but M0 did
