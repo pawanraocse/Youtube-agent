@@ -168,6 +168,38 @@ def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
     return sorted(synced.items())
 
 
+def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dict[str, Path],
+             frame_ms) -> list[tuple[int, Path]]:
+    """Task 6: every presenter shot rendered by the talking-head model its framing routes to
+    (the channel's `renderers/<name>.yaml`), one at a time, finished to the master's clip spec
+    and scored. Writes the lipsync.json and identity.json LOCK 3 reads, and presenter.json: per
+    clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback."""
+    from studio.providers.lipsync import cut_audio
+    from studio.providers.presenter import shot_seed
+    pres, ident = ctx.providers["presenter"], ctx.providers.get("identity")
+    done, records, sync_log, id_log = [], [], [], []
+    for s in [s for s in shots if s["motion"] == "presenter"]:
+        i, still = s["idx"], stills[s["still_key"]]
+        audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
+                          start_ms=s["start_ms"], end_ms=s["end_ms"])
+        seed = shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"])
+        # Content-addressed like every clip, and keyed by the config's sha256 through VERSION.
+        key = hash_inputs(still.name if still.parent.name == "stills" else sha256_file(still), sha256_file(audio),
+                          frame_ms(s), s["framing"], s["camera"], s["prompt"], pres.VERSION, seed)[:16]
+        clip = ctx.path("clips", f"{key}.mp4")
+        host = next((c for c in s["character_ids"] if c in refs), None)
+        rec = pres.render(still=still, audio=audio, out=clip, duration_ms=frame_ms(s), framing=s["framing"],
+                          camera=s["camera"], seed=seed, prompt=s["prompt"], reference=refs.get(host))
+        records.append({"idx": i, "clip": clip.name, **rec})
+        sync_log.append({"idx": i, **rec["lipsync"]})
+        id_log.append({"idx": i, "similarity": ident.similarity(clip, refs.get(host)) if ident else None})
+        done.append((i, clip))
+    ctx.write_json("presenter.json", records)
+    ctx.write_json("lipsync.json", sync_log)
+    ctx.write_json("identity.json", id_log)
+    return done
+
+
 def b6_shots(ctx: Context) -> Path:
     """Shot durations fall out of the narration rather than being guessed. Stills
     are content-addressed by their prompt and references, so a crashed render
@@ -230,9 +262,15 @@ def b6_shots(ctx: Context) -> Path:
         ident = still.name if still.parent.name == "stills" else sha256_file(still)
         return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
 
+    # Task 6: a channel whose channel.yaml names `presenter_render` has a `presenter` provider,
+    # and its presenter shots skip the camera pass for a talking-head model (`_present`).
+    # Without one, everything below is the original path.
+    presenter = ctx.providers.get("presenter")
+    camera_shots = [s for s in shots if not (presenter is not None and s["motion"] == "presenter")]
+
     prepare = getattr(video, "prepare", None)
     if prepare is not None:
-        prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in shots
+        prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in camera_shots
                  if s["motion"] != "chart" and not clip_path(s).exists()])
 
     def render(s: dict) -> tuple[int, Path]:
@@ -249,8 +287,9 @@ def b6_shots(ctx: Context) -> Path:
         return s["idx"], clip
 
     with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 4)) as pool:
-        rendered = sorted(pool.map(render, shots))
-    rendered = _lipsync(ctx, shots, rendered, refs)
+        rendered = sorted(pool.map(render, camera_shots))
+    rendered = (sorted(rendered + _present(ctx, shots, stills, refs, frame_ms)) if presenter is not None
+                else _lipsync(ctx, shots, rendered, refs))
     # V-1: all-cut picture stays a stream copy; a dissolve or dip re-encodes, centred on its cut.
     # V-4: a channel's grade.cube grades every shot except charts and product screens,
     # whose colours carry data or must match the real product.
@@ -301,6 +340,9 @@ def _write_disclosure(ctx: Context) -> Path:
     voice_report = ctx.read_json("voice_report.json", {})
     models = ([want.get("image"), want.get("video"), want.get("hero_video"), want.get("tts")]
               if real else ["mock"])
+    # The talking-head models that rendered presenter shots (Task 6), from their records.
+    if ctx.providers.get("presenter") is not None:
+        models += sorted({r["model"] for r in ctx.read_json("presenter.json", []) if not r.get("fallback")})
     return ctx.write_json("disclosure.json", {
         "ai_generated": True,
         "models": [m for m in models if m],

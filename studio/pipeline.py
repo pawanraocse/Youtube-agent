@@ -266,9 +266,11 @@ def b9_master_qc(ctx: Context) -> Path:
     # Mock pictures are not 1080p; geometry is only meaningful for a real render.
     findings = check_master(ctx.path("master.mp4"), ["youtube-long"], ctx.read_json("music.json", None),
                             spec=spec if real else None)
-    findings += check_licences({k: v for k, v in ctx.fmt.providers.items()
-                                if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
-                                         "lipsync")}
+    presenter = ctx.providers.get("presenter")     # Task 6: every weight a presenter clip can use
+    findings += check_licences({**{k: v for k, v in ctx.fmt.providers.items()
+                                   if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
+                                            "lipsync")},
+                                **(presenter.licences() if presenter is not None else {})}
                                if real else {})
     disclosure = ctx.read_json("disclosure.json", None)
     findings += check_disclosure(disclosure, list(ctx.policy.platforms))
