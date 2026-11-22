@@ -26,9 +26,10 @@ from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
 DB = ROOT / "data" / "studio.db"
 
 
-def _providers(kind: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = ()) -> dict:
+def _providers(kind: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = (),
+               presenter: str | None = None) -> dict:
     from studio.providers import build
-    return build(kind, fmt, drop_dir, platforms)
+    return build(kind, fmt, drop_dir, platforms, presenter)
 
 
 def episode_paths(slug: str, season: int, number: int) -> tuple[str, str, Path]:
@@ -57,7 +58,8 @@ def cmd_run(a: argparse.Namespace) -> int:
     policy = ChannelPolicy.load(ROOT / "channels" / slug)
     ctx = Context(episode_id=episode_id, topic=a.topic, root=ep_root, store=store, cas=cas,
                   fmt=fmt, pack=pack,
-                  providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms),
+                  providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms,
+                                       policy.presenter_render),
                   auto_approve_as=a.auto_approve, policy=policy,
                   text_mode="mock" if a.providers == "mock" else "agent")
     if a.auto_approve and ctx.providers.get("_publish_real"):

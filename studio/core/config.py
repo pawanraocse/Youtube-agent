@@ -7,6 +7,7 @@ lives in the format file rather than in code.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -136,6 +137,9 @@ class ChannelPolicy:
     visibility: str = "unlisted"
     daily_caps: dict = field(default_factory=lambda: dict(DAILY_CAPS))
     min_gap_minutes: float = 120.0
+    #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. None keeps
+    #: the original presenter path, a Ken Burns still with a MuseTalk mouth.
+    presenter_render: str | None = None
 
     @property
     def auto(self) -> bool:
@@ -166,12 +170,55 @@ class ChannelPolicy:
             platforms=platforms, variety_window=int(d.get("variety_window", 10)),
             min_quality=float(d.get("min_quality", 80)),
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
-            require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility)
+            require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
+            presenter_render=d.get("presenter_render"))
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":
         """channels/<slug>/episodes/<EP> -> the policy of <slug>."""
         return ChannelPolicy.load(Path(episode_root).parents[1])
+
+
+#: What a presenter shot gets when its renderer is not installed, when the config allows it.
+PRESENTER_FALLBACKS = ("kenburns-musetalk",)
+
+
+@dataclass(frozen=True)
+class PresenterRender:
+    """`renderers/<name>.yaml`: which talking-head model renders each storyboard framing, every
+    setting it renders with, and the post chain that finishes its clip. One file is one
+    reproducible configuration: `sha` is the file's sha256, part of every clip's cache key and
+    of its record, so a changed setting can never reuse a clip made under the old one."""
+
+    name: str
+    route: dict
+    default: str
+    fallback: str | None
+    seed_salt: str
+    renderers: dict
+    post: dict
+    guard: dict
+    score: dict | None
+    sha: str
+
+    def renderer_for(self, framing: str) -> str:
+        return self.route.get(framing, self.default)
+
+    @staticmethod
+    def load(name: str) -> "PresenterRender":
+        path = ROOT / "renderers" / f"{name}.yaml"
+        d = _load(path)
+        renderers = d.get("renderers") or {}
+        unknown = sorted({*d.get("route", {}).values(), d.get("default")} - set(renderers))
+        if unknown:
+            raise ValueError(f"{path.name}: routes to renderers it does not define: {unknown}")
+        fallback = d.get("fallback")
+        if fallback is not None and fallback not in PRESENTER_FALLBACKS:
+            raise ValueError(f"{path.name}: fallback must be null or one of {PRESENTER_FALLBACKS}, got {fallback!r}")
+        return PresenterRender(name=name, route=dict(d.get("route", {})), default=d["default"],
+                               fallback=fallback, seed_salt=str(d.get("seed_salt", name)),
+                               renderers=renderers, post=d["post"], guard=d["guard"], score=d.get("score"),
+                               sha=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 @lru_cache(maxsize=1)
