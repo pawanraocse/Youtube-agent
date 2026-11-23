@@ -181,3 +181,15 @@ def test_the_validation_driver_takes_one_prompt_per_shot_or_the_default(tmp_path
     with pytest.raises(SystemExit, match="3 non-empty prompts"):
         pv.shot_prompts(f, 3)
 
+
+
+def test_a_framing_can_put_the_face_off_centre_and_set_its_own_drift():
+    cam = {**CAM, "framings": {**CAM["framings"], "close": {"zoom": 1.3, "push": 0.0, "face_x": 0.38, "drift_px_s": 6,
+                                                         "sway_px": 5}}}
+    plan = camera_plan(cam, framing="close", face=FACE, native=(832, 480), seed=7, duration_ms=3000,
+                       width=1920, height=1080)
+    left = plan["centre"][0] - 0.5 / 1.3
+    assert abs((plan["face_centre"][0] - left) * 1.3 - 0.38) < 0.01       # the face sits 38% across the window
+    assert abs(plan["drift_px_s"]) == 6 and plan["sway_px"] == 5
+    assert _plan("close") == camera_plan(CAM, framing="close", face=FACE, native=(832, 480), seed=7,
+                                         duration_ms=4800, width=1920, height=1080)   # unchanged without the keys

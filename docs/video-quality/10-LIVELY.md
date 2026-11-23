@@ -22,6 +22,11 @@ without failing sharpness). By the task's rule nothing is adopted: **presenter-v
 operator. The tested camera code, the face locator and the per-shot prompt option are committed;
 none of it is active without a config that names it.
 
+**Follow-up (§10, E36–E40): presenter-v2.1, also not adopted.** Three framing sizes and a re-directed shot 5
+fixed two of the four misses (shot 4's face sharpness 74.3 → 87.6; shot 5's gestures 16.2 → 35.0, so all six
+shots now gesture) and lifted the cuts (minimum scene score 0.118 → 0.247). Shot 1's mouth p10 (4.54) and
+pitch (9.3°), shot 5's yaw (15.9°) and three of five cuts (under 0.33) still miss.
+
 **Hardware flag.** The last render (shot 6) drew up to **91.6 W** (the guard's 5 s log; the watchdog's 10 s
 log peaked at 94.2 W), though the brief gives the cap as 59 W (`nvidia-smi` showed 50 W at the start of this task, and reports the limit itself as `[N/A]`) and every other render this task peaked at
 50–52 W. The temperature stayed ≤ 76 °C and no alert fired. Nothing was changed (§7).
@@ -295,7 +300,8 @@ floor except cut variety. Cut variety needs the stills and the operator's sign-o
   `studio/providers/presenter.py`, `scripts/face_box.py`, `--prompts` in `scripts/presenter_validate.py`,
   `tests/test_presenter_lively.py`, these documents.
 - **Fast suite** (`.venv/bin/python -m pytest -m "not slow" -q -p no:cacheprovider`, nothing rendering):
-  **383 passed, 2 skipped, 5 deselected** in 293 s in the working tree: Task 8's 368, the 13 new tests in
+  **383 passed, 2 skipped, 5 deselected** in 293 s in the working tree before §10; after §10 **384 passed, 2 skipped,
+  5 deselected** in 272 s (381 in the committed files): Task 8's 368, the 13 new tests in
   `test_presenter_lively.py` and the 2 uncommitted v2 tests (380 in the commit's files).
 - **Lessons** (cause → effect, for the next prompt): quoting the spoken words in a LongCat prompt draws
   a caption; timed acting direction moves LongCat's head and hands far more than "natural head movement";
@@ -355,3 +361,68 @@ data/models/musetalk/.venv/bin/python data/reference/lively/smile_identity.py
 | `scripts/presenter_validate.py` | every shot gets PROMPT | `--prompts` JSON list, one per shot; default unchanged | none without the flag | `shot_prompts` test | HIGH |
 | `renderers/presenter-v2.yaml` (uncommitted) | — | new: v1.1 route, acting template, camera | none until a channel names it | `tests/test_presenter_v2.py` (uncommitted) | HIGH |
 
+
+## 10. Follow-up: fixing v2's four misses (E36–E40)
+
+The operator watched `compare-lively.mp4`, called it "much better", and asked for the four misses to be
+fixed: post-only fixes first, re-renders only for what still failed. Each change has an E-entry. Two
+Windows crashes interrupted this: an unclean shutdown with no dump at 18:47, and a **0x154 bugcheck during
+E38's shot-1 render** (peak 92.1 W, 77 °C). The day's renders had peaked at 91.6 W (E34) and 118.2 W (E37),
+all at or under 77 °C. The operator then moved the laptop from Performance to Balanced; the two renders
+after that peaked at **43.6 W and 64.9 W (63 °C and 69 °C)** and sampled about 1.5x slower.
+
+What changed:
+
+- **`camera_plan` takes per-framing `face_x`, `drift_px_s` and `sway_px`** (committed, tested): a framing can
+  sit the face off-centre and move at its own speed.
+- **Three framing sizes** (E36): wide 1.05 (18 px/s, 5 px sway), medium 1.08 (face toward the frame edge),
+  close 1.15 (face nearer the middle), on a storyboard that alternates medium / close / wide / medium / wide /
+  close. Shot 4 becomes a medium at 1.08, which is what fixes its sharpness.
+- **Shot 5 re-directed** (E37 failed, E39 passed): "a hand raised beside the shoulder, brought down in a
+  chop that stops in front of the chest" kept the hands in frame where "chest height" alone did not.
+- **Shot 1**: neither a gentler camera (E38 part 1) nor a nod (E38 part 2, which fixed pitch but lost the
+  gesture and the head turn) cleared its mouth p10. Per the operator, not retried.
+
+**The four misses, before (v2, E34) and after (v2.1, E40)**, each against its own floor:
+
+| Miss | Floor | v2 | v2.1 | Result |
+|---|---|---|---|---|
+| Shot 5 gestures (body p95, no camera) | 25 | 16.2 | **35.0** (E39's frames) | **fixed** |
+| Shot 1 mouth_detail mean / p10 (delivered) | 6.5 / 5.0 | 5.57 / 4.91 | 6.10 / **4.54** (no camera 6.92 / 4.81) | **not reached** |
+| Shot 1 pitch (delivered / no camera) | 10° | 10.0 / 9.7 | **9.3** / 9.5 | **not reached** (the nod render reached 11.0 but lost gestures and yaw, E38) |
+| Shot 4 face sharpness | 80 | 74.3 | **87.6** | **fixed** |
+| Cut scene score, five cuts | ≥ 0.33 each (the reference's lowest) | 0.247 / 0.253 / 0.118 / 0.226 / 0.341 | **0.376** / 0.247 / 0.327 / 0.267 / **0.375** | **improved, not reached** (2 of 5; min 0.118 → 0.247) |
+
+**Everything else that moved (v2 → v2.1):** gestures pass on all six shots for the first time (no
+camera 36.0 / 49.5 / 66.0 / 26.2 / 35.0 / 37.0); face sharpness 87.6–103.1 on all six; **shot 5's yaw now fails**
+(20.1° → 19.6° without the camera, 19.0 → 15.9° delivered: the chop gesture replaced a head movement); shot
+5's SyncNet 0.889 → 1.000; shot 2's SyncNet 0.947 → 0.842 (same frames, re-framed; over the floor); identity
+across cuts 0.792–0.856 → 0.838–0.890; whole-master blinks 34.1 → 48.3 /min (over the 40 target); whole-master
+mouth 8.20 / 5.79 → 8.04 / 5.35. Camera, flicker, noise, identity and mouth activity hold on every shot.
+
+Per-shot rows (480 copy; "no camera" = the same frames with v1's plain upscale):
+
+| Shot | Framing | SyncNet / ms | Identity mean / min | Mouth mean / p10 | Face sharp. | Body p95 (no cam.) | Yaw ° (no cam.) | Pitch ° | Camera px/s | Flicker | Noise |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | medium | 1.000 / 0 | 0.803 / 0.718 | 6.10 / 4.54 | 99.8 | 36.0 | 27.7 (26.3) | 9.3 | 8.27 | 0.364 | 0.599 |
+| 2 | close | 0.842 / 0 | 0.841 / 0.780 | 6.97 / 5.74 | 90.7 | 49.5 | 22.6 (20.6) | 10.6 | 9.84 | 0.384 | 0.569 |
+| 3 | wide | 0.952 / 0 | 0.828 / 0.685 | 8.30 / 5.54 | 103.1 | 66.0 | 34.2 (33.7) | 23.7 | 8.37 | 0.372 | 0.584 |
+| 4 | medium | 1.000 / 0 | 0.762 / 0.619 | 7.32 / 6.60 | 87.6 | 26.2 | 44.5 (26.7) | 20.1 | 10.22 | 0.365 | 0.569 |
+| 5 | wide | 1.000 / 0 | 0.820 / 0.766 | 7.76 / 6.77 | 94.6 | 35.0 | 15.9 (19.6) | 10.5 | 7.17 | 0.472 | 0.587 |
+| 6 | close | 0.957 / −40 | 0.835 / 0.770 | 9.13 / 7.46 | 90.2 | 37.0 | 26.1 (26.2) | 22.2 | 9.92 | 0.399 | 0.586 |
+| whole | — | 0.903 / 0 | 0.818 / 0.590 | 8.04 / 5.35 | 95.0 | — | 31.9 | 18.8 | 9.20 | 0.376 | 0.588 |
+
+**Decision: not adopted.** Three Critical floors still miss on one shot each (shot 1's mouth p10 and pitch,
+shot 5's yaw), and cut variety misses on three of five cuts. `renderers/presenter-v2.1.yaml` (sha256
+`3f28f5869dfd45d2…`) is left uncommitted beside v2 for the operator; presenter-v1 stays the pipeline.
+Committed: the per-framing camera options and their test, and these documents.
+
+**Artefacts:** `data/reference/final-v4/master.mp4`; side by side `data/reference/compare-lively-v2.mp4` (v1 |
+v2.1); contact sheet `data/reference/compare-lively-v2-contact.png`; strips `data/reference/lively/e37-shot5-strip.png`,
+`e39-shot5-strip.png`.
+
+**What would close the rest (proposals, not run):** shot 1's mouth p10 rests on about 20 open-mouth frames and
+moved with neither camera nor direction, so the next lever is the seed (several seeds of the same shot, keeping
+the best), which needs a per-shot seed option the config does not have; shot 5's yaw needs a head turn back in
+its direction, at the risk E38 showed (one action gained, another lost); cut variety needs coverage (§5a).
+Each LongCat retry costs ≈ 25–35 min in Balanced mode.
