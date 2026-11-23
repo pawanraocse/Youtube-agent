@@ -9,6 +9,8 @@ lipsync/identity/presenter JSON land under --root; nothing in the channel is wri
         --shot 67400:72240:close:drift:/path/to/still.png [--shot ...] [--config presenter-v1]
 
 Each --shot is start_ms:end_ms:framing:camera:still. The episode is autotest-EP01 by default.
+--prompts names a JSON list with one storyboard prompt per --shot (Task 9: per-shot acting direction);
+without it every shot gets PROMPT.
 """
 from __future__ import annotations
 
@@ -28,6 +30,16 @@ from studio.stages.media import _present  # noqa: E402
 PROMPT = "The host alone in a quiet room in front of a bare wall, speaking to the camera"
 
 
+def shot_prompts(path: Path | None, n: int) -> list[str]:
+    """One storyboard prompt per shot: PROMPT for all, or the JSON list in `path`, which must have n."""
+    if path is None:
+        return [PROMPT] * n
+    prompts = json.loads(path.read_text())
+    if not (isinstance(prompts, list) and len(prompts) == n and all(isinstance(p, str) and p for p in prompts)):
+        raise SystemExit(f"{path}: needs a JSON list of {n} non-empty prompts, one per --shot")
+    return prompts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
@@ -36,6 +48,7 @@ def main() -> int:
     ap.add_argument("--channel", default="autotest")
     ap.add_argument("--episode", default="EP01")
     ap.add_argument("--host", default="host-01")
+    ap.add_argument("--prompts", type=Path, help="JSON list: one storyboard prompt per --shot")
     ap.add_argument("--ref", type=Path, help="the host's reference portrait (default: the one signed in likeness.json)")
     a = ap.parse_args()
 
@@ -47,12 +60,12 @@ def main() -> int:
         vo.symlink_to(ep / "vo_en.wav")
     chars = ROOT / "channels" / a.channel / "characters" / a.host
     portrait = a.ref or chars / next(iter(json.loads((chars / "likeness.json").read_text()).values()))["ref"]
-    shots, stills = [], {}
+    shots, stills, prompts = [], {}, shot_prompts(a.prompts, len(a.shot))
     for i, spec in enumerate(a.shot):
         start, end, framing, camera, still = spec.split(":", 4)
         stills[f"s{i}"] = Path(still).resolve()
         shots.append({"idx": i, "beat_id": f"b{i}", "start_ms": int(start), "end_ms": int(end), "framing": framing,
-                      "camera": camera, "motion": "presenter", "character_ids": [a.host], "prompt": PROMPT,
+                      "camera": camera, "motion": "presenter", "character_ids": [a.host], "prompt": prompts[i],
                       "still_key": f"s{i}"})
 
     def frame_ms(s: dict) -> int:           # b6_shots' own rule
