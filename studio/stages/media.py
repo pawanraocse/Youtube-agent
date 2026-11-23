@@ -182,7 +182,8 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
         i, still = s["idx"], stills[s["still_key"]]
         audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
                           start_ms=s["start_ms"], end_ms=s["end_ms"])
-        seed = shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"])
+        take = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
+        seed = shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"], take)
         # Content-addressed like every clip, and keyed by the config's sha256 through VERSION.
         key = hash_inputs(still.name if still.parent.name == "stills" else sha256_file(still), sha256_file(audio),
                           frame_ms(s), s["framing"], s["camera"], s["prompt"], pres.VERSION, seed)[:16]
@@ -190,7 +191,7 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
         host = next((c for c in s["character_ids"] if c in refs), None)
         rec = pres.render(still=still, audio=audio, out=clip, duration_ms=frame_ms(s), framing=s["framing"],
                           camera=s["camera"], seed=seed, prompt=s["prompt"], reference=refs.get(host))
-        records.append({"idx": i, "clip": clip.name, **rec})
+        records.append({"idx": i, "clip": clip.name, **rec, **({"take": take} if take else {})})
         sync_log.append({"idx": i, **rec["lipsync"]})
         id_log.append({"idx": i, "similarity": ident.similarity(clip, refs.get(host)) if ident else None})
         done.append((i, clip))

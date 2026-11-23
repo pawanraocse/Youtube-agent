@@ -45,9 +45,14 @@ class RendererUnavailable(RuntimeError):
     """A renderer's venv, ComfyUI checkout, pinned commit or a weight file is missing."""
 
 
-def shot_seed(salt: str, episode_id: str, start_ms: int, end_ms: int) -> int:
-    """The same shot gets the same seed on every run; another shot gets another."""
-    digest = hashlib.sha256(f"{salt}:{episode_id}:{start_ms}:{end_ms}".encode()).digest()
+def shot_seed(salt: str, episode_id: str, start_ms: int, end_ms: int, take: int = 0) -> int:
+    """The same shot gets the same seed on every run; another shot gets another. `take` k > 0 is the
+    same shot rendered again with another seed (best-of-N, scripts/presenter_takes.py picks); take 0 is
+    the original seed, so every existing clip keeps its seed and cache key."""
+    if take < 0:
+        raise ValueError(f"take must be >= 0, got {take}")
+    digest = hashlib.sha256((f"{salt}:{episode_id}:{start_ms}:{end_ms}"
+                             + (f":take{take}" if take else "")).encode()).digest()
     return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
 
