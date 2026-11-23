@@ -7,8 +7,9 @@ import numpy as np
 import pytest
 
 from scripts.video_quality_score import (blinks_per_minute, camera_kind, flicker, framing,
-                                         identity_summary, laplacian_var, mouth_opening,
-                                         noise_sigma, spread)
+                                         identity_summary, laplacian_var, mouth_detail_summary,
+                                         mouth_interior, mouth_opening, noise_sigma, polygon_mask,
+                                         spread)
 
 RNG = np.random.default_rng(7)
 
@@ -77,3 +78,59 @@ def test_identity_summary_skips_frames_without_a_face():
     assert identity_summary([0.6, None, 0.4]) == {"cosine_mean": 0.5, "cosine_min": 0.4,
                                                   "frames_sampled": 3, "frames_without_face": 1}
     assert identity_summary([None])["cosine_mean"] is None
+
+
+def _mouth_scene(interior: np.ndarray, skin: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """A 256x256 lower face: skin at 150 with fine grain (or `skin`), an inner-lip octagon 60 px
+    wide and 20 px tall filled with `interior` (20x60), and 68 points placed around it."""
+    g = (150 + np.random.default_rng(3).normal(0, 2, (256, 256))) if skin is None else skin.copy()
+    g[118:138, 98:158] = interior
+    lm = np.zeros((68, 2))
+    lm[3:14] = np.c_[np.linspace(20, 236, 11), 200 - 60 * np.abs(np.linspace(-1, 1, 11))]    # jaw
+    lm[31:36] = np.c_[np.linspace(110, 146, 5), np.full(5, 60.0)]                            # nose base
+    ring = np.array([(98, 128), (110, 118), (128, 118), (146, 118), (158, 128), (146, 138), (128, 138), (110, 138)])
+    lm[60:68] = ring                                                                         # inner lips
+    t = np.linspace(0, 2 * np.pi, 12, endpoint=False)
+    lm[48:60] = np.c_[128 - 36 * np.cos(t), 128 - 16 * np.sin(t)]                           # outer lips
+    return g, lm
+
+
+def test_polygon_mask_fills_a_square_by_pixel_centres():
+    m = polygon_mask((10, 10), np.array([(2, 2), (6, 2), (6, 5), (2, 5)]))
+    assert m.sum() == 12 and m[2:5, 2:6].all()
+
+
+def test_mouth_detail_scores_separate_teeth_above_a_flat_blob():
+    teeth = np.full((20, 60), 220.0)
+    teeth[:, ::6] = 90                                     # a dark gap between every tooth
+    flat = np.full((20, 60), 200.0)
+    with_teeth, blob = mouth_interior(*_mouth_scene(teeth)), mouth_interior(*_mouth_scene(flat))
+    assert with_teeth["detail"] > 5 * blob["detail"] and with_teeth["rel"] > 5 * blob["rel"]
+    assert blob["dark"] == 0
+    # exposure-independent: the same mouth at half the light scores the same
+    g, lm = _mouth_scene(teeth)
+    assert mouth_interior(g / 2, lm)["detail"] == pytest.approx(with_teeth["detail"], rel=0.02)
+    assert mouth_interior(g / 2, lm)["rel"] == pytest.approx(with_teeth["rel"], rel=1e-6)
+
+
+def test_sharpening_everything_raises_detail_but_barely_moves_the_skin_relative_check():
+    pores = 150 + 4 * np.cos(np.arange(256) * np.pi / 3)[None, :].repeat(256, 0)  # skin texture as fine as the gaps
+    g, lm = _mouth_scene(np.tile([220.0, 220, 200, 180, 200, 220], (20, 10)), pores)  # soft tooth gaps
+    blur = (np.roll(g, 1, 1) + g + np.roll(g, -1, 1)) / 3
+    sharp = g + 1.0 * (g - blur)                                                    # an unsharp mask
+    before, after = mouth_interior(g, lm), mouth_interior(sharp, lm)
+    assert after["detail"] > 1.3 * before["detail"]
+    assert after["rel"] == pytest.approx(before["rel"], rel=0.1)
+
+
+def test_mouth_interior_reports_an_open_oral_gap_as_dark():
+    assert mouth_interior(*_mouth_scene(np.full((20, 60), 20.0)))["dark"] > 0.9
+
+
+def test_mouth_detail_summary_scores_open_lit_frames_only():
+    rows = [{"detail": 4.0, "rel": 1.0, "dark": 0.1}, {"detail": 8.0, "rel": 2.0, "dark": 0.2},
+            {"detail": 1.0, "rel": 0.1, "dark": 0.9}, {"detail": 9.0, "rel": 3.0, "dark": 0.0}, None]
+    s = mouth_detail_summary(rows, [0.06, 0.08, 0.07, 0.02, 0.09], open_from=0.05)
+    assert s == {"open_from": 0.05, "open_frames": 3, "dark_gap_frames": 1, "frames": 2, "mean": 6.0,
+                 "p10": 4.4, "rel_mean": 1.5}
+    assert mouth_detail_summary([None], [None])["mean"] is None

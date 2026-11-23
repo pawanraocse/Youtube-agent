@@ -392,3 +392,96 @@ JSONs are `data/reference/scores/bakeoff-*.json` (`diag-*` = diagnostic only).
 | Peaks | scorer ≤ 1,476 MiB VRAM, ≥ 13,968 MiB MemAvailable, ≤ 59 °C |
 | Scores | Whole: luma / contrast / saturation **93.6 / 47.9 / 0.258**, identity 0.752 / 0.543, SyncNet 0.871 at 0, face sharpness 54.9, noise 0.461, flicker 0.114. Per shot: identity mean **0.691** / 0.774 / 0.740 / 0.724 / 0.745 / 0.784; SyncNet 0.700 / 0.895 / 0.952 / 1.000 / 0.889 / 0.913; face sharpness 51–64 |
 | Comparison | Grade metrics land inside target, but shot 1's identity falls under the 0.70 Critical floor and face sharpness under its 80 floor; by eye it is an under-exposed copy of the same flat light. **Not adopted**; the master stays ungraded |
+
+## E24: A mouth-interior metric, calibrated on the reference and the Task 7 master (Task 8)
+
+| Field | Value |
+|---|---|
+| Config | `scripts/video_quality_score.py` `mouth_detail` (08-MOUTH §2): on frames whose inner-lip gap is ≥ 0.05 face heights, the lower face resized so the face box is 256 px, then the mean absolute horizontal second difference (2 px step) inside the inner-lip polygon (DWPose points 60–67), x100 over the median luma of the lower-face skin. An interior more than half darker than 0.45 × skin is an open oral gap: counted, not scored. `rel_mean` divides by the skin's own second difference instead. Inputs exactly as the scorer sees them (`normalise`, DWPose, s3fd), dumped once per clip (`data/reference/mouth/dump.py`) and scored by the scorer's own functions (`calib.py`) |
+| Objective | A number that separates the open mouths the operator called "empty" (a flat white, grey or cyan blob) from mouths with separate teeth, normalised for face size and exposure, with a reference band, a floor and a target |
+| Output | `data/reference/mouth/calib-480.json`; `labels.py` (18 empty, 16 good and 5 dark-gap frames, labelled by eye on a tile of every 4th open-mouth frame before any score was computed); `calib-worst-best.png` |
+| Wall time | dump 165 s for 10 clips after a 60 s cooldown; scoring seconds (CPU) |
+| Peaks | 1,004 MiB VRAM, 4,420 MiB host RAM, 61 °C |
+| Scores | Reference shots 1 / 2 / 5 / 6: mean **9.19 / 7.96 / 13.97 / 7.03**, p10 7.73 / 5.92 / 13.25 / 5.67. Master shots 1–6 (the studio's 480 copies): **5.95** / **6.54** / **5.67** / 8.79 / **5.58** / 8.15 (S2V 1, 3, 5; LongCat 2, 4, 6), p10 4.38 / 4.58 / 4.86 / 6.83 / 4.53 / 6.53. Labelled frames: empty 5.43 (4.40–6.91), good 8.12 (5.43–11.09), AUC 0.93; all 5 dark gaps classed as dark gaps. Three iterations: (1) interior luma std, p90–p10 range, dark fraction and Laplacian variance did not separate the labels (AUC 0.43–0.55: the lip edges dominate); (2) the horizontal second difference did (0.93); (3) dividing it by the skin's own second difference (`rel`) kept AUC 0.90 and was nearly blind to an unsharp mask (+6% against +27–45%), but scored the cyan blobs of shot 3 at 1.7–2.1, inside the reference's 1.8–2.9, so it is reported as a check and not used as the metric |
+| Comparison | The five lowest frames are flat white or grey bands and a smooth tongue; the five highest show separate teeth (`calib-worst-best.png`), so the ranking matches the eye. The operator's 10–10.5 s window (shot 3, cyan blob) scores 4.6–7.0. His 1.5–2.0 s window is shot 1's dark "o" (5 dark-gap frames) and then a blob at an inner-lip gap of 0.044, under the open-mouth threshold; the shot is caught by its mean (5.95). Floor mean ≥ 6.5 and p10 ≥ 5.0, target ≥ 7.0 / 5.6 (01-REFERENCE §7). Master before: shots 1, 2, 3 and 5 under the floor (shot 2 on p10 only), 4 and 6 at target |
+
+## E25: Where the detail goes: the post chain stage by stage (no new render)
+
+| Field | Value |
+|---|---|
+| Config | Shots 1, 3, 5 (S2V) and 2 (LongCat, control) of the Task 7 master; every stage from the cached work folder, trimmed to the shot: the model's PNGs (lossless), `frames.mp4` (crf 12), + delay, + `hqdn3d` (`native.mp4`), + RIFE 4.25 (`retimed.mp4`), the delivered 1080 clip scored as is and as the studio's 480 copy (`scored.mp4`). The last stage split by re-running it: lanczos 1080 at crf 0, 12 and 18 (veryfast; crf 18 reproduces the delivered clips frame for frame, framemd5), each then the 480 copy (`final_variants.sh`) |
+| Objective | Find where the mouth detail is lost before choosing a fix |
+| Output | `data/reference/mouth/calib-ablation.json`, `calib-variants.json`, `ablation/`, `raw-vs-final.png` |
+| Wall time | dumps 495 s and 373 s (60 s cooldowns); clips 23 s (CPU) |
+| Peaks | ≤ 2,266 MiB VRAM, ≤ 6,650 MiB host RAM, ≤ 62 °C |
+| Scores | `mouth_detail.mean`, raw (crf 12) → RIFE → 480 copy: shot 1 **7.04** → 6.35 → 5.95; shot 3 7.13 → 6.21 → 5.67; shot 5 7.03 → 6.14 → 5.58; LongCat shot 2 **9.32** → 8.25 → 6.54. Lossless PNGs, the delay and `hqdn3d` each move it by ≤ 0.3, in no consistent direction (noise). RIFE costs 7–12% (16 → 30 fps: 135 of 146 S2V frames are interpolated); lanczos to 1080 and back to 480 a further 6–9% on S2V and 21% on LongCat, of which the crf 18 encode is ≤ 0.6 (crf 0: 6.04 / 6.06 / 5.76 / 7.17). The 1080 clip scored as is: 6.28 / 6.18 / 6.19 / 7.69. `rel_mean` falls in the same places (S2V 1.37–1.89 → 1.21–1.60) |
+| Comparison | The post chain costs 15–30%, in interpolation and resampling, not in the denoise. But S2V's own frames already sit at the reference's lowest shot (7.0) and contain the blobs and flat bands (`raw-vs-final.png`). A post-chain fix can at best give back the raw number: at the target, not in the reference band's middle |
+
+## E26: Post-chain candidates (a): RIFE at flow scale 2, a lower crf, an unsharp mask
+
+| Field | Value |
+|---|---|
+| Config | From the same cached clips: (a1) RIFE 4.25 with upstream's `scale` 2 (flow pyramid 8/4/2/1/0.5; `rife_exp.py`, `scripts/rife_run.py` plus that one argument), then the unchanged tail; (a2) the tail at crf 12 instead of 18; (a3) `unsharp=5:5:0.6:5:5:0` (luma) after RIFE |
+| Objective | Recover the post chain's loss (E25) without a render: mouth_detail ≥ 6.5 on the S2V shots, with `rel_mean` rising too |
+| Output | `data/reference/mouth/ablation/s*_{rife2,up_crf12vf,usm}*`, `calib-variants.json`, `usm-check.png` |
+| Wall time | RIFE 8–13 s per shot (10 s cooldown each); encodes seconds; dumps with a 60 s cooldown |
+| Peaks | RIFE 1,198 MiB VRAM, ≤ 3,500 MiB host RAM, ≤ 53 °C |
+| Scores | mouth_detail mean (rel_mean), shots 1 / 3 / 5 / 2, against delivered 5.95 (1.21) / 5.67 (1.52) / 5.58 (1.60) / 6.54 (1.54): (a1) **5.28 / 5.25 / 5.09 / 6.01**, rel 1.13 / 1.47 / 1.49 / 1.49; (a2) 6.01 / 5.77 / 5.66 / 6.81, rel 1.19 / 1.53 / 1.59 / 1.62; (a3) **7.53 / 7.66 / 7.41 / 9.51**, rel 1.21 / 1.62 / 1.69 / 1.71 |
+| Comparison | None adopted. (a1) loses detail everywhere. (a2) is within ±0.1 on the S2V shots that fail. (a3) passes the floor on the number, but its `rel_mean` barely moves (+0.00 to +0.17), and by eye the blobs stay blobs with crisper edges (`usm-check.png`): it sharpens the picture, it does not fill the mouth. No full scoring was run, as none met its own objective |
+
+## E27: Candidate (b): S2V at 1280x720, a two-step probe on shot 3 (rejected, stopped)
+
+| Field | Value |
+|---|---|
+| Config | Shot 3's own render graph (`work/a863592c106ec68f/render.workflow.json`: same seed 1776051030, line, portrait, cached conditioning, 77 frames, uni_pc, cfg 6, shift 8) with `WanSoundImageToVideo` at 1280x720 and 2 steps instead of 20 (`data/reference/mouth/s2v720/probe.workflow.json`); the S2V venv and ComfyUI checkout at f99de88, unchanged; `run_capped.sh` (17G, swap 1G, kill < 2,500 MiB, 300 s cooldown) and the 10 s temperature watchdog (`gpu-watch.csv`) |
+| Objective | Measure peak VRAM, host RAM, disk reads and s/step for one 720p S2V chunk before any full render; go on to a full shot-3 render only if it fits |
+| Output | `data/reference/mouth/s2v720/s2v720-probe.{log,gpu.csv,watch.log,peaks.txt}`; no frames |
+| Wall time | 1,788 s, of which 1,690 s sampling step 1 of 2 without finishing it (the 480 render's step 1 took 243 s, later steps about 140 s); stopped by hand |
+| Peaks | VRAM **7,830 MiB** from the first step on (the 8,151 MiB card less ComfyUI's 1 GB reserve is exceeded: the rest spills to shared system memory), GPU at 94–100% busy but **32 W** (480: 65–87 W), 67 °C; host RAM 16,697 MiB used, **min MemAvailable 3,305 MiB** (0.8 GB above the kill line), cgroup anon 14,234 MiB, swap 1,024 MiB (the cap's whole allowance); disk reads ≤ 446 MB/s for under 75 s while the weights loaded, then none |
+| Scores | none (no frames) |
+| Comparison | Rejected: no weight streaming from disk and no OOM, but the activations do not fit the card. The weights were already fully offloaded at 480 (13,515 MB offloaded, 0 loaded), so the larger latents push the working set into WDDM's shared memory and the GPU starves (32 W at 100% busy). At ≥ 28 min per step, 20 steps on a 4.6 s shot is ≥ 9.3 h (≥ 7,300 s per output second against the 600 budget, and 10x S2V's 723), with the host 0.8 GB from the guard's kill line and swap full. Not forced |
+
+## E28: Candidate (c): a face or mouth restoration pass: licence review (not run)
+
+| Field | Value |
+|---|---|
+| Config | Licences read 2026-11-23 for the per-frame face restorers named in the task and one video restorer: CodeFormer, GPEN, GFPGAN v1.4, RestoreFormer++, SeedVR2 |
+| Objective | A restorer whose code and weights both allow commercial use, under 2 GB of weights, that could be tried without touching the existing venvs |
+| Output | this entry; 08-MOUTH §4.3 |
+| Scores | none |
+| Comparison | **CodeFormer**: S-Lab License 1.0, non-commercial (the task forbids it). **GPEN** (yangxy/GPEN): the README says the author "had to take it down due to commercial issues" and the released models are "not our best model due to commercial issues"; no commercial grant. **GFPGAN v1.4**: Apache-2.0 for the repository, but its LICENSE lists third-party parts under the NVIDIA Source Code License-NC (StyleGAN2, "non-commercially … research or evaluation purposes only") and CC BY-NC-SA 4.0 (DFDNet); the weights are trained on FFHQ (CC BY-NC-SA 4.0), and its default paste-back uses facexlib's face-parsing net, trained on CelebAMask-HQ, the dataset whose weights `licenses.yaml` already forbids (`musetalk-face-parse-bisenet`). 05-SELECTION already ruled GFPGAN and CodeFormer out. **RestoreFormer++**: code Apache-2.0, but the weights are a Google Drive link with no licence of their own, trained on FFHQ (CC BY-NC-SA 4.0). **SeedVR2** (Apache-2.0 card and repo, a video model, so temporally consistent; 05-SELECTION §8 row 6) is the one licence-clean option, but its smallest checkpoint is 3.39 GB (`seedvr2_ema_3b_fp8_e4m3fn`, plus a 0.50 GB VAE; numz/SeedVR2_comfyUI), over the task's 2 GB limit, so it needs the operator. None was downloaded or run. Per-frame restorers also redraw teeth independently on each frame, the flicker the task warns about |
+
+## E29: Candidate (d): shot 3 through LongCat instead of S2V (the route, nothing else)
+
+Why this candidate, written before the render. After E25–E28 the mouth is lost mainly inside S2V
+itself, and the two generation-side fixes the task named are out (720p does not fit the card;
+no restorer has a clean licence under 2 GB). LongCat is already installed, licensed and in the
+pipeline (Task 5's primary model), and its own frames carry more mouth: raw 9.32 against S2V's
+7.0 (E25), with master shots 4 and 6 at the target. It is **cheaper**: 457–508 s per output second
+in Task 7 against S2V's 723, and ≤ 4.7 GB of host RAM against 15.6 GB, which is also the safer
+load on a host that has crashed under sustained pressure. It is a one-line route change in a new
+config, no download, no venv. The risk is the reason S2V got medium shots: gestures (LongCat body
+p95 11–21 in Task 5 and E15, but 32 and 29 on the two new LongCat shots in Task 7), plus LongCat's
+own shot 2, which misses the mouth p10 floor (4.58). So it is measured, not assumed.
+
+| Field | Value |
+|---|---|
+| Config | `presenter-v1` with only `route.medium` → longcat (`data/reference/mouth/route_exp.py`, the studio's own `Presenter`, `finish` and 480 scorer); shot 3 of the master (58,000–62,600 ms, "That water supplies the locks and the channels the ships sail through."), the canonical portrait, its own `lips/002.wav`, seed 1776051030 (the shot's), presenter_validate's prompt; LongCat 832x480, 25 fps, 8 steps, 2 segments; 2-frame delay, `hqdn3d`, RIFE, lanczos 1080, crf 18 |
+| Objective | Shot 3's mouth_detail ≥ 6.5 mean / ≥ 5.0 p10, toward the target 7.0 / 5.6, with `rel_mean` rising, and every Critical floor held: SyncNet ≥ 0.60 at ≤ 80 ms, identity ≥ 0.70 / 0.50, face sharpness ≥ 80, flicker ≤ 0.6, noise ≤ 1.0, gestures p95 ≥ 25 |
+| Output | `data/reference/mouth/exp/t8-longcat-shot2.mp4` (1920x1080, 30/1, 138 frames); work `data/cache/presenter/work/t8-longcat-shot2/` (score.json, record.json); `data/reference/mouth/e29-shot3-tile.png` (S2V on top, LongCat below, the same seven instants); log `exp/route-shot2.log` |
+| Wall time | 1,976 s total: 300 s cooldown, render 1,604 s (2 segments, 94–104 s per step; S2V took 2,937 s for this shot), RIFE, score. A first start was stopped during its cooldown while the GPU sat in a stuck state after E27 (08-MOUTH §4.2) |
+| Peaks | VRAM 6,864 MiB, host RAM 4,035 MiB used (min MemAvailable 15,967 MiB; S2V: 15,638 / 4,364), cgroup anon 1,716 MiB, swap 1,024 MiB, 66 W; **GPU 84 °C peak (one watchdog alert at 09:55:32), 72.8 °C mean**, no kill; disk reads > 300 MB/s in 5 samples while loading |
+| Scores (480 copy) | **mouth_detail 8.44 / p10 6.51 / rel 2.12** (S2V shot 3: 5.67 / 4.86 / 1.52; 59 open frames, 15 dark gaps, 44 scored). SyncNet **1.000 at 0 ms** (S2V 1.000 / 0); identity **0.841 / 0.727** (0.799 / 0.687); face sharpness 115.4 (125.3); noise 0.616 (0.563); flicker 0.144 (0.180); body mean / p95 **13.9 / 49.7** (9.5 / 26.1); yaw / pitch **28.2** / 10.6° (13.8 / 11.2); mouth activity 0.0296 (0.0287); frame sharpness 109.8 (104.3); luma 152.8 |
+| Comparison | Passes its objective and every Critical floor, and lands at the target (7.0 / 5.6) with `rel_mean` rising by the same 40%, so the gain is the mouth, not sharpness. By eye (`e29-shot3-tile.png`): separate teeth and a tongue where S2V had a flat white band, and at 3.35–3.6 s (the operator's 10–10.5 s) teeth where S2V had the cyan blob. It also passes yaw (28° against the 20° floor, which S2V missed on every shot) and doubles the gesture p95. Costs: face sharpness −10 (still above the 100 target), noise +0.05 (over the 0.6 objective, under the 1.0 floor). Taken forward as `presenter-v1.1` (route `medium` → longcat) to the whole-master check, E30, which it did not pass |
+
+## E30: The six-shot master under presenter-v1.1 (the route change, re-validated)
+
+| Field | Value |
+|---|---|
+| Config | `renderers/presenter-v1.1.yaml` (sha256 `3e008471…`; v1 plus `route.medium: longcat`, same `seed_salt`, so every shot keeps its seed); the Task 7 shot list, still, lines and prompt through `scripts/presenter_validate.py --config presenter-v1.1` → `stages.media._present` (`data/reference/final-v2/render_all.sh`). New cache keys for all six shots (`keys.py`, which reproduces v1's six keys exactly). Only shots 1 and 5 were rendered; the raw frames of shots 2, 4, 6 (v1's LongCat renders) and 3 (E29) were placed in the new work folders, after checking that v1.1 submits the identical LongCat graph for each (bar the output prefix); the post chain and the 480 score re-ran on all six. Cut and mixed by the studio's code as in Task 7 (`final-v2/assemble.py`). Before scores: the Task 7 shots' own 480 copies through the same scorer version (`score_all.sh`) |
+| Objective | Every shot's mouth at the floor (6.5 / 5.0) or better, every Critical floor held per shot, identity across each cut kept |
+| Output | `data/reference/final-v2/master.mp4` (1920x1080, 30/1, 634 frames, 21.135 s, AAC 48 kHz), `clips/`, `presenter.json`; scores `data/reference/scores/t8-{before,after}-shot{0..5}.json`, `t8-{before,after}-master.json`; cuts `final-v2/logs/cut-{0..4}.json`; `final-v2/mouth-before-after.png`; `data/reference/compare-mouth.mp4` |
+| Wall time | shot 1 1,357 s (render 879 s), shot 5 1,288 s (render 824 s), reused shots 127–158 s each (RIFE + score); scoring ≈ 20 min |
+| Peaks | VRAM 6,862 MiB; host RAM ≤ 3,673 MiB used (min MemAvailable 16,329 MiB); GPU 84 °C peak and 76.6 °C mean on shot 1 (one watchdog alert, 85 °C at 10:39:20), 70 / 66.0 °C on shot 5; no kill, no 10-minute cooldown due (means ≤ 82 °C); host up throughout |
+| Scores (480 copy, before → after) | **mouth_detail** shot 1 5.90 → **6.92** (p10 4.51 → 5.73), shot 3 5.62 → **8.68** (4.83 → 6.69), shot 5 5.54 → **7.29** (4.61 → 6.29); unchanged LongCat shots 2 / 4 / 6: 6.58 → 6.40, 8.46 → 8.39, 7.66 → 7.88 (re-run noise); whole master 6.52 / 4.75 → **7.64 / 5.77**, rel 1.71 → 2.03. SyncNet unchanged or better on every shot (shot 1 0.800 → 1.000; shot 5 0.889 at +40 → 0.889 at 0). Identity mean/min shot 1 0.754/0.572 → 0.859/0.805, shot 3 0.799/0.687 → 0.838/0.722, shot 5 0.818/0.605 → 0.826/0.768; whole 0.814/0.566 → 0.837/0.720. **Cut identity 0.922 / 0.582 / 0.821 / 0.534 / 0.946 → 0.888 / 0.851 / 0.846 / 0.847 / 0.893** (all ≥ 0.70 for the first time). Flicker 0.132–0.170 (better on every changed shot); noise 0.607–0.643; face sharpness 102.4–118.3 (shot 5 127.3 → 102.4). **Gestures body p95: shot 1 38.6 → 13.1, shot 5 26.1 → 14.1 (floor 25)**, shot 3 26.1 → 50.6; body mean shots 1 and 5 5.5 and 5.9 (High floor 8). Yaw shot 3 13.8 → 26.1°, shots 1 / 5 unchanged (13.4 / 15.3°). Whole master: body p95 27.4 → 28.7, yaw 20.3 → 21.6°, blinks 8.5 → 22.7 /min, luma 153 unchanged |
+| Comparison | The mouth is fixed: by eye at every flagged instant (`mouth-before-after.png`: separate teeth at 1.75 s, 10.25 s and 10.5 s where the blobs were) and by the metric (whole master at the target; every medium shot over the floor, two at the target, shot 1 0.08 under the target mean). It also clears the LongCat → S2V cut-identity miss of Task 7. But LongCat's hands stay down on the two short medium shots (2.7 s and 2.6 s, one segment each): **the gesture floor fails on shots 1 and 5**, which S2V passed. Shot 2 (a close-up, not changed) sits at the mouth floor before and after (6.58 / 5.01 and 6.40 / 4.58 from the same raw frames: the measure's run-to-run noise). Under the task's rule, a candidate that takes a Critical metric under its floor is **not adopted**: presenter-v1 stays the pipeline, presenter-v1.1 is left for the operator |

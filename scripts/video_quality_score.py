@@ -17,6 +17,10 @@ Picture metrics are measured at a fixed scale so clips of different sizes compar
   second at the 480 scale. The median flow vector of a frame pair is the camera; what is left
   outside the face box is the body and hands (`body_motion`).
 - `flicker`: mean absolute luma change, in 8-bit levels, of pixels whose flow is near zero.
+- `mouth_detail`: on open-mouth frames, the horizontal second difference inside the inner lips
+  over the skin's luma, with the face box at 256 px: separate teeth and a tongue score, a flat
+  white, grey or cyan blob does not (`mouth_interior`; calibration in 08-MOUTH.md). `rel_mean`
+  divides by the skin's own fine structure instead, to tell a fuller mouth from a sharper picture.
 
 Identity: OpenCV's YuNet finds the face and SFace embeds it, for the reference portrait and
 every 5th frame; the report gives the cosine of each frame to the portrait. SFace's own
@@ -44,6 +48,11 @@ STATIC_FLOW = 0.15          # px per frame at FLOW_SCALE under which a pixel cou
 FACE_ID = Path(__file__).resolve().parents[1] / "data/models/face-id"
 YUNET, SFACE = "face_detection_yunet_2023mar.onnx", "face_recognition_sface_2021dec.onnx"
 IDENTITY_EVERY = 5          # embed every 5th frame; identity drifts over seconds, not frames
+# mouth_detail is scored on frames whose inner-lip gap is at least this many face heights: about
+# 13 px at the FACE scale, 6 px on a 480 copy, where DWPose's landmark error (~2 px) still leaves
+# an interior to measure (docs/video-quality/08-MOUTH.md §2)
+MOUTH_OPEN = 0.05
+SKIN_TEXTURE_MIN = 0.25    # 8-bit levels: the skin measure's floor, so a textureless face cannot divide by ~0
 # 68-point indices (DWPose face keypoints 23..90, iBUG 300-W order)
 NOSE, CHIN, EYE_L, EYE_R, MOUTH_L, MOUTH_R = 30, 8, 36, 45, 48, 54
 # a generic head in millimetres, for those six points
@@ -118,6 +127,61 @@ def mouth_opening(lm: np.ndarray, face_height: float) -> float:
     return float(gap / max(face_height, 1.0))
 
 
+def polygon_mask(shape: tuple[int, int], pts: np.ndarray) -> np.ndarray:
+    """Pixels whose centre lies inside the polygon `pts` ((n, 2) x, y), by the even-odd rule."""
+    yy, xx = np.mgrid[0:shape[0], 0:shape[1]] + 0.5
+    inside = np.zeros(shape, bool)
+    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
+        if y1 != y2:
+            crosses = (y1 <= yy) != (y2 <= yy)
+            inside ^= crosses & (xx < x1 + (yy - y1) * (x2 - x1) / (y2 - y1))
+    return inside
+
+
+def mouth_interior(gray: np.ndarray, lm: np.ndarray) -> dict | None:
+    """Detail inside the inner lips of one frame. `gray` is luma resized so the face box is
+    FACE px tall and `lm` the 68 points in the same pixels.
+
+    The measure is the mean absolute horizontal second difference at a 2 px step: separate
+    teeth, the gaps between them and a tongue edge are vertical structure, while a flat white
+    or grey blob, and the lips' own mostly horizontal edges, give little.
+    - `detail`: that measure inside the inner-lip polygon (points 60-67), x100 over the median
+      luma of the lower-face skin (jaw, nose base, outer lips excluded), so exposure cancels.
+    - `rel`: the interior measure over the same measure on that skin: whether the mouth holds
+      as much structure as the face around it. Sharpening or blurring the whole picture barely
+      moves it (an unsharp mask raised `detail` by a third and `rel` by 6%, 08-MOUTH.md §2), so a
+      gain in `detail` that `rel` does not share is a sharper picture, not a fuller mouth. It
+      misses the flat cyan blob that `detail` catches, which is why it is the check, not the metric.
+    - `dark`: the share of the interior under 0.45 x the skin's median luma (an open oral gap).
+    None when the polygon or the skin patch is too small to measure."""
+    g = gray.astype(np.float64)
+    inner = polygon_mask(g.shape, lm[60:68])
+    skin = polygon_mask(g.shape, np.vstack([lm[3:14], lm[[35, 33, 31]]])) & ~polygon_mask(g.shape, lm[48:60])
+    if inner.sum() < 10 or skin.sum() < 50:
+        return None
+    s = max(float(np.median(g[skin])), 1.0)
+    d2x = np.zeros_like(g)
+    d2x[:, 2:-2] = np.abs(g[:, :-4] - 2 * g[:, 2:-2] + g[:, 4:])
+    mouth = float(d2x[inner].mean())
+    return {"detail": 100 * mouth / s, "rel": mouth / max(float(d2x[skin].mean()), SKIN_TEXTURE_MIN),
+            "dark": float((g[inner] < 0.45 * s).mean())}
+
+
+def mouth_detail_summary(rows: list[dict | None], openings: list[float | None], *,
+                         open_from: float = MOUTH_OPEN, dark_gap: float = 0.5) -> dict:
+    """Mouth-interior detail over the open-mouth frames (inner-lip gap >= `open_from` face
+    heights). A frame whose interior is mostly dark (> `dark_gap`) is an open oral gap with
+    nothing in it to resolve: it is counted, not scored."""
+    opened = [r for r, o in zip(rows, openings) if o is not None and o >= open_from and r is not None]
+    lit = [r for r in opened if r["dark"] <= dark_gap]
+
+    def stat(key, fn):
+        return round(float(fn([r[key] for r in lit])), 2) if lit else None
+    return {"open_from": open_from, "open_frames": len(opened), "dark_gap_frames": len(opened) - len(lit),
+            "frames": len(lit), "mean": stat("detail", np.mean), "p10": stat("detail", lambda v: np.percentile(v, 10)),
+            "rel_mean": stat("rel", np.mean)}
+
+
 def blinks_per_minute(openness: list[float | None], fps: float, *, drop: float = 0.7,
                       longest: int = 10) -> float | None:
     """Count dips of the eye aspect ratio below `drop` x its median that last 1 to `longest`
@@ -187,6 +251,20 @@ def _resize_short(img: np.ndarray, short: int) -> np.ndarray:
     return cv2.resize(img, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA)
 
 
+def mouth_crop_interior(frame: np.ndarray, lm: np.ndarray, face_height: float) -> dict | None:
+    """`mouth_interior` of one BGR frame: the lower face (jaw, nose base and lips) is cut out and
+    resized so the face box is FACE px tall, the scale face_sharpness is measured at."""
+    import cv2
+    pts = lm[np.r_[3:14, 31:36, 48:68]]
+    x1, y1 = np.maximum(np.floor(pts.min(0)) - 2, 0).astype(int)
+    x2, y2 = np.minimum(np.ceil(pts.max(0)) + 3, [frame.shape[1], frame.shape[0]]).astype(int)
+    if x2 - x1 < 4 or y2 - y1 < 4:
+        return None
+    k = FACE / max(face_height, 1.0)
+    crop = cv2.resize(frame[y1:y2, x1:x2], None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    return mouth_interior(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY), (lm - [x1, y1]) * k)
+
+
 def picture_metrics(frames: list[np.ndarray], boxes: list[tuple], marks: list, fps: float) -> dict:
     """Everything but lip-sync and identity, from BGR frames, MuseTalk boxes and 68 landmarks."""
     import cv2
@@ -196,6 +274,7 @@ def picture_metrics(frames: list[np.ndarray], boxes: list[tuple], marks: list, f
     face_h = [b[3] - b[1] for b, f in zip(boxes, has_face) if f]
     face_sharp, frame_sharp, noise, luma, contrast, sat = [], [], [], [], [], []
     yaw, pitch, mouth, eyes = [], [], [], []
+    openings, interiors = [], []
     for frame, box, lm, f in zip(frames, boxes, marks, has_face):
         small = _resize_short(frame, SCALE)
         gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
@@ -215,6 +294,8 @@ def picture_metrics(frames: list[np.ndarray], boxes: list[tuple], marks: list, f
         pitch.append(b)
         mouth.append(mouth_opening(lm, y2 - y1))
         eyes.append(eye_openness(lm))
+        openings.append(mouth[-1])
+        interiors.append(mouth_crop_interior(frame, lm, y2 - y1) if mouth[-1] >= MOUTH_OPEN else None)
 
     k = FLOW_SCALE / min(h, w)
     to_px_s = SCALE / FLOW_SCALE * fps                 # flow px/frame at FLOW_SCALE -> px/s at SCALE
@@ -254,6 +335,7 @@ def picture_metrics(frames: list[np.ndarray], boxes: list[tuple], marks: list, f
                         "p95_px_s": round(float(np.percentile(body, 95)), 2) if body else None},
         "head_motion": {"yaw_range_deg": spread(yaw), "pitch_range_deg": spread(pitch)},
         "mouth_activity": round(float(np.std(mouth)), 4) if mouth else None,
+        "mouth_detail": mouth_detail_summary(interiors, openings),
         "blinks_per_min": blinks_per_minute(eyes, fps),
     }
 

@@ -170,6 +170,7 @@ match it.
 | Critical | Lip-sync, by eye | rubric L | Human | 4 (judged from the frames against the captions) | ≥ 3 | ≥ 4 |
 | Critical | Facial realism | rubric R | Human | 4 | ≥ 3 | ≥ 4 |
 | Critical | Facial realism, resolution | `face_height_px` ÷ short side × 1080 | Auto | 212 px in a 532 px wide band, about 430 px at the source's 1080 | ≥ 300 px at 1080 short side on close shots | **≥ 400 px** |
+| Critical | Facial realism, mouth interior | `mouth_detail.mean` / `.p10` (open-mouth frames, inner-lip gap ≥ 0.05 face heights; 08-MOUTH.md §2); a gain counts only if `rel_mean` rises with it | Auto | 9.5 (7.0–14.0; p10 5.7–13.3) on shots 1, 2, 5, 6 | mean ≥ 6.5 and p10 ≥ 5.0 | **mean ≥ 7.0 and p10 ≥ 5.6** (the reference's lowest shot) |
 | Critical | Expressions | rubric E | Human | 4–5 | ≥ 3 | ≥ 4 |
 | Critical | Expressions, head | `head_motion.yaw_range_deg` / `pitch_range_deg` per 4–5 s shot | Auto | 50° / 21° (lowest single-subject shot 39° / 13°) | ≥ 20° / ≥ 10° | **≥ 35° / ≥ 12°** |
 | Critical | Expressions, mouth | `mouth_activity` while speaking | Auto | 0.023 (0.018–0.029) | ≥ 0.015 | 0.018–0.035 |
@@ -202,6 +203,15 @@ How the floors and targets were set:
   shot 1 (27).
 - **Lip-sync.** The 0.90 target comes from MuseTalk after the lead fix (1.0) and S2V (0.87
   to 0.91). No real-footage calibration exists yet (§10).
+- **Mouth interior** (added 2026-11-23, Task 8, E24). The operator saw an "empty" mouth on
+  the Task 7 master: a flat white, grey or cyan blob with no teeth, tongue or dark gap. The
+  metric is the horizontal fine structure inside the inner lips, over the skin's luma, with the
+  face scaled to 256 px. On 34 frames labelled by eye it ranks a frame with separate teeth above
+  an empty one 93% of the time (AUC 0.93). The reference's four speaking shots read 7.0–14.0;
+  the frames labelled empty average 5.4 (4.4–6.9) and those labelled good 8.1. The floor of 6.5
+  sits between them, and the target is the reference's lowest shot. A mostly dark interior (an
+  open oral gap) is counted, not scored. Sharpening the whole picture also raises it, so a gain
+  only counts when `rel_mean` (the same structure over the skin's own) rises too.
 - **Render performance.** The operator dropped the 30-minute kill rule. 600 s per output
   second (S2V ran at 511) keeps a 30 s presenter segment overnight, at 5 h.
 
