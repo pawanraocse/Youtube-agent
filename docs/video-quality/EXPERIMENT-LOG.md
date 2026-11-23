@@ -692,3 +692,65 @@ all pass.
 | Peaks | RIFE and scorer only; no watchdog alert |
 | Scores (delivered; no camera in brackets where the camera affects the reading) | **Gestures body p95 (no camera) 36.0 / 49.5 / 66.0 / 26.2 / 35.0 / 37.0: 6 of 6 pass** (v2: 5 of 6). **Face sharpness 99.8 / 90.7 / 103.1 / 87.6 / 94.6 / 90.2: 6 of 6** (v2: shot 4 74.3). Yaw 27.7 / 22.6 / 34.2 / 44.5 / **15.9** / 26.1 (no camera 26.3 / 20.6 / 33.7 / 26.7 / **19.6** / 26.2). Pitch **9.3** / 10.6 / 23.7 / 20.1 / 10.5 / 22.2. mouth_detail **6.10 / 4.54** / 6.97 / 5.74 / 8.30 / 5.54 / 7.32 / 6.60 / 7.76 / 6.77 / 9.13 / 7.46. SyncNet 1.000 / 0.842 / 0.952 / 1.000 / 1.000 / 0.957 at ≤ 40 ms; identity mean 0.762–0.841, min ≥ 0.619; camera 7.17–10.22 px/s; flicker 0.364–0.472; noise 0.569–0.599; mouth activity 0.0204–0.0322; face px on the close shots 333 / 328. Cuts: scene **0.376 / 0.247 / 0.327 / 0.267 / 0.375** (v2 0.247 / 0.253 / 0.118 / 0.226 / 0.341), identity across 0.838 / 0.873 / 0.845 / 0.846 / 0.890. Whole master: SyncNet 0.903 / 0, identity 0.818 / 0.590, mouth 8.04 / 5.35, face sharpness 95.0, body p95 60.5, yaw / pitch 31.9 / 18.8°, blinks 48.3 /min, flicker 0.376, noise 0.588 |
 | Comparison | Two of the four misses are fixed (shot 5's gestures, shot 4's sharpness) and the cuts improve, but **not every floor passes**: shot 1's mouth p10 (4.54) and pitch (9.3°), shot 5's yaw (15.9° delivered, 19.6° without the camera), and cut variety (two of five cuts ≥ 0.33). **Not adopted**: `renderers/presenter-v2.1.yaml` stays uncommitted, presenter-v1 stays the pipeline |
+
+## Task 9.5 (2026-11-23): per-framing stills, best-of-N seeds, SeedVR2 (11-STILLS-SEEDS-RESTORE.md)
+
+The operator adopted presenter-v2.1 as the baseline (commit d6d9112) and approved E41–E43. All three are local and
+free. Every GPU job ran one at a time under `scripts/run_capped.sh` (17G cap, kill at MemAvailable < 2,500 MiB,
+300 s cooldown) through `data/reference/t95/gpu_job.sh`, which checks that the GPU is idle first, logs the peaks
+to `data/reference/t95/peaks.log`, and stops all GPU work after any job over 100 W. The 10 s temperature watchdog
+logged to `data/reference/t95/gpu-watch.csv`. The laptop was in Balanced mode throughout.
+
+## E41: Per-framing smile start stills (wide / medium / close), a proposal only
+
+Objective, written before the run. FLUX.2 klein 4B conditioned on the canonical portrait (only read) makes start
+stills in three framings, each its own composition (head size and face position), with a slight smile, the
+mouth slightly open and the teeth just visible, and the same person, wardrobe, room, light and "35mm lens" look.
+Pass for a proposal: per framing, at least one candidate with SFace ≥ 0.70 against the portrait and teeth
+visible by eye. The predicted cut scene score between the chosen framings should be ≥ 0.33 (the reference's
+lowest). Nothing is rendered from them; the operator signs off first.
+
+| Field | Value |
+|---|---|
+| Config | `data/reference/stills-v3/make_stills.py` (studio venv, `Flux2KleinImage`, 4 steps, 1280x720, the portrait as reference). Round 1: 3 compositions per framing. Round 2, after scoring round 1: 3 more wides and 2 closes with a gentler expression. Scored by `score_stills.py` (CPU): SFace (`identity_cosines`), YuNet face box, mouth crops, and ffmpeg's scene score at the cut of a still A → still B clip at 1920x1080 30 fps. Calibrated on the v2.1 master's five cuts: predicted 0.387 / 0.260 / 0.341 / 0.277 / 0.385 against measured 0.376 / 0.247 / 0.327 / 0.267 / 0.375 (it reads 0.010–0.014 high) |
+| Output | `data/reference/stills-v3/cand-{wide-0..5,medium-0..2,close-0..4}.png`, `prompts.json`, `scores.json`, `teeth.json`, `mouths.png`, `selection.json`, **`contact.png`** (the portrait, then the best per framing, labelled), `contact-all.png` |
+| Wall time / peaks | round 1: 105 s, VRAM 7,839 MiB, **61.5 W**, 69 °C, host RAM 5,344 MiB used; round 2: 62 s, 7,542 MiB, **62.7 W**, 63 °C |
+| Scores | SFace / face px at 1080 / face centre x: wide-0 0.695 / 190 / 0.62; wide-1 0.657 / 200 / 0.51; wide-2 **0.728** / 250 / 0.43; wide-3 0.617 / 212 / 0.64; **wide-4 0.767 / 207 / 0.50**; wide-5 0.680 / 223 / 0.65; **medium-0 0.775 / 278 / 0.34**; medium-1 0.699 / 286 / 0.33; medium-2 0.651 / 318 / 0.39; close-0 0.663 / 532 / 0.39; close-1 0.656 / 475 / 0.42; **close-2 0.712 / 560 / 0.44**; close-3 0.716 / 503 / 0.32; close-4 0.677 / 504 / 0.47 (portrait 262 px, 0.36). Teeth visible on all fourteen (`teeth.json`). Predicted cuts for wide-4 / medium-0 / close-2: medium → close **0.515**, close → wide **0.446**, wide → medium **0.436** |
+| Comparison | **Proposal met.** One candidate per framing holds identity and shows teeth, and all three predicted cuts clear 0.33; the v2.1 master's cuts are 0.247–0.376. Caveats: close-2 is 0.012 over the identity floor and shows both rows of teeth (broader than asked; close-3, 0.716 with a gentler smile, would cut from medium-0 at only 0.319); wide-2, the only round-1 wide over 0.70, had the portrait's own face size (250 px), which is why round 2 was run. **Stopped here: nothing rendered from these stills; the operator signs off on the new face first** |
+
+## E42: Best-of-N seeds on v2.1 shot 1 (two more takes)
+
+Objective, written before the run. Shot 1 of the v2.1 master (51.1–53.8 s, medium, the p2 direction) is rendered
+again with takes 1 and 2: the same still, line, prompt and config, and only the seed changed
+(`shot_seed(..., take)`, new in this task). The takes are ranked by `scripts/presenter_takes.py`, each floor judged
+on its own, with gestures read from a no-camera copy. Pass: a take with mouth_detail p10 ≥ 5.0 and pitch ≥ 10°
+while gestures, yaw and every other floor hold.
+
+| Field | Value |
+|---|---|
+| Config | `renderers/presenter-v2.1.yaml` (committed, d6d9112) through `scripts/presenter_validate.py --config presenter-v2.1 --prompts final-v4/prompts-0.json --takes <k>` → `stages.media._present` (`data/reference/t95/seeds/run_takes.sh`). Take 0 is E40's clip, key `64cd3b3505d29ec6`, seed 822623828, which take 0 still produces. Take 1: seed 661252068, key `88ffc0a5b44b184e`; take 2: seed 663574476, key `9720bd2d9b14d50f`. No-camera copies by `t95/seeds/nocam.py`, scored by `t95/score.sh`; ranking by `t95/seeds/after.sh` |
+| Output | `data/reference/t95/seeds/take{1,2}/clips/*.mp4`, `presenter.json`; strips `t95/seeds/take{1,2}-strip.png`; scores `t95/scores/e42-take{1,2}{,-nocam}.json`; `t95/seeds/ranking.md`, `ranking.json` |
+| Wall time | 1,217 s and 1,200 s a take (renders 737 s and 728 s, about 1.6 min per step in Balanced mode), plus face box, RIFE and scoring |
+| Peaks | renders: VRAM 6,862 MiB both; **power 69.4 W and 67.5 W**; GPU 69 °C and 70 °C; host RAM ≤ 3,301 MiB used; cgroup swap up to 996 MiB on take 1 (of the 1G allowance; no kill); scorer ≤ 33.2 W |
+| Scores (take 0 → take 1 → take 2; delivered, gestures without the camera) | mouth_detail mean / p10 **6.10 / 4.54 → 10.92 / 8.77 → 8.25 / 6.94** (rel_mean 1.47 → 2.21 → 2.56; scored frames 9 → 30 → 16); pitch **9.3 → 15.8 → 23.9°**; yaw 27.7 → 25.6 → **16.4°**; gestures p95 (no camera) 36.0 → 35.6 → 44.1, mean 13.6 → 14.0 → 16.2; SyncNet 1.000 / 0 → 0.800 / 0 → 0.700 / 40 ms; identity 0.803 / 0.718 → 0.843 / 0.809 → 0.799 / 0.728; mouth activity 0.0223 → 0.0323 → 0.0229; face sharpness 99.8 → 105.4 → 97.2; camera 8.27 → 9.56 → 9.75; flicker 0.364 → 0.383 → 0.379; noise 0.599 → 0.548 → 0.576; face px at 1080 301 → 315 → 310; blinks 44.1 → 66.2 → 22.1 /min |
+| Comparison | **Objective met by take 1**, which passes every floor (its weakest margin is identity mean, at 0.843 against 0.70). Take 2 fixes the mouth and pitch but misses yaw (16.4°, 25.4° without the camera). Take 0 misses mouth mean, mouth p10 and pitch. Costs of take 1: SyncNet 1.000 → 0.800 (floor 0.60, target 0.90), and 66 blinks a minute on a 2.7 s clip (presence only on short clips; 10–40 is the target on clips ≥ 10 s). By eye (strip): open-palm gestures at chest height, teeth visible, no lettering. The seed, not the prompt or the camera (E38), was what decided shot 1's mouth |
+
+## E43: SeedVR2 3B detail restoration on v2.1 shot 1 (licence checked, downloaded, one test)
+
+Objective, written before the run. First, verify from the primary sources that SeedVR2's weights and the runner both
+allow commercial use, and stop if they do not. Download the 3B fp8 weights alone. Restore v2.1 shot 1's frames at
+the settings most likely to fit 8 GB, then finish them through the shot's own v2.1 camera and score. Pass:
+mouth_detail and its `rel_mean` up (not just sharpening), face sharpness up, identity ≥ its floor with no drift
+from the unrestored clip, flicker ≤ 0.6. Adopt it only into a new config, and only if every floor passes. If it
+does not fit or fails the guard, stop and report.
+
+| Field | Value |
+|---|---|
+| Licence | ByteDance-Seed/SeedVR2-3B card: front matter `license: apache-2.0`, body "SeedVR and SeedVR2 are licensed under the Apache 2.0"; github.com/ByteDance-Seed/SeedVR LICENSE: Apache-2.0. The weights come from numz/SeedVR2_comfyUI (card `license: apache-2.0`, base_model SeedVR2-3B), whose Hub LFS sha256 equals the runner's registry hash. Runner numz/ComfyUI-SeedVR2_VideoUpscaler v2.5.23 (commit 5a4bf42, 2025-12-23): LICENSE file Apache-2.0. All read 2026-11-23 and recorded in `licenses.yaml` as `seedvr2-3b`, `verified_on: null` |
+| Download | `data/models/seedvr2/download.sh`, alone (no GPU job running): `seedvr2_ema_3b_fp8_e4m3fn.safetensors` 3,391,544,696 B + `ema_vae_fp16.safetensors` 501,324,814 B = **3,892,869,510 B in 116 s**, pinned to repo revision 09ced710. Sizes checked against the Hub's LFS records; nothing re-hashed (the Hub's sha256 was written to the runner's validation cache, so it does not hash on first load). Runner venv `data/models/seedvr2/.venv` reads torch 2.11.0+cu128, diffusers and the rest from the studio venv through a `.pth`; installed into it (`uv pip --no-deps`): einops, omegaconf, antlr4-python3-runtime 4.9.3, peft, rotary_embedding_torch, opencv-python-headless, gguf, psutil |
+| Config | `data/reference/t95/seedvr2/restore.sh <variant> 960 21 4`: the runner's standalone `inference_cli.py` on `work/64cd3b3505d29ec6/retimed.mp4` (E40's shot 1 after the hold, hqdn3d and RIFE: 114 frames, 832x480, 30 fps) → 1664x960 PNGs. 3B fp8, batch 21 with a 4-frame temporal overlap (7 batches), uniform batches, seed 42, lab colour correction; DiT, VAE and tensors offloaded to the CPU, BlockSwap of all 32 blocks with I/O components, VAE encode and decode tiled at 512 px with a 64 px overlap, sdpa. `finish.py` then applies v2.1's camera plan for that shot (asserted equal to the delivered clip's: medium, zoom 1.08, centre 0.5214 / 0.4657) and a no-camera copy; `t95/score.sh` scores both at 480 |
+| Runs | **v1 failed**: it set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, overriding the runner's own `backend:cudaMallocAsync`, and hit `CUDACachingAllocator.cpp:427 INTERNAL ASSERT` on the first decode tile after encode and DiT had finished (232 s, VRAM 6,228 MiB, 75.2 W, 67 °C, no OOM). **v2**, the same settings with the runner's own allocator: completed, 632 s for 114 frames (encode 127 s, DiT ≈ 100 s, decode ≈ 6.5 min; about 166 s per output second) |
+| Peaks (v2) | VRAM **7,536 MiB** (of 8,151); host RAM 11,434 MiB used (min MemAvailable 8,568 MiB), cgroup anon 9,504 MiB, swap 0; **73.8 W**, 69 °C; disk reads ≤ 112 MB/s |
+| Output | `data/reference/t95/seedvr2/v2/frames/` (114 PNGs), `restored.mp4`, `clip.mp4`, `nocam.mp4`, `face-compare-f30.png` and `-f60.png` (left: the input at 2x lanczos; right: SeedVR2); scores `t95/scores/e43-seedvr2-v2{,-nocam}.json`; logs `t95/logs/seedvr2-v{1,2}.*` |
+| Scores (E40 delivered → SeedVR2 delivered; no camera in brackets) | mouth_detail **6.10 / 4.54 → 9.61 / 5.76** (6.92 / 4.81 → 11.05 / 7.64), **rel_mean 1.47 → 1.77** (1.81 → 2.19); **face sharpness 99.8 → 205.3** (108.0 → 210.9); frame sharpness 111.9 → 305.7; **identity 0.803 / 0.718 → 0.777 / 0.678** (0.817 / 0.739 → 0.793 / 0.715); flicker 0.364 → 0.416 (0.157 → 0.217); **noise 0.599 → 0.950** (ceiling 1.0, target 0.6); SyncNet 1.000 / 0 both; yaw 27.7 → 28.8°; pitch 9.3 → 9.0°; gestures (no camera) 36.0 → 37.4; mouth activity 0.0223 → 0.0221; grade 148.2 / 71.1 / 0.321 → 146.7 / 71.4 / 0.320; face px 301 → 303 |
+| Comparison | **Fails its guard; not adopted, no presenter-v2.2.** It is a real restoration, not only sharpening: rel_mean rises with the mouth (+0.30; E26's unsharp mask moved it +0.00 to +0.17), and by eye the teeth resolve into separate teeth (`face-compare-f30.png`). But identity drifts down (mean −0.026, min −0.040; still over the 0.70 / 0.50 floors): the freckles come out darker and more numerous, a change of skin. Noise rises to 0.950, 0.05 under its ceiling, and face sharpness doubles to 205, far past anything the reference shows. Pitch on these frames still misses (9.0°); that is the take, not the restorer. One run only: no lighter setting (native 480, a lower noise or colour option) was tried, by the "stop and report" rule |

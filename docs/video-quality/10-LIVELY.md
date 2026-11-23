@@ -27,6 +27,8 @@ fixed two of the four misses (shot 4's face sharpness 74.3 → 87.6; shot 5's ge
 shots now gesture) and lifted the cuts (minimum scene score 0.118 → 0.247). Shot 1's mouth p10 (4.54) and
 pitch (9.3°), shot 5's yaw (15.9°) and three of five cuts (under 0.33) still miss.
 
+**Update (Task 9.5, 11-STILLS-SEEDS-RESTORE.md):** the operator adopted presenter-v2.1 as the baseline despite its misses (commit d6d9112), and a second seed for shot 1 (E42, take 1) clears its mouth and pitch.
+
 **Hardware flag.** The last render (shot 6) drew up to **91.6 W** (the guard's 5 s log; the watchdog's 10 s
 log peaked at 94.2 W), though the brief gives the cap as 59 W (`nvidia-smi` showed 50 W at the start of this task, and reports the limit itself as `[N/A]`) and every other render this task peaked at
 50–52 W. The temperature stayed ≤ 76 °C and no alert fired. Nothing was changed (§7).

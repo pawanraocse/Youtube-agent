@@ -84,6 +84,13 @@ allowed:
                       card: "https://github.com/hzwer/Practical-RIFE",
                       checkpoint: "Practical-RIFE 4.25 train_log zip from the README's Google Drive link (sha256 e63d481b7ae5d4a4); flownet.pkl sha256 6615790efd627772, 24,636,301 bytes; model/warplayer.py from the repo at bbfd2ea",
                       note: "Frame-rate conversion in the presenter post chain (scripts/rife_run.py). The README says the linked models are under the same MIT licence as the code. Training data is not named for 4.25; earlier RIFE versions trained on Vimeo-90K, whose terms the agent did not find."}
+  # Added 2026-11-23 for the detail-restoration test (video-quality Task 9.5, E43; the operator approved the
+  # ~3.9 GB download). The agent read the card, the repackaging card and both LICENSE files that day; a human
+  # must read them and set verified_on. No renderer config names it.
+  seedvr2-3b:        {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-23,
+                      card: "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+                      checkpoint: "numz/SeedVR2_comfyUI@09ced710 seedvr2_ema_3b_fp8_e4m3fn.safetensors (3,391,544,696 bytes, Hub LFS sha256 3bf1e43ebedd570e) + ema_vae_fp16.safetensors (501,324,814 bytes, sha256 20678548f420d98d); that card is apache-2.0 too",
+                      note: "Card front matter 'license: apache-2.0' and 'SeedVR and SeedVR2 are licensed under the Apache 2.0'; github.com/ByteDance-Seed/SeedVR LICENSE is Apache-2.0. Runner: numz/ComfyUI-SeedVR2_VideoUpscaler v2.5.23 (5a4bf42), LICENSE Apache-2.0 (its README: 'Reverted License from MIT to Apache 2.0'). Training data is not named on the card; the agent did not read its terms."}
 
 forbidden:
   flux2-klein-9b: {reason: "FLUX Non-Commercial License (only the 4B klein is Apache-2.0)"}
