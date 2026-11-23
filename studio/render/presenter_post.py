@@ -62,6 +62,8 @@ def camera_plan(cam: dict, *, framing: str, face: list[float] | None, native: tu
     None (the window is then centred). The window is placed so the face centre is `face_y` of the way
     down it and centred across it, then pulled inside the frame far enough that the whole drift and
     sway fit at the starting zoom (the narrowest slack), so the move never stops against an edge.
+    A framing may also set `face_x` (where across the window the face sits) and its own `drift_px_s`
+    and `sway_px`.
     The drift's direction and the sway's phase come from the shot's seed: fixed per shot, varied
     between shots."""
     f = {**cam["framings"].get(framing, cam["default"])}
@@ -75,8 +77,10 @@ def camera_plan(cam: dict, *, framing: str, face: list[float] | None, native: tu
         fx = ((face[0] + face[2] / 2) * nw * s - ox) / width
         fy = ((face[1] + face[3] / 2) * nh * s - oy) / height
     t = duration_ms / 1000
-    travel = cam["drift_px_s"] * t / width               # the whole drift, as a fraction of the width
-    sx, sy = cam["sway_px"] / width, cam["sway_px"] / height
+    drift_px_s = f.get("drift_px_s", cam["drift_px_s"])
+    travel = drift_px_s * t / width                       # the whole drift, as a fraction of the width
+    sway_px = f.get("sway_px", cam["sway_px"])
+    sx, sy = sway_px / width, sway_px / height
     digest = hashlib.sha256(f"camera:{seed}".encode()).digest()
     direction = 1 if digest[0] & 1 else -1
     phase = [round(2 * math.pi * b / 256, 4) for b in digest[1:3]]
@@ -85,11 +89,12 @@ def camera_plan(cam: dict, *, framing: str, face: list[float] | None, native: tu
         lo, hi = half + margin, 1 - half - margin
         return (lo + hi) / 2 if lo > hi else min(max(centre, lo), hi)
 
-    cx = place(fx, 0.5 / z0, travel / 2 + sx)
+    # face_x: how far across the window the face centre sits (0.5 centred; a framing may set it off-centre)
+    cx = place(fx + (0.5 - f.get("face_x", 0.5)) / z0 if face is not None else 0.5, 0.5 / z0, travel / 2 + sx)
     cy = place(fy + (0.5 - cam["face_y"]) / z0 if face is not None else 0.5, 0.5 / z0, sy)
     return {"framing": framing, "zoom": [round(z0, 4), round(z1, 4)], "centre": [round(cx, 4), round(cy, 4)],
             "face_centre": [round(fx, 4), round(fy, 4)] if face is not None else None,
-            "drift_px_s": cam["drift_px_s"] * direction, "sway_px": cam["sway_px"], "sway_hz": list(cam["sway_hz"]),
+            "drift_px_s": drift_px_s * direction, "sway_px": sway_px, "sway_hz": list(cam["sway_hz"]),
             "sway_phase": phase, "upscale": cam.get("upscale", 2)}
 
 

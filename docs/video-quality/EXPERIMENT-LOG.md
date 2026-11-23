@@ -585,3 +585,110 @@ Nothing replaces or re-attests the portrait; no download.
 | Wall time / peaks | 120 s; VRAM 7,542 MiB, host RAM 3,394 MiB used, 69 °C, 71 W |
 | Scores | SFace vs the portrait: cand-0 **0.763** (slight smile, upper teeth edges), cand-1 **0.769** (open smile, both rows of teeth), cand-2 0.694 (a broad smile; under 0.70) |
 | Comparison | Two candidates hold identity at 0.76–0.77 (E14's wider stills: 0.61–0.72) and show teeth. A proposal only: nothing replaced, attested or rendered with them. Using one as LongCat's start image would be a change of look (memory: re-attest) and needs the operator |
+
+## Task 9 follow-up (2026-11-23): fixing v2's four misses (the operator: "much better"; fix the misses)
+
+## E36: Re-framing in post only: wide / medium / close alternation, an off-centre face, zoom capped by sharpness
+
+Objective, written before the run. No render: the v2 master's own retimed frames re-finished with a new camera
+(`camera_plan` now takes a per-framing `face_x` and `drift_px_s`) and a storyboard framing per shot that
+alternates three sizes (wide = the full native frame with a push, medium, close), with every zoom at or under
+the level where that shot's face sharpness stays ≥ 80 (E34: shot 4 fails at 1.15, passes at 1.08). Pass: face
+sharpness ≥ 80 on every shot; cut scene score ≥ 0.33 (the reference's lowest) on every cut; camera ≥ 2 px/s;
+shot 1's mouth_detail back to ≥ 6.5 / p10 ≥ 5.0; every other floor held. Anything still failing goes to a
+render (E37).
+
+## E37: Shot 5 re-directed so the gesture stays at chest height (one render)
+
+Objective, written before the render. E34's shot 5 (2.63 s, "the lake levels fall too.") was directed to lower
+an open hand "in a slow downward motion", so its gesture happened at waist height, mostly below the frame (body
+p95 16.2 without the camera, floor 25). Variant `p3` changes only shot 5's sequence: both hands lifted to chest
+height and kept in frame, the stressed word marked by the right hand turning palm-down and sinking a little in
+front of the chest, a nod at the end; the CHARACTER ACTING tail is p2's. Same seed (1626570868), still, line and
+settings; LongCat, one segment. Pass: body p95 ≥ 25 without the camera, yaw ≥ 20°, pitch ≥ 10°, mouth_detail
+≥ 6.5 / 5.0, and every other floor held. Peak power and temperature logged (stop and lengthen the cooldown if
+> 90 W together with ≥ 84 °C).
+
+## E38: Shot 1's mouth p10 and pitch: the camera first (no render), then a nod (one render)
+
+Objective, written before the run. Shot 1 misses mouth p10 (E36's medium framing: 5.98 / 4.73; without any
+camera 6.56 / 4.57) and pitch (9.2°; 9.7° without the camera). First, without a render: the medium framing at
+a lower zoom with less drift (b8: zoom 1.03, 12 px/s) and with no drift (b9: zoom 1.08, sway only), to see
+whether the move costs the mouth. Then, because pitch fails with and without the camera, one render of shot 1
+with p3: p2's direction with the closing nod made explicit ("a clear nod, her chin dipping down and coming
+back up"). Same seed, still, line and settings. Pass: mouth_detail ≥ 6.5 / p10 ≥ 5.0 and pitch ≥ 10° on the
+delivered clip, with gestures, yaw and every other floor held.
+
+| Field (E36) | Value |
+|---|---|
+| Config | `data/reference/lively/reframe_exp.py <variant> <framings>` on the v2 master's work folders (`final-v3/keys.txt`): `camera_plan` with per-framing `face_x`, `drift_px_s`, `sway_px` (new, tested). Variants b1–b7 (`cameras.json`) over two framing orders; scene scores and the CPU proxy for all, the scorer for the chosen one. **b7**: wide 1.05 → 1.07, 18 px/s, sway 5; medium 1.08, face 25% across the window (clamped by the frame edge); close 1.15, face 45% across; framings medium / close / wide / medium / wide / close |
+| Output | `data/reference/lively/a/e36/<variant>/clip{0..5}.mp4`, `picture.mp4`, `plans.json`; scores `lively/scores/e36-b7-shot{0..5}.json` |
+| Wall time | CPU encodes ≈ 7 s per variant; scorer 6 × ≈ 2.2 min under the guard |
+| Scores | Cut scene scores (v2 0.247 / 0.253 / 0.118 / 0.226 / 0.341): b1 0.160 / 0.313 / 0.327 / 0.235 / 0.195; b2 0.332 / 0.344 / 0.144 / 0.158 / 0.205; b3 0.351 / 0.379 / 0.132 / 0.243 / 0.220; b4 0.376 / 0.196 / 0.313 / 0.208 / 0.347; **b7 0.376 / 0.248 / 0.327 / 0.267 / 0.353**. b7 by the scorer: face sharpness **100.1 / 92.2 / 101.8 / 89.5 / 94.6 / 90.4** (shot 4 at medium 1.08: 74.3 → 89.5), camera 8.40 / 9.85 / 8.64 / 10.28 / 6.75 / 10.29, SyncNet 0.889–1.000, identity mean 0.763–0.843 (min ≥ 0.614), flicker 0.352–0.467, noise 0.550–0.596; shot 1 mouth 5.98 / 4.73 and pitch 9.2° (still failing); shot 5 body p95 20.4, yaw 18.9° (wide framing, still failing; its frames are E34's) |
+| Comparison | Shot 4's sharpness is fixed by framing it medium at 1.08. Three framing sizes lift the cuts (min 0.118 → 0.248; at or near the reference's 0.33 on three of five cuts: 0.376, 0.327, 0.353), but **no variant reaches 0.33 on all five within the sharpness floor**: the face sits near the frame's left edge, so a 1.03–1.15 window can move it only ≈ 10% across, and a larger zoom fails sharpness (E32). b9 (medium with no drift) reached 0.438 / 0.248 / 0.327 / 0.344 / 0.353, at the cost of a still medium camera (sway only). Taken forward: b7. Shots 1 and 5 go to E37 / E38 |
+
+| Field (E37) | Value |
+|---|---|
+| Config | `prompt_exp.py 4 longcat p3` (shot 5's sequence only changed) |
+| Output | `data/reference/lively/exp/t9-p3-longcat-shot4.mp4`; work `data/cache/presenter/work/t9-p3-longcat-shot4/`; `lively/e37-shot5-strip.png` |
+| Wall time | 1,189 s (render 681 s) |
+| Peaks | VRAM ≤ 6,864 MiB; GPU 76 °C; **power 118.2 W peak** (the highest this task; under the stop rule's 84 °C, so no stop) |
+| Scores (no camera; E34 → p3) | body p95 16.2 → **17.7** (mean 7.5 → 7.8), yaw 20.1 → **19.1°**, pitch 13.5 → 14.6°, mouth 6.92 / 6.10 → 7.54 / 6.00, SyncNet 0.889 / 0 both, identity 0.817 / 0.749 → 0.824 / 0.754, face sharpness 99.9 → 100.5, mouth activity 0.0306 → 0.0286 |
+| Comparison | **Fails its objective.** The hands open at hip height for under a second, then clasp at the waist (strip); "chest height" was not followed on this seed. Next (E39): one more direction for shot 5 with a single dominant action that starts high (an open hand raised beside the shoulder, brought down in a chop that stops in front of the chest) |
+
+## E39: Shot 5 with one dominant high gesture (second attempt)
+
+Objective, written before the render. Variant `p4`, shot 5 only: "she raises her right hand up beside her shoulder,
+palm open … brings that open hand down in a firm chop in front of her chest and stops it there … hand still raised
+in front of her chest … a small nod". Same seed and everything else. Pass as E37 (body p95 ≥ 25 without the camera,
+yaw ≥ 20°, every other floor held). If it fails, shot 5's gesture floor is reported as not reached.
+
+| Field (E38, part 1: the camera, no render) | Value |
+|---|---|
+| Output | `data/reference/lively/a/e36/{b8,b9}/clip0.mp4`; scores `lively/scores/e38-{b8,b9}-shot0.json` |
+| Scores (shot 1; b7 → b8 → b9; no camera 6.56 / 4.57, pitch 9.7°) | mouth_detail 5.98 / 4.73 → 6.14 / **4.49** → 6.43 / **4.83**; pitch 9.2 → 8.3 → 8.4°; camera 8.40 → **0.22** → **0.02**; face sharpness 100.1 → 109.0 → 98.2; yaw 27.6 → 18.5 → 27.9° |
+| Comparison | The camera is not what costs shot 1's mouth: with no drift at all (b9) p10 is still 4.83, and without any camera 4.57. A lower zoom and slower drift (b8) also takes the scorer's camera reading under its floor. So shot 1 needs new frames: the nod render (part 2) |
+
+**Host crash during E38 part 2** (the shot 1 render, `t9-p3-longcat-shot0`, started 19:51:51 by the driver's
+clock). Windows stopped with bugcheck 0x154 (dump `112326-14687-01.dmp`, the operator's report) during
+the second of four sampling steps. The guard's last samples: 83.3 W / 74 °C, 90.8 W / 75 °C, then 15 W
+(the hang), so the render peaked at **92.1 W and 77 °C** (38 samples); no watchdog alert. Earlier the same day:
+an unclean shutdown with no dump at 18:47, and renders peaking at 91.6 W (E34 shot 6) and 118.2 W (E37). The
+operator then switched the laptop from Performance to Balanced power mode. The partial work folder was moved
+aside to `data/cache/presenter/work/t9-p3-longcat-shot0-crashed/` (no frames written), and E38 part 2 and E39
+were re-run, one at a time, stopping after any render that peaks over 100 W.
+
+| Field (E38, part 2: the nod render, re-run after the crash) | Value |
+|---|---|
+| Config | `prompt_exp.py 0 longcat p3` (shot 1: p2's direction with "a clear nod, her chin dipping down and coming back up") |
+| Output | `data/reference/lively/exp/t9-p3-longcat-shot0.mp4`; work `data/cache/presenter/work/t9-p3-longcat-shot0/` |
+| Wall time | 2,133 s (render 1,300 s: 145 s per step in Balanced mode against 86–100 s before) |
+| Peaks | VRAM 6,862 MiB, host RAM 3,681 MiB used; **power 43.6 W peak, GPU 63 °C peak (56.9 °C mean)**, the first render in Balanced mode |
+| Scores (no camera; E33 p2 → p3) | **pitch 9.7 → 11.0°** (pass), but body p95 35.6 → **21.1** (fail), yaw 25.4 → **17.8°** (fail), mouth 6.56 / 4.57 → 6.95 / **4.59** (p10 still under 5.0), SyncNet 1.000 / 0, identity 0.814 / 0.709 → 0.817 / 0.758, face sharpness 109.5 → 119.4 |
+| Comparison | The nod fixes pitch and costs the gesture and the head turn; the mouth p10 does not move. Fails its objective. Per the operator's instruction, shot 1 is not retried: its mouth p10 (and, on the p2 frames kept for the master, its pitch) are reported as not reached |
+
+| Field (E39, re-run after the crash) | Value |
+|---|---|
+| Output | `data/reference/lively/exp/t9-p4-longcat-shot4.mp4`; work `data/cache/presenter/work/t9-p4-longcat-shot4/`; `lively/e39-shot5-strip.png` |
+| Wall time | 1,477 s (render 966 s) |
+| Peaks | VRAM ≤ 6,864 MiB; **power 64.9 W peak, GPU 69 °C peak (61.1 °C mean)**, Balanced mode; no alert |
+| Scores (no camera; E34 p2 → E37 p3 → **E39 p4**) | **body p95 16.2 → 17.7 → 35.1** (mean 7.5 → 7.8 → 11.4), mouth 6.92 / 6.10 → 7.54 / 6.00 → **7.41 / 5.45**, pitch 13.5 → 14.6 → 11.6°, **yaw 20.1 → 19.1 → 19.8°** (floor 20), SyncNet 0.889 → 0.889 → **1.000** / 0, identity 0.817 / 0.749 → 0.824 / 0.754 → 0.824 / 0.756, face sharpness 99.9 → 100.5 → 100.6, mouth activity 0.0283 |
+| Comparison | **Shot 5's gestures pass**: a hand held on the chest and an open palm raised in front of it, both in frame for most of the shot (strip). Its yaw reads 19.8°, 0.2° under the floor, on the frames without the camera; shot 5 is not retried further (the operator's instruction). Taken into the v2.1 master |
+
+## E40: The six-shot master under presenter-v2.1 (no new render)
+
+Objective, written before the run. `renderers/presenter-v2.1.yaml` (v2 + wide routed to LongCat + the b7 camera),
+the storyboard framings medium / close / wide / medium / wide / close (`final-v4/shots.txt`), p2's directions with
+E39's p4 for shot 5 (`final-v4/prompts.json`). Every raw render is reused (`final-v4/reuse.py`: identical LongCat
+graph for all six: E33's shots 1 and 4, E34's shots 2, 3 and 6, E39's shot 5); the post chain, camera and scoring
+run through the studio path. Pass, judged per metric: every floor on every shot and on the whole master
+(gestures and head angles also read without the camera), cut scene score ≥ 0.33 on every cut. Adopt v2.1 only if
+all pass.
+
+| Field (E40) | Value |
+|---|---|
+| Output | `data/reference/final-v4/master.mp4` (1920x1080, 30/1, 634 frames, 21.135 s, AAC), `clips/`, `nocam/`, `presenter.json`; `data/reference/compare-lively-v2.mp4` (v1 left, v2.1 right); `data/reference/compare-lively-v2-contact.png`; scores `data/reference/scores/t9-v21-{shot0..5,master}.json`, `lively/scores/t9-v21nocam-shot*.json`; cuts `final-v4/logs/cut-{0..4}.json`, `cut-scenes.json` |
+| Wall time | no render: 135–150 s per shot (face box, RIFE, score), scoring ≈ 20 min |
+| Peaks | RIFE and scorer only; no watchdog alert |
+| Scores (delivered; no camera in brackets where the camera affects the reading) | **Gestures body p95 (no camera) 36.0 / 49.5 / 66.0 / 26.2 / 35.0 / 37.0: 6 of 6 pass** (v2: 5 of 6). **Face sharpness 99.8 / 90.7 / 103.1 / 87.6 / 94.6 / 90.2: 6 of 6** (v2: shot 4 74.3). Yaw 27.7 / 22.6 / 34.2 / 44.5 / **15.9** / 26.1 (no camera 26.3 / 20.6 / 33.7 / 26.7 / **19.6** / 26.2). Pitch **9.3** / 10.6 / 23.7 / 20.1 / 10.5 / 22.2. mouth_detail **6.10 / 4.54** / 6.97 / 5.74 / 8.30 / 5.54 / 7.32 / 6.60 / 7.76 / 6.77 / 9.13 / 7.46. SyncNet 1.000 / 0.842 / 0.952 / 1.000 / 1.000 / 0.957 at ≤ 40 ms; identity mean 0.762–0.841, min ≥ 0.619; camera 7.17–10.22 px/s; flicker 0.364–0.472; noise 0.569–0.599; mouth activity 0.0204–0.0322; face px on the close shots 333 / 328. Cuts: scene **0.376 / 0.247 / 0.327 / 0.267 / 0.375** (v2 0.247 / 0.253 / 0.118 / 0.226 / 0.341), identity across 0.838 / 0.873 / 0.845 / 0.846 / 0.890. Whole master: SyncNet 0.903 / 0, identity 0.818 / 0.590, mouth 8.04 / 5.35, face sharpness 95.0, body p95 60.5, yaw / pitch 31.9 / 18.8°, blinks 48.3 /min, flicker 0.376, noise 0.588 |
+| Comparison | Two of the four misses are fixed (shot 5's gestures, shot 4's sharpness) and the cuts improve, but **not every floor passes**: shot 1's mouth p10 (4.54) and pitch (9.3°), shot 5's yaw (15.9° delivered, 19.6° without the camera), and cut variety (two of five cuts ≥ 0.33). **Not adopted**: `renderers/presenter-v2.1.yaml` stays uncommitted, presenter-v1 stays the pipeline |
