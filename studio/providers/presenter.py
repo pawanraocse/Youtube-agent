@@ -29,7 +29,7 @@ from pathlib import Path
 
 from studio.core.cas import hash_inputs
 from studio.core.config import FFMPEG, ROOT, PresenterRender
-from studio.render.presenter_post import finish, native_frames
+from studio.render.presenter_post import camera_plan, finish, native_frames
 
 GUARD = ROOT / "scripts" / "run_capped.sh"
 COMFY_RUN = ROOT / "scripts" / "comfy_run.py"
@@ -300,6 +300,23 @@ class Retimer:
         return {**json.loads(report), "peaks": peaks}
 
 
+class FaceLocator:
+    """The face box in a raw clip's first frame (scripts/face_box.py, YuNet on the CPU, in the scorer's
+    venv, which has OpenCV), under the guard, for the post camera's framing (presenter-v2)."""
+
+    def __init__(self, cfg: dict, guard: dict, run=guarded) -> None:
+        self.cfg, self.guard, self.run = cfg, guard, run
+
+    def __call__(self, clip: Path, work: Path) -> dict:
+        for p in (self.cfg["python"], self.cfg["script"], self.cfg["model"]):
+            if not (ROOT / p).exists():
+                raise RuntimeError(f"post.camera needs {p} to find the face, which is missing")
+        self.run([str(ROOT / self.cfg["python"]), "-I", "-B", str(ROOT / self.cfg["script"]), "--model",
+                  str(ROOT / self.cfg["model"]), "--image", str(clip)], cwd=ROOT, log_dir=work, name="face",
+                 guard=self.guard, cooldown_s=self.cfg.get("cooldown_s", 0))
+        return json.loads((work / "face.log").read_text().strip().splitlines()[-1])
+
+
 def _free_gpu() -> None:
     """Release any model this process holds on the card (pass 1's FLUX stills): the presenter
     model runs in another process and needs all of it."""
@@ -313,13 +330,15 @@ class Presenter:
     """The `presenter` provider: one finished, measured master clip per presenter shot."""
 
     def __init__(self, cfg: PresenterRender, *, camera=None, lips=None, renderers: dict | None = None,
-                 scorer=None, retime=None) -> None:
+                 scorer=None, retime=None, locate=None) -> None:
         self.cfg, self.camera, self.lips = cfg, camera, lips
         self.renderers = renderers if renderers is not None else {
             n: ComfyRenderer(n, r, cfg.guard) for n, r in cfg.renderers.items()}
         self.scorer = scorer if scorer is not None else (Scorer(cfg.score, cfg.guard) if cfg.score else None)
         self.retime = retime if retime is not None else (
             Retimer(cfg.post["rife"], cfg.guard) if cfg.post.get("interpolate") == "rife" else None)
+        self.locate = locate if locate is not None else (
+            FaceLocator(cfg.post["camera"]["locate"], cfg.guard) if cfg.post.get("camera") else None)
         self.VERSION = f"{cfg.name}-{cfg.sha[:12]}"
 
     def licences(self) -> dict[str, str]:
@@ -365,8 +384,14 @@ class Presenter:
             rec["post"], rec["lipsync"] = self._fallback(still, audio, out, work, duration_ms, camera)
             rec["wall_s"] = round(time.monotonic() - t0, 1)
             return rec
+        plan = None
+        if self.cfg.post.get("camera"):
+            face = self.locate(raw, work)
+            plan = camera_plan(self.cfg.post["camera"], framing=framing, face=face["box"], native=tuple(face["size"]),
+                               seed=seed, duration_ms=duration_ms, width=self.cfg.post["width"],
+                               height=self.cfg.post["height"])
         rec["post"] = finish(raw, out, fps=r["fps"], delay_ms=r["lipsync_delay_ms"], duration_ms=duration_ms,
-                             post=self.cfg.post, retime=self.retime, work=work)
+                             post=self.cfg.post, retime=self.retime, work=work, camera=plan)
         if self.scorer:
             score = self.scorer(out, audio, reference, work)
             rec["lipsync"] = {"provider": "syncnet", **{k: score["lipsync"].get(k) for k in
