@@ -22,6 +22,9 @@ and a SeedVR2 3B detail-restoration test (the ~3.9 GB download). Experiments are
 
 Every GPU job peaked at **≤ 75.2 W** and ≤ 70 °C, and no watchdog alert fired.
 
+**Update (Task 9.6, 12-STILLS-RENDER.md):** the operator approved wide-4 / medium-0 / close-2 on 2026-11-24; the
+presenter-v3 render stopped after shot 1 on the 100 W rule, and the stills await `studio cast-attest` by the operator.
+
 ---
 
 ## 1. presenter-v2.1 adopted (commit d6d9112)

@@ -56,6 +56,20 @@ def shot_seed(salt: str, episode_id: str, start_ms: int, end_ms: int, take: int 
     return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
 
+def start_still(cfg, framing: str, reference: Path | None) -> Path | None:
+    """The config's own start still for this framing (`stills:` in renderers/<name>.yaml, presenter-v3), a file
+    beside the host's reference portrait; None when the config names none, so the storyboard's still is used."""
+    name = (getattr(cfg, "stills", None) or {}).get(framing)
+    if name is None:
+        return None
+    if reference is None:
+        raise RuntimeError(f"{cfg.name} names a {framing} start still, but the shot has no host portrait to find it by")
+    still = reference.parent / name
+    if not still.exists():
+        raise RuntimeError(f"{cfg.name}: the {framing} start still {still} is missing")
+    return still
+
+
 def longcat_segments(frames: int, segment: int, overlap: int) -> int:
     """Segments LongCat needs: one of `segment` frames, then continuations adding segment - overlap."""
     return 1 if frames <= segment else 1 + -(-(frames - segment) // (segment - overlap))

@@ -200,6 +200,9 @@ class PresenterRender:
     guard: dict
     score: dict | None
     sha: str
+    #: framing -> a start still beside the host's reference portrait (presenter-v3: one approved, already
+    #: composed still per framing); a framing not named here starts from the storyboard's still.
+    stills: dict = field(default_factory=dict)
 
     def renderer_for(self, framing: str) -> str:
         return self.route.get(framing, self.default)
@@ -218,7 +221,7 @@ class PresenterRender:
         return PresenterRender(name=name, route=dict(d.get("route", {})), default=d["default"],
                                fallback=fallback, seed_salt=str(d.get("seed_salt", name)),
                                renderers=renderers, post=d["post"], guard=d["guard"], score=d.get("score"),
-                               sha=hashlib.sha256(path.read_bytes()).hexdigest())
+                               sha=hashlib.sha256(path.read_bytes()).hexdigest(), stills=dict(d.get("stills") or {}))
 
 
 @lru_cache(maxsize=1)

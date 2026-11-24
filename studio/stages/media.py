@@ -175,11 +175,13 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     and scored. Writes the lipsync.json and identity.json LOCK 3 reads, and presenter.json: per
     clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback."""
     from studio.providers.lipsync import cut_audio
-    from studio.providers.presenter import shot_seed
+    from studio.providers.presenter import shot_seed, start_still
     pres, ident = ctx.providers["presenter"], ctx.providers.get("identity")
     done, records, sync_log, id_log = [], [], [], []
     for s in [s for s in shots if s["motion"] == "presenter"]:
-        i, still = s["idx"], stills[s["still_key"]]
+        i, host = s["idx"], next((c for c in s["character_ids"] if c in refs), None)
+        # presenter-v3: a config may start each framing from its own approved still beside the host's portrait
+        still =start_still(getattr(pres, "cfg", None), s["framing"], refs.get(host)) or stills[s["still_key"]]
         audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
                           start_ms=s["start_ms"], end_ms=s["end_ms"])
         take = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
@@ -188,7 +190,6 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
         key = hash_inputs(still.name if still.parent.name == "stills" else sha256_file(still), sha256_file(audio),
                           frame_ms(s), s["framing"], s["camera"], s["prompt"], pres.VERSION, seed)[:16]
         clip = ctx.path("clips", f"{key}.mp4")
-        host = next((c for c in s["character_ids"] if c in refs), None)
         rec = pres.render(still=still, audio=audio, out=clip, duration_ms=frame_ms(s), framing=s["framing"],
                           camera=s["camera"], seed=seed, prompt=s["prompt"], reference=refs.get(host))
         records.append({"idx": i, "clip": clip.name, **rec, **({"take": take} if take else {})})
