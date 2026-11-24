@@ -10,6 +10,7 @@ Last updated 2026-11-23, after the operator watched the Task 7 master.
 - **Two targets:**
   - a livelier presenter, talking to camera with gestures, expression and camera moves;
   - acted scenes that match `data/reference/SampleVideo.mp4` when a video is made in that style, using an original story and our own characters, never the sample's content.
+- **Finish before publishing (operator decision, 2026-11-24).** The roadmap is completed through Task 11 before the channel publishes; publishing after Task 10 to gather analytics was considered and declined. Monetising on social media is the goal once quality is there.
 - **Keep the renderer pluggable.** Open models improve every few months, and swapping one should be a config change plus a scored bake-off, not a rebuild.
 
 ## What the operator saw in the Task 7 master
@@ -37,7 +38,7 @@ Each task runs in its own sub-agent and is validated before the next one starts.
 
 ## Standing items
 
-- **Hardware:** four host crashes (bugcheck 0x154 plus WHEA). Run Windows Memory Diagnostic (Extended), CrystalDiskInfo and an SSD firmware check, and consider a lower GPU power mode. This is the biggest operational risk for long renders.
+- **Hardware:** seven host crashes (bugcheck 0x154 plus WHEA; the seventh, on 2026-11-24, came in Balanced mode at 55–60 W, so lower power alone does not prevent it). Run Windows Memory Diagnostic (Extended), CrystalDiskInfo and an SSD firmware check, and consider a lower GPU power mode. This is the biggest operational risk for long renders.
 - **Licences:** 9 `licenses.yaml` rows still have `verified_on: null`. **LongCat 1.6 licence: resolved 2026-11-23.** The model card, re-fetched live, says verbatim: "The model weights are released under the MIT License … This license does not grant any rights to use Meituan trademarks or patents … Nothing in this Model Card should be interpreted as altering or restricting the terms of the MIT License." It contains no "academic use only" wording; that phrase came only from a third-party summary, which was wrong. `licenses.yaml` (MIT, commercial: true) stands; the operator still sets `verified_on`.
 - **Ruled out by the research:**
   - MiniMax H3: its licence excludes the EU, UK, Korea and the US.
