@@ -754,3 +754,33 @@ does not fit or fails the guard, stop and report.
 | Output | `data/reference/t95/seedvr2/v2/frames/` (114 PNGs), `restored.mp4`, `clip.mp4`, `nocam.mp4`, `face-compare-f30.png` and `-f60.png` (left: the input at 2x lanczos; right: SeedVR2); scores `t95/scores/e43-seedvr2-v2{,-nocam}.json`; logs `t95/logs/seedvr2-v{1,2}.*` |
 | Scores (E40 delivered → SeedVR2 delivered; no camera in brackets) | mouth_detail **6.10 / 4.54 → 9.61 / 5.76** (6.92 / 4.81 → 11.05 / 7.64), **rel_mean 1.47 → 1.77** (1.81 → 2.19); **face sharpness 99.8 → 205.3** (108.0 → 210.9); frame sharpness 111.9 → 305.7; **identity 0.803 / 0.718 → 0.777 / 0.678** (0.817 / 0.739 → 0.793 / 0.715); flicker 0.364 → 0.416 (0.157 → 0.217); **noise 0.599 → 0.950** (ceiling 1.0, target 0.6); SyncNet 1.000 / 0 both; yaw 27.7 → 28.8°; pitch 9.3 → 9.0°; gestures (no camera) 36.0 → 37.4; mouth activity 0.0223 → 0.0221; grade 148.2 / 71.1 / 0.321 → 146.7 / 71.4 / 0.320; face px 301 → 303 |
 | Comparison | **Fails its guard; not adopted, no presenter-v2.2.** It is a real restoration, not only sharpening: rel_mean rises with the mouth (+0.30; E26's unsharp mask moved it +0.00 to +0.17), and by eye the teeth resolve into separate teeth (`face-compare-f30.png`). But identity drifts down (mean −0.026, min −0.040; still over the 0.70 / 0.50 floors): the freckles come out darker and more numerous, a change of skin. Noise rises to 0.950, 0.05 under its ceiling, and face sharpness doubles to 205, far past anything the reference shows. Pitch on these frames still misses (9.0°); that is the take, not the restorer. One run only: no lighter setting (native 480, a lower noise or colour option) was tried, by the "stop and report" rule |
+
+## Task 9.6 (2026-11-24): the six-shot master from the approved per-framing stills (12-STILLS-RENDER.md)
+
+The operator approved E41's wide-4 / medium-0 / close-2 on 2026-11-24. Every GPU job ran one at a time under
+`scripts/run_capped.sh` (17G cap, kill at MemAvailable < 2,500 MiB, 300 s idle cooldown before each render), each
+render after an idle-GPU check, its peak power logged, and all GPU work stopped after any job over 100 W. The 10 s
+temperature watchdog logged to `data/reference/final-v5/gpu-watch.csv`. The laptop was in Balanced mode throughout.
+
+## E44: The six-shot master under presenter-v3 (a start still per framing)
+
+Objective, written before the run. `renderers/presenter-v3.yaml` = presenter-v2.1 with `stills` (each framing starts
+from its approved still, beside the portrait, named by its sha256) and the post camera re-set to zoom 1.04 with a
+0.01 push and a 12 px/s drift for every framing (no `face_x`: the stills are already composed). The same six shots,
+lines, seeds, prompts (`final-v4/prompts.json`) and b7 framing order (medium / close / wide / medium / wide / close;
+the predicted cuts are 0.436–0.515 for every pair, so no other order can do clearly better) as E40, rendered through
+the studio path (`final-v5/render_all.sh` → `presenter_validate.py --config presenter-v3` → `stages.media._present`).
+Pass, judged per metric on every shot and on the whole master: yaw ≥ 20°, pitch ≥ 10°, gestures (body p95 without
+the camera) ≥ 25, camera ≥ 2 px/s, scene score ≥ 0.33 on every cut, identity across every cut ≥ 0.70, and lip-sync,
+identity (against the canonical portrait), mouth_detail 6.5 / p10 5.0, face sharpness 80, flicker 0.6, noise 1.0 and
+mouth activity at their floors. A shot that misses gets at most two more takes (`--takes`), ranked by
+`scripts/presenter_takes.py`. Adopt presenter-v3 only if all pass.
+
+| Field (E44) | Value |
+|---|---|
+| Config | `renderers/presenter-v3.yaml` (uncommitted, sha256 `2f8698b58d414fc9…`): v2.1 + `stills: {wide: still-wide-3a05f94e2ffc.png, medium: still-medium-4aa9e1f8f1da.png, close: still-close-9596b853efe2.png}` (E41's wide-4 / medium-0 / close-2 copied beside the portrait under their sha256) + camera zoom 1.04, push 0.01, drift 12 px/s, sway 3 px for every framing. Code: `PresenterRender.stills`, `presenter.start_still`, `_present` (committed). Driver `data/reference/final-v5/render_all.sh` (idle-GPU check, per-shot peak power, stop over 100 W), watchdog `final-v5/gpu-watch.csv` |
+| Ran | **Shot 1 only** (medium, seed 822623828, key `c1930d121092c9c9`; its render input is medium-0, sha256 checked). The render log's peak was **4,190.95 W**, one sample taken while the GPU was idle (0 MiB, 0 %, 49 °C) before the model loaded; every other sample ≤ 45.06 W, watchdog ≤ 43.53 W and 64 °C. By the brief's rule no further GPU job ran: shots 2–6, no-camera scoring, takes, master, cuts and comparisons were not made |
+| Wall time / peaks | 2,316 s for the shot; LongCat step 1,509 s (E42: 728–737 s for the same length). VRAM 6,862 MiB; host RAM 4,286 MiB used, min MemAvailable 15,716 MiB; swap 1,023 MiB (the whole allowance); disk ≤ 308 MB/s. Signs of a stalled VM in the same window: a 21–24 s soft lockup on six CPUs in the kernel log, `dxgkio_make_resident` -12 errors, sampling gaps of 56–321 s in both power logs, and the 300 s cooldown taking ≈ 10.5 min of wall time. The fast suite (CPU) overlapped the cooldown and the render's first minute |
+| Scores (shot 1, delivered; v2.1 E40 → v3) | SyncNet 1.000 / 0 → **1.000 / 0**; identity 0.803 / 0.718 → **0.723 / 0.643**; mouth_detail 6.10 / 4.54 (rel 1.47) → **10.03 / 7.14 (rel 2.46)**; face sharpness 99.8 → **102.6**; yaw 27.7 → **20.5°**; pitch 9.3 → **8.4°**; camera 8.27 → **0.90 px/s**; mouth activity 0.0223 → 0.0279; flicker 0.364 → 0.313; noise 0.599 → 0.558; face px 301 → 315; body p95 delivered 47.3 → 26.6 (no-camera copy not scored); blinks 44.1 → 44.1; luma / contrast / sat. 148.2 / 71.1 / 0.321 → 157.8 / 70.7 / 0.277 |
+| CPU follow-up (proxy, not a result) | Shot 1's frames re-finished (`final-v5/sweep.py`) and read by `lively/proxy.py` (camera 1.23 on the delivered clip and on its re-finish, so the re-finish is exact): drift 18 at 1.05 → 4.19 px/s; **drift 20 at 1.06 → 9.00 px/s, face sharpness 98.1** (102.0 as rendered); no camera → body p95 21.7 |
+| Comparison | **Not adopted; incomplete.** On the one shot made, two floors miss: camera (0.90 < 2: a 12 px/s drift is below what the median-flow metric sees on the wall) and pitch (8.4° < 10, as v2.1's 9.3°). Gestures without the camera are unmeasured. Mouth improves the most of any shot-1 render without a second seed (p10 4.54 → 7.14, rel 1.47 → 2.46); identity falls to 0.723, 0.023 over its floor, on the medium still (0.775 as a still). Next, for the operator: decide on the stop; then a v3.1 camera (drift 20 at zoom 1.06, post-only on these frames) before rendering shots 2–6 |
