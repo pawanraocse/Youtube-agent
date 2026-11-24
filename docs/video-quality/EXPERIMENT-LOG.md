@@ -882,3 +882,30 @@ identically to v2.1.
 | Scores (whole master, v2.1 → v2.1 + take 1) | SyncNet 0.903 → 0.879 at 0 ms; identity 0.818 / 0.590 → 0.824 / 0.571; mouth 8.04 / 5.35 → **8.76 / 6.06**; face sharpness 95.0 → 95.2; body p95 / mean 60.5 / 22.9 → 59.3 / 22.8; yaw / pitch 31.9 / 18.8 → 31.2 / 21.4°; mouth activity 0.0264 → 0.0279; flicker 0.376 → 0.381; noise 0.588 → 0.580; camera 9.20 → 9.49; blinks 48.3 → 45.5 /min. Every whole-master floor passes in both |
 | Cuts (v2.1 → v2.1 + take 1) | Scene **0.376 → 0.365** / 0.247 / 0.327 / 0.267 / 0.375 (cuts 2–5 unchanged); identity across 0.838 → 0.854 / 0.873 / 0.845 / 0.846 / 0.890. Highest scene score away from a cut 0.023 |
 | Comparison | **Objective met.** Shot 1 now passes every floor (take 0 missed mouth mean 6.10, mouth p10 4.54 and pitch 9.3°); its cost is SyncNet 1.000 → 0.800 (over the 0.60 floor, under the 0.90 target), which pulls the whole master's SyncNet to 0.879. Shots 2–6 are unchanged. **Misses that remain:** shot 5's yaw (15.9°, wide), and the scene score of three cuts: close → wide 0.247, wide → medium 0.327, medium → wide 0.267 (as in v2.1: every framing is a crop of one 832x480 render, which cannot change shot size enough). Every cut's identity across passes. By eye (`compare-v21-take1-contact.png`), take 1 holds the face and adds an open-palm gesture at chest height. The operator decides whether the final-v7 master replaces final-v4's as the delivered v2.1 master |
+
+## Task 9.9 (2026-11-24): best-of-N takes for shot 5's yaw in the v2.1 baseline
+
+The operator approved best-of-N for shot 5 (up to two extra takes) on the v2.1 baseline master (`final-v7`, E48).
+Shot 5 is index 4, 64,770–67,400 ms, framing **wide** in v2.1 (`final-v4/shots.txt` and the record; the medium framing
+was v3.2's storyboard). Take 0 missed only yaw (15.9°, floor 20°). The two LongCat renders and the two scorer jobs
+ran one at a time under `scripts/run_capped.sh` (17G cap, 300 s idle cooldown before each), with the 10 s temperature
+watchdog, the VM stall guard and a live two-samples-over-100-W power guard logging to `data/reference/t99/`.
+
+## E49: shot 5 takes 1 and 2 under presenter-v2.1
+
+Objective, written before the run. Render shot 5 again with takes 1 and 2 (seeds from `shot_seed(..., take)`) under
+presenter-v2.1, unchanged, through the studio path, as E42 did for shot 1. Score each take with the same scorer, with and
+without the camera, and rank with `scripts/presenter_takes.py`. A take qualifies only if it passes every floor, each
+judged on its own. If one qualifies, swap it into a `final-v8` master built as final-v7 was; otherwise report the numbers
+and build nothing.
+
+| Field | Value |
+|---|---|
+| Config | `renderers/presenter-v2.1.yaml` (committed, d6d9112, sha256 `3f28f5869dfd45d2…`, unchanged). Before rendering, `t99/predict.py` computed the cache key exactly as `stages.media._present` does for this one-shot call (portrait, v2.1's line audio `final-v4/lips/004.wav`, 2,633 ms, wide, push_in, v2.1's shot-5 prompt, presenter-v2.1's VERSION, seed). With take 0 it reproduced v2.1's key `e21f530803f98ca1` and seed 1626570868 (`t99/predict.json`, all checks true). Predicted and rendered: take 1 seed 2121547017, key `ab85a4c922e8bf21`; take 2 seed 1231524868, key `c05779deecb6ca03` |
+| Drivers | `data/reference/t99/{predict.py,run_takes.sh,status.py,after.sh,score.sh,gpu_job.sh,power_check.py,power_watch.sh}` (copies of t95/seeds' and final-v6/v7's, pointed at t99). No-camera copies by `t95/seeds/nocam.py` (presenter-v1's plain upscale). Take 0's scores are final-v7's (`t98-v21t1-shot4.json`, `t98-v21t1nocam-shot4.json`) |
+| Output | `data/reference/t99/take{1,2}/` (clip, lips, records, `nocam.mp4`), `t99/scores/e49-take{1,2}{,-nocam}.json`, `t99/ranking.md`, `ranking.json`, `driver.log`, `peaks.log`, `status.txt` |
+| Wall time / peaks | Take 1: 1,188 s in all, LongCat render 741 s, **68.84 W**, 68 °C, VRAM 6,862 MiB, cgroup swap 1,022 MiB. Take 2: 1,192 s, render 747 s, **80.37 W**, 69 °C, cgroup swap 522 MiB. No-camera scoring 59–63 s each, ≤ 28.2 W, ≤ 56 °C. Watchdog max 75.13 W, 68 °C. No glitch, no pair over 100 W, no sampling gap over 60 s, no temperature alert, no lockup or RCU line (stall guard: newest sample ≤ 12 s old, loop gap ≤ 11 s, host swap ≤ 1,567 MiB). No crash |
+| Scores (delivered; take 0 → take 1 → take 2) | **Yaw 15.86 → 18.11 → 16.11° (floor 20: all miss)**; pitch 10.50 → 14.94 → 10.91; SyncNet 1.000 → 0.889 → 1.000 at 0 ms; identity mean / min 0.820 / 0.766 → 0.832 / 0.774 → 0.864 / 0.839; mouth mean / p10 7.76 / 6.77 → 8.77 / 7.61 → 8.11 / 7.72; face sharpness 94.6 → 101.4 → 99.6; mouth activity 0.0322 → 0.0267 → 0.0286; camera 7.17 → 3.43 → 10.85 px/s; flicker 0.472 → 0.376 → 0.418; noise 0.587 → 0.564 → 0.567; blinks 90.9 → 45.5 → 0.0 /min |
+| Scores (no camera) | Gestures p95 34.96 → **24.64** → 25.25 (floor 25: take 1 misses); body mean 11.37 → 9.34 → 10.11. Yaw without the camera 19.59 → 19.97 → 14.37°, pitch 11.14 → 18.23 → 9.83 (for reference; the floor is judged on the delivered clip) |
+| Ranking (`presenter_takes.py`) | 1. take 2: misses yaw. 2. take 0: misses yaw. 3. take 1: misses yaw and gestures p95. **No take passes every floor** |
+| Comparison | **Objective not met; nothing swapped, no final-v8 built.** Three seeds give a delivered yaw of 15.9–18.1° on this shot. Without the camera they give 14.4–20.0°, and v3.2's medium take 0 gave 16.6° (E47). So the seed moves yaw by about 2°, not the 4° the floor needs. The likely cause is the shot's direction: the prompt asks for a raised palm, a chop with a head dip and a nod, all vertical, and no head turn. **[MEDIUM]** A prompt that adds a head turn would change the cache key, so it is a new take 0 that needs a new render and the operator's approval. `final-v7/master.mp4` stays the v2.1 baseline |
