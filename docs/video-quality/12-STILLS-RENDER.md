@@ -22,7 +22,8 @@ marked otherwise.
 4. **Safety:** no stall, no lockup, no glitch and no sampling gap in E45's 17 renders or any of its scoring jobs; the
    guard logs peaked at 77.26 W and 73 °C; the 10 s watchdog had one 92.79 W sample (neighbours 51–60 W).
 5. **Code** (committed in fb15663): a config can start each framing from its own still. **Uncommitted:** the v3 and
-   v3.1 configs and their tests. **The attestation** is the operator's to run (§1).
+   v3.1 configs and their tests. **The attestation**: the operator ran the three
+   `cast-attest` commands (§1) at 05:18 UTC; the updated `likeness.json` is left for the operator to commit.
 
 ---
 
@@ -376,7 +377,8 @@ presenter-v2.1 stays the baseline. The code that lets a config name per-framing 
    approved still rather than the portrait (a change of the floor, the operator's to make); or keeping v2.1.
 2. **close-2.** Its face is too large for 832x480: sharpness 63–68 in every take, identity 0.672–0.689. A close
    still with a smaller face (≈ 400–450 px at 1080, like close-1 or close-3) is the likely fix; not tried.
-3. **Attest the three stills** (§1 commands), and decide whether the studio should refuse an unattested start still.
+3. **Commit the attestations**: the operator signed the three stills (`likeness.json`, 05:18–05:18:55 UTC, uncommitted).
+   Decide whether the studio should refuse an unattested start still.
 4. Carried over: the v2.1 master with Task 9.5's take 1, `take` in the storyboard schema, the SeedVR2 licence row,
    opting a channel in.
 
