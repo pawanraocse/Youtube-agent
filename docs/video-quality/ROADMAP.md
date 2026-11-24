@@ -1,0 +1,46 @@
+# Video quality roadmap
+
+Last updated 2026-11-23, after the operator watched the Task 7 master.
+
+## Strategy (operator decision, 2026-11-23)
+
+- **Publish less, at higher quality.** Quality comes first; render time and volume come second.
+- **Close the gap with the paid cloud models (Veo, Seedance, Kling, OmniHuman) by free and local means first.** That means open models, better prompts, post-processing and borrowed techniques. The operator pays nothing beyond the Claude Code subscription.
+- **Paid cloud video models are a last resort, case by case.** Each use needs the operator's explicit approval, a cost estimate, and a terms check covering commercial use and AI-disclosure requirements. It sits behind its own config switch, off by default, and is scored with the same metrics so its value is measured, not assumed. Free credits are tried before any spend.
+- **Two targets:**
+  - a livelier presenter, talking to camera with gestures, expression and camera moves;
+  - acted scenes that match `data/reference/SampleVideo.mp4` when a video is made in that style, using an original story and our own characters, never the sample's content.
+- **Keep the renderer pluggable.** Open models improve every few months, and swapping one should be a config change plus a scored bake-off, not a rebuild.
+
+## What the operator saw in the Task 7 master
+
+- It was a good improvement over the old Ken Burns + MuseTalk path.
+- The open mouth looked "empty": a flat white or grey blob with no teeth, tongue or oral gap. It was worst in the S2V medium shots.
+- She "just stood and talked": little body movement and expression, a locked-off camera and the same framing in every shot. This matches the measured misses: head yaw 12–15° against a 20° floor, camera movement 0.006–0.03 px/s, and 3 of 5 cuts being jump cuts.
+
+## Plan
+
+Each task runs in its own sub-agent and is validated before the next one starts. Only one heavy GPU job runs at a time, under `scripts/run_capped.sh` and the temperature watchdog.
+
+| Task | Goal | Pass criteria | Status |
+|---|---|---|---|
+| 8 | Restore mouth-interior detail | A new mouth-detail metric, calibrated on the reference, improves toward the reference band; no Critical metric falls below its floor | Done 2026-11-23 (`82a16ae`). The metric was added; the fix (medium shots → LongCat) was carried into Task 9 |
+| — | Landscape research: existing Claude Code video repos and skills, directory plugins, open and paid models, free compute (`09-LANDSCAPE.md`) | Every claim cited; a zero-cost recommendation; borrowable techniques mapped to Tasks 9–11 | Done 2026-11-23 |
+| 9 | Livelier presenter. In order: (B) **a prompt comparison before adding any model**. Both presenter prompts currently say "Static camera"; rewrite them as timed, visible acting direction (sequential actions with end points, gaze, breath, irregular blinks), using the Kling prompt skill's patterns. LongCat runs at cfg 1.0, so only its positive prompt steers it. (A) camera drift and per-shot reframing in post. (E) a "slight smile, mouth slightly open" still, as a proposal for the operator. (C) movement copied from a phone clip, if the operator records one. (D) the S2V lead-in trim for cut identity | Head yaw ≥ 20°, gestures and expression up, camera movement and cut variety pass, identity across LongCat→S2V cuts ≥ 0.70; lip-sync and identity stay above their floors | Done 2026-11-23 (`ddc08ba`, `5b4524f`). presenter-v2.1 passes gestures, yaw (5/6), camera and sharpness. Its misses: shot 1 mouth p10 4.54 and pitch 9.3°, shot 5 yaw 15.9°, and 2 of 5 cuts at or above 0.33. The operator adopted it as the baseline |
+| 9.5 | Per-framing smile stills (wide, medium, close; FLUX.2 klein), best-of-N seeds per shot, and a test of SeedVR2 3B detail restoration (local, about 3.9 GB, approved) | The stills hold identity at 0.70 or more with teeth visible, and the **operator signs off before any render**; shot 1 passes mouth p10 5.0 and pitch 10°; SeedVR2 is adopted only if mouth detail improves without any identity drift | Done 2026-11-24 (`d6d9112`, `0c9984e`, `102fd33`). Stills wide-4, medium-0 and close-2 hold identity at 0.767 / 0.775 / 0.712, with predicted cuts 0.436–0.515, and wait for the operator's sign-off. Shot 1 take 1 passes every floor. SeedVR2 fits in memory but drifted identity (0.803 → 0.777) and raised noise, so it was not adopted |
+| 9.6–9.7 | Different stills for each framing, for cut variety: presenter-v3.1 (`12-STILLS-RENDER.md`), then v3.2 with stricter stills, the portrait as the medium framing, and a medium / close / medium / wide / medium / close order (`13-V32.md`) | Every floor per shot and per cut, with identity measured against the canonical portrait | Done 2026-11-24 (`f812c1e`, `15a336d`, `2e67e60`). **Not adopted.** Every v3.2 cut passes its scene score (0.37–0.59), and the close shots have the best mouth detail so far (12.1–12.3). But the close shots miss sharpness (61.4, 63.6), the wide misses identity (0.642), and the two cuts around the wide miss identity across the cut (0.591, 0.636). Cause: LongCat renders 832x480, so a close face comes out soft and a wide face loses likeness. v2.1 stays the baseline. Shot 1 take 1 passes every floor and can be swapped into the v2.1 master without a render. Cutaways (Task 10) can hide v2.1's jump cuts without new framings |
+| — | Publish bar: the operator scores the rubric (L R E G I T S) on the Task 9 output and sets a minimum to publish | The bar is written into `01-REFERENCE.md` | Operator |
+| 10 | One full presenter episode end to end through the studio, then publish. Adds the **cutaway rule** (only on-screen mouths are lip-synced; long lines continue over B-roll, which also cuts render time) and a **critique loop** in the review stages: name the worst three problems with a concrete fix each, and pass only when every score is at least 8, plus a lessons file read before the next prompt. From Lemo-Opuscar (2026-11-24, `09-LANDSCAPE.md` items 13–15): **cutaways drawn in code**, where a deterministic `render(t)` page is captured frame by frame by headless Chrome (CPU only, so no GPU crash risk); **re-voice any line that fails the ASR check**, once it is confirmed the studio does not already do this; and a **fresh treatment per episode**, with the channel's look rules kept apart from one example and each episode required to differ from it. Use its MIT code; write our own style docs, because its docs are CC BY-NC | All LOCKs pass, the publish bar is met, and the operator approves. The cutaway episode is scored per metric against a presenter-only version of the same segment, and must save render time without losing on any metric | After Task 9 |
+| 11 | Acted scenes like the sample. Method from the research: (1) **a new still per shot** (angle, setting, light), with identity carried by a chain from portrait to reference sheet to each shot's first frame (FLUX.2 klein or Qwen-Image-Edit-2511, both Apache-2.0); (2) **cut between single speakers**, with lines of 4–10 words; (3) **motion first, lips second**: act the shot without audio, or copy a phone performance onto the character with Wan-Animate-2 (Apache), then add lips with InfiniteTalk video-to-video (Apache); (4) test LongCat 1.6's two-person mode. WanGP (a free local runner) is the candidate host, if it fits the 20 GB cap | The same per-metric comparison against `SampleVideo.mp4`. The acceptance criteria state the honest ceiling: sample-level acted scenes are not reliably reachable for free on this hardware. Route order: open models, then free credits (Dreamina, if its terms allow commercial use), then paid only with approval | Stretch |
+
+## Standing items
+
+- **Hardware:** four host crashes (bugcheck 0x154 plus WHEA). Run Windows Memory Diagnostic (Extended), CrystalDiskInfo and an SSD firmware check, and consider a lower GPU power mode. This is the biggest operational risk for long renders.
+- **Licences:** 9 `licenses.yaml` rows still have `verified_on: null`. **LongCat 1.6 licence: resolved 2026-11-23.** The model card, re-fetched live, says verbatim: "The model weights are released under the MIT License … This license does not grant any rights to use Meituan trademarks or patents … Nothing in this Model Card should be interpreted as altering or restricting the terms of the MIT License." It contains no "academic use only" wording; that phrase came only from a third-party summary, which was wrong. `licenses.yaml` (MIT, commercial: true) stands; the operator still sets `verified_on`.
+- **Ruled out by the research:**
+  - MiniMax H3: its licence excludes the EU, UK, Korea and the US.
+  - Free cloud compute: Modal needs a card on file; Colab bans automation through a web UI and bans deepfakes; ZeroGPU gives 5 minutes a day; Kaggle's GPUs are older than ours.
+  - The free tiers of Kling and Hailuo: watermarked and non-commercial.
+- **Cheap extra lip-sync check (from Motion Reel):** the mouth should be closed on every M, B and P, using the word-level timing alignment we already produce.
+- **Re-check the landscape every quarter:** re-run the research in `09-LANDSCAPE.md` for new open models and free tiers, and do a bake-off when a candidate fits.
+- **Watch the clips, not only the metrics:** metric passes did not catch the "empty mouth"; every task now ends with frames or a video the operator can view.
