@@ -282,10 +282,59 @@ def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):
     (tmp_path / "vo").mkdir()
     tts, line = Tts(), "the oceans were never what ran short"
     fast = tts.speak(line, tmp_path / "vo" / "a.wav", voice="v")
-    slow = _paced(ctx, tts, line, "v", "en", fast)
-    assert slow != fast and tts.calls[-1] == round(170 / 240, 3)
-    assert _paced(ctx, tts, line, "v", "en", slow) == slow          # in the band now: kept
-    assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == fast   # no speed control: untouched
+    slow, speed = _paced(ctx, tts, line, "v", "en", fast)
+    assert slow != fast and tts.calls[-1] == speed == round(170 / 240, 3)
+    assert _paced(ctx, tts, line, "v", "en", slow)[0] == slow       # in the band now: kept
+    assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == (fast, None)   # no speed control
+
+
+def test_a_line_heard_wrong_is_voiced_again_and_the_closest_take_kept(tmp_path):
+    """Task 10 (09-LANDSCAPE item 14): a line over WER_LIMIT is retaken slower, retakes stop
+    at the first pass, a worse retake never replaces a better take, and an aligner that does
+    not transcribe triggers nothing."""
+    from types import SimpleNamespace
+    import numpy as np
+    import soundfile as sf
+    from studio.stages.media import _retaken
+
+    class Tts:
+        speed = 1.0
+
+        def __init__(self):
+            self.calls = []
+
+        def speak(self, text, out, *, voice, lang="en", speed=None):
+            self.calls.append(speed)
+            sf.write(str(out), np.zeros(1600), 16000)
+            out.with_suffix(".speed").write_text(str(speed))
+            return out
+
+    class Align:                                # WER by the speed the take was spoken at
+        def __init__(self, wer_at):
+            self.wer_at, self.last_wer = wer_at, None
+
+        def align(self, audio, text):
+            sp = audio.with_suffix(".speed")
+            self.last_wer = self.wer_at.get(float(sp.read_text()) if sp.exists() else 1.0)
+            return [{"word": text, "start": 0.0, "end": 0.1}]
+
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "k"}))
+    (tmp_path / "vo").mkdir()
+    base = tmp_path / "base.wav"
+    sf.write(str(base), np.zeros(1600), 16000)
+    args = ("spoken", "written", "v", "en", base, 1.0)
+
+    tts = Tts()                                 # first retake passes: no second one
+    wav, _, wer, tried = _retaken(ctx, tts, Align({1.0: 0.4, 0.94: 0.1}), *args)
+    assert (wer, tried, tts.calls) == (0.1, [0.4, 0.1], [0.94]) and wav != base
+
+    tts = Tts()                                 # both fail: the closer one is kept
+    wav, _, wer, tried = _retaken(ctx, tts, Align({1.0: 0.4, 0.94: 0.2, 0.88: 0.3}), *args)
+    assert (wer, tried) == (0.2, [0.4, 0.2, 0.3]) and wav.with_suffix(".speed").read_text() == "0.94"
+
+    tts = Tts()                                 # passes first time, or no transcript: untouched
+    for wer_at in ({1.0: 0.1}, {}):
+        assert _retaken(ctx, tts, Align(wer_at), *args)[0] == base and tts.calls == []
 
 
 def test_storyboard_refuses_a_still_that_asks_for_the_shape_of_the_world():

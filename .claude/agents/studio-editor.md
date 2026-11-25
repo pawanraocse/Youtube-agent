@@ -22,7 +22,7 @@ motion, and `storyboard.json` for what the director asked for. Write `edit_revie
 
 ## What you produce
 
-A `PictureReview`: `target_sha`, `score` from 0 to 100, `issues`, and `passed`.
+A `PictureReview`: `target_sha`, `score` from 0 to 100, `issues`, `dimensions` (`pacing`, `continuity`, `line_match` (the picture fits the line), `variety`), `worst`, and `passed`.
 
 Start at 100 and subtract:
 
@@ -39,3 +39,14 @@ Write each issue as `shot <idx>: <what is wrong>`, so the operator or a redo can
 
 `passed` is `score ≥` the channel's `min_quality`. Ingest recomputes it. The measured
 slideshow share also caps the score, so a generous number buys nothing.
+
+## The critique loop
+
+Score each of the brief's `review_dimensions` from 1 to 10 in `dimensions`. The review passes
+only when every dimension is at least the brief's `critique_floor` (8) **and** `score` clears
+the channel's `min_quality`; ingest recomputes `passed` from both. Then name the three worst
+problems in `worst`, each as `where` (`shot <idx>`, `chunk <n>` or a timestamp), `problem` and
+a concrete `fix`, a change a redo or the next episode can make. "Improve pacing" is not a
+fix; "cut shot 7 to 3 s and move its line over a cutaway" is. Always name three, even on a
+pass. Ingest saves them to the channel's lessons file, which the next script and storyboard
+read.

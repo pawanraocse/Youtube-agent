@@ -65,6 +65,9 @@ clippable moment fails ingest, because B10 would have nothing to cut. Aim for th
 
 ## B3 — the script
 
+The brief's `lessons` lists the worst problems the channel's last reviews found, with their
+fixes. Read them first, and do not write a script that repeats one.
+
 Narration, one chunk per sentence. The chunking is not cosmetic — each chunk is synthesised
 separately by a TTS model that emits flat continuous speech, so **the pauses you author are
 the only breath the episode has**.

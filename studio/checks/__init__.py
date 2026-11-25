@@ -418,6 +418,10 @@ def check_series_look(style: str, cast: list[dict], characters_dir: Path) -> lis
     return out
 
 
+#: Pictures no image model draws, so prompt rules about text and maps do not apply to them.
+CODE_OR_SUPPLIED = ("chart", "asset", "drawn")
+
+
 def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: Format,
                      *, root: Path | None = None, sources: set[str] | None = None) -> list[Finding]:
     """B4S's exit. Every line of narration has a picture, every face on screen is
@@ -439,10 +443,10 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
             missing = [x for x in (s.get("chart") or {}).get("source_ids", []) if x not in sources]
             if missing:
                 out.append(Finding("chart", f"storyboard shot {i} chart cites unknown sources {missing}"))
-        if s.get("motion") not in ("chart", "asset") and (m := LETTERING.search(s.get("prompt", ""))):
+        if s.get("motion") not in CODE_OR_SUPPLIED and (m := LETTERING.search(s.get("prompt", ""))):
             out.append(Finding("lettering", f"storyboard shot {i} prompt names {m.group(0)!r}: the image model "
                                             "draws it. Describe the scene with no text, numbers or dates"))
-        if s.get("motion") not in ("chart", "asset") and (m := GEOGRAPHY.search(s.get("prompt", ""))):
+        if s.get("motion") not in CODE_OR_SUPPLIED and (m := GEOGRAPHY.search(s.get("prompt", ""))):
             out.append(Finding("geography", f"storyboard shot {i} prompt asks for {m.group(0)!r}: the image "
                                             "model draws the world's shape wrong. Show a place on the "
                                             "ground or at sea, or put the route in a chart"))
@@ -450,6 +454,9 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
             out.append(Finding("presenter", f"storyboard shot {i} is a presenter shot with no host named"))
         if s.get("motion") == "asset" and root is not None and not (root / s["asset"]).exists():
             out.append(Finding("asset", f"storyboard shot {i} asset {s['asset']!r} does not exist"))
+        page = (s.get("drawn") or {}).get("page")
+        if s.get("motion") == "drawn" and page and root is not None and not (root / page).is_file():
+            out.append(Finding("drawn", f"storyboard shot {i} page {page!r} does not exist"))
     hero = sum(1 for s in shots if s.get("motion") == "aivideo")
     if hero > fmt.hero_shot_budget:
         out.append(Finding("budget", f"{hero} AI-video shots exceed the format's hero budget of "

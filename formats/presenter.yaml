@@ -14,7 +14,7 @@ providers:
   music: procedural
   lipsync: musetalk
   narrator_voice: af_heart
-shot_vocabulary: [presenter, medium, close, insert, chart]
+shot_vocabulary: [presenter, medium, close, insert, chart, drawn]
 host_required: true
 cast_required: true
 hero_shot_budget: 0
