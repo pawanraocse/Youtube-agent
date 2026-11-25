@@ -458,3 +458,50 @@ def test_a_re_cut_never_posts_the_same_episode_twice(tmp_path):
     b11_distribute(ctx)
     assert pub.calls == [b"first cut"]
     assert st.slot_post("ep", "youtube-long", "master.mp4") == "id1"
+
+
+DEMO = {"structure": "question_answer", "opening": "host", "ending": "summary",
+        "host_share": "mostly_host", "cutaway": "data", "rhythm": "steady"}
+
+
+def test_a_storyboard_must_tell_its_episode_differently_from_the_channel_demo(tmp_path):
+    """Task 10 (09-LANDSCAPE item 15): the look rules reach the director in full, the demo only
+    by path; a channel with a demo refuses a treatment that changes fewer than four of its six
+    aspects, or one that names an opening shot 0 does not have."""
+    from studio.core.briefs import SPECS, _checks, build
+    from studio.core.config import Pack
+    from studio.core.schemas import Stage
+    ch = tmp_path / "channels" / "c"
+    ep = ch / "episodes" / "EP02"
+    ep.mkdir(parents=True)
+    (ep / "cast.json").write_text("[]")
+    (ep / "script.json").write_text(json.dumps([{"text": "Hello."}]))
+    fmt, pack = Format.load("presenter"), Pack.load("general")
+    board = {"style": "35mm lens", "shots": [{"chunk": 0, "prompt": "a quiet harbour at dawn"}]}
+    check = lambda b: [f.detail for f in _checks(Stage.B4S_STORYBOARD, b, root=ep, fmt=fmt, pack=pack)
+                       if f.check == "treatment"]
+    assert check(board) == [], "a channel without a demo asks for no treatment"
+    brief = build(SPECS[Stage.B4S_STORYBOARD], topic="t", root=ep, fmt=fmt, pack=pack)
+    assert brief["style_rules"] is None and brief["demo"] is None
+
+    (ch / "STYLE.md").write_text("Warm 35mm daylight. Drawn pages use the channel's two inks.")
+    (ch / "demo.json").write_text(json.dumps({"episode": "EP01", "treatment": DEMO}))
+    brief = build(SPECS[Stage.B4S_STORYBOARD], topic="t", root=ep, fmt=fmt, pack=pack)
+    assert "two inks" in brief["style_rules"] and brief["demo"].endswith("demo.json")
+    assert "EP01" not in json.dumps(brief), "the demo is not inlined in the brief"
+    assert build(SPECS[Stage.B3_SCRIPT], topic="t", root=ep, fmt=fmt, pack=pack)["style_rules"] is None
+
+    assert "must carry a treatment" in check(board)[0]
+    three = {**DEMO, "structure": "countdown", "ending": "twist", "rhythm": "punchy", "opening": "picture"}
+    assert check({**board, "treatment": three}) == []
+    near = {**three, "rhythm": "steady"}
+    assert check({**board, "treatment": near}) == [
+        "the treatment matches the demo (EP01) in host_share, cutaway, rhythm; change at least 1 of them"]
+    host = {**three, "opening": "host", "cutaway": "map"}
+    assert check({**board, "treatment": host}) == ["the treatment opens on 'host' but shot 0 is 'picture'"]
+    demo_ep = ch / "episodes" / "EP01"
+    demo_ep.mkdir()
+    for name in ("cast.json", "script.json"):
+        (demo_ep / name).write_text((ep / name).read_text())
+    assert [f for f in _checks(Stage.B4S_STORYBOARD, {**board, "treatment": DEMO}, root=demo_ep, fmt=fmt,
+                               pack=pack) if f.check == "treatment"] == [], "the demo matches itself"

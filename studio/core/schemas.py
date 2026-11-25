@@ -369,8 +369,31 @@ class StoryboardShot(BaseModel):
         return self
 
 
+class Treatment(BaseModel):
+    """B4S: how this episode is told, written before the director opens the channel's demo
+    (Task 10). Each aspect is a closed choice, so "differs from the demo" is a comparison,
+    not an opinion. The channel's look (`STYLE.md`) is fixed; these are what may vary."""
+
+    structure: Literal["question_answer", "myth_vs_fact", "countdown", "story", "compare",
+                       "timeline", "problem_solution"]
+    opening: Literal["host", "cutaway", "picture"] = Field(
+        description="What the first shot is: the host on camera, a drawn or chart cutaway, or any other picture.")
+    ending: Literal["callback", "open_question", "summary", "call_to_action", "twist"]
+    host_share: Literal["mostly_host", "balanced", "mostly_cutaway"]
+    cutaway: Literal["diagram", "map", "data", "timeline", "annotation", "object"] = Field(
+        description="The main thing the cutaways show.")
+    rhythm: Literal["steady", "accelerating", "breathe", "punchy"] = Field(
+        description="breathe: long and short shots alternate; punchy: short shots throughout.")
+
+
+TREATMENT_ASPECTS = tuple(Treatment.model_fields)
+
+
 class Storyboard(BaseModel):
     """B4S. The shot plan the operator can read and change before GPU time is spent."""
+
+    treatment: Treatment | None = Field(
+        default=None, description="Required when the channel has a demo.json; must differ from it.")
 
     style: str = Field(min_length=8, description="The look of every frame: medium, palette, era, lens.")
     negative: str = Field(default="text, watermark, logo, extra fingers, deformed hands, blurry")
