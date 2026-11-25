@@ -23,6 +23,7 @@ from studio.checks import (Finding, check_beats, check_cast, check_demand, check
                            check_series_look, check_storyboard)
 from studio.checks.packaging import check_opening, check_packaging, check_script_length
 from studio.core.config import ChannelPolicy, Format, Pack
+from studio.core import lessons
 from studio.core.schemas import (
     Beat,
     Character,
@@ -222,6 +223,17 @@ def records_step(stage: Stage) -> bool:
     return spec is not None and spec.records_step
 
 
+#: The critique loop (Task 10): what each picture review scores 1-10, and the least any
+#: dimension may score for the review to pass.
+REVIEW_DIMENSIONS = {
+    Stage.B7E_EDIT_REVIEW: ("pacing", "continuity", "line_match", "variety"),
+    Stage.B9Q_QC_REVIEW: ("promise", "host", "artefacts", "voice"),
+}
+CRITIQUE_FLOOR = 8
+#: The stages that write the next prompts read what the last reviews found.
+READS_LESSONS = (Stage.B3_SCRIPT, Stage.B4S_STORYBOARD)
+
+
 def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -> dict:
     """The packet an agent works from. Data only — craft lives in the agent file."""
     upstream: dict[str, Any] = {}
@@ -274,6 +286,9 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
         "contact_sheet": str(root / "review" / f"{TARGETS[spec.stage].split('.')[0]}_sheet.jpg")
         if TARGETS.get(spec.stage, "script") != "script" else None,
         "platforms": list(ChannelPolicy.for_episode(root).platforms),
+        "review_dimensions": list(REVIEW_DIMENSIONS.get(spec.stage, ())),
+        "critique_floor": CRITIQUE_FLOOR if spec.stage in REVIEW_DIMENSIONS else None,
+        "lessons": lessons.recent(root) if spec.stage in READS_LESSONS else [],
         "upstream": upstream,
         "read_also": prose,
         "missing_upstream": missing,
@@ -378,7 +393,11 @@ def _check_review(stage: Stage, data: dict, *, root: Path, fmt: Format,
         sensitive = data["category"] != "none" and channel.monetised and fmt.host_required
         data["passed"] = all(v == "pass" for v in data["platforms"].values()) and not sensitive
     elif stage in (Stage.B7E_EDIT_REVIEW, Stage.B9Q_QC_REVIEW):
-        data["passed"] = data["score"] >= channel.min_quality
+        want = set(REVIEW_DIMENSIONS[stage])
+        if set(data["dimensions"]) != want:
+            out.append(Finding("dimensions", f"score exactly {sorted(want)}; got {sorted(data['dimensions'])}"))
+        data["passed"] = (data["score"] >= channel.min_quality
+                          and all(n >= CRITIQUE_FLOOR for n in data["dimensions"].values()))
     elif stage is Stage.B10P_PUBLISH_PLAN:
         out += check_publish_plan(data, channel.platforms)
     return out

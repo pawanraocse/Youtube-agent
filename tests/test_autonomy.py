@@ -349,12 +349,53 @@ def test_a_review_of_an_old_master_is_refused_and_a_passed_flag_is_recomputed(tm
     root.mkdir(parents=True)
     (root / "master.mp4").write_bytes(b"new master")
     fmt, pack = Format.load("presenter"), Pack.load("general")
-    stale = {"target_sha": "0" * 16, "score": 95, "issues": [], "passed": True}
+    stale = {"target_sha": "0" * 16, "score": 95, "issues": [], "passed": True, "worst": WORST,
+             "dimensions": {"promise": 9, "host": 9, "artefacts": 9, "voice": 9}}
     _, found = validate(SPECS[Stage.B9Q_QC_REVIEW], stale, root=root, fmt=fmt, pack=pack)
     assert [f.check for f in found] == ["stale"]
     low = {**stale, "target_sha": target_sha(Stage.B9Q_QC_REVIEW, root), "score": 50}
     data, found = validate(SPECS[Stage.B9Q_QC_REVIEW], low, root=root, fmt=fmt, pack=pack)
     assert data["passed"] is False, "an agent may judge, but not pass a review its own score fails"
+
+
+WORST = [{"where": f"shot {i}", "problem": f"problem number {i}", "fix": f"the fix for {i}"} for i in range(3)]
+
+
+def test_the_critique_loop_fails_a_review_with_any_dimension_under_8_and_keeps_its_lessons(tmp_path):
+    """Task 10: a high total cannot carry one weak dimension; the review must score exactly the
+    brief's dimensions and name three problems; and what it found reaches the next script and
+    storyboard briefs through the channel's lessons file."""
+    from studio.core import lessons
+    from studio.core.briefs import SPECS, build, target_sha, validate
+    from studio.core.config import Pack
+    from studio.core.schemas import Stage
+    root = tmp_path / "channels" / "c" / "episodes" / "EP01"
+    root.mkdir(parents=True)
+    (root / "master.mp4").write_bytes(b"master")
+    fmt, pack, spec = Format.load("presenter"), Pack.load("general"), SPECS[Stage.B9Q_QC_REVIEW]
+    good = {"target_sha": target_sha(Stage.B9Q_QC_REVIEW, root), "score": 95, "passed": False, "worst": WORST,
+            "dimensions": {"promise": 9, "host": 8, "artefacts": 10, "voice": 8}}
+    data, found = validate(spec, good, root=root, fmt=fmt, pack=pack)
+    assert found == [] and data["passed"] is True
+    weak = {**good, "passed": True, "dimensions": {**good["dimensions"], "host": 7}}
+    data, found = validate(spec, weak, root=root, fmt=fmt, pack=pack)
+    assert found == [] and data["passed"] is False
+    renamed = {**good, "dimensions": {"promise": 9, "host": 9, "artefacts": 9, "sound": 9}}
+    assert [f.check for f in validate(spec, renamed, root=root, fmt=fmt, pack=pack)[1]] == ["dimensions"]
+    assert validate(spec, {**good, "worst": WORST[:2]}, root=root, fmt=fmt, pack=pack)[1]
+    assert validate(spec, {**good, "dimensions": {**good["dimensions"], "voice": 11}},
+                    root=root, fmt=fmt, pack=pack)[1]
+
+    lessons.record(root, "B9Q", WORST)
+    lessons.record(root, "B9Q", WORST[1:] + WORST[:1])          # a re-review replaces its entry
+    ep2 = root.parent / "EP02"
+    ep2.mkdir()
+    script_brief = build(SPECS[Stage.B3_SCRIPT], topic="t", root=ep2, fmt=fmt, pack=pack)
+    assert [e["worst"][0]["where"] for e in script_brief["lessons"]] == ["shot 1"]
+    assert build(SPECS[Stage.B1_PACKAGE], topic="t", root=ep2, fmt=fmt, pack=pack)["lessons"] == []
+    qc_brief = build(spec, topic="t", root=ep2, fmt=fmt, pack=pack)
+    assert qc_brief["review_dimensions"] == ["promise", "host", "artefacts", "voice"]
+    assert qc_brief["critique_floor"] == 8
 
 
 def test_an_agent_walk_on_an_auto_channel_waits_for_the_fact_checker(studio, tmp_path):

@@ -15,7 +15,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from studio.checks import Finding, check_cohort, check_licences
-from studio.core import briefs
+from studio.core import briefs, lessons
 from studio.core.briefs import SPECS
 from studio.core.cas import AssetStore
 from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PlatformSpec
@@ -212,6 +212,8 @@ def cmd_ingest(a: argparse.Namespace) -> int:
         out = root / spec.artefact
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        if spec.stage in briefs.REVIEW_DIMENSIONS:
+            lessons.record(root, spec.stage.value, data["worst"])
         if spec.records_step:
             ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
             with store.step(a.episode, spec.stage, ihash) as holder:

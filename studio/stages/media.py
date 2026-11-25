@@ -10,7 +10,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from studio.checks import check_durations
+from studio.checks import CODE_OR_SUPPLIED, check_durations
 from studio.core.cas import hash_inputs, sha256_file
 from studio.core.config import ROOT as ROOT_DIR
 from studio.core.config import PlatformSpec
@@ -25,7 +25,7 @@ from studio.render.assemble import (concat_with_silence, concat_with_transitions
                                     mux, probe)
 from studio.render.captions import caption_band_top
 from studio.render.sfx import layer, sfx_track
-from studio.render.shotplan import compose, plan_shots
+from studio.render.shotplan import DRAWN_IN_CODE, compose, plan_shots
 from studio.render.verticals import cut_vertical
 
 
@@ -43,8 +43,8 @@ def b5_voice(ctx: Context) -> Path:
     host = next((c for c in cast.values() if c["role"] == "host"), None)
     narrator = (host or {}).get("voice_id") or ctx.fmt.providers.get("narrator_voice", "am_michael")
     tts, align = ctx.providers["tts"], ctx.providers["align"]
-    wavs, voices = [], set()
-    for c in chunks:
+    wavs, takes, voices, revoiced = [], [], set(), []
+    for i, c in enumerate(chunks):
         voice = cast.get(c.get("speaker") or "", {}).get("voice_id") or narrator
         lang = ctx.fmt.providers.get("lang", "en")
         voices.add(voice)
@@ -55,7 +55,12 @@ def b5_voice(ctx: Context) -> Path:
                           getattr(tts, "speed", 1.0))[:16]
         wav = ctx.path("vo", f"{key}.wav")
         wav = wav if wav.exists() else tts.speak(spoken, wav, voice=voice, lang=lang)
-        wavs.append(_paced(ctx, tts, spoken, voice, lang, wav))
+        wav, speed = _paced(ctx, tts, spoken, voice, lang, wav)
+        wav, words, wer, tried = _retaken(ctx, tts, align, spoken, c["text"], voice, lang, wav, speed)
+        if len(tried) > 1:
+            revoiced.append({"chunk": i, "wer": tried})
+        wavs.append(wav)
+        takes.append((words, wer))
     match_levels(wavs, target_lufs=-20.0)
     parts, cursor_ms, timeline = [], 0, []
     for c, wav in zip(chunks, wavs):
@@ -72,17 +77,14 @@ def b5_voice(ctx: Context) -> Path:
     # caught ‖ him", seen in the first film). Per chunk, drift is bounded by one
     # sentence and every gap between chunks is exact.
     alignment, wers = [], []
-    for c, wav, t in zip(chunks, wavs, timeline):
+    for (words, wer), t in zip(takes, timeline):
         off = t["start_ms"] / 1000
-        words = align.align(wav, c["text"])
-        # Heard-vs-written, per line, when the aligner transcribes (Whisper does; the mock
-        # does not, and reports None). LOCK 3 reads it to catch a mispronounced line.
-        wers.append(getattr(align, "last_wer", None))
+        wers.append(wer)
         alignment += [{**w, "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3)}
                       for w in words]
     ctx.write_json("alignment.json", alignment)
     ctx.write_json("voice_report.json", {
-        "voices": sorted(voices), "wer": wers,
+        "voices": sorted(voices), "wer": wers, "revoiced": revoiced,
         "advisory": [str(f) for f in check_durations(alignment, timeline)]})
     return vo
 
@@ -90,20 +92,59 @@ def b5_voice(ctx: Context) -> Path:
 PACE_MAX, PACE_TARGET, SLOWEST = 185.0, 170.0, 0.7
 
 
-def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> Path:
+def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> tuple[Path, float | None]:
     """REQ-020: a line over the pace band is voiced again, slower in proportion. One speed for
     the whole voice left short lines at 224-237 wpm while long ones sat in the band (real run,
-    2026-11-19). A provider with no speed control is left as it is."""
+    2026-11-19). A provider with no speed control is left as it is. Returns the take and the
+    speed it was spoken at (None without speed control)."""
     base, words = getattr(tts, "speed", None), len(spoken.split())
     if base is None or words < 4:
-        return wav
+        return wav, base
     wpm = words / (float(probe(wav)["format"]["duration"]) / 60)
     if wpm <= PACE_MAX:
-        return wav
+        return wav, base
     speed = round(max(SLOWEST, base * PACE_TARGET / wpm), 3)
+    return _take(ctx, tts, spoken, voice, lang, speed), speed
+
+
+def _take(ctx: Context, tts, spoken: str, voice: str, lang: str, speed: float) -> Path:
     key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""), speed)[:16]
-    slow = ctx.path("vo", f"{key}.wav")
-    return slow if slow.exists() else tts.speak(spoken, slow, voice=voice, lang=lang, speed=speed)
+    out = ctx.path("vo", f"{key}.wav")
+    return out if out.exists() else tts.speak(spoken, out, voice=voice, lang=lang, speed=speed)
+
+
+#: Each retake is spoken this much slower than the take before it was paced at.
+RETAKE_SLOWER = (0.94, 0.88)
+
+
+def _retaken(ctx: Context, tts, align, spoken: str, text: str, voice: str, lang: str, wav: Path,
+             speed: float | None) -> tuple[Path, list[dict], float | None, list[float | None]]:
+    """A line heard more than WER_LIMIT away from its script is voiced again (Task 10;
+    09-LANDSCAPE.md item 14). Kokoro is deterministic, so a retake at the same speed is the
+    same take; speaking a little slower is the free variation. Retakes stop at the first one
+    that passes, and the take heard closest to the script is kept, so a retake that is worse
+    never replaces a better one. An aligner that does not transcribe (WER None) and a TTS
+    without speed control are left as they are. Returns (take, its word timings, its WER,
+    every WER measured in order)."""
+    from studio.checks.quality import WER_LIMIT
+    words = align.align(wav, text)
+    tried = [getattr(align, "last_wer", None)]
+    best = (tried[0], wav, words)
+    if tried[0] is None or tried[0] <= WER_LIMIT or speed is None:
+        return wav, words, tried[0], tried
+    for factor in RETAKE_SLOWER:
+        slower = round(max(SLOWEST, speed * factor), 3)
+        if slower >= speed:
+            break
+        retake = _take(ctx, tts, spoken, voice, lang, slower)
+        retake_words = align.align(retake, text)
+        wer = getattr(align, "last_wer", None)
+        tried.append(wer)
+        if wer is not None and wer < best[0]:
+            best = (wer, retake, retake_words)
+        if wer is not None and wer <= WER_LIMIT:
+            break
+    return best[1], best[2], best[0], tried
 
 
 def _ensure_references(ctx: Context, style: str, cast: list[dict]) -> dict[str, Path]:
@@ -224,7 +265,7 @@ def b6_shots(ctx: Context) -> Path:
     stills: dict[str, Path] = {}
     for s in shots:
         key = s["still_key"]
-        if key in stills or s["motion"] == "chart":     # a chart is drawn, not imagined
+        if key in stills or s["motion"] in DRAWN_IN_CODE:   # drawn, not imagined
             continue
         if s["motion"] == "asset":
             stills[key] = ROOT_DIR / s["asset"]
@@ -260,6 +301,11 @@ def b6_shots(ctx: Context) -> Path:
             ident = json.dumps(s["chart"], sort_keys=True)
             from studio.render.charts import VERSION as chart_version
             return ctx.path("clips", f"{hash_inputs(ident, 'chart', chart_version, frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
+        if s["motion"] == "drawn":
+            # The page's bytes are in the key, so an edited page is drawn again.
+            from studio.render.drawn import VERSION as drawn_version
+            page = ROOT_DIR / s["drawn"]["page"]
+            return ctx.path("clips", f"{hash_inputs(sha256_file(page), json.dumps(s['drawn'].get('params', {}), sort_keys=True), 'drawn', drawn_version, frame_ms(s), plat.width, plat.height)[:16]}.mp4")
         still = stills[s["still_key"]]
         ident = still.name if still.parent.name == "stills" else sha256_file(still)
         return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
@@ -273,7 +319,7 @@ def b6_shots(ctx: Context) -> Path:
     prepare = getattr(video, "prepare", None)
     if prepare is not None:
         prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in camera_shots
-                 if s["motion"] != "chart" and not clip_path(s).exists()])
+                 if s["motion"] not in DRAWN_IN_CODE and not clip_path(s).exists()])
 
     def render(s: dict) -> tuple[int, Path]:
         clip = clip_path(s)
@@ -283,6 +329,11 @@ def b6_shots(ctx: Context) -> Path:
             from studio.render.charts import render_chart
             render_chart(ChartSpec.model_validate(s["chart"]), clip, duration_ms=frame_ms(s),
                          width=plat.width, height=plat.height, safe_area=plat.caption_safe_area)
+        elif not clip.exists() and s["motion"] == "drawn":
+            # Task 10: a cutaway drawn in code, captured by headless Chrome on the CPU.
+            from studio.render.drawn import render_drawn
+            render_drawn(ROOT_DIR / s["drawn"]["page"], clip, duration_ms=frame_ms(s),
+                         params=s["drawn"].get("params"), width=plat.width, height=plat.height)
         elif not clip.exists():
             video.animate(stills[s["still_key"]], clip, duration_ms=frame_ms(s),
                           motion=motion[s["idx"]])
@@ -301,7 +352,7 @@ def b6_shots(ctx: Context) -> Path:
     return concat_with_transitions([c for _, c in rendered],
                                    [by_idx[i].get("transition", "cut") for i, _ in rendered],
                                    ctx.path("picture.mp4"), lut=lut if lut.is_file() else None,
-                                   graded=[by_idx[i]["motion"] not in ("chart", "asset") for i, _ in rendered])
+                                   graded=[by_idx[i]["motion"] not in CODE_OR_SUPPLIED for i, _ in rendered])
 
 
 def b8_post(ctx: Context) -> Path:
