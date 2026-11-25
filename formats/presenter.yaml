@@ -16,6 +16,6 @@ providers:
   narrator_voice: af_heart
 shot_vocabulary: [presenter, medium, close, insert, chart, drawn]
 host_required: true
-cast_required: true
+cast_required: false        # the host alone explains; a story cast is optional (Task 10, autotest-EP02)
 hero_shot_budget: 0
 mean_shot_seconds_max: 5.0
