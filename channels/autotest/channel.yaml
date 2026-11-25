@@ -4,3 +4,9 @@ lock_policy: auto
 platforms: [youtube-long, youtube_shorts, instagram_reels, facebook_reels, tiktok, linkedin]
 veto_hours: 0
 min_gap_minutes: 0
+# DEBT-005: no licensed face-embedding model is wired, so the identity check cannot run on a
+# real master. Off until one is; LOCK 3 then no longer catches drift from the reference face.
+require_identity_check: false
+# Task 10 (2026-11-25): host shots render on the adopted v2.1 baseline (LongCat at wide,
+# medium and close), not on a Ken Burns still with a MuseTalk mouth.
+presenter_render: presenter-v2.1
