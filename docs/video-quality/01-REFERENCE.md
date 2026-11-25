@@ -236,6 +236,18 @@ not allowed. The score is the lowest level whose description fully holds.
 The reference scores itself 5 on S by definition. Its other reference values in the
 benchmark table are judgements from the frames: L4, R4, E4–5, G4, T4.
 
+### Publish bar (operator decision, 2026-11-25)
+
+A master is published only when the operator's rubric scores meet every minimum below, and
+every automatic floor in §7 also holds.
+
+| Rubric | Minimum to publish | Why |
+|---|---|---|
+| L lip-sync, R facial realism, I identity, T temporal stability | ≥ 4 | These are the faults a viewer reads as "AI"; at 4 none is seen at normal speed |
+| E expressions, G gestures and body, S reference similarity | ≥ 3 | A 4 here is sample-level acting, which is Task 11's goal; requiring it now would block every presenter episode |
+
+The bar is Task 10's pass criterion. Raising E, G or S to 4 is reconsidered after Task 11.
+
 ## 9. Calibration: the existing outputs against the reference
 
 Every clip was scored by the same command. Candidates were scored on the bake-off path
