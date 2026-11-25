@@ -109,6 +109,13 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
   `chart` cutaway for the rest of a long line (over about 6 s). Also put a cutaway between two
   presenter shots of the same framing, which would otherwise be a jump cut. Cutaways cost no
   GPU time, so they also shorten the render.
+- **A fresh treatment.** The brief's `style_rules` is the channel's `STYLE.md`: the look every
+  episode keeps. Follow all of it. Then, before opening the brief's `demo` file, write
+  `treatment`: six choices about how this episode is told (structure, opening, ending,
+  host_share, cutaway, rhythm), chosen from this script, not from any earlier episode. Only
+  then open the demo, to learn techniques, never to borrow its story or shots. Ingest refuses a
+  treatment that differs from the demo in fewer than `treatment_min_different` of the six, and
+  one whose `opening` is not what shot 0 is. Make every shot carry out the treatment.
 - **Lessons.** The brief's `lessons` lists the worst problems the last reviews found, with
   their fixes. Read them before writing any prompt, and do not repeat one.
 - `ambience` is the sound of the place: `wind`, `water`, `rain`, `fire`, `night`, `crowd`,
