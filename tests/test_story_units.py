@@ -288,6 +288,50 @@ def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):
     assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == (fast, None)   # no speed control
 
 
+def test_the_pace_band_scales_with_the_chosen_speed(tmp_path):
+    """The operator chose speed 1.1 (2026-11-28). A band fixed at 185 wpm would slow those lines
+    straight back down, so the band is scaled by the base speed: 185 x 1.1 = 203.5 wpm."""
+    from types import SimpleNamespace
+    import numpy as np
+    import soundfile as sf
+    from studio.stages.media import _paced
+
+    class Tts:                                  # 3.25 words a second at speed 1.0 = 195 wpm
+        speed = 1.1
+        calls = []
+
+        def speak(self, text, out, *, voice, lang="en", speed=None):
+            self.calls.append(speed)
+            sf.write(str(out), np.zeros(int(16000 * len(text.split()) / 3.25)), 16000)
+            return out
+
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "k"}))
+    (tmp_path / "vo").mkdir()
+    tts, line = Tts(), "the oceans were never what ran short"
+    wav = tts.speak(line, tmp_path / "vo" / "a.wav", voice="v")
+    assert _paced(ctx, tts, line, "v", "en", wav) == (wav, 1.1)      # 195 wpm is inside 203.5
+
+
+def test_stills_take_the_channel_host_and_cutaway_styles_else_the_episode_style():
+    """EP02's painted episode style made the host look painted, and then the painted cutaways beside
+    her photographed shots did the same (operator and B7E, 2026-11-28)."""
+    from studio.stages.media import _still_style
+    board = {"style": "editorial illustration, painted finish"}
+    host, cutaway = {"character_ids": ["host-01"]}, {"character_ids": []}
+    assert _still_style("a 35mm portrait", "a 35mm landscape", board, host) == "a 35mm portrait"
+    assert _still_style("a 35mm portrait", "a 35mm landscape", board, cutaway) == "a 35mm landscape"
+    assert _still_style("a 35mm portrait", None, board, cutaway) == board["style"]   # no cutaway_style
+    assert _still_style(None, None, board, host) == board["style"]                   # neither: as before
+
+
+def test_pauses_are_capped_by_the_format():
+    from studio.stages.media import _pauses
+    chunks = [{"beat_id": "b1", "pause_ms": 1000}, {"beat_id": "b1", "pause_ms": 200},
+              {"beat_id": "b1", "pause_ms": 800}, {"beat_id": "b2", "pause_ms": 1200}]
+    assert _pauses(chunks, {"pause_cap_ms": 300, "beat_pause_cap_ms": 500}) == [300, 200, 500, 500]
+    assert _pauses(chunks, {}) == [1000, 200, 800, 1200]                 # no caps: as written
+
+
 def test_a_line_heard_wrong_is_voiced_again_and_the_closest_take_kept(tmp_path):
     """Task 10 (09-LANDSCAPE item 14): a line over WER_LIMIT is retaken slower, retakes stop
     at the first pass, a worse retake never replaces a better take, and an aligner that does

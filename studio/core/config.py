@@ -140,6 +140,11 @@ class ChannelPolicy:
     #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. None keeps
     #: the original presenter path, a Ken Burns still with a MuseTalk mouth.
     presenter_render: str | None = None
+    #: The style of every still with a character on screen, in place of the episode's style, so a
+    #: painted episode look never paints the host. None keeps the episode's style for them too.
+    host_style: str | None = None
+    #: The style of every still without a character, in place of the episode's style. None keeps it.
+    cutaway_style: str | None = None
 
     @property
     def auto(self) -> bool:
@@ -171,7 +176,8 @@ class ChannelPolicy:
             min_quality=float(d.get("min_quality", 80)),
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
             require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
-            presenter_render=d.get("presenter_render"))
+            presenter_render=d.get("presenter_render"), host_style=d.get("host_style"),
+            cutaway_style=d.get("cutaway_style"))
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":

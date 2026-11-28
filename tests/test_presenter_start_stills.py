@@ -87,3 +87,33 @@ def test_v2_1_keys_are_unchanged_and_a_start_still_keys_its_own_clip(tmp_path):
     assert still3 == chars / cfg.stills["close"] and audio_sha3 == audio_sha
     assert name3 == f"{_key(b'close', audio_sha, cfg)}.mp4" != name21
     assert json.loads((tmp_path / "b" / "ch" / "episodes" / "EP01" / "presenter.json").read_text())[0]["clip"] == name3
+
+
+def test_v2_2_starts_each_framing_from_an_operator_approved_still():
+    """2026-11-28: EP02's host shots, drawn per episode, scored I3 with the operator. v2.2 is v2.1 with
+    the operator's approved per-framing stills; every one must exist and be attested in likeness.json."""
+    from pathlib import Path
+    host = Path("channels/autotest/characters/host-01")
+    v21, v22 = PresenterRender.load("presenter-v2.1"), PresenterRender.load("presenter-v2.2")
+    assert set(v22.stills) == {"wide", "medium", "close"}
+    attested = {v["ref"] for v in json.loads((host / "likeness.json").read_text()).values()}
+    for framing, name in v22.stills.items():
+        still = P.start_still(v22, framing, host / "ref-v1-3bd216cdee2a.png")
+        assert name in attested
+        assert hashlib.sha256(still.read_bytes()).hexdigest()[:12] in name
+    assert replace(v22, name=v21.name, sha=v21.sha, stills={}) == v21          # nothing else changed
+
+
+def test_v2_3_starts_from_the_approved_stills_with_their_backgrounds_blurred():
+    """2026-11-28: B7E read the wall map's invented lettering behind the host in every host shot. v2.3
+    is v2.2 with each still's background blurred; each must be attested, and its face must match."""
+    from pathlib import Path
+    host = Path("channels/autotest/characters/host-01")
+    v22, v23 = PresenterRender.load("presenter-v2.2"), PresenterRender.load("presenter-v2.3")
+    assert set(v23.stills) == {"wide", "medium", "close"} and v23.stills != v22.stills
+    attested = {v["ref"] for v in json.loads((host / "likeness.json").read_text()).values()}
+    for framing, name in v23.stills.items():
+        still = P.start_still(v23, framing, host / "ref-v1-3bd216cdee2a.png")
+        assert name in attested
+        assert hashlib.sha256(still.read_bytes()).hexdigest()[:12] in name
+    assert replace(v23, name=v22.name, sha=v22.sha, stills=v22.stills) == v22  # nothing else changed

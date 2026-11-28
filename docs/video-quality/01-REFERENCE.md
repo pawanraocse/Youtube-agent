@@ -248,6 +248,31 @@ every automatic floor in §7 also holds.
 
 The bar is Task 10's pass criterion. Raising E, G or S to 4 is reconsidered after Task 11.
 
+### Operator scores on record
+
+| Master | Date | L | R | E | G | I | T | S | Meets the bar |
+|---|---|---|---|---|---|---|---|---|---|
+| autotest-EP02 `master.mp4` (306.067 s, sha256 prefix 972004e0428febd0) | 2026-11-28 | 4 | 3 | 3 | **2** | 3 | 4 | **1** | No: R, I, G and S are below their minimums |
+| autotest-EP02 round 3, `drop/EP02-round3-review.mp4` (picture plus voice only, 270.8 s, sha256 prefix e75b3893457f7663) | 2026-11-28 | 4 | 4 | 3 | 3 | 4 | 4 | 3 | Yes, at the minimum on E, G and S |
+
+The operator's note on EP02: the character "seems slow and looks far away from realistic".
+Asked what "slow" meant, they said the host's speech and lip-sync are slow, and that she is
+easy to tell apart as AI while she speaks. The voice half was measured: 145 wpm overall, with
+65.1 s of silence (21%) from authored pauses and Kokoro at speed 1.0. From three samples the
+operator chose speed 1.1 with pauses capped at 300 / 500 ms (`formats/presenter.yaml`). The
+"looks AI" half is not addressed by that change.
+The score was given as "F3"; it is recorded as R (facial realism), the only criterion the
+rubric has for the face. EP02 passed every LOCK, and B9Q scored it 90/100, so the automatic
+gates and the agent reviewers both missed what the operator saw.
+
+Round 3 is the same episode after four changes:
+- The voice is at speed 1.1, with pauses capped.
+- Cutaways are drawn in a photographic `cutaway_style` instead of the painted episode style.
+- The host starts from the approved per-framing stills, with their backgrounds blurred (presenter-v2.3).
+- The storyboard is retimed: the opening is a ship under way, the host stays on screen 3.6 s at the question and 3.1 s at the close, and the closing dial card is gone.
+
+It was scored as a picture-plus-voice cut (no music, mix or captions), because B7E had not passed. B7E scored the same cut 80 and failed it on pacing 7 and variety 7, with two faults: a made-up name caption that LongCat burned into wide host shot 27, and a made-up ship name on shot 77's bow. LongCat runs at `cfg: 1.0`, so its negative prompt (which lists "subtitles") has no effect. Nothing yet rejects a clip or still that carries lettering.
+
 ## 9. Calibration: the existing outputs against the reference
 
 Every clip was scored by the same command. Candidates were scored on the bake-off path
