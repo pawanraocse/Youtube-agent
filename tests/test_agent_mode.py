@@ -90,7 +90,7 @@ def test_mock_mode_walks_every_stage_unattended(tmp_path, studio):
     assert code == 0 and out["ok"] is True
     assert "awaiting" not in out
     assert out["ran"][-1] == "B11"
-    assert out["verticals"] == 8
+    assert out["verticals"] == 4     # one per run of a clippable beat, not one per sentence
 
 
 def test_a_lock_waiting_on_a_human_is_blocked_not_failed(studio, tmp_path):

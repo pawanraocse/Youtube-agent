@@ -363,3 +363,27 @@ def test_a_vertical_hook_is_its_own_line_cut_at_a_word_never_a_stub():
     assert hook.endswith("…") and line.startswith(hook[:-1])
     assert line.split()[len(hook[:-1].split()) - 1].rstrip(",") == hook[:-1].split()[-1]   # whole words only
     assert _hook("  Short   line.  ") == "Short line."
+
+
+def test_a_vertical_spans_its_whole_clippable_beat_not_one_chunk():
+    """EP02 posted 1-second verticals: each clippable voice-over chunk was cut on its own."""
+    from studio.stages.media import _clip_spans
+    beats = {"hook": {"clippable": True}, "setup": {"clippable": False}, "payoff": {"clippable": True}}
+    timeline = [{"beat_id": "hook", "start_ms": 0, "end_ms": 4000, "text": "Ships slowed."},
+                {"beat_id": "hook", "start_ms": 4200, "end_ms": 9000, "text": "On every route."},
+                {"beat_id": "setup", "start_ms": 9200, "end_ms": 20000, "text": "Not clipped."},
+                {"beat_id": "payoff", "start_ms": 20000, "end_ms": 60000, "text": "First half."},
+                {"beat_id": "payoff", "start_ms": 60000, "end_ms": 115000, "text": "Second half."},
+                {"beat_id": "hook", "start_ms": 115000, "end_ms": 118000, "text": "A later run."}]
+    spans = _clip_spans(timeline, beats, max_ms=90_000)
+    assert [(s["beat_id"], s["start_ms"], s["end_ms"], s["text"]) for s in spans] == [
+        ("hook", 0, 9000, "Ships slowed."),            # both chunks, one vertical
+        ("payoff", 20000, 60000, "First half."),       # ends on the last sentence that fits 90 s
+        ("hook", 115000, 118000, "A later run.")]      # a beat that recurs later is its own moment
+
+
+def test_a_single_chunk_longer_than_the_cap_is_cut_at_the_cap():
+    from studio.stages.media import _clip_spans
+    spans = _clip_spans([{"beat_id": "b", "start_ms": 1000, "end_ms": 200_000, "text": "Long."}],
+                        {"b": {"clippable": True}}, max_ms=90_000)
+    assert [(s["start_ms"], s["end_ms"]) for s in spans] == [(1000, 91_000)]
