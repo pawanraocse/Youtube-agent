@@ -1,0 +1,46 @@
+[
+  {
+    "episode": "EP02",
+    "stage": "B7E",
+    "date": "2026-11-28",
+    "worst": [
+      {
+        "where": "shot 80",
+        "problem": "Still carried over, because the host clip was not re-rendered. The closing question ('will the throttle open, or will all those new ships keep the world sailing slow?') has the host on screen for only 1.8 s (298.9-300.7 s), and she reads a few years older and more lined than in shot 51. Shot 81's dial then gets 1.8 s, and at 301.5 s its needle is still upright with no '?' drawn.",
+        "fix": "Give chunk 57 to the host for 3.5 s (shot 80 to about 302.4 s), cut shot 81 to a 1.5 s dial that draws its '?' by 0.6 s (end 0.6), and keep shot 82 as the outro. For the next episode, regenerate the closing host still with shot 51's frame as the identity reference so her age holds."
+      },
+      {
+        "where": "shot 27",
+        "problem": "Shots 27 and 28 run the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s). This is the longest stretch of cards in the cut, and it follows straight on from the shot 26 host. With the pendulum cards in shots 24 and 25 before them, cards fill 18 of the 21 s from 88 s to 112.6 s.",
+        "fix": "Split chunk 20/21. Hold the curve only for 'roughly 30 percent more fuel' (about 3.5 s), put the throttle or engine-room kenburns still under the start of 'Run that backwards', and bring the backward curve back for its last 3 s."
+      },
+      {
+        "where": "shot 82",
+        "problem": "The outro still (bridge-wing rail and rope over four container ships on the horizon) has flat, blotchy dark streaks in the foreground water, and the ships trail no wake. On the final 'keep the world sailing slow' image they read as stopped, not slowly sailing.",
+        "fix": "Regenerate still 57.2 with 'each ship trailing a long faint wake, gentle even swell in the foreground' and render it with a slow pan in the direction the bows point, not pull_out, so the frame travels with the ships. In the storyboard, ask for a visible wake on any ship meant to read as moving."
+      }
+    ]
+  },
+  {
+    "episode": "EP02",
+    "stage": "B9Q",
+    "date": "2026-11-28",
+    "worst": [
+      {
+        "where": "shot 80",
+        "problem": "The closing host (cut in at 299.03 s, out at 300.83 s, 1.8 s) reads about ten years older than the same woman in shots 2, 7, 26 and 51. Her face is narrower and more lined, with heavier under-eye shadow. Hair, glasses, forehead freckles, white collar, teal sweater and watch all match, so she is plausibly the same person, but she has aged. identity.json has similarity null for every host shot, so nothing measured catches this.",
+        "fix": "Re-render shot 80 with shot 51's frame at 191.0 s as the identity reference and run it to about 302.4 s so it covers all of 'So when fuel gets cheap again, will the throttle open,'. Cut shot 81's dial to 1.5 s with the '?' drawn by 0.6 s. Until a face-embedding model is wired (DEBT-005), compare every presenter still with shot 2's before rendering."
+      },
+      {
+        "where": "chunk 44",
+        "problem": "The title's 'who pays' gets a thin answer on the shipper side. Carriers paying for the ninth ship is shown well (shots 53-61, 59% shrinking to 10-25%). Cargo owners, the other payer the promise names, get one hedged line ('might also pay more for what it calls goods in progress') over a stock carton shot (63), with no figure and no card.",
+        "fix": "For the next episode, give each payer the title names its own number and its own drawn card. Here that would be the ledger page in 'pays' mode ticking 'cargo owners' with the extra week in transit shown as inventory tied up at sea, not a stock shot. If research has no figure, write that plainly in one line rather than hedging."
+      },
+      {
+        "where": "shot 27",
+        "problem": "Shots 27 and 28 play the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s), right after the 3.2 s shot 26 host. Counting the pendulum cards in shots 24-25, the 25 s from 88 s to 112.6 s has only one non-card shot. This is the slowest stretch of the episode, inside the payoff beat.",
+        "fix": "Hold shot 27 only through 'roughly 30 percent more fuel' (about 3.5 s). Put the engine-room or throttle still (shot 9's lever) under 'Run that backwards' for 2.5 s, then bring back the backward curve for its last 3 s. No card page should run more than 6 s back to back with the same page."
+      }
+    ]
+  }
+]

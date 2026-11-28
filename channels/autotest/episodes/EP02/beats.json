@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b1_cold_open",
+    "kind": "cold_open",
+    "summary": "No intro. Open on the paradox the viewer cannot answer, correctly dated: between Q4 2025 and mid-April 2026 container ships slowed on route after route, except one major route, which sped up [s4]. 'Why that one?' lands inside 8 seconds. Do not name the route or the cause. Then the numbers, one pair only, like for like: Alphaliner's fleet average went from 15.58 knots in Q4 2025 to 15.18 on 14 April [s5] (15.22 and 2.3% go on the chart only, not in the narration), with almost all of the drop after 28 February [s5]. No 'no storm, no new rule' (no source says either), no 'why at once' (the viewer answers it with 'fuel'), and do NOT mention fuel prices in this beat. No superlative. The route question is answered at the end of b5. Stands alone as a 'the world's ships slowed down, except one route' clip.",
+    "target_seconds": 23.0,
+    "clippable": true
+  },
+  {
+    "id": "b2_promise",
+    "kind": "promise",
+    "summary": "The eight words as a sentence: this is what one slower knot saves a shipping line, and who ends up paying for it. Then the counter-intuitive fact in ONE line, attributed to the study and not to the IMO as an organisation: a study published by the IMO found ship speeds are 'susceptible to fluctuating market forces' and not fixed by design [s1]. Say it once; b3 shows it. Do not chart a 2008 fleet average; none exists in the research.",
+    "target_seconds": 17.0,
+    "clippable": false
+  },
+  {
+    "id": "b3_escalation_pendulum",
+    "kind": "escalation",
+    "summary": "Slow steaming is the third swing of a pendulum, not a 2008 invention. Drawn timeline, design speeds only: 22-23 knots in the mid-1970s, below 20 knots by 1983-84 after the oil shocks, back up to about 24 knots over 1986-1999 [s13]. Then fuel roughly doubled, from about $350 to about $700 a tonne between July 2007 and July 2008, and lines slowed from 2007 [s13]. Maersk, by its own account, began trials in 2007 and put its fleet of about 500 ships on one low-load policy in early 2009 [s12]: attribute both to Maersk ('Maersk says'). The same IMO-published study adds the mirror image: container-ship speeds rose again in 2015-2016 [s1]. Leave emissions out, because they never come back, and do not claim fuel was cheap then (no source says so). Close with one line only: 2026 is the same swing, in weeks rather than years [s5]. Say 'ships that once ran at 24-27 knots', never 'the fleet averaged X in 2008'. Stands alone as a 'ships have slowed like this before' clip.",
+    "target_seconds": 60.0,
+    "clippable": true
+  },
+  {
+    "id": "b4_escalation_saving",
+    "kind": "escalation",
+    "summary": "What a knot is worth, and the beat must answer its own question per knot and in money. Alphaliner's rule of thumb: a 10% speed increase needs roughly 30% more fuel [s8]. Lloyd's Register's example ship, sized for 6,800 TEU: 25 down to 22 knots saves an estimated 61 tonnes of fuel a day [s13]. Then one labelled sum, said aloud as the script's own: about 20 tonnes a day per knot, or roughly $14,000 a day at mid-2008's price of about $700 a tonne (61/3 x 700, both from s13). Then Wartsila's deeper cut, as a calculation with no ship size (s11 gives none for it): 27 to 18 knots cuts hourly fuel 75% and, because the voyage is longer, 59% per Asia-Europe-Asia round trip [s11]. Hourly and round-trip are two separate on-screen figures with a pause between them; the 59% is calculated, not measured. No Emma Maersk tonnage. Stands alone as a 'slower ships burn 59% less fuel' clip.",
+    "target_seconds": 77.0,
+    "clippable": true
+  },
+  {
+    "id": "b5_payoff",
+    "kind": "payoff",
+    "summary": "First the fleet-wide slowdown, as plain exposition and not as a reveal: between October 2025 and April 2026 Singapore ship fuel almost doubled [s4], with one grade hitting a record in March as Middle East tensions pushed prices up [s6] (mention the conflict only as the cause of the fuel-price move). ENGINE reported Alphaliner's view that the prices prompted lines to slow to cut fuel costs [s4]. 'Rival lines moved together because the same price pushed on all of them' is said as the script's own reading, not as s4's. Price the 2026 move: the cut was 2.3%, just over a third of a knot (0.36) [s4], and by Alphaliner's rule of thumb [s8] that is roughly 7% less fuel an hour, said aloud as the script's own arithmetic. Then who pays, explicitly switching back to Wartsila's 27-to-18-knot example so the week is not heard as 2026's cost: about a week longer Asia to Europe [s11]; a weekly loop needs more ships [s11]; in 2008 a CMA CGM director said lines running eight ships per loop were looking for a ninth [s13]; the ninth ship costs money to own and run [s11]; so the 59% shrinks to the 10-25% overall CARRIER saving per industry estimates cited by Wartsila [s11]. Then, with no number, s11's own words: for some goods, cargo owners might pay more for 'goods in progress'. Close on the cold-open question: the route that sped up was Far East-Europe, +1.3% between Q4 2025 and mid-April, while ships went round the Cape of Good Hope, and ENGINE reported carriers steaming harder there to keep schedules [s4]. Final twist, and never 'even with fuel at double': after 1 March even that route slowed, by about 0.7% [s4]. Operating costs only: no freight-rate, stock or bunker-trading framing. Stands alone as a 'the 59% that shrinks to 10-25%' clip.",
+    "target_seconds": 134.0,
+    "clippable": true
+  },
+  {
+    "id": "b6_loop",
+    "kind": "loop",
+    "summary": "Turn to what comes next. BIMCO says ships are slower 'possibly to save fuel' (keep the 'possibly') and expects carriers to keep cutting speed through 2027, with an orderbook of more than 14 million TEU, about 42% of today's fleet [s10]. Bridge the premise in s11's own terms only: slower loops need more ships, and in 2010 Wartsila reported about 450 idle container ships back at work since January, and said slow steaming had greatly contributed [s11]. Never say slow steaming 'soaked up' or 'absorbed' the glut. End on a real open question the next series answers: when fuel gets cheap again, does the throttle open, or do all those new ships keep the world sailing slow? No request to subscribe.",
+    "target_seconds": 44.0,
+    "clippable": false
+  }
+]

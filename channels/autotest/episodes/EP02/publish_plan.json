@@ -1,0 +1,57 @@
+{
+  "posts": {
+    "youtube-long": {
+      "title": "Fuel Nearly Doubled, So the World's Container Ships Slowed Down",
+      "caption": "Container ships slowed to 15.18 knots in April 2026, and one route sped up. This video follows what a slower knot saves a shipping line, why the saving shrinks once extra ships are needed, and who ends up paying. The 59 percent figure in the video is a Wartsila calculation for one deep cut, not a measured result.\n\nSources: Alphaliner data via ENGINE and SAFETY4SEA, the IMO's Fourth GHG Study, Lloyd's Register, Wartsila, BIMCO, Maersk. This video was presented by an AI host.",
+      "hashtags": [
+        "#ContainerShips",
+        "#SlowSteaming",
+        "#Shipping",
+        "#SupplyChain"
+      ]
+    },
+    "youtube_shorts": {
+      "title": "Ships Slowed Down On Purpose",
+      "caption": "Container ships got slower this year, except one route that sped up.",
+      "hashtags": [
+        "#ContainerShips",
+        "#Shipping"
+      ]
+    },
+    "instagram_reels": {
+      "title": "Why container ships are sailing slower",
+      "caption": "Almost every container route slowed this year. One sped up.\nFuel prices almost doubled, and a third of a knot became worth saving. The catch is that a slower loop needs more ships.",
+      "hashtags": [
+        "#ContainerShips",
+        "#Shipping",
+        "#SupplyChain",
+        "#SlowSteaming"
+      ]
+    },
+    "facebook_reels": {
+      "title": "Why container ships slowed down",
+      "caption": "When ship fuel nearly doubled, shipping lines eased off the throttle. Here is what that saves, and what it costs.",
+      "hashtags": [
+        "#Shipping"
+      ]
+    },
+    "tiktok": {
+      "title": "Ships slowed down on purpose",
+      "caption": "Why are the world's biggest ships sailing slower on purpose?",
+      "hashtags": [
+        "#ships",
+        "#shipping",
+        "#supplychain",
+        "#learnontiktok"
+      ]
+    },
+    "linkedin": {
+      "title": "Why Ships Slow Down Every Time Fuel Gets Expensive",
+      "caption": "Container ships have done this before: slowed in the 1970s, in 2008, and again this year as fuel nearly doubled. Alphaliner puts the 2026 fleet cut at 2.3 percent, a little over a third of a knot.\nThe saving has a cost. Slower loops need more ships to keep weekly port calls, and industry estimates cited by Wartsila put the overall carrier saving at 10 to 25 percent, well below the headline fuel figure.\nThe open question is whether the fleet speeds up when fuel gets cheap, or stays slow because of the ships already on order.",
+      "hashtags": [
+        "#Shipping",
+        "#SupplyChain"
+      ]
+    }
+  }
+}

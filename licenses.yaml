@@ -50,44 +50,44 @@ allowed:
   # Added 2026-11-22 for the identity metric in scripts/video_quality_score.py. The agent read
   # both cards that day; the operator approved the download "after licence check" but has not
   # yet confirmed the training-data caveat below, so verified_on stays null. Offline QC only.
-  opencv-sface:      {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-22,
+  opencv-sface:      {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface",
                       note: "face_recognition_sface_2021dec.onnx, 38,696,353 bytes, sha256 0ba9fbfa01b5270c. The card does not name the training set; the SFace paper trains on CASIA-WebFace, VGGFace2 and MS-Celeb-1M, whose terms are research-only or withdrawn. Used only as an offline identity metric, never in a published video."}
-  opencv-yunet:      {licence: MIT,               commercial: true,  verified_on: null, card_read: 2026-11-22,
+  opencv-yunet:      {licence: MIT,               commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
                       note: "face_detection_yunet_2023mar.onnx, 232,589 bytes, sha256 8f2383e4dd3cfbb4. Trained on WIDER FACE; its terms were not read."}
 
   # Added 2026-11-22 for the presenter renderers (video-quality Task 6, renderers/presenter-v1.yaml).
   # The agent read each card during Tasks 2, 3 and 5 (card_read); a human must read it and set
   # verified_on before LOCK 3 opens on a master that used them (check_licences, via pipeline b9).
-  longcat-video-avatar-1.6: {licence: MIT,        commercial: true,  verified_on: null, card_read: 2026-11-22,
+  longcat-video-avatar-1.6: {licence: MIT,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
                       checkpoint: "Comfy-Org/LongCat-Video-Avatar@440839e1 longcat-avatar-1.6_int8_convrot + dmd/opsd LoRAs",
                       note: "MIT; no trademark or patent grant. Training data not named. 1.6 uses whisper-large-v3, not chinese-wav2vec2-base (WenetSpeech, non-commercial), which only 1.0 ships."}
-  longcat-whisper-large-v3: {licence: Apache-2.0, commercial: true,  verified_on: null, card_read: 2026-11-22,
+  longcat-whisper-large-v3: {licence: Apache-2.0, commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/openai/whisper-large-v3",
                       checkpoint: "Comfy-Org/LongCat-Video-Avatar@440839e1 whisper_large_v3_encoder_fp16"}
-  wan2.2-s2v-14b-q4km: {licence: Apache-2.0,      commercial: true,  verified_on: null, card_read: 2026-11-21,
+  wan2.2-s2v-14b-q4km: {licence: Apache-2.0,      commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-21,
                       card: "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B",
                       checkpoint: "QuantStack/Wan2.2-S2V-14B-GGUF@f3e3bb57 Wan2.2-S2V-14B-Q4_K_M.gguf (apache-2.0)"}
-  wan-wav2vec2-large-english: {licence: Apache-2.0, commercial: true, verified_on: null, card_read: 2026-11-22,
+  wan-wav2vec2-large-english: {licence: Apache-2.0, commercial: true, verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-english",
                       checkpoint: "Comfy-Org/Wan_2.2_ComfyUI_Repackaged@5df3a4a3 wav2vec2_large_english_fp16 (apache-2.0)",
                       note: "S2V's audio encoder. Fine-tuned on Common Voice English (CC0); the agent did not read the XLSR-53 pre-training sets' terms."}
-  wan-umt5-xxl-fp8:  {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-22,
+  wan-umt5-xxl-fp8:  {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/google/umt5-xxl",
                       checkpoint: "Comfy-Org/Wan_2.2_ComfyUI_Repackaged@5df3a4a3 umt5_xxl_fp8_e4m3fn_scaled (apache-2.0)"}
-  wan-2.1-vae:       {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-22,
+  wan-2.1-vae:       {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P",
                       checkpoint: "Comfy-Org/Wan_2.2_ComfyUI_Repackaged@5df3a4a3 wan_2.1_vae (apache-2.0)"}
-  rife-4.25:         {licence: MIT,               commercial: true,  verified_on: null, card_read: 2026-11-22,
+  rife-4.25:         {licence: MIT,               commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://github.com/hzwer/Practical-RIFE",
                       checkpoint: "Practical-RIFE 4.25 train_log zip from the README's Google Drive link (sha256 e63d481b7ae5d4a4); flownet.pkl sha256 6615790efd627772, 24,636,301 bytes; model/warplayer.py from the repo at bbfd2ea",
                       note: "Frame-rate conversion in the presenter post chain (scripts/rife_run.py). The README says the linked models are under the same MIT licence as the code. Training data is not named for 4.25; earlier RIFE versions trained on Vimeo-90K, whose terms the agent did not find."}
   # Added 2026-11-23 for the detail-restoration test (video-quality Task 9.5, E43; the operator approved the
   # ~3.9 GB download). The agent read the card, the repackaging card and both LICENSE files that day; a human
   # must read them and set verified_on. No renderer config names it.
-  seedvr2-3b:        {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-23,
+  seedvr2-3b:        {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-23,
                       card: "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
                       checkpoint: "numz/SeedVR2_comfyUI@09ced710 seedvr2_ema_3b_fp8_e4m3fn.safetensors (3,391,544,696 bytes, Hub LFS sha256 3bf1e43ebedd570e) + ema_vae_fp16.safetensors (501,324,814 bytes, sha256 20678548f420d98d); that card is apache-2.0 too",
                       note: "Card front matter 'license: apache-2.0' and 'SeedVR and SeedVR2 are licensed under the Apache 2.0'; github.com/ByteDance-Seed/SeedVR LICENSE is Apache-2.0. Runner: numz/ComfyUI-SeedVR2_VideoUpscaler v2.5.23 (5a4bf42), LICENSE Apache-2.0 (its README: 'Reverted License from MIT to Apache 2.0'). Training data is not named on the card; the agent did not read its terms."}

@@ -415,10 +415,9 @@ def b10_multiply(ctx: Context) -> Path:
     timeline = ctx.read_json("vo_timeline.json")
     words = ctx.read_json("alignment.json", [])
     source = ctx.path("master_clean.mp4") if (ctx.root / "master_clean.mp4").exists() else ctx.path("master.mp4")
-    clippable = [t for t in timeline if beats[t["beat_id"]]["clippable"]]
     made = []
-    for i, seg in enumerate(clippable[:8]):
-        end = min(seg["end_ms"], seg["start_ms"] + spec.max_seconds * 1000)
+    for i, seg in enumerate(_clip_spans(timeline, beats, spec.max_seconds * 1000)[:8]):
+        end = seg["end_ms"]
         raw = cut_vertical(source, ctx.path("verticals", f"v{i:02d}.raw.mp4"),
                            start_ms=seg["start_ms"], end_ms=end, width=spec.width, height=spec.height)
         t0, t1 = seg["start_ms"] / 1000, end / 1000
@@ -429,6 +428,26 @@ def b10_multiply(ctx: Context) -> Path:
         made.append({"file": str(out), "beat_id": seg["beat_id"],
                      "hooks": {t: _hook(seg["text"]) for t in spec.targets}})
     return ctx.write_json("verticals.json", made)
+
+
+def _clip_spans(timeline: list[dict], beats: dict[str, dict], max_ms: int) -> list[dict]:
+    """One span per run of a clippable beat's chunks: the beat is the moment designed to
+    stand alone, a chunk is one sentence of it. A run longer than the cap ends on the last
+    chunk that fits, so it closes on a sentence; a single chunk over the cap is cut at it."""
+    spans: list[dict] = []
+    prev = None
+    for t in timeline:
+        if not beats[t["beat_id"]]["clippable"]:
+            prev = None
+            continue
+        if prev is not None and prev["beat_id"] == t["beat_id"]:
+            if t["end_ms"] - prev["start_ms"] <= max_ms:
+                prev["end_ms"] = t["end_ms"]
+            continue
+        prev = {"beat_id": t["beat_id"], "start_ms": t["start_ms"], "text": t["text"],
+                "end_ms": min(t["end_ms"], t["start_ms"] + max_ms)}
+        spans.append(prev)
+    return spans
 
 
 def _hook(text: str, limit: int = 100) -> str:

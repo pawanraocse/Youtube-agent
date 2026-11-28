@@ -1,0 +1,1638 @@
+{
+  "treatment": {
+    "structure": "compare",
+    "opening": "cutaway",
+    "ending": "open_question",
+    "host_share": "mostly_cutaway",
+    "cutaway": "diagram",
+    "rhythm": "breathe"
+  },
+  "style": "Contemporary editorial illustration with a painted, lightly textured finish, muted sand, ochre, deep teal and slate palette, soft natural daylight, present-day Panama and world shipping, 35mm lens with gentle depth of field and a clear foreground, middle ground and background.",
+  "negative": "text, watermark, logo, extra fingers, deformed hands, blurry",
+  "music_mood": "calm",
+  "music": null,
+  "sfx": false,
+  "ambience": "water",
+  "shots": [
+    {
+      "chunk": 0,
+      "prompt": "Drawn cutaway: lanes page, slow",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/lanes.html",
+        "params": {
+          "mode": "slow",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 1,
+      "prompt": "Drawn cutaway: lanes page, except",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/lanes.html",
+        "params": {
+          "mode": "except",
+          "end": 1.3
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 2,
+      "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she faces the camera and asks the question directly, a puzzled half-smile, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "presenter",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 3,
+      "prompt": "Drawn cutaway: dial page, The fleet slowed",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/dial.html",
+        "params": {
+          "min": 14.5,
+          "max": 16,
+          "ticks": [
+            14.5,
+            15,
+            15.5,
+            16
+          ],
+          "unit": "fleet average speed, knots",
+          "from": 15.58,
+          "to": 15.18,
+          "from_text": "late 2025: 15.58 knots",
+          "to_text": "14 April: 15.18",
+          "title": "The fleet slowed",
+          "source": "Alphaliner via SAFETY4SEA, April 2026",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 3,
+      "prompt": "A container ship far out on a flat, calm sea, moving slowly with almost no wake, seen from high on a sea cliff, bare rock and tufts of grass at the cliff edge in the foreground, soft morning daylight from the left, haze on the horizon, the sea below open water with no people, no swimmers and no boats other than the ship",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 4,
+      "prompt": "Drawn cutaway: span page, When the drop came",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/span.html",
+        "params": {
+          "title": "When the drop came",
+          "source": "Alphaliner via SAFETY4SEA, April 2026",
+          "ticks": [
+            {
+              "at": 0,
+              "text": "late 2025"
+            },
+            {
+              "at": 0.7,
+              "text": "28 February"
+            },
+            {
+              "at": 1,
+              "text": "14 April"
+            }
+          ],
+          "band": {
+            "from": 0.7,
+            "to": 1,
+            "text": "almost all of the drop"
+          },
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 5,
+      "prompt": "Drawn cutaway: ledger page, promise",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/ledger.html",
+        "params": {
+          "mode": "promise",
+          "saves": [
+            "fuel per hour",
+            "fuel per voyage"
+          ],
+          "pays": [
+            "carriers, for extra ships",
+            "cargo owners"
+          ],
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 5,
+      "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she turns from the charts to the camera and makes the promise plainly, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "presenter",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 6,
+      "prompt": "Drawn cutaway: quote page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/quote.html",
+        "params": {
+          "text": "susceptible to fluctuating market forces",
+          "quoted": true,
+          "who": "Fourth IMO GHG Study 2020, on ship operating speeds",
+          "source": "IMO, Fourth GHG Study, 2020",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 6,
+      "prompt": "A ship's polished brass throttle lever in an engine control room, worn smooth by hands, deep teal paintwork behind, soft daylight from the left, shallow depth of field",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 7,
+      "prompt": "An older, narrower container ship of an earlier era carrying a modest load of boxes, seen from the air high above and far off its side, a calm swell all around it, soft daylight from the left, open water with no people, no swimmers and no boats other than the ship",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 8,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 1,
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 9,
+      "prompt": "An oil refinery seen from far across flat marshland in hazy late-afternoon light from the left, tall flare stacks burning bright orange, rows of dark storage tanks, reeds in the foreground",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 10,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 3,
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 11,
+      "prompt": "A sleek, fast container ship alone on an empty ocean that stretches to the horizon, a tall white bow wave and a single long straight wake behind it, seen from the air high above and far off its side, bright soft daylight from the left, deep unbroken blue-green water all around",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 11,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 4,
+          "end": 2.3
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 12,
+      "prompt": "Close detail of a heavy black fuel hose and its brass coupling on the deck of a bunker barge, soft daylight from the left, water beyond out of focus",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 13,
+      "prompt": "A small bunker barge moored alongside a container ship at anchor, both seen from low on the water at a great distance, calm sea, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 13,
+      "prompt": "Chart: Ship fuel, dollars a tonne",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s13"
+        ],
+        "source_label": "Lloyd's Register, Container Ship Focus, September 2008",
+        "title": "Ship fuel, dollars a tonne",
+        "subtitle": "",
+        "unit": "$",
+        "labels": [
+          "July 2007",
+          "July 2008"
+        ],
+        "values": [
+          350.0,
+          700.0
+        ],
+        "display": [
+          "about $350",
+          "about $700"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 14,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 5,
+          "source": "Lloyd's Register 2008; Maersk 2011",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 15,
+      "prompt": "A long container ship sailing slowly far off on open grey-green water, seen from the empty deck of a small research vessel, its plain steel rail and a coil of rope in the near foreground, calm swell, soft daylight from the left, a wide pale sky, the water between them open sea with no people, no swimmers and no other boats",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 16,
+      "prompt": "Several container ships riding at anchor across a calm roadstead, seen from far away across the water in soft hazy daylight, a rocky shore in the foreground",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 16,
+      "prompt": "Chart: Maersk's whole fleet, early 2009",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s12"
+        ],
+        "source_label": "A.P. Moller-Maersk, Slow steaming: the full story, 2011",
+        "title": "Maersk's whole fleet, early 2009",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "about 500 ships",
+        "caption": "on one policy of low engine load, by Maersk's own account"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 17,
+      "prompt": "A container ship far below, seen from high above and behind at a great distance, a long white wake across a deep-teal sea, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_down",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 17,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 6,
+          "source": "IMO, Fourth GHG Study, 2020",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 18,
+      "prompt": "Drawn cutaway: pendulum page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/pendulum.html",
+        "params": {
+          "upto": 7,
+          "source": "Alphaliner via SAFETY4SEA, April 2026",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 19,
+      "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she steps forward from the charts and asks the camera what one knot is worth, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "presenter",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 20,
+      "prompt": "Drawn cutaway: curve page, forward",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/curve.html",
+        "params": {
+          "mode": "forward",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 21,
+      "prompt": "Drawn cutaway: curve page, backward",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/curve.html",
+        "params": {
+          "mode": "backward",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 22,
+      "prompt": "A large container ship seen side-on from far across calm water, its deck stacked high with plain weathered boxes in teal, ochre and slate, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 22,
+      "prompt": "Close detail of plain weathered steel containers stacked high on a ship's deck, heavy lashing rods and twist locks in the foreground, soft daylight from the left, sea haze beyond",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 23,
+      "prompt": "Drawn cutaway: dial page, Three knots slower",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/dial.html",
+        "params": {
+          "min": 16,
+          "max": 28,
+          "ticks": [
+            16,
+            20,
+            24,
+            28
+          ],
+          "unit": "Lloyd's Register example",
+          "from": 25,
+          "to": 22,
+          "from_text": "25 knots",
+          "to_text": "22 knots",
+          "title": "Three knots slower",
+          "source": "Lloyd's Register, Container Ship Focus, September 2008",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 23,
+      "prompt": "Chart: Lloyd's Register's example",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s13"
+        ],
+        "source_label": "Lloyd's Register, Container Ship Focus, September 2008",
+        "title": "Lloyd's Register's example",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "61 tonnes a day",
+        "caption": "estimated fuel saved, 25 knots down to 22"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 24,
+      "prompt": "The vast, empty engine room of a large container ship, the top of a giant marine diesel engine with a long row of cylinder covers in deep teal paint, steel walkways and railings, soft daylight falling from a high skylight on the left, no crew present",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 24,
+      "prompt": "Drawn cutaway: dial page, A deeper cut",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/dial.html",
+        "params": {
+          "min": 16,
+          "max": 28,
+          "ticks": [
+            16,
+            20,
+            24,
+            28
+          ],
+          "unit": "Wartsila's calculation",
+          "from": 27,
+          "to": 18,
+          "from_text": "27 knots",
+          "to_text": "18 knots",
+          "title": "A deeper cut",
+          "source": "Wartsila Technical Journal, 2010",
+          "end": 1.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 25,
+      "prompt": "Chart: Per hour, 27 to 18 knots",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s11"
+        ],
+        "source_label": "Wartsila Technical Journal, 2010",
+        "title": "Per hour, 27 to 18 knots",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "75%",
+        "caption": "less fuel burned per hour, calculated"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 26,
+      "prompt": "A lone container ship small on a vast open ocean, seen from very high in the air looking almost straight down, a long thin wake behind it, slow and steady, soft daylight from the left, the ocean all around it open water with no people, no swimmers and no other boats",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 26,
+      "prompt": "The empty open wing of a ship's bridge at sea, a pair of binoculars resting on the rail, an endless calm horizon beyond, soft late daylight from the left",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 27,
+      "prompt": "Chart: Fuel saved, 27 to 18 knots, calculated",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s11"
+        ],
+        "source_label": "Wartsila Technical Journal, 2010",
+        "title": "Fuel saved, 27 to 18 knots, calculated",
+        "subtitle": "",
+        "unit": "%",
+        "labels": [
+          "Per hour",
+          "Per round trip, Asia to Europe and back"
+        ],
+        "values": [
+          75.0,
+          59.0
+        ],
+        "display": [
+          "75% less",
+          "59% less"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 28,
+      "prompt": "Drawn cutaway: quote page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/quote.html",
+        "params": {
+          "text": "Calculated, not measured",
+          "quoted": false,
+          "red": true,
+          "who": "Wartsila: results depend on cargo, trim and weather",
+          "source": "Wartsila Technical Journal, 2010",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 29,
+      "prompt": "A container ship leaving a calm harbour mouth far off, a stone breakwater in the foreground, gulls over the water, soft daylight from the left, an unhurried pace",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 30,
+      "prompt": "A hazy tropical anchorage with many distant container ships and tankers riding at anchor, a small launch crossing the calm water in the foreground, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 31,
+      "prompt": "Drawn cutaway: span page, Singapore ship fuel",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/span.html",
+        "params": {
+          "title": "Singapore ship fuel",
+          "source": "ENGINE, citing Alphaliner, April 2026",
+          "ticks": [
+            {
+              "at": 0,
+              "text": "October 2025"
+            },
+            {
+              "at": 1,
+              "text": "April 2026"
+            }
+          ],
+          "band": {
+            "from": 0,
+            "to": 1,
+            "text": "almost doubled"
+          },
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 32,
+      "prompt": "A dry desert coastline beside a narrow strait seen from a high rocky ridge, a single oil tanker far off on the hazy water, sunlit stone and scrub in the foreground, soft bright haze from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 32,
+      "prompt": "Close detail of a ship's fuel manifold, heavy brass valve wheels and thick steel pipes, a dark sheen of fuel on worn deck plating, soft daylight from the left, shallow depth of field",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 33,
+      "prompt": "A container ship easing slowly through a calm strait, seen from a far headland with dry grass in the foreground, a gentle wake, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 33,
+      "prompt": "Drawn cutaway: quote page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/quote.html",
+        "params": {
+          "text": "High fuel prices prompted lines to slow their ships to cut fuel costs",
+          "quoted": false,
+          "who": "Alphaliner's view, as reported by ENGINE",
+          "source": "ENGINE, April 2026",
+          "end": 2.2
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 34,
+      "prompt": "Several container ships spaced far apart along a wide, calm shipping lane, each trailing only a short gentle wake, seen from high on a rocky island shore with sea grass in the foreground, soft daylight from the left, the water between them open sea with no people, no swimmers and no small boats",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 34,
+      "prompt": "Chart: Fleet average speed, late 2025 to mid-April 2026",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s4"
+        ],
+        "source_label": "Alphaliner via ENGINE, April 2026",
+        "title": "Fleet average speed, late 2025 to mid-April 2026",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "\u22122.3%",
+        "caption": "just over a third of a knot"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 35,
+      "prompt": "A container ship moving slowly across a glassy sea far off, soft late daylight from the left, a single seabird crossing the foreground",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 35,
+      "prompt": "Inside the quiet bridge of a ship at sea, an empty helm chair before wide windows onto a calm grey-green sea, soft daylight from the left",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 36,
+      "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she looks straight into the camera, serious now, a slight shake of the head, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "presenter",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 37,
+      "prompt": "Drawn cutaway: dial page, Back to the deeper cut",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/dial.html",
+        "params": {
+          "min": 16,
+          "max": 28,
+          "ticks": [
+            16,
+            20,
+            24,
+            28
+          ],
+          "unit": "Wartsila's calculation",
+          "from": 27,
+          "to": 18,
+          "from_text": "27 knots",
+          "to_text": "18 knots",
+          "title": "Back to the deeper cut",
+          "source": "Wartsila Technical Journal, 2010",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 38,
+      "prompt": "Drawn cutaway: loop page, week",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/loop.html",
+        "params": {
+          "mode": "week",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 39,
+      "prompt": "A row of tall quay cranes over a container terminal seen from far across a calm harbour, several ships at berth, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 39,
+      "prompt": "Drawn cutaway: loop page, more",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/loop.html",
+        "params": {
+          "mode": "more",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 40,
+      "prompt": "A quiet harbour seen through a tall office window, the window frame and the edge of a wooden desk in the soft foreground, container ships far out on the water, daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 40,
+      "prompt": "Drawn cutaway: loop page, ninth",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/loop.html",
+        "params": {
+          "mode": "ninth",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 41,
+      "prompt": "A newly built container ship with fresh deep-teal paint and an empty deck easing alongside a quiet quay far across the harbour, two small tugs pushing at its side, mooring lines running to the quay, seen from high on the harbour wall with weathered stone in the foreground, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 42,
+      "prompt": "Drawn cutaway: ledger page, eat",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/ledger.html",
+        "params": {
+          "mode": "eat",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 43,
+      "prompt": "Close detail of a single plain steel container lifted high on a quay crane's spreader against a pale sky, taut steel cables and the crane's girders above, soft daylight from the left",
+      "character_ids": [],
+      "framing": "close",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 43,
+      "prompt": "Drawn cutaway: ledger page, range",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/ledger.html",
+        "params": {
+          "mode": "range",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 44,
+      "prompt": "Long rows of plain stacked containers waiting on a quiet quay, seen down the aisle between the stacks, soft daylight from the left, a distant crane",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 44,
+      "prompt": "Inside an open shipping container on a quay, plain brown cartons of goods stacked to the roof and strapped in place, soft daylight falling through the open doors from the left, shallow depth of field",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 45,
+      "prompt": "A container ship pushing hard through a lively sea far off, a tall white bow wave and flying spray, seen from the air high off its side, bright soft daylight from the left, open water with no people, no swimmers and no boats other than the ship",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 46,
+      "prompt": "Drawn cutaway: lanes page, reveal",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/lanes.html",
+        "params": {
+          "mode": "reveal",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 47,
+      "prompt": "Drawn cutaway: route page, cape",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/route.html",
+        "params": {
+          "mode": "cape",
+          "end": 1.8
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 47,
+      "prompt": "A container ship far out at sea off a high rocky headland, a long ocean swell, spray on the rocks in the foreground, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 48,
+      "prompt": "Drawn cutaway: route page, harder",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/route.html",
+        "params": {
+          "mode": "harder",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 49,
+      "prompt": "Drawn cutaway: lanes page, march",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/lanes.html",
+        "params": {
+          "mode": "march",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 50,
+      "prompt": "A single far-off container ship under a wide sky over a calm sea, seen from a rocky shore in the foreground, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 51,
+      "prompt": "Drawn cutaway: quote page, diagram",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/quote.html",
+        "params": {
+          "text": "possibly to save fuel",
+          "quoted": true,
+          "who": "BIMCO, September 2026, on why container ships are sailing slower",
+          "source": "BIMCO via The Maritime Executive, September 2026",
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 52,
+      "prompt": "Drawn cutaway: span page, BIMCO's outlook",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/span.html",
+        "params": {
+          "title": "BIMCO's outlook",
+          "source": "BIMCO via The Maritime Executive, September 2026",
+          "ticks": [
+            {
+              "at": 0,
+              "text": "September 2026"
+            },
+            {
+              "at": 0.25,
+              "text": "January 2027"
+            },
+            {
+              "at": 1,
+              "text": "end of 2027"
+            }
+          ],
+          "band": {
+            "from": 0,
+            "to": 1,
+            "text": "still slowing",
+            "red": false
+          },
+          "end": 2.4
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 53,
+      "prompt": "A shipbuilding dry dock seen from high on its rim, a vast unfinished hull of bare rust-red and grey primer steel plates inside it, open sections with no deck yet, scaffolding along its sides, giant hull blocks waiting on the dockside, two towering gantry cranes spanning the dock, a few welding sparks, soft hazy daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 53,
+      "prompt": "Chart: New container ships on order",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s10"
+        ],
+        "source_label": "BIMCO via The Maritime Executive, September 2026",
+        "title": "New container ships on order",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "14 million+ TEU",
+        "caption": "room for more than 14 million twenty-foot boxes"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 54,
+      "prompt": "Chart: The orderbook against today's fleet",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "bar",
+        "source_ids": [
+          "s10"
+        ],
+        "source_label": "BIMCO via The Maritime Executive, September 2026",
+        "title": "The orderbook against today's fleet",
+        "subtitle": "",
+        "unit": "million TEU",
+        "labels": [
+          "Today's fleet",
+          "On order"
+        ],
+        "values": [
+          34.0,
+          14.0
+        ],
+        "display": [
+          "about 34 million TEU",
+          "over 14 million TEU, about 42%"
+        ],
+        "highlight": 1,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "",
+        "caption": ""
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 55,
+      "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, fresh paint, tall cranes above them, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_left",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 56,
+      "prompt": "Many idle container ships moored together in a sheltered bay, seen from a far hillside with scrub in the foreground, calm water, soft daylight from the left",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pan_right",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 56,
+      "prompt": "Chart: Back to work, 2010",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "chart",
+      "transition": "cut",
+      "asset": null,
+      "chart": {
+        "kind": "stat",
+        "source_ids": [
+          "s11"
+        ],
+        "source_label": "Wartsila Technical Journal, 2010",
+        "title": "Back to work, 2010",
+        "subtitle": "",
+        "unit": "",
+        "labels": [],
+        "values": [],
+        "display": null,
+        "highlight": null,
+        "x": [],
+        "y": [],
+        "x_label": "",
+        "callouts": [],
+        "value_text": "about 450",
+        "caption": "idle container ships returned to service; Wartsila said slow steaming greatly contributed"
+      },
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 56,
+      "prompt": "Seen from the air high above a harbour entrance, a long procession of container ships under way one behind another, leaving a sheltered bay for the open sea, each trailing a white wake, a tug beside the leading ship, soft daylight from the left, the water between them with no people and no swimmers",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    },
+    {
+      "chunk": 57,
+      "prompt": "A true-to-life photograph taken on a thirty-five millimetre lens at eye level, natural skin texture, real knit fabric and soft photographic window light from the left, in the quiet map room, framed nautical charts on the wall behind her softly out of focus, she leans in slightly toward the camera and poses the open question, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "presenter",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 57,
+      "prompt": "Drawn cutaway: dial page, question",
+      "character_ids": [],
+      "framing": "insert",
+      "camera": "drift",
+      "motion": "drawn",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": {
+        "page": "channels/autotest/episodes/EP02/pages/dial.html",
+        "params": {
+          "min": 0,
+          "max": 10,
+          "ticks": [],
+          "mode": "question",
+          "title": "When fuel gets cheap again",
+          "end": 1.5
+        }
+      },
+      "ambience": null
+    },
+    {
+      "chunk": 57,
+      "prompt": "A far-off line of container ships sailing slowly toward a pale horizon over a calm sea, seen from high on the bridge wing of a large ship, its plain steel rail and a coiled mooring line filling the near foreground, soft daylight from the left, deep unbroken grey-green water between the rail and the ships",
+      "character_ids": [],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "kenburns",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null
+    }
+  ]
+}

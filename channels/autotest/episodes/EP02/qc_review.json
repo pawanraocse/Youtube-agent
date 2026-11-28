@@ -1,0 +1,43 @@
+{
+  "target_sha": "972004e0428febd0",
+  "score": 90.0,
+  "dimensions": {
+    "promise": 8,
+    "host": 8,
+    "artefacts": 9,
+    "voice": 9
+  },
+  "worst": [
+    {
+      "where": "shot 80",
+      "problem": "The closing host (cut in at 299.03 s, out at 300.83 s, 1.8 s) reads about ten years older than the same woman in shots 2, 7, 26 and 51. Her face is narrower and more lined, with heavier under-eye shadow. Hair, glasses, forehead freckles, white collar, teal sweater and watch all match, so she is plausibly the same person, but she has aged. identity.json has similarity null for every host shot, so nothing measured catches this.",
+      "fix": "Re-render shot 80 with shot 51's frame at 191.0 s as the identity reference and run it to about 302.4 s so it covers all of 'So when fuel gets cheap again, will the throttle open,'. Cut shot 81's dial to 1.5 s with the '?' drawn by 0.6 s. Until a face-embedding model is wired (DEBT-005), compare every presenter still with shot 2's before rendering."
+    },
+    {
+      "where": "chunk 44",
+      "problem": "The title's 'who pays' gets a thin answer on the shipper side. Carriers paying for the ninth ship is shown well (shots 53-61, 59% shrinking to 10-25%). Cargo owners, the other payer the promise names, get one hedged line ('might also pay more for what it calls goods in progress') over a stock carton shot (63), with no figure and no card.",
+      "fix": "For the next episode, give each payer the title names its own number and its own drawn card. Here that would be the ledger page in 'pays' mode ticking 'cargo owners' with the extra week in transit shown as inventory tied up at sea, not a stock shot. If research has no figure, write that plainly in one line rather than hedging."
+    },
+    {
+      "where": "shot 27",
+      "problem": "Shots 27 and 28 play the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s), right after the 3.2 s shot 26 host. Counting the pendulum cards in shots 24-25, the 25 s from 88 s to 112.6 s has only one non-card shot. This is the slowest stretch of the episode, inside the payoff beat.",
+      "fix": "Hold shot 27 only through 'roughly 30 percent more fuel' (about 3.5 s). Put the engine-room or throttle still (shot 9's lever) under 'Run that backwards' for 2.5 s, then bring back the backward curve for its last 3 s. No card page should run more than 6 s back to back with the same page."
+    }
+  ],
+  "issues": [
+    "promise: paid off. Every candidate title is answered: 15.18 knots and the 2026 slowdown (shots 3, 5, 48), fuel nearly doubling (42), 59% less fuel (38), and who pays (carriers through extra ships, shots 53-61; cargo owners, chunk 44). The cargo-owner answer is one hedged line with no figure (-3)",
+    "shot 80: the closing host looks older than in shot 51 and is on screen for only 1.8 s (299.03-300.83 s by scene cut). Clothing and props match. identity.json similarity is null for all five host shots, so identity is unmeasured (-4)",
+    "shot 82: the four horizon ships trail no wake, so on 'keep the world sailing slow' they read as stopped. The foreground water is flat. Checked at 302.6, 304.2 and 305.9 s: no swimmers, no signature, no text, no watermark (-1)",
+    "shot 27: shots 27-28 replay the same curve for 12.3 s, the longest stretch on one card page (-2)",
+    "shot 40: two people stand on the foreground rocks, and shots 33 (engine room) and 37 (bridge wing) have small crew figures in places the prompts called empty. All are plausible, with no hands, faces or bodies malformed (-0)",
+    "shot 81: the dial's '?' is drawn only in the last ~0.2 s of its 1.8 s (visible at 302.5 s) (-0)",
+    "shot 14: fixed. At 50.4, 52.0 and 53.7 s one ship sails bow-first to the left with a bow wave and a stern wake. No swimmers, no signature",
+    "shot 2: host lip-sync is plausible in all five presenter shots (2, 7, 26, 51, 80). The mouth opens on speech and stays closed in the pauses between lines (8.0-8.7 s, 99.7 s, 192.9 s). No jaw warping in sampled frames. The lowest syncnet confidence is shot 2 at 0.80",
+    "shot 7: captions sit at y 0.86 at 100 px and never cover a face. In every host shot they fall at chest or hands",
+    "captions: all 737 caption words match the script exactly. No misspelt burned-in text was found on the cards ('Wartsila' is spelt the same way throughout, without the umlauts)",
+    "picture: blackdetect (0.3 s, pix_th 0.08) and freezedetect (1.5 s) find no black or frozen stretch across 306.067 s. No watermarks",
+    "chunk 22: WER 0.143 ('6,800 twenty-foot boxes'), just under the 0.15 line. Every other chunk scores 0.0. No points taken (-0)",
+    "audio: -14.1 LUFS integrated, LRA 2.4 LU, per the launch context"
+  ],
+  "passed": true
+}

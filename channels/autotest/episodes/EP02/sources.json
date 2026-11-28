@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s1",
+    "tier": "statistical_agency",
+    "title": "Fourth IMO GHG Study 2020, Executive Summary",
+    "url": "https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Fourth%20IMO%20GHG%20Study%202020%20Executive-Summary.pdf",
+    "publisher": "International Maritime Organization (UN agency)",
+    "year": 2018,
+    "supports": "International shipping emissions fell between 2008 and 2014 while demand grew, and carbon intensity in 2018 was about 21-29% better than 2008 (AER and EEOI), more than half of it achieved before 2012; the study says operating speeds are not fixed by ship design and are 'susceptible to fluctuating market forces', with container-ship speeds rising in 2015-2016 and those years showing the fastest CO2 growth. Figures are modelled inventories for 2008-2018, not 2026."
+  },
+  {
+    "id": "s2",
+    "tier": "statistical_agency",
+    "title": "Red Sea Attacks Disrupt Global Trade (IMF blog, using IMF PortWatch data)",
+    "url": "https://www.imf.org/en/blogs/articles/2024/03/07/red-sea-attacks-disrupt-global-trade/index.md",
+    "publisher": "International Monetary Fund (Kamali, Koepke, Sozzi, Verschuur)",
+    "year": 2024,
+    "supports": "Transits round the Cape of Good Hope were about 74% above the prior year's level in the first two months of 2024 and Cape diversions added on average 10 or more days to delivery times (PortWatch estimates, early 2024; not a 2026 figure)."
+  },
+  {
+    "id": "s3",
+    "tier": "academic",
+    "title": "The effect of high fuel costs on liner service configuration in container shipping (Notteboom and Vernimmen), Journal of Transport Geography 17(5), 325-337",
+    "url": "https://ideas.repec.org/a/eee/jotrge/v17y2009i5p325-337.html",
+    "publisher": "Elsevier (Journal of Transport Geography); abstract read via IDEAS/RePEc",
+    "year": 2009,
+    "supports": "Peer-reviewed cost model of a North Europe-East Asia loop: higher bunker prices significantly raise cost per TEU, carriers changed service speed and number of vessels per loop, and surcharges recovered only part of the fuel increase; the authors found lines were slow to respond, citing inertia, transit-time concerns and schedule-reliability costs. Only the abstract was read, not the full paper."
+  },
+  {
+    "id": "s4",
+    "tier": "reputable_press",
+    "title": "Costly bunker fuel puts brakes on boxship speeds",
+    "url": "https://engine.online/news/costly-bunker-fuel-puts-brakes-on-boxship-speeds-7ad2",
+    "publisher": "ENGINE (citing Alphaliner)",
+    "year": 2026,
+    "supports": "Per Alphaliner, world container fleet average speed fell 2.3% from 15.58 knots (Q4 2025) to 15.22 knots by mid-April 2026, with 15.18 knots on 14 April 2026 the lowest since March 2023; most of the fall came after 28 February 2026; Singapore VLSFO and LSMGO almost doubled between October 2025 and April 2026; Far East-South America and Far East-ANZ fell about 3.6%, Far East-US East Coast 2.2%, US West Coast 1.8%, North Atlantic about 1.5%, while Far East-Europe rose 1.3% over the period because of Cape of Good Hope rerouting (measurement of fleet speed, published 30 April 2026)."
+  },
+  {
+    "id": "s5",
+    "tier": "reputable_press",
+    "title": "Alphaliner: Containerships reduce speeds due to rising bunker costs",
+    "url": "https://safety4sea.com/alphaliner-containerships-reduce-speeds-due-to-rising-bunker-costs/",
+    "publisher": "SAFETY4SEA (citing Alphaliner)",
+    "year": 2026,
+    "supports": "Second report of the same Alphaliner data: 15.58 to 15.22 knots (-2.3%), 15.18 knots on 14 April 2026 lowest since March 2023, slowdown 'concentrated entirely after 28 February', and record Singapore bunker prices of VLSFO USD 1,201/tonne on 13 March 2026 and LSMGO USD 2,018/tonne on 3 April 2026. Not independent of s4: both derive from Alphaliner."
+  },
+  {
+    "id": "s6",
+    "tier": "reputable_press",
+    "title": "Middle East tensions send Singapore's VLSFO and LSMGO prices sharply higher",
+    "url": "https://engine.online/news/middle-east-tensions-send-singapores-vlsfo-and-lsmgo-prices-sharply-higher-786b",
+    "publisher": "ENGINE",
+    "year": 2026,
+    "supports": "On 10 March 2026 Singapore VLSFO was USD 1,104/mt (up about USD 547/mt in a week) and LSMGO USD 1,825/mt, a record, attributed to Middle East tensions, higher Brent and disrupted Strait of Hormuz shipments (spot price observations, 10 March 2026)."
+  },
+  {
+    "id": "s7",
+    "tier": "reputable_press",
+    "title": "Containerships moving at all-time low speeds",
+    "url": "https://splash247.com/containerships-moving-at-all-time-low-speeds/",
+    "publisher": "Splash247 (Sam Chambers, 29 May 2023)",
+    "year": 2023,
+    "supports": "Clarksons Research put Q1 2023 average container fleet speed at 13.8 knots, down 4% year on year and an all-time low, while Alphaliner quoted a 16.5-knot global average, about one knot (6%) lower than two years earlier, and noted speeds ticking up as bunker prices fell; causes cited were newbuild overcapacity, fuel prices and environmental rules. Shows that different providers publish different speed series."
+  },
+  {
+    "id": "s8",
+    "tier": "reputable_press",
+    "title": "Slow steaming grows in popularity (American Shipper / FreightWaves, 28 January 2010)",
+    "url": "https://www.freightwaves.com/news/slow-burn",
+    "publisher": "American Shipper via FreightWaves",
+    "year": 2010,
+    "supports": "In 2010 bunker fuel was near USD 500/ton in December 2009 against about USD 200/ton in December 2008; average Asia/Europe loop length rose from 8.1 weeks (2005) to 9.2 weeks; Maersk considered raising Asia/Europe loops from eight vessels to 12 or 14; Michelin's round trip could grow from 63 to 84 days; Alphaliner said a 10% speed increase needs roughly 30% more fuel; slow steaming was estimated to absorb about 200,000 TEU of capacity. Reported estimates and executive statements, not audited data."
+  },
+  {
+    "id": "s9",
+    "tier": "reputable_press",
+    "title": "Suez Canal return could dent global container ship demand (BIMCO December 2025 outlook)",
+    "url": "https://www.hellenicshippingnews.com/suez-canal-return-could-dent-global-container-ship-demand/",
+    "publisher": "Hellenic Shipping News (relaying BIMCO / Cyprus Mail, 29 December 2025)",
+    "year": 2025,
+    "supports": "BIMCO's capacity-weighted average sailing speed was 14.7 knots so far (year to date) in 2025, down from 14.8 in 2024 and above 14.4 in 2023, and BIMCO assumed a 0.25-knot per year cut in 2026 and 2027. A different series from Alphaliner's 15.18 knots; the 14.7 is a partial-year figure and the 0.25-knot cut is a forecast assumption. Secondary report of BIMCO; BIMCO's own page was not opened."
+  },
+  {
+    "id": "s10",
+    "tier": "reputable_press",
+    "title": "Overcapacity looms over container shipping as supply pressure mounts (BIMCO, September 2026)",
+    "url": "https://maritime-executive.com/article/overcapacity-looms-over-container-shipping-as-supply-pressure-mounts",
+    "publisher": "The Maritime Executive (relaying BIMCO, 23 September 2026)",
+    "year": 2026,
+    "supports": "BIMCO says container ships are averaging slower speeds, 'possibly to save fuel', and expects carriers to keep reducing speeds through 2027; fleet is about 34 million TEU with an orderbook above 14 million TEU (42% of the fleet) and capacity growth forecast at 4.6% in 2026 and 9% in 2027, so supply is expected to outpace demand in 2027 under both Strait of Hormuz scenarios; full Suez normalisation could cut ship demand by about 10%. Forecasts, not measurements; the article gives no speed figure."
+  },
+  {
+    "id": "s11",
+    "tier": "reputable_press",
+    "title": "Slow steaming - a viable long-term option? (Wartsila Technical Journal 02.2010, Andreas Wiesmann)",
+    "url": "http://www.wartsila.com/docs/default-source/Service-catalogue-files/Engine-Services---2-stroke/slow-steaming-a-viable-long-term-option.pdf?sfvrsn=0",
+    "publisher": "Wartsila (engine maker's technical journal; not peer reviewed)",
+    "year": 2010,
+    "supports": "Wartsila's calculation for a very large container ship: cutting speed 27 to 22 knots cuts engine power to 42% and hourly fuel about 58%, and 27 to 18 knots saves 75% hourly; because the voyage is longer, per-round-trip fuel savings (Asia-Europe-Asia) are 45% at 22 knots and 59% at 18 knots; 22 knots adds 3-4 days and 18 knots about one week Asia to Europe; keeping a weekly service needs added vessels; about 450 idle container ships were reactivated from January 2010; 'industry players' put overall carrier savings at 10-25% once extra-ship costs are counted; each ton of fuel saved avoids about three tons of CO2. These are calculated values, not measured fleet results."
+  },
+  {
+    "id": "s12",
+    "tier": "reputable_press",
+    "title": "Slow steaming - the full story (A.P. Moller-Maersk, 2011)",
+    "url": "https://web.archive.org/web/20121102073152/http://www.maersk.com/Innovation/WorkingWithInnovation/Documents/Slow%20Steaming%20-%20the%20full%20story.pdf",
+    "publisher": "A.P. Moller-Maersk Group (company publication, archived copy)",
+    "year": 2011,
+    "supports": "Maersk's own account: slow steaming trials began in 2007; a large ship like Emma Maersk could save up to 4,000 tonnes of bunker oil on a Europe-Singapore round trip; a unified low-load policy covered the fleet of about 500 vessels in early 2009; 22% bunker savings in 2010; Maersk Group bunker use fell from 13.8 million tonnes (2007) to 10.7 million (2010); DAMCO found China-to-Europe/US shelf journeys took 70-80 days and Hong Kong-Rotterdam was scheduled at 21 days at full speed with delays hard to avoid, so slower scheduled speeds were sold on reliability. Company self-report."
+  },
+  {
+    "id": "s13",
+    "tier": "reputable_press",
+    "title": "Container Ship Focus, Issue 5 (Lloyd's Register, September 2008)",
+    "url": "https://web.archive.org/web/20120526130255/http://www.lr.org/Images/CS%20Focus5_tcm155-175189.pdf",
+    "publisher": "Lloyd's Register (classification society technical newsletter, archived copy)",
+    "year": 2008,
+    "supports": "Fuel rose from around USD 350 to USD 700/tonne between July 2007 and July 2008 and slow steaming was introduced in 2007 in response; CMA CGM's Asia/Europe director said ships ran two-three days longer and lines were moving from batches of eight ships to a ninth vessel per loop; for a 6,800 TEU ship, dropping 25 to 22 knots cuts engine power about 30% (85% to 55% MCR) and 3 knots saves about 61 tonnes/day; container design speeds fell from 22-23 knots in the mid-1970s to below 20 knots in 1983-84 after oil price spikes and rose back to about 24 knots over 1986-1999."
+  }
+]

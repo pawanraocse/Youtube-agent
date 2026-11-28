@@ -1,0 +1,837 @@
+[
+  {
+    "idx": 2,
+    "clip": "aa230b22cc90a4e6.mp4",
+    "renderer": "longcat",
+    "model": "longcat-video-avatar-1.6",
+    "config": "presenter-v2.1",
+    "config_sha256": "3f28f5869dfd45d2801e9e7ff04869a622670f2c1ab0c90e9ef5582324faf6d5",
+    "framing": "close",
+    "seed": 1395999017,
+    "duration_ms": 1933,
+    "fallback": null,
+    "work": "data/cache/presenter/work/aa230b22cc90a4e6",
+    "render": {
+      "frames_generated": 93,
+      "native_fps": 25,
+      "native_size": [
+        832,
+        480
+      ],
+      "wall_s": 1401.2,
+      "peaks": {
+        "encode": {
+          "name": "longcat-encode",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 24.0,
+          "peak_vram_mib": 6778.0,
+          "peak_power_w": 26.29,
+          "peak_gpu_temp_c": 43.0,
+          "mean_busy_util_pct": 34.0,
+          "min_memavailable_mib": 4702.0,
+          "peak_sys_ram_used_mib": 15300.0,
+          "cgroup_peak_mib": 4469.0,
+          "cgroup_peak_anon_mib": 1134.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 1247.0,
+          "mean_disk_read_mb_s": 315.0,
+          "samples_over_300": 5.0
+        },
+        "render": {
+          "name": "longcat-render",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 1425.0,
+          "peak_vram_mib": 6862.0,
+          "peak_power_w": 65.52,
+          "peak_gpu_temp_c": 70.0,
+          "mean_busy_util_pct": 95.0,
+          "min_memavailable_mib": 3624.0,
+          "peak_sys_ram_used_mib": 16378.0,
+          "cgroup_peak_mib": 5847.0,
+          "cgroup_peak_anon_mib": 2233.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 423.0,
+          "mean_disk_read_mb_s": 126.0,
+          "samples_over_300": 5.0
+        }
+      },
+      "conditioning": "data/cache/presenter/cond/16a63ef1650aa095"
+    },
+    "post": [
+      {
+        "step": "lipsync_delay",
+        "delay_ms": 80,
+        "hold_frames": 2,
+        "effective_ms": 80.0
+      },
+      {
+        "step": "denoise",
+        "filter": "hqdn3d=4:3:6:6"
+      },
+      {
+        "step": "interpolate",
+        "from_fps": 25,
+        "with": "rife",
+        "frames_in": 95,
+        "frames_out": 114,
+        "interpolated": 94,
+        "src_fps": 25.0,
+        "fps": 30.0,
+        "seconds": 3.2,
+        "peak_vram_mib_torch": 402,
+        "peaks": {
+          "name": "rife",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 7.0,
+          "peak_vram_mib": 700.0,
+          "peak_power_w": 42.17,
+          "peak_gpu_temp_c": 54.0,
+          "mean_busy_util_pct": 69.0,
+          "min_memavailable_mib": 14984.0,
+          "peak_sys_ram_used_mib": 5018.0,
+          "cgroup_peak_mib": 1108.0,
+          "cgroup_peak_anon_mib": 864.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 32.0,
+          "mean_disk_read_mb_s": 14.0,
+          "samples_over_300": 0.0
+        }
+      },
+      {
+        "step": "camera",
+        "framing": "close",
+        "zoom": [
+          1.15,
+          1.15
+        ],
+        "centre": [
+          0.5059,
+          0.4376
+        ],
+        "face_centre": [
+          0.4625,
+          0.2424
+        ],
+        "drift_px_s": 20,
+        "sway_px": 3,
+        "sway_hz": [
+          0.23,
+          0.31
+        ],
+        "sway_phase": [
+          3.7306,
+          1.1536
+        ],
+        "upscale": 2
+      },
+      {
+        "step": "conform",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 58,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio": null
+      }
+    ],
+    "lipsync": {
+      "provider": "syncnet",
+      "confidence": 0.8,
+      "offset_ms": 0
+    },
+    "score": {
+      "identity": {
+        "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+        "cosine_mean": 0.659,
+        "cosine_min": 0.625,
+        "frames_sampled": 10,
+        "frames_without_face": 0
+      },
+      "face_sharpness": 139.587,
+      "noise_sigma": 0.601,
+      "flicker": 0.336,
+      "body_motion": {
+        "mean_px_s": 8.1,
+        "p95_px_s": 14.25
+      },
+      "head_motion": {
+        "yaw_range_deg": 12.73,
+        "pitch_range_deg": 16.67
+      },
+      "mouth_activity": 0.0201
+    },
+    "wall_s": 133.6
+  },
+  {
+    "idx": 7,
+    "clip": "ca06e4c9fe608041.mp4",
+    "renderer": "longcat",
+    "model": "longcat-video-avatar-1.6",
+    "config": "presenter-v2.1",
+    "config_sha256": "3f28f5869dfd45d2801e9e7ff04869a622670f2c1ab0c90e9ef5582324faf6d5",
+    "framing": "medium",
+    "seed": 1038557891,
+    "duration_ms": 3567,
+    "fallback": null,
+    "work": "data/cache/presenter/work/ca06e4c9fe608041",
+    "render": {
+      "frames_generated": 93,
+      "native_fps": 25,
+      "native_size": [
+        832,
+        480
+      ],
+      "wall_s": 1079.3,
+      "peaks": {
+        "encode": {
+          "name": "longcat-encode",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 14.0,
+          "peak_vram_mib": 6266.0,
+          "peak_power_w": 36.6,
+          "peak_gpu_temp_c": 52.0,
+          "mean_busy_util_pct": 60.0,
+          "min_memavailable_mib": 14657.0,
+          "peak_sys_ram_used_mib": 5345.0,
+          "cgroup_peak_mib": 4538.0,
+          "cgroup_peak_anon_mib": 1125.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 575.0,
+          "mean_disk_read_mb_s": 232.0,
+          "samples_over_300": 5.0
+        },
+        "render": {
+          "name": "longcat-render",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 749.0,
+          "peak_vram_mib": 6862.0,
+          "peak_power_w": 67.54,
+          "peak_gpu_temp_c": 71.0,
+          "mean_busy_util_pct": 96.0,
+          "min_memavailable_mib": 14078.0,
+          "peak_sys_ram_used_mib": 5924.0,
+          "cgroup_peak_mib": 16574.0,
+          "cgroup_peak_anon_mib": 1706.0,
+          "cgroup_peak_swap_mib": 1024.0,
+          "peak_disk_read_mb_s": 421.0,
+          "mean_disk_read_mb_s": 89.0,
+          "samples_over_300": 5.0
+        }
+      },
+      "conditioning": "data/cache/presenter/cond/d2f612e3a59a1ed7"
+    },
+    "post": [
+      {
+        "step": "lipsync_delay",
+        "delay_ms": 80,
+        "hold_frames": 2,
+        "effective_ms": 80.0
+      },
+      {
+        "step": "denoise",
+        "filter": "hqdn3d=4:3:6:6"
+      },
+      {
+        "step": "interpolate",
+        "from_fps": 25,
+        "with": "rife",
+        "frames_in": 95,
+        "frames_out": 114,
+        "interpolated": 94,
+        "src_fps": 25.0,
+        "fps": 30.0,
+        "seconds": 2.9,
+        "peak_vram_mib_torch": 402,
+        "peaks": {
+          "name": "rife",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 6.0,
+          "peak_vram_mib": 700.0,
+          "peak_power_w": 45.7,
+          "peak_gpu_temp_c": 62.0,
+          "mean_busy_util_pct": 69.0,
+          "min_memavailable_mib": 15816.0,
+          "peak_sys_ram_used_mib": 4186.0,
+          "cgroup_peak_mib": 1395.0,
+          "cgroup_peak_anon_mib": 911.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 82.0,
+          "mean_disk_read_mb_s": 27.0,
+          "samples_over_300": 0.0
+        }
+      },
+      {
+        "step": "camera",
+        "framing": "medium",
+        "zoom": [
+          1.08,
+          1.08
+        ],
+        "centre": [
+          0.5169,
+          0.4657
+        ],
+        "face_centre": [
+          0.3807,
+          0.2325
+        ],
+        "drift_px_s": 20,
+        "sway_px": 3,
+        "sway_hz": [
+          0.23,
+          0.31
+        ],
+        "sway_phase": [
+          4.0252,
+          1.7671
+        ],
+        "upscale": 2
+      },
+      {
+        "step": "conform",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 107,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio": null
+      }
+    ],
+    "lipsync": {
+      "provider": "syncnet",
+      "confidence": 0.933,
+      "offset_ms": 0
+    },
+    "score": {
+      "identity": {
+        "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+        "cosine_mean": 0.62,
+        "cosine_min": 0.564,
+        "frames_sampled": 18,
+        "frames_without_face": 0
+      },
+      "face_sharpness": 112.251,
+      "noise_sigma": 0.507,
+      "flicker": 0.296,
+      "body_motion": {
+        "mean_px_s": 14.2,
+        "p95_px_s": 41.68
+      },
+      "head_motion": {
+        "yaw_range_deg": 22.76,
+        "pitch_range_deg": 17.8
+      },
+      "mouth_activity": 0.0283
+    },
+    "wall_s": 1223.1
+  },
+  {
+    "idx": 26,
+    "clip": "37b13b647b8446b5.mp4",
+    "renderer": "longcat",
+    "model": "longcat-video-avatar-1.6",
+    "config": "presenter-v2.1",
+    "config_sha256": "3f28f5869dfd45d2801e9e7ff04869a622670f2c1ab0c90e9ef5582324faf6d5",
+    "framing": "wide",
+    "seed": 388189504,
+    "duration_ms": 3200,
+    "fallback": null,
+    "work": "data/cache/presenter/work/37b13b647b8446b5",
+    "render": {
+      "frames_generated": 93,
+      "native_fps": 25,
+      "native_size": [
+        832,
+        480
+      ],
+      "wall_s": 1068.6,
+      "peaks": {
+        "encode": {
+          "name": "longcat-encode",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 14.0,
+          "peak_vram_mib": 6138.0,
+          "peak_power_w": 41.16,
+          "peak_gpu_temp_c": 50.0,
+          "mean_busy_util_pct": 71.0,
+          "min_memavailable_mib": 15422.0,
+          "peak_sys_ram_used_mib": 4580.0,
+          "cgroup_peak_mib": 4243.0,
+          "cgroup_peak_anon_mib": 1125.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 530.0,
+          "mean_disk_read_mb_s": 216.0,
+          "samples_over_300": 5.0
+        },
+        "render": {
+          "name": "longcat-render",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 741.0,
+          "peak_vram_mib": 6862.0,
+          "peak_power_w": 67.57,
+          "peak_gpu_temp_c": 72.0,
+          "mean_busy_util_pct": 98.0,
+          "min_memavailable_mib": 14868.0,
+          "peak_sys_ram_used_mib": 5134.0,
+          "cgroup_peak_mib": 15325.0,
+          "cgroup_peak_anon_mib": 1704.0,
+          "cgroup_peak_swap_mib": 1024.0,
+          "peak_disk_read_mb_s": 349.0,
+          "mean_disk_read_mb_s": 53.0,
+          "samples_over_300": 5.0
+        }
+      },
+      "conditioning": "data/cache/presenter/cond/abd9a80c06d58f0d"
+    },
+    "post": [
+      {
+        "step": "lipsync_delay",
+        "delay_ms": 80,
+        "hold_frames": 2,
+        "effective_ms": 80.0
+      },
+      {
+        "step": "denoise",
+        "filter": "hqdn3d=4:3:6:6"
+      },
+      {
+        "step": "interpolate",
+        "from_fps": 25,
+        "with": "rife",
+        "frames_in": 95,
+        "frames_out": 114,
+        "interpolated": 94,
+        "src_fps": 25.0,
+        "fps": 30.0,
+        "seconds": 2.9,
+        "peak_vram_mib_torch": 402,
+        "peaks": {
+          "name": "rife",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 8.0,
+          "peak_vram_mib": 700.0,
+          "peak_power_w": 45.04,
+          "peak_gpu_temp_c": 62.0,
+          "mean_busy_util_pct": 65.0,
+          "min_memavailable_mib": 16056.0,
+          "peak_sys_ram_used_mib": 3946.0,
+          "cgroup_peak_mib": 1368.0,
+          "cgroup_peak_anon_mib": 886.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 82.0,
+          "mean_disk_read_mb_s": 35.0,
+          "samples_over_300": 0.0
+        }
+      },
+      {
+        "step": "camera",
+        "framing": "wide",
+        "zoom": [
+          1.05,
+          1.07
+        ],
+        "centre": [
+          0.4938,
+          0.4808
+        ],
+        "face_centre": [
+          0.4698,
+          0.2204
+        ],
+        "drift_px_s": -18,
+        "sway_px": 5,
+        "sway_hz": [
+          0.23,
+          0.31
+        ],
+        "sway_phase": [
+          1.8162,
+          5.1787
+        ],
+        "upscale": 2
+      },
+      {
+        "step": "conform",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 96,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio": null
+      }
+    ],
+    "lipsync": {
+      "provider": "syncnet",
+      "confidence": 0.923,
+      "offset_ms": 0
+    },
+    "score": {
+      "identity": {
+        "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+        "cosine_mean": 0.577,
+        "cosine_min": 0.517,
+        "frames_sampled": 16,
+        "frames_without_face": 0
+      },
+      "face_sharpness": 72.936,
+      "noise_sigma": 0.593,
+      "flicker": 0.374,
+      "body_motion": {
+        "mean_px_s": 15.9,
+        "p95_px_s": 39.68
+      },
+      "head_motion": {
+        "yaw_range_deg": 36.06,
+        "pitch_range_deg": 15.25
+      },
+      "mouth_activity": 0.0304
+    },
+    "wall_s": 1216.8
+  },
+  {
+    "idx": 51,
+    "clip": "768ff7087bf8f351.mp4",
+    "renderer": "longcat",
+    "model": "longcat-video-avatar-1.6",
+    "config": "presenter-v2.1",
+    "config_sha256": "3f28f5869dfd45d2801e9e7ff04869a622670f2c1ab0c90e9ef5582324faf6d5",
+    "framing": "close",
+    "seed": 1079380170,
+    "duration_ms": 2467,
+    "fallback": null,
+    "work": "data/cache/presenter/work/768ff7087bf8f351",
+    "render": {
+      "frames_generated": 93,
+      "native_fps": 25,
+      "native_size": [
+        832,
+        480
+      ],
+      "wall_s": 1111.9,
+      "peaks": {
+        "encode": {
+          "name": "longcat-encode",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 21.0,
+          "peak_vram_mib": 6682.0,
+          "peak_power_w": 22.39,
+          "peak_gpu_temp_c": 52.0,
+          "mean_busy_util_pct": 16.0,
+          "min_memavailable_mib": 15611.0,
+          "peak_sys_ram_used_mib": 4391.0,
+          "cgroup_peak_mib": 5921.0,
+          "cgroup_peak_anon_mib": 1125.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 706.0,
+          "mean_disk_read_mb_s": 300.0,
+          "samples_over_300": 12.0
+        },
+        "render": {
+          "name": "longcat-render",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 777.0,
+          "peak_vram_mib": 6862.0,
+          "peak_power_w": 71.14,
+          "peak_gpu_temp_c": 72.0,
+          "mean_busy_util_pct": 92.0,
+          "min_memavailable_mib": 15042.0,
+          "peak_sys_ram_used_mib": 4960.0,
+          "cgroup_peak_mib": 14699.0,
+          "cgroup_peak_anon_mib": 1705.0,
+          "cgroup_peak_swap_mib": 1001.0,
+          "peak_disk_read_mb_s": 297.0,
+          "mean_disk_read_mb_s": 44.0,
+          "samples_over_300": 0.0
+        }
+      },
+      "conditioning": "data/cache/presenter/cond/59f60dad1f9fd974"
+    },
+    "post": [
+      {
+        "step": "lipsync_delay",
+        "delay_ms": 80,
+        "hold_frames": 2,
+        "effective_ms": 80.0
+      },
+      {
+        "step": "denoise",
+        "filter": "hqdn3d=4:3:6:6"
+      },
+      {
+        "step": "interpolate",
+        "from_fps": 25,
+        "with": "rife",
+        "frames_in": 95,
+        "frames_out": 114,
+        "interpolated": 94,
+        "src_fps": 25.0,
+        "fps": 30.0,
+        "seconds": 3.3,
+        "peak_vram_mib_torch": 402,
+        "peaks": {
+          "name": "rife",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 7.0,
+          "peak_vram_mib": 700.0,
+          "peak_power_w": 38.57,
+          "peak_gpu_temp_c": 62.0,
+          "mean_busy_util_pct": 61.0,
+          "min_memavailable_mib": 16125.0,
+          "peak_sys_ram_used_mib": 3877.0,
+          "cgroup_peak_mib": 1268.0,
+          "cgroup_peak_anon_mib": 790.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 81.0,
+          "mean_disk_read_mb_s": 35.0,
+          "samples_over_300": 0.0
+        }
+      },
+      {
+        "step": "camera",
+        "framing": "close",
+        "zoom": [
+          1.15,
+          1.15
+        ],
+        "centre": [
+          0.5272,
+          0.4376
+        ],
+        "face_centre": [
+          0.4837,
+          0.2327
+        ],
+        "drift_px_s": 20,
+        "sway_px": 3,
+        "sway_hz": [
+          0.23,
+          0.31
+        ],
+        "sway_phase": [
+          2.6262,
+          3.3134
+        ],
+        "upscale": 2
+      },
+      {
+        "step": "conform",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 74,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio": null
+      }
+    ],
+    "lipsync": {
+      "provider": "syncnet",
+      "confidence": 1.0,
+      "offset_ms": 0
+    },
+    "score": {
+      "identity": {
+        "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+        "cosine_mean": 0.689,
+        "cosine_min": 0.632,
+        "frames_sampled": 13,
+        "frames_without_face": 0
+      },
+      "face_sharpness": 86.075,
+      "noise_sigma": 0.552,
+      "flicker": 0.372,
+      "body_motion": {
+        "mean_px_s": 17.23,
+        "p95_px_s": 41.62
+      },
+      "head_motion": {
+        "yaw_range_deg": 23.82,
+        "pitch_range_deg": 10.38
+      },
+      "mouth_activity": 0.0224
+    },
+    "wall_s": 1253.2
+  },
+  {
+    "idx": 80,
+    "clip": "5029a603c6190699.mp4",
+    "renderer": "longcat",
+    "model": "longcat-video-avatar-1.6",
+    "config": "presenter-v2.1",
+    "config_sha256": "3f28f5869dfd45d2801e9e7ff04869a622670f2c1ab0c90e9ef5582324faf6d5",
+    "framing": "medium",
+    "seed": 799079804,
+    "duration_ms": 1800,
+    "fallback": null,
+    "work": "data/cache/presenter/work/5029a603c6190699",
+    "render": {
+      "frames_generated": 93,
+      "native_fps": 25,
+      "native_size": [
+        832,
+        480
+      ],
+      "wall_s": 1156.4,
+      "peaks": {
+        "encode": {
+          "name": "longcat-encode",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 24.0,
+          "peak_vram_mib": 6714.0,
+          "peak_power_w": 51.17,
+          "peak_gpu_temp_c": 53.0,
+          "mean_busy_util_pct": 23.0,
+          "min_memavailable_mib": 13411.0,
+          "peak_sys_ram_used_mib": 6591.0,
+          "cgroup_peak_mib": 7154.0,
+          "cgroup_peak_anon_mib": 1125.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 592.0,
+          "mean_disk_read_mb_s": 248.0,
+          "samples_over_300": 11.0
+        },
+        "render": {
+          "name": "longcat-render",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 785.0,
+          "peak_vram_mib": 6862.0,
+          "peak_power_w": 68.02,
+          "peak_gpu_temp_c": 74.0,
+          "mean_busy_util_pct": 94.0,
+          "min_memavailable_mib": 12843.0,
+          "peak_sys_ram_used_mib": 7159.0,
+          "cgroup_peak_mib": 16514.0,
+          "cgroup_peak_anon_mib": 1705.0,
+          "cgroup_peak_swap_mib": 1024.0,
+          "peak_disk_read_mb_s": 307.0,
+          "mean_disk_read_mb_s": 111.0,
+          "samples_over_300": 5.0
+        }
+      },
+      "conditioning": "data/cache/presenter/cond/4db1f2ce8f28b50c"
+    },
+    "post": [
+      {
+        "step": "lipsync_delay",
+        "delay_ms": 80,
+        "hold_frames": 2,
+        "effective_ms": 80.0
+      },
+      {
+        "step": "denoise",
+        "filter": "hqdn3d=4:3:6:6"
+      },
+      {
+        "step": "interpolate",
+        "from_fps": 25,
+        "with": "rife",
+        "frames_in": 95,
+        "frames_out": 114,
+        "interpolated": 94,
+        "src_fps": 25.0,
+        "fps": 30.0,
+        "seconds": 3.0,
+        "peak_vram_mib_torch": 402,
+        "peaks": {
+          "name": "rife",
+          "exit": 0.0,
+          "killed": 0.0,
+          "wall_s": 7.0,
+          "peak_vram_mib": 700.0,
+          "peak_power_w": 45.03,
+          "peak_gpu_temp_c": 64.0,
+          "mean_busy_util_pct": 66.0,
+          "min_memavailable_mib": 15731.0,
+          "peak_sys_ram_used_mib": 4271.0,
+          "cgroup_peak_mib": 1372.0,
+          "cgroup_peak_anon_mib": 883.0,
+          "cgroup_peak_swap_mib": 0.0,
+          "peak_disk_read_mb_s": 83.0,
+          "mean_disk_read_mb_s": 36.0,
+          "samples_over_300": 0.0
+        }
+      },
+      {
+        "step": "camera",
+        "framing": "medium",
+        "zoom": [
+          1.08,
+          1.08
+        ],
+        "centre": [
+          0.5261,
+          0.4657
+        ],
+        "face_centre": [
+          0.4395,
+          0.2618
+        ],
+        "drift_px_s": -20,
+        "sway_px": 3,
+        "sway_hz": [
+          0.23,
+          0.31
+        ],
+        "sway_phase": [
+          1.939,
+          1.8162
+        ],
+        "upscale": 2
+      },
+      {
+        "step": "conform",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 54,
+        "codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio": null
+      }
+    ],
+    "lipsync": {
+      "provider": "syncnet",
+      "confidence": 1.0,
+      "offset_ms": 0
+    },
+    "score": {
+      "identity": {
+        "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+        "cosine_mean": 0.609,
+        "cosine_min": 0.507,
+        "frames_sampled": 9,
+        "frames_without_face": 0
+      },
+      "face_sharpness": 72.138,
+      "noise_sigma": 0.515,
+      "flicker": 0.354,
+      "body_motion": {
+        "mean_px_s": 22.07,
+        "p95_px_s": 48.63
+      },
+      "head_motion": {
+        "yaw_range_deg": 26.26,
+        "pitch_range_deg": 23.1
+      },
+      "mouth_activity": 0.0201
+    },
+    "wall_s": 1291.2
+  }
+]

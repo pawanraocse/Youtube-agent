@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ledger</title><script src="kit.js"></script></head>
+<body><script>
+// The ledger. mode "promise": two columns, what a slower knot saves and who pays, each row
+// filled from params `saves` and `pays` (words only, no figures).
+// mode "eat": Wartsila's 59% per round trip (s11, calculated) with the cost of the extra
+// ships eating into it, no figure for that cost. mode "range": what is left, 10-25% overall
+// for carriers, industry estimates cited by Wartsila (s11).
+const X0 = 200, SC = 14, Y = 360, HB = 80;
+window.render = function (t, p) {
+  p = p || {};
+  const mode = p.mode || "promise", end = p.end || 2.0;
+  if (mode === "promise") {
+    K.begin(t, { title: "One slower knot" });
+    const q = K.ease(t, 0.2, 0.7);
+    K.stroke([[200, 300], [1720, 300]], q, { color: K.C.slate, width: 3 });
+    K.text("What it saves", 580, 270, { size: K.BIG, align: "center", color: K.C.teal, alpha: K.ease(t, 0.4) });
+    K.text("Who pays", 1340, 270, { size: K.BIG, align: "center", color: K.C.brass, alpha: K.ease(t, Math.min(1.0, end - 0.6)) });
+    const saves = p.saves || [], pays = p.pays || [], late = Math.min(1.0, end - 0.6);
+    const rows = Math.max(saves.length, pays.length) || 3;     // no empty row is left when rows are given
+    K.stroke([[960, 230], [960, 300 + 80 * rows]], q, { color: K.C.slate, width: 3 });
+    [380, 460, 540].slice(0, rows).forEach((y, i) => {
+      K.stroke([[300, y], [860, y]], K.ease(t, 0.5 + 0.1 * i, 0.5), { color: K.C.grid, width: 3 });
+      K.stroke([[1060, y], [1620, y]], K.ease(t, late + 0.1 * i, 0.5), { color: K.C.grid, width: 3 });
+      if (saves[i]) K.text(saves[i], 580, y - 18, { align: "center", color: K.C.char, alpha: K.ease(t, 0.7 + 0.2 * i, 0.5) });
+      if (pays[i]) K.text(pays[i], 1340, y - 18, { align: "center", color: K.C.char, alpha: K.ease(t, late + 0.3 + 0.2 * i, 0.5) });
+    });
+    return;
+  }
+  K.begin(t, { title: mode === "eat" ? "Count the extra ships" : "What the carrier keeps", source: "Wartsila Technical Journal, 2010" });
+  K.stroke([[X0, Y - 30], [X0, Y + HB + 30]], 1, { color: K.C.char, width: 4 });
+  if (mode === "eat") {
+    K.rect(X0, Y, 59 * SC, HB, K.C.teal);
+    K.text("59% less fuel per round trip, calculated", X0, Y - 44, { color: K.C.teal });
+    const q = K.ease(t, 0.5, Math.max(0.6, Math.min(0.8, end - 1.2)));
+    const eaten = 59 * SC * 0.55 * q;              // a picture of the squeeze, not a figure
+    K.rect(X0 + 59 * SC - eaten, Y, eaten, HB, K.C.brass);
+    K.text("cost of the extra ships", X0 + 59 * SC, Y + HB + 50, { align: "right", color: K.C.brass, alpha: q });
+    return;
+  }
+  // range
+  const q = K.ease(t, 0.2, 0.8);
+  const w = 59 + (25 - 59) * q;
+  K.stroke([[X0, Y], [X0 + 59 * SC, Y], [X0 + 59 * SC, Y + HB], [X0, Y + HB]], 1, { color: K.C.slate, width: 3, dash: [10, 8] });
+  K.text("59% headline", X0 + 59 * SC + 20, Y + 52, { color: K.C.slate });
+  K.rect(X0, Y, 10 * SC, HB, K.C.teal);
+  K.rect(X0 + 10 * SC, Y, (w - 10) * SC, HB, K.C.red, 0.9);
+  const lab = K.clamp((q - 0.5) / 0.5);
+  K.text("10–25%", X0, Y - 44, { size: K.BIG, color: K.C.red, bold: true, alpha: lab });
+  K.text("overall saving for carriers, industry estimates cited by Wartsila", X0, Y + HB + 50, { color: K.C.char, alpha: lab });
+};
+</script></body></html>

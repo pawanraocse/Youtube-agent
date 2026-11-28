@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>span</title><script src="kit.js"></script></head>
+<body><script>
+// A dated span, no values on it: where in a period something happened. Positions are
+// fractions of the line. Params: title, source, ticks [{at, text}], band {from, to, text,
+// red}, marks [{at, text}], end.
+const X0 = 220, X1 = 1700, Y = 450;
+const x = (f) => X0 + f * (X1 - X0);
+window.render = function (t, p) {
+  p = p || {};
+  const end = p.end || 2.0;
+  K.begin(t, p);
+  K.stroke([[X0, Y], [X1, Y]], K.ease(t, 0, 0.6), { color: K.C.char, width: 5 });
+  (p.ticks || []).forEach((k, i) => {
+    const q = K.ease(t, 0.2 + 0.1 * i, 0.4);
+    K.stroke([[x(k.at), Y - 14], [x(k.at), Y + 14]], q, { color: K.C.char, width: 4 });
+    K.text(k.text, x(k.at), Y + 56, { align: "center", color: K.C.slate, alpha: q });
+  });
+  if (p.band) {
+    const b = p.band, q = K.ease(t, Math.min(0.6, end - 0.8), 0.7);
+    const col = b.red === false ? K.C.teal : K.C.red;
+    K.rect(x(b.from), Y - 62, (x(b.to) - x(b.from)) * q, 34, col, 0.9);
+    K.text(b.text, (x(b.from) + x(b.to)) / 2, Y - 90, { size: K.BIG, align: "center", color: col, bold: true, alpha: K.clamp((q - 0.4) / 0.6) });
+  }
+  (p.marks || []).forEach((m, i) => {
+    const q = K.ease(t, Math.min(0.9 + 0.2 * i, end - 0.6), 0.5);
+    K.stroke([[x(m.at), Y + 70], [x(m.at), Y + 110]], q, { color: K.C.brass, width: 4 });
+    K.text(m.text, x(m.at), Y + 150, { align: "center", color: K.C.brass, alpha: q });
+  });
+};
+</script></body></html>

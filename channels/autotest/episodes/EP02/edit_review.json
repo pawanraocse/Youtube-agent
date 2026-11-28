@@ -1,0 +1,45 @@
+{
+  "target_sha": "024c984044ae54a0",
+  "score": 100.0,
+  "dimensions": {
+    "pacing": 8,
+    "continuity": 8,
+    "line_match": 9,
+    "variety": 8
+  },
+  "worst": [
+    {
+      "where": "shot 80",
+      "problem": "Still carried over, because the host clip was not re-rendered. The closing question ('will the throttle open, or will all those new ships keep the world sailing slow?') has the host on screen for only 1.8 s (298.9-300.7 s), and she reads a few years older and more lined than in shot 51. Shot 81's dial then gets 1.8 s, and at 301.5 s its needle is still upright with no '?' drawn.",
+      "fix": "Give chunk 57 to the host for 3.5 s (shot 80 to about 302.4 s), cut shot 81 to a 1.5 s dial that draws its '?' by 0.6 s (end 0.6), and keep shot 82 as the outro. For the next episode, regenerate the closing host still with shot 51's frame as the identity reference so her age holds."
+    },
+    {
+      "where": "shot 27",
+      "problem": "Shots 27 and 28 run the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s). This is the longest stretch of cards in the cut, and it follows straight on from the shot 26 host. With the pendulum cards in shots 24 and 25 before them, cards fill 18 of the 21 s from 88 s to 112.6 s.",
+      "fix": "Split chunk 20/21. Hold the curve only for 'roughly 30 percent more fuel' (about 3.5 s), put the throttle or engine-room kenburns still under the start of 'Run that backwards', and bring the backward curve back for its last 3 s."
+    },
+    {
+      "where": "shot 82",
+      "problem": "The outro still (bridge-wing rail and rope over four container ships on the horizon) has flat, blotchy dark streaks in the foreground water, and the ships trail no wake. On the final 'keep the world sailing slow' image they read as stopped, not slowly sailing.",
+      "fix": "Regenerate still 57.2 with 'each ship trailing a long faint wake, gentle even swell in the foreground' and render it with a slow pan in the direction the bows point, not pull_out, so the frame travels with the ships. In the storyboard, ask for a visible wake on any ship meant to read as moving."
+    }
+  ],
+  "issues": [
+    "shot 14: fixed. With pan_right on still 11.0, frames at 50.3, 51.5, 52.7 and 53.8 s show the ship drifting left by about 270 px at 1920 px. The bow is at the lower-left end, where the bow wave and foremast are, and the long straight wake streams off the upper-right stern below the funnel. The ship now moves bow-first across the frame and reads as sailing forward for 'design speeds climbed back to about 24 knots'",
+    "shot 80: carried over. The closing host is about 1.8 s on screen and reads older than in shot 51. Her hair, glasses, white collar, teal sweater and gold watch all match, and both hands are well formed, so there are no continuity points",
+    "shot 81: the closing dial gets 1.8 s. At 301.5 s its needle is upright between 'sailing slow' and 'throttle open', with no '?' drawn yet (no points)",
+    "shot 82: the foreground water is flat and blotchy, and the horizon ships trail no wake (no points). The last frame (305.9 s) has no text, watermark or people",
+    "shot 27: shots 27 and 28 show the same curve forward and then backward for 12.3 s, the longest stretch of cards (no points)",
+    "shot 24: shots 24 and 25 are the same pendulum chart back to back, with one arrow added. Shot 26's host breaks the run, so there is no run of three (no points)",
+    "shot 33: two small figures stand at the far end of an engine room the prompt asked to be empty (no points)",
+    "shot 37: a crew figure stands on the bridge wing the prompt called empty (no points)",
+    "shot 41: a small launch with a helmsman crosses the anchorage, which is plausible there (no points)",
+    "shot 47: a small speedboat wake crosses the lane, though the prompt said no small boats (no points)",
+    "shot 21: a rounded grey shape breaks the water mid-frame and figures stand on the shore rocks. Nobody is in the sea (no points)",
+    "shot 0: the lanes chart appears at shots 0, 1, 65 and 69, and the dial at shots 3, 31, 34, 52 and 81. Each is a callback with new data (no points)",
+    "shot 18: every chart card carries its source line: 18, 22, 32, 35, 38, 48, 74, 75 and 78. The drawn pages (11, 13, 15, 19, 24, 25, 27, 28, 42, 53, 55, 57, 59, 61, 65, 66, 68, 69, 72) do too",
+    "shot 2: the host shots (2, 7, 26, 51, 80) are the same woman in the same map room, with the same glasses, white collar, teal sweater and watch",
+    "shot 0: no shot runs over 8 s (the longest is 6.3 s), and the contact sheet has no run of three look-alike frames"
+  ],
+  "passed": true
+}

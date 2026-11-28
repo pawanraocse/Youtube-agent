@@ -1,0 +1,19 @@
+{
+  "target_sha": "972004e0428febd0",
+  "category": "none",
+  "platforms": {
+    "youtube-long": "pass",
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass",
+    "linkedin": "pass"
+  },
+  "issues": [
+    "advisory, not blocking: packaging title 2 'Slower Ships Burn 59% Less Fuel' states Wartsila's calculated 27-to-18-knot round-trip figure (chunks 26-28) as a general fact; the video pays it off and qualifies it (chunks 28, 42-43), but on LinkedIn titles 1, 3 or 4 read less like clickbait",
+    "advisory, not blocking: shot 43 (~166-171 s, 'pushed one grade to a record high') is a generated desert strait with a tanker over the Middle East line; it is generic illustration with no place name or event claim and is covered by the AI disclosure, so it is not presented as real footage",
+    "advisory, not blocking: the '\"possibly to save fuel\"' quote card (~271-277 s) quotes The Maritime Executive's wording relaying BIMCO; the card sources it 'BIMCO via The Maritime Executive, September 2026', so it is accurate and not fabricated",
+    "out of scope: music.json cleared_for omits linkedin because ALL_PLATFORMS in studio/providers/music.py:25 does not list linkedin; the bed is procedural own work, so no third-party rights claim is possible on LinkedIn and this is not a policy failure, but check_master's music_clearance check will flag linkedin"
+  ],
+  "passed": true
+}

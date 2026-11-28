@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>quote</title><script src="kit.js"></script></head>
+<body><script>
+// A sourced phrase on the page. quoted: true puts the source's own words in quotation marks;
+// false marks a paraphrase of a reported view. Params: text, who, source, quoted, end.
+window.render = function (t, p) {
+  p = p || {};
+  K.begin(t, { source: p.source });
+  const body = p.quoted ? "“" + p.text + "”" : p.text;
+  const lines = K.wrap(body, 1440, K.BIG);
+  const top = 400 - (lines.length - 1) * 38;
+  const q = K.ease(t, 0, 0.7);
+  K.stroke([[200, top - 60], [200, top + (lines.length - 1) * 76 + 20]], q, { color: K.C.brass, width: 8 });
+  lines.forEach((l, i) => K.text(l, 250, top + i * 76, { size: K.BIG, color: p.red ? K.C.red : K.C.teal, bold: !!p.red, alpha: K.ease(t, 0.15 + 0.1 * i, 0.6) }));
+  K.text(p.who || "", 250, top + (lines.length - 1) * 76 + 70, { color: K.C.char, alpha: K.ease(t, Math.min(0.8, (p.end || 2) - 0.6), 0.5) });
+};
+</script></body></html>

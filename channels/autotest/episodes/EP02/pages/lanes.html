@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>lanes</title><script src="kit.js"></script></head>
+<body><script>
+// Average speed change by route, Q4 2025 to mid-April 2026 (Alphaliner via ENGINE, s4).
+// mode: slow (five lanes fall, one unnamed), except (the unnamed one rises),
+//       reveal (it is Far East-Europe, +1.3%), march (and since 1 March, about -0.7%).
+const ROWS = [
+  ["Far East–South America", -3.6, "about −3.6%"],
+  ["Far East–Australia and NZ", -3.6, "about −3.6%"],
+  ["Far East–US East Coast", -2.2, "−2.2%"],
+  ["US West Coast", -1.8, "−1.8%"],
+  ["North Atlantic", -1.5, "about −1.5%"],
+];
+const ZERO = 1180, SCALE = 105, Y0 = 250, STEP = 62, BAR = 30;
+window.render = function (t, p) {
+  p = p || {};
+  const mode = p.mode || "slow", end = p.end || 2.0;
+  const fresh = mode === "slow";
+  K.begin(t, { title: p.title || "Average speed by route, late 2025 to mid-April", source: "Alphaliner via ENGINE, April 2026" });
+  K.stroke([[ZERO, Y0 - 40], [ZERO, Y0 + STEP * 6 - 20]], K.ease(t, 0, 0.5), { color: K.C.slate, width: 3 });
+  K.text("slower", ZERO - 20, Y0 - 52, { align: "right", color: K.C.slate, alpha: K.ease(t, 0, 0.5) });
+  K.text("faster", ZERO + 20, Y0 - 52, { color: K.C.slate, alpha: K.ease(t, 0, 0.5) });
+  const n = ROWS.length + 1;
+  ROWS.forEach((r, i) => {
+    const y = Y0 + STEP * i;
+    const q = fresh ? K.ease(t, K.at(i, n, end)) : 1;
+    const dim = mode === "reveal" || mode === "march" ? 0.45 : 1;
+    K.text(r[0], 120, y + 22, { alpha: Math.min(q * 3, 1) * dim });
+    K.rect(ZERO, y, r[1] * SCALE * q, BAR, K.C.teal, dim);
+    K.text(r[2], 1800, y + 22, { align: "right", color: K.C.teal, alpha: K.clamp((q - 0.6) / 0.4) * dim });
+  });
+  // The sixth lane: unnamed until the payoff.
+  const y = Y0 + STEP * ROWS.length;
+  const named = mode === "reveal" || mode === "march";
+  const qa = fresh ? K.ease(t, K.at(n - 1, n, end)) : 1;
+  K.text(named ? "Far East–Europe" : "One route", 120, y + 22, { color: named ? K.C.char : K.C.slate, alpha: qa });
+  if (mode === "slow") {
+    K.rect(ZERO - 2, y, 4, BAR, K.C.slate, qa);
+    K.text("?", 1800, y + 22, { align: "right", color: K.C.slate, alpha: qa });
+  } else {
+    const q = mode === "march" ? 1 : K.ease(t, 0.2);
+    const col = mode === "march" ? K.C.slate : K.C.red;
+    K.rect(ZERO, y, 1.3 * SCALE * q, BAR, col);
+    K.head(ZERO + 1.3 * SCALE * q + 18, y + BAR / 2, 0, 18, col, q);
+    K.text(named ? "+1.3%" : "sped up", 1800, y + 22, { align: "right", color: col, bold: !named || mode === "reveal", alpha: K.clamp((q - 0.5) / 0.5) });
+  }
+  if (mode === "march") {
+    const y2 = y + STEP;
+    const q = K.ease(t, 0.3);
+    K.text("Far East–Europe, since 1 March", 120, y2 + 22, { alpha: q });
+    K.rect(ZERO, y2, -0.7 * SCALE * q, BAR, K.C.red);
+    K.text("about −0.7%", 1800, y2 + 22, { align: "right", color: K.C.red, bold: true, alpha: K.clamp((q - 0.5) / 0.5) });
+  }
+};
+</script></body></html>

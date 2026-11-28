@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>dial</title><script src="kit.js"></script></head>
+<body><script>
+// A speed dial. The needle swings from `from` to `to` on a scale min..max (knots), and the
+// span between them is shaded. mode "question" parks the needle between "sailing slow" and
+// "throttle open" with no number, its "?" above the arc. Params: min, max, ticks[], from, to, from_text, to_text,
+// title, source, end, mode.
+const CX = 960, CY = 610, R = 330;
+const ang = (v, p) => Math.PI + (v - p.min) / (p.max - p.min) * Math.PI;
+window.render = function (t, p) {
+  p = Object.assign({ min: 0, max: 30, ticks: [], end: 2.0 }, p || {});
+  K.begin(t, p);
+  const arc = [];
+  for (let k = 0; k <= 64; k++) { const a = Math.PI + Math.PI * k / 64; arc.push([CX + R * Math.cos(a), CY + R * Math.sin(a)]); }
+  K.stroke(arc, K.ease(t, 0, 0.7), { color: K.C.char, width: 8 });
+  p.ticks.forEach((v, i) => {
+    const a = ang(v, p), q = K.ease(t, 0.2 + 0.05 * i, 0.4);
+    K.stroke([[CX + (R - 26) * Math.cos(a), CY + (R - 26) * Math.sin(a)], [CX + R * Math.cos(a), CY + R * Math.sin(a)]], q, { color: K.C.slate, width: 4 });
+    K.text(String(v), CX + (R + 42) * Math.cos(a), CY + (R + 42) * Math.sin(a) + 10, { align: "center", color: K.C.slate, alpha: q });
+  });
+  let v;
+  if (p.mode === "question") {
+    v = (p.min + p.max) / 2;
+    K.text("sailing slow", CX - R - 20, CY + 40, { align: "center", color: K.C.teal, alpha: K.ease(t, 0.4) });
+    K.text("throttle open", CX + R + 20, CY + 40, { align: "center", color: K.C.teal, alpha: K.ease(t, 0.4) });
+    // above the arc, clear of the upright needle (whose tip stops 50 px inside the arc)
+    K.text("?", CX, CY - R - 40, { size: K.BIG, align: "center", color: K.C.char, alpha: K.ease(t, 0.8) });
+  } else {
+    const move = K.ease(t, 0.5, Math.max(0.6, Math.min(0.8, p.end - 0.5)));
+    v = p.from + (p.to - p.from) * move;
+    // shade the span the needle has crossed
+    const a0 = ang(p.from, p), a1 = ang(v, p);
+    const band = [];
+    for (let k = 0; k <= 32; k++) { const a = a0 + (a1 - a0) * k / 32; band.push([CX + (R - 14) * Math.cos(a), CY + (R - 14) * Math.sin(a)]); }
+    K.stroke(band, 1, { color: K.C.red, width: 22, alpha: 0.85 * move });
+    K.text(p.from_text || "", 120, 400, { color: K.C.slate, alpha: K.ease(t, 0.1) });
+    K.text(p.to_text || "", 120, 480, { size: K.BIG, color: K.C.red, bold: true, alpha: K.clamp((move - 0.5) / 0.5) });
+  }
+  const a = ang(v, p);
+  K.stroke([[CX, CY], [CX + (R - 50) * Math.cos(a), CY + (R - 50) * Math.sin(a)]], 1, { color: K.C.char, width: 8 });
+  K.dot(CX, CY, 18, K.C.brass);
+  if (p.unit) K.text(p.unit, 120, 330, { color: K.C.slate, alpha: K.ease(t, 0.1) });
+};
+</script></body></html>
