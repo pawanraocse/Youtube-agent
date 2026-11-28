@@ -1,8 +1,8 @@
 {
   "treatment": {
     "structure": "compare",
-    "opening": "cutaway",
-    "ending": "open_question",
+    "opening": "picture",
+    "ending": "callback",
     "host_share": "mostly_cutaway",
     "cutaway": "diagram",
     "rhythm": "breathe"
@@ -16,21 +16,15 @@
   "shots": [
     {
       "chunk": 0,
-      "prompt": "Drawn cutaway: lanes page, slow",
+      "prompt": "A loaded container ship under way on the open sea, seen from the air high above and well off its bow quarter, the ship small in frame and heading bow-first, a white bow wave and a long wake trailing behind it, soft daylight from the left, deep blue-green open water all around with no people and no other boats",
       "character_ids": [],
-      "framing": "insert",
-      "camera": "drift",
-      "motion": "drawn",
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
-      "drawn": {
-        "page": "channels/autotest/episodes/EP02/pages/lanes.html",
-        "params": {
-          "mode": "slow",
-          "end": 2.4
-        }
-      },
+      "drawn": null,
       "ambience": null
     },
     {
@@ -59,6 +53,21 @@
         "host-01"
       ],
       "framing": "close",
+      "camera": "push_in",
+      "motion": "presenter",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "interior"
+    },
+    {
+      "chunk": 3,
+      "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she begins answering to camera, calm and direct, alone in frame, gestures kept at chest height",
+      "character_ids": [
+        "host-01"
+      ],
+      "framing": "medium",
       "camera": "push_in",
       "motion": "presenter",
       "transition": "cut",
@@ -1514,7 +1523,7 @@
     },
     {
       "chunk": 55,
-      "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, fresh paint, tall cranes above them, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
+      "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, plain unmarked dark-teal hulls in fresh, even paint, empty decks with nothing stacked on them, a few simple slender cranes standing well clear of the ships on the quay behind, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
       "character_ids": [],
       "framing": "medium",
       "camera": "pan_left",
@@ -1597,29 +1606,6 @@
       "chart": null,
       "drawn": null,
       "ambience": "interior"
-    },
-    {
-      "chunk": 57,
-      "prompt": "Drawn cutaway: dial page, question",
-      "character_ids": [],
-      "framing": "insert",
-      "camera": "drift",
-      "motion": "drawn",
-      "transition": "cut",
-      "asset": null,
-      "chart": null,
-      "drawn": {
-        "page": "channels/autotest/episodes/EP02/pages/dial.html",
-        "params": {
-          "min": 0,
-          "max": 10,
-          "ticks": [],
-          "mode": "question",
-          "title": "When fuel gets cheap again",
-          "end": 1.5
-        }
-      },
-      "ambience": null
     },
     {
       "chunk": 57,

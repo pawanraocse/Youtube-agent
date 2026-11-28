@@ -3,21 +3,15 @@
     "idx": 0,
     "beat_id": "b1_cold_open",
     "start_ms": 0,
-    "end_ms": 4652,
-    "prompt": "Drawn cutaway: lanes page, slow",
+    "end_ms": 4481,
+    "prompt": "A loaded container ship under way on the open sea, seen from the air high above and well off its bow quarter, the ship small in frame and heading bow-first, a white bow wave and a long wake trailing behind it, soft daylight from the left, deep blue-green open water all around with no people and no other boats",
     "character_ids": [],
-    "framing": "insert",
-    "camera": "drift",
-    "motion": "drawn",
+    "framing": "medium",
+    "camera": "push_in",
+    "motion": "kenburns",
     "asset": null,
     "chart": null,
-    "drawn": {
-      "page": "channels/autotest/episodes/EP02/pages/lanes.html",
-      "params": {
-        "mode": "slow",
-        "end": 2.4
-      }
-    },
+    "drawn": null,
     "transition": "cut",
     "ambience": "water",
     "still_key": "0.0"
@@ -25,8 +19,8 @@
   {
     "idx": 1,
     "beat_id": "b1_cold_open",
-    "start_ms": 4652,
-    "end_ms": 7086,
+    "start_ms": 4481,
+    "end_ms": 6317,
     "prompt": "Drawn cutaway: lanes page, except",
     "character_ids": [],
     "framing": "insert",
@@ -48,8 +42,8 @@
   {
     "idx": 2,
     "beat_id": "b1_cold_open",
-    "start_ms": 7086,
-    "end_ms": 9024,
+    "start_ms": 6317,
+    "end_ms": 7555,
     "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she faces the camera and asks the question directly, a puzzled half-smile, alone in frame, gestures kept at chest height",
     "character_ids": [
       "host-01"
@@ -67,8 +61,27 @@
   {
     "idx": 3,
     "beat_id": "b1_cold_open",
-    "start_ms": 9024,
-    "end_ms": 12944,
+    "start_ms": 7555,
+    "end_ms": 9935,
+    "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she begins answering to camera, calm and direct, alone in frame, gestures kept at chest height",
+    "character_ids": [
+      "host-01"
+    ],
+    "framing": "medium",
+    "camera": "push_in",
+    "motion": "presenter",
+    "asset": null,
+    "chart": null,
+    "drawn": null,
+    "transition": "cut",
+    "ambience": "interior",
+    "still_key": "3.0"
+  },
+  {
+    "idx": 4,
+    "beat_id": "b1_cold_open",
+    "start_ms": 9935,
+    "end_ms": 12175,
     "prompt": "Drawn cutaway: dial page, The fleet slowed",
     "character_ids": [],
     "framing": "insert",
@@ -99,13 +112,13 @@
     },
     "transition": "cut",
     "ambience": "water",
-    "still_key": "3.0"
+    "still_key": "3.1"
   },
   {
-    "idx": 4,
+    "idx": 5,
     "beat_id": "b1_cold_open",
-    "start_ms": 12944,
-    "end_ms": 17494,
+    "start_ms": 12175,
+    "end_ms": 15535,
     "prompt": "A container ship far out on a flat, calm sea, moving slowly with almost no wake, seen from high on a sea cliff, bare rock and tufts of grass at the cliff edge in the foreground, soft morning daylight from the left, haze on the horizon, the sea below open water with no people, no swimmers and no boats other than the ship",
     "character_ids": [],
     "framing": "medium",
@@ -116,13 +129,13 @@
     "drawn": null,
     "transition": "cut",
     "ambience": "water",
-    "still_key": "3.1"
+    "still_key": "3.2"
   },
   {
-    "idx": 5,
+    "idx": 6,
     "beat_id": "b1_cold_open",
-    "start_ms": 17494,
-    "end_ms": 21878,
+    "start_ms": 15535,
+    "end_ms": 19277,
     "prompt": "Drawn cutaway: span page, When the drop came",
     "character_ids": [],
     "framing": "insert",
@@ -162,10 +175,10 @@
     "still_key": "4.0"
   },
   {
-    "idx": 6,
+    "idx": 7,
     "beat_id": "b2_promise",
-    "start_ms": 21878,
-    "end_ms": 25178,
+    "start_ms": 19277,
+    "end_ms": 21817,
     "prompt": "Drawn cutaway: ledger page, promise",
     "character_ids": [],
     "framing": "insert",
@@ -193,10 +206,10 @@
     "still_key": "5.0"
   },
   {
-    "idx": 7,
+    "idx": 8,
     "beat_id": "b2_promise",
-    "start_ms": 25178,
-    "end_ms": 28750,
+    "start_ms": 21817,
+    "end_ms": 24611,
     "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she turns from the charts to the camera and makes the promise plainly, alone in frame, gestures kept at chest height",
     "character_ids": [
       "host-01"
@@ -212,10 +225,10 @@
     "still_key": "5.1"
   },
   {
-    "idx": 8,
+    "idx": 9,
     "beat_id": "b2_promise",
-    "start_ms": 28750,
-    "end_ms": 32150,
+    "start_ms": 24611,
+    "end_ms": 27471,
     "prompt": "Drawn cutaway: quote page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -238,10 +251,10 @@
     "still_key": "6.0"
   },
   {
-    "idx": 9,
+    "idx": 10,
     "beat_id": "b2_promise",
-    "start_ms": 32150,
-    "end_ms": 35608,
+    "start_ms": 27471,
+    "end_ms": 30871,
     "prompt": "A ship's polished brass throttle lever in an engine control room, worn smooth by hands, deep teal paintwork behind, soft daylight from the left, shallow depth of field",
     "character_ids": [],
     "framing": "insert",
@@ -255,10 +268,10 @@
     "still_key": "6.1"
   },
   {
-    "idx": 10,
+    "idx": 11,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 35608,
-    "end_ms": 37870,
+    "start_ms": 30871,
+    "end_ms": 33005,
     "prompt": "An older, narrower container ship of an earlier era carrying a modest load of boxes, seen from the air high above and far off its side, a calm swell all around it, soft daylight from the left, open water with no people, no swimmers and no boats other than the ship",
     "character_ids": [],
     "framing": "medium",
@@ -272,10 +285,10 @@
     "still_key": "7.0"
   },
   {
-    "idx": 11,
+    "idx": 12,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 37870,
-    "end_ms": 44186,
+    "start_ms": 33005,
+    "end_ms": 38851,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -295,10 +308,10 @@
     "still_key": "8.0"
   },
   {
-    "idx": 12,
+    "idx": 13,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 44186,
-    "end_ms": 46064,
+    "start_ms": 38851,
+    "end_ms": 40687,
     "prompt": "An oil refinery seen from far across flat marshland in hazy late-afternoon light from the left, tall flare stacks burning bright orange, rows of dark storage tanks, reeds in the foreground",
     "character_ids": [],
     "framing": "medium",
@@ -312,10 +325,10 @@
     "still_key": "9.0"
   },
   {
-    "idx": 13,
+    "idx": 14,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 46064,
-    "end_ms": 50211,
+    "start_ms": 40687,
+    "end_ms": 44528,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -335,10 +348,10 @@
     "still_key": "10.0"
   },
   {
-    "idx": 14,
+    "idx": 15,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 50211,
-    "end_ms": 53851,
+    "start_ms": 44528,
+    "end_ms": 47928,
     "prompt": "A sleek, fast container ship alone on an empty ocean that stretches to the horizon, a tall white bow wave and a single long straight wake behind it, seen from the air high above and far off its side, bright soft daylight from the left, deep unbroken blue-green water all around",
     "character_ids": [],
     "framing": "medium",
@@ -352,10 +365,10 @@
     "still_key": "11.0"
   },
   {
-    "idx": 15,
+    "idx": 16,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 53851,
-    "end_ms": 57275,
+    "start_ms": 47928,
+    "end_ms": 50886,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -375,10 +388,10 @@
     "still_key": "11.1"
   },
   {
-    "idx": 16,
+    "idx": 17,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 57275,
-    "end_ms": 58812,
+    "start_ms": 50886,
+    "end_ms": 52316,
     "prompt": "Close detail of a heavy black fuel hose and its brass coupling on the deck of a bunker barge, soft daylight from the left, water beyond out of focus",
     "character_ids": [],
     "framing": "insert",
@@ -392,10 +405,10 @@
     "still_key": "12.0"
   },
   {
-    "idx": 17,
+    "idx": 18,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 58812,
-    "end_ms": 63312,
+    "start_ms": 52316,
+    "end_ms": 56616,
     "prompt": "A small bunker barge moored alongside a container ship at anchor, both seen from low on the water at a great distance, calm sea, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -409,10 +422,10 @@
     "still_key": "13.0"
   },
   {
-    "idx": 18,
+    "idx": 19,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 63312,
-    "end_ms": 67354,
+    "start_ms": 56616,
+    "end_ms": 60488,
     "prompt": "Chart: Ship fuel, dollars a tonne",
     "character_ids": [],
     "framing": "insert",
@@ -454,10 +467,10 @@
     "still_key": "13.1"
   },
   {
-    "idx": 19,
+    "idx": 20,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 67354,
-    "end_ms": 71928,
+    "start_ms": 60488,
+    "end_ms": 64585,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -478,10 +491,10 @@
     "still_key": "14.0"
   },
   {
-    "idx": 20,
+    "idx": 21,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 71928,
-    "end_ms": 75598,
+    "start_ms": 64585,
+    "end_ms": 67530,
     "prompt": "A long container ship sailing slowly far off on open grey-green water, seen from the empty deck of a small research vessel, its plain steel rail and a coil of rope in the near foreground, calm swell, soft daylight from the left, a wide pale sky, the water between them open sea with no people, no swimmers and no other boats",
     "character_ids": [],
     "framing": "medium",
@@ -495,10 +508,10 @@
     "still_key": "15.0"
   },
   {
-    "idx": 21,
+    "idx": 22,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 75598,
-    "end_ms": 79978,
+    "start_ms": 67530,
+    "end_ms": 71670,
     "prompt": "Several container ships riding at anchor across a calm roadstead, seen from far away across the water in soft hazy daylight, a rocky shore in the foreground",
     "character_ids": [],
     "framing": "medium",
@@ -512,10 +525,10 @@
     "still_key": "16.0"
   },
   {
-    "idx": 22,
+    "idx": 23,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 79978,
-    "end_ms": 83707,
+    "start_ms": 71670,
+    "end_ms": 74934,
     "prompt": "Chart: Maersk's whole fleet, early 2009",
     "character_ids": [],
     "framing": "insert",
@@ -548,10 +561,10 @@
     "still_key": "16.1"
   },
   {
-    "idx": 23,
+    "idx": 24,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 83707,
-    "end_ms": 87967,
+    "start_ms": 74934,
+    "end_ms": 78894,
     "prompt": "A container ship far below, seen from high above and behind at a great distance, a long white wake across a deep-teal sea, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -565,10 +578,10 @@
     "still_key": "17.0"
   },
   {
-    "idx": 24,
+    "idx": 25,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 87967,
-    "end_ms": 91965,
+    "start_ms": 78894,
+    "end_ms": 82359,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -589,10 +602,10 @@
     "still_key": "17.1"
   },
   {
-    "idx": 25,
+    "idx": 26,
     "beat_id": "b3_escalation_pendulum",
-    "start_ms": 91965,
-    "end_ms": 97053,
+    "start_ms": 82359,
+    "end_ms": 86869,
     "prompt": "Drawn cutaway: pendulum page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -613,10 +626,10 @@
     "still_key": "18.0"
   },
   {
-    "idx": 26,
+    "idx": 27,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 97053,
-    "end_ms": 100255,
+    "start_ms": 86869,
+    "end_ms": 89259,
     "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she steps forward from the charts and asks the camera what one knot is worth, alone in frame, gestures kept at chest height",
     "character_ids": [
       "host-01"
@@ -632,10 +645,10 @@
     "still_key": "19.0"
   },
   {
-    "idx": 27,
+    "idx": 28,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 100255,
-    "end_ms": 106514,
+    "start_ms": 89259,
+    "end_ms": 95255,
     "prompt": "Drawn cutaway: curve page, forward",
     "character_ids": [],
     "framing": "insert",
@@ -655,10 +668,10 @@
     "still_key": "20.0"
   },
   {
-    "idx": 28,
+    "idx": 29,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 106514,
-    "end_ms": 112596,
+    "start_ms": 95255,
+    "end_ms": 99971,
     "prompt": "Drawn cutaway: curve page, backward",
     "character_ids": [],
     "framing": "insert",
@@ -678,10 +691,10 @@
     "still_key": "21.0"
   },
   {
-    "idx": 29,
+    "idx": 30,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 112596,
-    "end_ms": 114806,
+    "start_ms": 99971,
+    "end_ms": 102011,
     "prompt": "A large container ship seen side-on from far across calm water, its deck stacked high with plain weathered boxes in teal, ochre and slate, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -695,10 +708,10 @@
     "still_key": "22.0"
   },
   {
-    "idx": 30,
+    "idx": 31,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 114806,
-    "end_ms": 118634,
+    "start_ms": 102011,
+    "end_ms": 105753,
     "prompt": "Close detail of plain weathered steel containers stacked high on a ship's deck, heavy lashing rods and twist locks in the foreground, soft daylight from the left, sea haze beyond",
     "character_ids": [],
     "framing": "close",
@@ -712,10 +725,10 @@
     "still_key": "22.1"
   },
   {
-    "idx": 31,
+    "idx": 32,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 118634,
-    "end_ms": 122187,
+    "start_ms": 105753,
+    "end_ms": 109017,
     "prompt": "Drawn cutaway: dial page, Three knots slower",
     "character_ids": [],
     "framing": "insert",
@@ -749,10 +762,10 @@
     "still_key": "23.0"
   },
   {
-    "idx": 32,
+    "idx": 33,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 122187,
-    "end_ms": 125740,
+    "start_ms": 109017,
+    "end_ms": 112282,
     "prompt": "Chart: Lloyd's Register's example",
     "character_ids": [],
     "framing": "insert",
@@ -785,10 +798,10 @@
     "still_key": "23.1"
   },
   {
-    "idx": 33,
+    "idx": 34,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 125740,
-    "end_ms": 128420,
+    "start_ms": 112282,
+    "end_ms": 114782,
     "prompt": "The vast, empty engine room of a large container ship, the top of a giant marine diesel engine with a long row of cylinder covers in deep teal paint, steel walkways and railings, soft daylight falling from a high skylight on the left, no crew present",
     "character_ids": [],
     "framing": "medium",
@@ -802,10 +815,10 @@
     "still_key": "24.0"
   },
   {
-    "idx": 34,
+    "idx": 35,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 128420,
-    "end_ms": 130882,
+    "start_ms": 114782,
+    "end_ms": 117040,
     "prompt": "Drawn cutaway: dial page, A deeper cut",
     "character_ids": [],
     "framing": "insert",
@@ -839,10 +852,10 @@
     "still_key": "24.1"
   },
   {
-    "idx": 35,
+    "idx": 36,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 130882,
-    "end_ms": 135870,
+    "start_ms": 117040,
+    "end_ms": 121393,
     "prompt": "Chart: Per hour, 27 to 18 knots",
     "character_ids": [],
     "framing": "insert",
@@ -875,10 +888,10 @@
     "still_key": "25.0"
   },
   {
-    "idx": 36,
+    "idx": 37,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 135870,
-    "end_ms": 138410,
+    "start_ms": 121393,
+    "end_ms": 123813,
     "prompt": "A lone container ship small on a vast open ocean, seen from very high in the air looking almost straight down, a long thin wake behind it, slow and steady, soft daylight from the left, the ocean all around it open water with no people, no swimmers and no other boats",
     "character_ids": [],
     "framing": "medium",
@@ -892,10 +905,10 @@
     "still_key": "26.0"
   },
   {
-    "idx": 37,
+    "idx": 38,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 138410,
-    "end_ms": 142011,
+    "start_ms": 123813,
+    "end_ms": 126514,
     "prompt": "The empty open wing of a ship's bridge at sea, a pair of binoculars resting on the rail, an endless calm horizon beyond, soft late daylight from the left",
     "character_ids": [],
     "framing": "close",
@@ -909,10 +922,10 @@
     "still_key": "26.1"
   },
   {
-    "idx": 38,
+    "idx": 39,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 142011,
-    "end_ms": 148291,
+    "start_ms": 126514,
+    "end_ms": 132211,
     "prompt": "Chart: Fuel saved, 27 to 18 knots, calculated",
     "character_ids": [],
     "framing": "insert",
@@ -954,10 +967,10 @@
     "still_key": "27.0"
   },
   {
-    "idx": 39,
+    "idx": 40,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 148291,
-    "end_ms": 151557,
+    "start_ms": 132211,
+    "end_ms": 134964,
     "prompt": "Drawn cutaway: quote page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -981,10 +994,10 @@
     "still_key": "28.0"
   },
   {
-    "idx": 40,
+    "idx": 41,
     "beat_id": "b4_escalation_saving",
-    "start_ms": 151557,
-    "end_ms": 156197,
+    "start_ms": 134964,
+    "end_ms": 138856,
     "prompt": "A container ship leaving a calm harbour mouth far off, a stone breakwater in the foreground, gulls over the water, soft daylight from the left, an unhurried pace",
     "character_ids": [],
     "framing": "medium",
@@ -998,10 +1011,10 @@
     "still_key": "29.0"
   },
   {
-    "idx": 41,
+    "idx": 42,
     "beat_id": "b5_payoff",
-    "start_ms": 156197,
-    "end_ms": 160530,
+    "start_ms": 138856,
+    "end_ms": 142676,
     "prompt": "A hazy tropical anchorage with many distant container ships and tankers riding at anchor, a small launch crossing the calm water in the foreground, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1015,10 +1028,10 @@
     "still_key": "30.0"
   },
   {
-    "idx": 42,
+    "idx": 43,
     "beat_id": "b5_payoff",
-    "start_ms": 160530,
-    "end_ms": 165907,
+    "start_ms": 142676,
+    "end_ms": 147754,
     "prompt": "Drawn cutaway: span page, Singapore ship fuel",
     "character_ids": [],
     "framing": "insert",
@@ -1054,10 +1067,10 @@
     "still_key": "31.0"
   },
   {
-    "idx": 43,
+    "idx": 44,
     "beat_id": "b5_payoff",
-    "start_ms": 165907,
-    "end_ms": 168407,
+    "start_ms": 147754,
+    "end_ms": 148414,
     "prompt": "A dry desert coastline beside a narrow strait seen from a high rocky ridge, a single oil tanker far off on the hazy water, sunlit stone and scrub in the foreground, soft bright haze from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1071,10 +1084,10 @@
     "still_key": "32.0"
   },
   {
-    "idx": 44,
+    "idx": 45,
     "beat_id": "b5_payoff",
-    "start_ms": 168407,
-    "end_ms": 171227,
+    "start_ms": 148414,
+    "end_ms": 152192,
     "prompt": "Close detail of a ship's fuel manifold, heavy brass valve wheels and thick steel pipes, a dark sheen of fuel on worn deck plating, soft daylight from the left, shallow depth of field",
     "character_ids": [],
     "framing": "insert",
@@ -1088,10 +1101,10 @@
     "still_key": "32.1"
   },
   {
-    "idx": 45,
+    "idx": 46,
     "beat_id": "b5_payoff",
-    "start_ms": 171227,
-    "end_ms": 174807,
+    "start_ms": 152192,
+    "end_ms": 155712,
     "prompt": "A container ship easing slowly through a calm strait, seen from a far headland with dry grass in the foreground, a gentle wake, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1105,10 +1118,10 @@
     "still_key": "33.0"
   },
   {
-    "idx": 46,
+    "idx": 47,
     "beat_id": "b5_payoff",
-    "start_ms": 174807,
-    "end_ms": 178105,
+    "start_ms": 155712,
+    "end_ms": 158806,
     "prompt": "Drawn cutaway: quote page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -1131,10 +1144,10 @@
     "still_key": "33.1"
   },
   {
-    "idx": 47,
+    "idx": 48,
     "beat_id": "b5_payoff",
-    "start_ms": 178105,
-    "end_ms": 181405,
+    "start_ms": 158806,
+    "end_ms": 161766,
     "prompt": "Several container ships spaced far apart along a wide, calm shipping lane, each trailing only a short gentle wake, seen from high on a rocky island shore with sea grass in the foreground, soft daylight from the left, the water between them open sea with no people, no swimmers and no small boats",
     "character_ids": [],
     "framing": "medium",
@@ -1148,10 +1161,10 @@
     "still_key": "34.0"
   },
   {
-    "idx": 48,
+    "idx": 49,
     "beat_id": "b5_payoff",
-    "start_ms": 181405,
-    "end_ms": 184399,
+    "start_ms": 161766,
+    "end_ms": 164396,
     "prompt": "Chart: Fleet average speed, late 2025 to mid-April 2026",
     "character_ids": [],
     "framing": "insert",
@@ -1184,10 +1197,10 @@
     "still_key": "34.1"
   },
   {
-    "idx": 49,
+    "idx": 50,
     "beat_id": "b5_payoff",
-    "start_ms": 184399,
-    "end_ms": 187049,
+    "start_ms": 164396,
+    "end_ms": 166526,
     "prompt": "A container ship moving slowly across a glassy sea far off, soft late daylight from the left, a single seabird crossing the foreground",
     "character_ids": [],
     "framing": "medium",
@@ -1201,10 +1214,10 @@
     "still_key": "35.0"
   },
   {
-    "idx": 50,
+    "idx": 51,
     "beat_id": "b5_payoff",
-    "start_ms": 187049,
-    "end_ms": 190639,
+    "start_ms": 166526,
+    "end_ms": 169133,
     "prompt": "Inside the quiet bridge of a ship at sea, an empty helm chair before wide windows onto a calm grey-green sea, soft daylight from the left",
     "character_ids": [],
     "framing": "close",
@@ -1218,10 +1231,10 @@
     "still_key": "35.1"
   },
   {
-    "idx": 51,
+    "idx": 52,
     "beat_id": "b5_payoff",
-    "start_ms": 190639,
-    "end_ms": 193115,
+    "start_ms": 169133,
+    "end_ms": 171609,
     "prompt": "In the quiet map room, soft window light from the left, framed nautical charts on the wall behind her softly out of focus, she looks straight into the camera, serious now, a slight shake of the head, alone in frame, gestures kept at chest height",
     "character_ids": [
       "host-01"
@@ -1237,10 +1250,10 @@
     "still_key": "36.0"
   },
   {
-    "idx": 52,
+    "idx": 53,
     "beat_id": "b5_payoff",
-    "start_ms": 193115,
-    "end_ms": 197553,
+    "start_ms": 171609,
+    "end_ms": 175706,
     "prompt": "Drawn cutaway: dial page, Back to the deeper cut",
     "character_ids": [],
     "framing": "insert",
@@ -1274,10 +1287,10 @@
     "still_key": "37.0"
   },
   {
-    "idx": 53,
+    "idx": 54,
     "beat_id": "b5_payoff",
-    "start_ms": 197553,
-    "end_ms": 202660,
+    "start_ms": 175706,
+    "end_ms": 179867,
     "prompt": "Drawn cutaway: loop page, week",
     "character_ids": [],
     "framing": "medium",
@@ -1297,10 +1310,10 @@
     "still_key": "38.0"
   },
   {
-    "idx": 54,
+    "idx": 55,
     "beat_id": "b5_payoff",
-    "start_ms": 202660,
-    "end_ms": 206480,
+    "start_ms": 179867,
+    "end_ms": 182967,
     "prompt": "A row of tall quay cranes over a container terminal seen from far across a calm harbour, several ships at berth, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1314,10 +1327,10 @@
     "still_key": "39.0"
   },
   {
-    "idx": 55,
+    "idx": 56,
     "beat_id": "b5_payoff",
-    "start_ms": 206480,
-    "end_ms": 209986,
+    "start_ms": 182967,
+    "end_ms": 185713,
     "prompt": "Drawn cutaway: loop page, more",
     "character_ids": [],
     "framing": "insert",
@@ -1337,10 +1350,10 @@
     "still_key": "39.1"
   },
   {
-    "idx": 56,
+    "idx": 57,
     "beat_id": "b5_payoff",
-    "start_ms": 209986,
-    "end_ms": 213926,
+    "start_ms": 185713,
+    "end_ms": 189413,
     "prompt": "A quiet harbour seen through a tall office window, the window frame and the edge of a wooden desk in the soft foreground, container ships far out on the water, daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1354,10 +1367,10 @@
     "still_key": "40.0"
   },
   {
-    "idx": 57,
+    "idx": 58,
     "beat_id": "b5_payoff",
-    "start_ms": 213926,
-    "end_ms": 217141,
+    "start_ms": 189413,
+    "end_ms": 192434,
     "prompt": "Drawn cutaway: loop page, ninth",
     "character_ids": [],
     "framing": "insert",
@@ -1377,10 +1390,10 @@
     "still_key": "40.1"
   },
   {
-    "idx": 58,
+    "idx": 59,
     "beat_id": "b5_payoff",
-    "start_ms": 217141,
-    "end_ms": 221709,
+    "start_ms": 192434,
+    "end_ms": 196147,
     "prompt": "A newly built container ship with fresh deep-teal paint and an empty deck easing alongside a quiet quay far across the harbour, two small tugs pushing at its side, mooring lines running to the quay, seen from high on the harbour wall with weathered stone in the foreground, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1394,10 +1407,10 @@
     "still_key": "41.0"
   },
   {
-    "idx": 59,
+    "idx": 60,
     "beat_id": "b5_payoff",
-    "start_ms": 221709,
-    "end_ms": 225341,
+    "start_ms": 196147,
+    "end_ms": 198516,
     "prompt": "Drawn cutaway: ledger page, eat",
     "character_ids": [],
     "framing": "medium",
@@ -1417,10 +1430,10 @@
     "still_key": "42.0"
   },
   {
-    "idx": 60,
+    "idx": 61,
     "beat_id": "b5_payoff",
-    "start_ms": 225341,
-    "end_ms": 229101,
+    "start_ms": 198516,
+    "end_ms": 202076,
     "prompt": "Close detail of a single plain steel container lifted high on a quay crane's spreader against a pale sky, taut steel cables and the crane's girders above, soft daylight from the left",
     "character_ids": [],
     "framing": "close",
@@ -1434,10 +1447,10 @@
     "still_key": "43.0"
   },
   {
-    "idx": 61,
+    "idx": 62,
     "beat_id": "b5_payoff",
-    "start_ms": 229101,
-    "end_ms": 232711,
+    "start_ms": 202076,
+    "end_ms": 204960,
     "prompt": "Drawn cutaway: ledger page, range",
     "character_ids": [],
     "framing": "insert",
@@ -1457,10 +1470,10 @@
     "still_key": "43.1"
   },
   {
-    "idx": 62,
+    "idx": 63,
     "beat_id": "b5_payoff",
-    "start_ms": 232711,
-    "end_ms": 234781,
+    "start_ms": 204960,
+    "end_ms": 206890,
     "prompt": "Long rows of plain stacked containers waiting on a quiet quay, seen down the aisle between the stacks, soft daylight from the left, a distant crane",
     "character_ids": [],
     "framing": "medium",
@@ -1474,10 +1487,10 @@
     "still_key": "44.0"
   },
   {
-    "idx": 63,
+    "idx": 64,
     "beat_id": "b5_payoff",
-    "start_ms": 234781,
-    "end_ms": 239463,
+    "start_ms": 206890,
+    "end_ms": 210870,
     "prompt": "Inside an open shipping container on a quay, plain brown cartons of goods stacked to the roof and strapped in place, soft daylight falling through the open doors from the left, shallow depth of field",
     "character_ids": [],
     "framing": "insert",
@@ -1491,10 +1504,10 @@
     "still_key": "44.1"
   },
   {
-    "idx": 64,
+    "idx": 65,
     "beat_id": "b5_payoff",
-    "start_ms": 239463,
-    "end_ms": 242388,
+    "start_ms": 210870,
+    "end_ms": 213495,
     "prompt": "A container ship pushing hard through a lively sea far off, a tall white bow wave and flying spray, seen from the air high off its side, bright soft daylight from the left, open water with no people, no swimmers and no boats other than the ship",
     "character_ids": [],
     "framing": "medium",
@@ -1508,10 +1521,10 @@
     "still_key": "45.0"
   },
   {
-    "idx": 65,
+    "idx": 66,
     "beat_id": "b5_payoff",
-    "start_ms": 242388,
-    "end_ms": 248732,
+    "start_ms": 213495,
+    "end_ms": 219299,
     "prompt": "Drawn cutaway: lanes page, reveal",
     "character_ids": [],
     "framing": "medium",
@@ -1531,10 +1544,10 @@
     "still_key": "46.0"
   },
   {
-    "idx": 66,
+    "idx": 67,
     "beat_id": "b5_payoff",
-    "start_ms": 248732,
-    "end_ms": 251152,
+    "start_ms": 219299,
+    "end_ms": 221159,
     "prompt": "Drawn cutaway: route page, cape",
     "character_ids": [],
     "framing": "insert",
@@ -1554,10 +1567,10 @@
     "still_key": "47.0"
   },
   {
-    "idx": 67,
+    "idx": 68,
     "beat_id": "b5_payoff",
-    "start_ms": 251152,
-    "end_ms": 254472,
+    "start_ms": 221159,
+    "end_ms": 223929,
     "prompt": "A container ship far out at sea off a high rocky headland, a long ocean swell, spray on the rocks in the foreground, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1571,10 +1584,10 @@
     "still_key": "47.1"
   },
   {
-    "idx": 68,
+    "idx": 69,
     "beat_id": "b5_payoff",
-    "start_ms": 254472,
-    "end_ms": 259040,
+    "start_ms": 223929,
+    "end_ms": 228069,
     "prompt": "Drawn cutaway: route page, harder",
     "character_ids": [],
     "framing": "insert",
@@ -1594,10 +1607,10 @@
     "still_key": "48.0"
   },
   {
-    "idx": 69,
+    "idx": 70,
     "beat_id": "b5_payoff",
-    "start_ms": 259040,
-    "end_ms": 265266,
+    "start_ms": 228069,
+    "end_ms": 233603,
     "prompt": "Drawn cutaway: lanes page, march",
     "character_ids": [],
     "framing": "insert",
@@ -1617,10 +1630,10 @@
     "still_key": "49.0"
   },
   {
-    "idx": 70,
+    "idx": 71,
     "beat_id": "b6_loop",
-    "start_ms": 265266,
-    "end_ms": 268126,
+    "start_ms": 233603,
+    "end_ms": 236100,
     "prompt": "A single far-off container ship under a wide sky over a calm sea, seen from a rocky shore in the foreground, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1634,10 +1647,10 @@
     "still_key": "50.0"
   },
   {
-    "idx": 71,
+    "idx": 72,
     "beat_id": "b6_loop",
-    "start_ms": 268126,
-    "end_ms": 273695,
+    "start_ms": 236100,
+    "end_ms": 241328,
     "prompt": "Drawn cutaway: quote page, diagram",
     "character_ids": [],
     "framing": "insert",
@@ -1660,10 +1673,10 @@
     "still_key": "51.0"
   },
   {
-    "idx": 72,
+    "idx": 73,
     "beat_id": "b6_loop",
-    "start_ms": 273695,
-    "end_ms": 277245,
+    "start_ms": 241328,
+    "end_ms": 244636,
     "prompt": "Drawn cutaway: span page, BIMCO's outlook",
     "character_ids": [],
     "framing": "insert",
@@ -1704,10 +1717,10 @@
     "still_key": "52.0"
   },
   {
-    "idx": 73,
+    "idx": 74,
     "beat_id": "b6_loop",
-    "start_ms": 277245,
-    "end_ms": 280125,
+    "start_ms": 244636,
+    "end_ms": 247416,
     "prompt": "A shipbuilding dry dock seen from high on its rim, a vast unfinished hull of bare rust-red and grey primer steel plates inside it, open sections with no deck yet, scaffolding along its sides, giant hull blocks waiting on the dockside, two towering gantry cranes spanning the dock, a few welding sparks, soft hazy daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1721,10 +1734,10 @@
     "still_key": "53.0"
   },
   {
-    "idx": 74,
+    "idx": 75,
     "beat_id": "b6_loop",
-    "start_ms": 280125,
-    "end_ms": 282921,
+    "start_ms": 247416,
+    "end_ms": 249821,
     "prompt": "Chart: New container ships on order",
     "character_ids": [],
     "framing": "insert",
@@ -1757,10 +1770,10 @@
     "still_key": "53.1"
   },
   {
-    "idx": 75,
+    "idx": 76,
     "beat_id": "b6_loop",
-    "start_ms": 282921,
-    "end_ms": 286486,
+    "start_ms": 249821,
+    "end_ms": 252915,
     "prompt": "Chart: The orderbook against today's fleet",
     "character_ids": [],
     "framing": "insert",
@@ -1802,11 +1815,11 @@
     "still_key": "54.0"
   },
   {
-    "idx": 76,
+    "idx": 77,
     "beat_id": "b6_loop",
-    "start_ms": 286486,
-    "end_ms": 288450,
-    "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, fresh paint, tall cranes above them, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
+    "start_ms": 252915,
+    "end_ms": 254793,
+    "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, plain unmarked dark-teal hulls in fresh, even paint, empty decks with nothing stacked on them, a few simple slender cranes standing well clear of the ships on the quay behind, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
     "character_ids": [],
     "framing": "medium",
     "camera": "pan_left",
@@ -1819,10 +1832,10 @@
     "still_key": "55.0"
   },
   {
-    "idx": 77,
+    "idx": 78,
     "beat_id": "b6_loop",
-    "start_ms": 288450,
-    "end_ms": 291850,
+    "start_ms": 254793,
+    "end_ms": 258053,
     "prompt": "Many idle container ships moored together in a sheltered bay, seen from a far hillside with scrub in the foreground, calm water, soft daylight from the left",
     "character_ids": [],
     "framing": "medium",
@@ -1836,10 +1849,10 @@
     "still_key": "56.0"
   },
   {
-    "idx": 78,
+    "idx": 79,
     "beat_id": "b6_loop",
-    "start_ms": 291850,
-    "end_ms": 295180,
+    "start_ms": 258053,
+    "end_ms": 261193,
     "prompt": "Chart: Back to work, 2010",
     "character_ids": [],
     "framing": "insert",
@@ -1872,10 +1885,10 @@
     "still_key": "56.1"
   },
   {
-    "idx": 79,
+    "idx": 80,
     "beat_id": "b6_loop",
-    "start_ms": 295180,
-    "end_ms": 298850,
+    "start_ms": 261193,
+    "end_ms": 264351,
     "prompt": "Seen from the air high above a harbour entrance, a long procession of container ships under way one behind another, leaving a sheltered bay for the open sea, each trailing a white wake, a tug beside the leading ship, soft daylight from the left, the water between them with no people and no swimmers",
     "character_ids": [],
     "framing": "medium",
@@ -1889,10 +1902,10 @@
     "still_key": "56.2"
   },
   {
-    "idx": 80,
+    "idx": 81,
     "beat_id": "b6_loop",
-    "start_ms": 298850,
-    "end_ms": 300660,
+    "start_ms": 264351,
+    "end_ms": 267491,
     "prompt": "A true-to-life photograph taken on a thirty-five millimetre lens at eye level, natural skin texture, real knit fabric and soft photographic window light from the left, in the quiet map room, framed nautical charts on the wall behind her softly out of focus, she leans in slightly toward the camera and poses the open question, alone in frame, gestures kept at chest height",
     "character_ids": [
       "host-01"
@@ -1908,37 +1921,10 @@
     "still_key": "57.0"
   },
   {
-    "idx": 81,
-    "beat_id": "b6_loop",
-    "start_ms": 300660,
-    "end_ms": 302410,
-    "prompt": "Drawn cutaway: dial page, question",
-    "character_ids": [],
-    "framing": "insert",
-    "camera": "drift",
-    "motion": "drawn",
-    "asset": null,
-    "chart": null,
-    "drawn": {
-      "page": "channels/autotest/episodes/EP02/pages/dial.html",
-      "params": {
-        "min": 0,
-        "max": 10,
-        "ticks": [],
-        "mode": "question",
-        "title": "When fuel gets cheap again",
-        "end": 1.5
-      }
-    },
-    "transition": "cut",
-    "ambience": "water",
-    "still_key": "57.1"
-  },
-  {
     "idx": 82,
     "beat_id": "b6_loop",
-    "start_ms": 302410,
-    "end_ms": 305975,
+    "start_ms": 267491,
+    "end_ms": 270601,
     "prompt": "A far-off line of container ships sailing slowly toward a pale horizon over a calm sea, seen from high on the bridge wing of a large ship, its plain steel rail and a coiled mooring line filling the near foreground, soft daylight from the left, deep unbroken grey-green water between the rail and the ships",
     "character_ids": [],
     "framing": "medium",
@@ -1949,6 +1935,6 @@
     "drawn": null,
     "transition": "cut",
     "ambience": "water",
-    "still_key": "57.2"
+    "still_key": "57.1"
   }
 ]

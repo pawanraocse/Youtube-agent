@@ -63,12 +63,12 @@ def b5_voice(ctx: Context) -> Path:
         takes.append((words, wer))
     match_levels(wavs, target_lufs=-20.0)
     parts, cursor_ms, timeline = [], 0, []
-    for c, wav in zip(chunks, wavs):
+    for c, wav, pause_ms in zip(chunks, wavs, _pauses(chunks, ctx.fmt.providers)):
         dur_ms = int(float(probe(wav)["format"]["duration"]) * 1000)
         timeline.append({"beat_id": c["beat_id"], "start_ms": cursor_ms, "end_ms": cursor_ms + dur_ms,
                          "text": c["text"], "speaker": c.get("speaker")})
-        cursor_ms += dur_ms + c["pause_ms"]
-        parts.append((wav, c["pause_ms"]))
+        cursor_ms += dur_ms + pause_ms
+        parts.append((wav, pause_ms))
     vo = concat_with_silence(parts, ctx.path("vo_en.wav"))
     ctx.write_json("vo_timeline.json", timeline)
     # Aligned per chunk, then offset by the chunk's exact start. One pass over the
@@ -101,10 +101,35 @@ def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> 
     if base is None or words < 4:
         return wav, base
     wpm = words / (float(probe(wav)["format"]["duration"]) / 60)
-    if wpm <= PACE_MAX:
+    # The band is set at speed 1.0 and scales with the format's chosen speed; a fixed band
+    # would slow every line of a faster voice straight back down.
+    if wpm <= PACE_MAX * base:
         return wav, base
-    speed = round(max(SLOWEST, base * PACE_TARGET / wpm), 3)
+    speed = round(max(SLOWEST, base * PACE_TARGET * base / wpm), 3)
     return _take(ctx, tts, spoken, voice, lang, speed), speed
+
+
+def _still_style(host_style: str | None, cutaway_style: str | None, board: dict, shot: dict) -> str:
+    """A still with a character on screen takes the channel's `host_style`, and every other still its
+    `cutaway_style`; either one unset falls back to the episode's style. EP02's painted episode style
+    made the host read as AI, and then the painted cutaways beside a photographed host did the same
+    (operator and B7E, 2026-11-28)."""
+    own = host_style if shot.get("character_ids") else cutaway_style
+    return own or board.get("style", "")
+
+
+def _pauses(chunks: list[dict], providers: dict) -> list[int]:
+    """Each chunk's authored pause, capped by the format. `pause_cap_ms` caps a pause inside a
+    beat and `beat_pause_cap_ms` the pause after a beat's last chunk. The operator found the
+    authored pauses (up to 1200 ms, 21% of EP02's runtime) made the host sound slow (2026-11-28).
+    A format without the caps keeps every pause as written."""
+    inner, beat = providers.get("pause_cap_ms"), providers.get("beat_pause_cap_ms")
+    out = []
+    for i, c in enumerate(chunks):
+        last = i == len(chunks) - 1 or chunks[i + 1]["beat_id"] != c["beat_id"]
+        cap = beat if last else inner
+        out.append(c["pause_ms"] if cap is None else min(c["pause_ms"], int(cap)))
+    return out
 
 
 def _take(ctx: Context, tts, spoken: str, voice: str, lang: str, speed: float) -> Path:
@@ -270,7 +295,7 @@ def b6_shots(ctx: Context) -> Path:
         if s["motion"] == "asset":
             stills[key] = ROOT_DIR / s["asset"]
             continue
-        prompt = compose(board.get("style", ""), s, cast)
+        prompt = compose(_still_style(ctx.policy.host_style, ctx.policy.cutaway_style, board, s), s, cast)
         ref = [plates[c] for c in s["character_ids"] if c in plates]
         sha = hash_inputs(prompt, *[str(r) for r in ref])[:16]
         out = ctx.path("stills", f"{sha}.png")

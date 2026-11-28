@@ -1,28 +1,6 @@
 [
   {
     "episode": "EP02",
-    "stage": "B7E",
-    "date": "2026-11-28",
-    "worst": [
-      {
-        "where": "shot 80",
-        "problem": "Still carried over, because the host clip was not re-rendered. The closing question ('will the throttle open, or will all those new ships keep the world sailing slow?') has the host on screen for only 1.8 s (298.9-300.7 s), and she reads a few years older and more lined than in shot 51. Shot 81's dial then gets 1.8 s, and at 301.5 s its needle is still upright with no '?' drawn.",
-        "fix": "Give chunk 57 to the host for 3.5 s (shot 80 to about 302.4 s), cut shot 81 to a 1.5 s dial that draws its '?' by 0.6 s (end 0.6), and keep shot 82 as the outro. For the next episode, regenerate the closing host still with shot 51's frame as the identity reference so her age holds."
-      },
-      {
-        "where": "shot 27",
-        "problem": "Shots 27 and 28 run the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s). This is the longest stretch of cards in the cut, and it follows straight on from the shot 26 host. With the pendulum cards in shots 24 and 25 before them, cards fill 18 of the 21 s from 88 s to 112.6 s.",
-        "fix": "Split chunk 20/21. Hold the curve only for 'roughly 30 percent more fuel' (about 3.5 s), put the throttle or engine-room kenburns still under the start of 'Run that backwards', and bring the backward curve back for its last 3 s."
-      },
-      {
-        "where": "shot 82",
-        "problem": "The outro still (bridge-wing rail and rope over four container ships on the horizon) has flat, blotchy dark streaks in the foreground water, and the ships trail no wake. On the final 'keep the world sailing slow' image they read as stopped, not slowly sailing.",
-        "fix": "Regenerate still 57.2 with 'each ship trailing a long faint wake, gentle even swell in the foreground' and render it with a slow pan in the direction the bows point, not pull_out, so the frame travels with the ships. In the storyboard, ask for a visible wake on any ship meant to read as moving."
-      }
-    ]
-  },
-  {
-    "episode": "EP02",
     "stage": "B9Q",
     "date": "2026-11-28",
     "worst": [
@@ -40,6 +18,28 @@
         "where": "shot 27",
         "problem": "Shots 27 and 28 play the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s), right after the 3.2 s shot 26 host. Counting the pendulum cards in shots 24-25, the 25 s from 88 s to 112.6 s has only one non-card shot. This is the slowest stretch of the episode, inside the payoff beat.",
         "fix": "Hold shot 27 only through 'roughly 30 percent more fuel' (about 3.5 s). Put the engine-room or throttle still (shot 9's lever) under 'Run that backwards' for 2.5 s, then bring back the backward curve for its last 3 s. No card page should run more than 6 s back to back with the same page."
+      }
+    ]
+  },
+  {
+    "episode": "EP02",
+    "stage": "B7E",
+    "date": "2026-11-28",
+    "worst": [
+      {
+        "where": "shot 27",
+        "problem": "New regression from the re-render. The wide host clip (86.9-89.3 s, under 'So what is one knot actually worth?') has a hallucinated two-line lower third burned into the picture: white 'MAHRE ROS VHANS' over yellow 'IGKS1RIEGT.JIY'. It sits across her waist for about 2 s of the 2.4 s shot, and it shows in the 20-frame contact sheet (frame 7). Of all the gibberish in this cut, this is the most visible, because it looks like a broken name caption.",
+        "fix": "Re-render shot 27 from its approved still. Add 'caption, subtitles, lower third, name tag, text, letters' to the clip negative and keep the seed apart from this take. Then gate every presenter clip by OCR on 4 frames (10/40/70/95%) and reject any clip where glyphs are found. If two re-renders still carry text, cut shot 27 as the approved still with a slow push_in for 2.4 s, or crop the bottom 30% off the clip to a medium framing."
+      },
+      {
+        "where": "shot 77",
+        "problem": "Not fixed. The re-prompted shipyard shot (252.9-254.8 s, 'Slower loops need more ships') now shows new dark-teal hulls at a quay, which matches the prompt better, but the nearest bow still carries a pseudo ship name in white block glyphs (roughly 'BIL INMIRIGBE', about x1290-1540, y380-420 at 1080p), readable as fake letters at full size. The 'brand-new' ships are also loaded with containers, so they do not read as fresh off the yard.",
+        "fix": "Do not re-prompt a third time. Inpaint the bow band of still 77 (about x1250-1600, y360-440) to plain hull teal, leaving the rest of the frame untouched, and re-run the Ken Burns. Or replace shot 77 with a second crop of the clean dry-dock still from shot 74 (pan_left on the hull flank) and give it 2.4 s by taking 0.5 s from shot 78. Add an OCR-reject gate to the still stage so hull lettering cannot reach the cut again."
+      },
+      {
+        "where": "shot 44",
+        "problem": "Pacing and variety break down together in 138.9-169.1 s. Shot 44 (the Middle East strait tanker) is a 0.66 s flash cut, the shortest shot in the cut. Around it, five of the eight shots are the same composition, a distant ship on calm water seen from a shore or height: shots 42, 44, 46, 48 and 50. Across the episode about 20 of the 38 photo cutaways repeat that composition (0, 5, 11, 15, 21, 22, 24, 30, 37, 41, 42, 46, 48, 50, 65, 68, 71, 78, 80, 82), which is why variety stays at 7.",
+        "fix": "Retime shots 44/45 to 2.0 s / 2.4 s (take the 1.3 s from shot 45). Replace shot 48 ('fleet's cut at 2.3 percent') with a close insert: a ship's engine telegraph or a gauge needle easing back, with no legible text. Replace shot 50 ('that third of a knot was worth taking') with the bunker-barge hose detail reframed tighter, or a close of a fuel meter dial. For the next storyboard, cap 'far-off ship on calm sea' at one shot per 30 s and require a close or insert between any two wide ship shots."
       }
     ]
   }

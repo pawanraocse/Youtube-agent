@@ -2,3686 +2,3686 @@
   {
     "word": "From",
     "start": 0.0,
-    "end": 0.18
+    "end": 0.16
   },
   {
     "word": "late",
-    "start": 0.18,
-    "end": 0.42
+    "start": 0.16,
+    "end": 0.4
   },
   {
     "word": "last",
-    "start": 0.42,
-    "end": 0.68
+    "start": 0.4,
+    "end": 0.64
   },
   {
     "word": "year",
-    "start": 0.68,
-    "end": 0.88
+    "start": 0.64,
+    "end": 0.84
   },
   {
     "word": "to",
-    "start": 0.88,
-    "end": 1.02
+    "start": 0.84,
+    "end": 0.98
   },
   {
     "word": "mid-April,",
-    "start": 1.02,
-    "end": 1.16
+    "start": 0.98,
+    "end": 1.12
   },
   {
     "word": "container",
-    "start": 1.16,
-    "end": 1.56
+    "start": 1.12,
+    "end": 1.5
   },
   {
     "word": "ships",
-    "start": 1.8,
-    "end": 2.18
+    "start": 1.72,
+    "end": 2.08
   },
   {
     "word": "slowed",
-    "start": 2.18,
-    "end": 2.68
+    "start": 2.08,
+    "end": 2.52
   },
   {
     "word": "on",
-    "start": 2.68,
-    "end": 3.02
+    "start": 2.52,
+    "end": 2.84
   },
   {
     "word": "route",
-    "start": 3.02,
-    "end": 3.24
+    "start": 2.84,
+    "end": 3.08
   },
   {
     "word": "after",
-    "start": 3.24,
-    "end": 3.52
+    "start": 3.08,
+    "end": 3.34
   },
   {
     "word": "route.",
-    "start": 3.52,
-    "end": 4.14
+    "start": 3.34,
+    "end": 3.98
   },
   {
     "word": "Except",
-    "start": 4.652,
-    "end": 4.952
+    "start": 4.481,
+    "end": 4.721
   },
   {
     "word": "one,",
-    "start": 4.952,
-    "end": 5.352
+    "start": 4.721,
+    "end": 5.041
   },
   {
     "word": "which",
-    "start": 5.552,
-    "end": 5.672
+    "start": 5.221,
+    "end": 5.321
   },
   {
     "word": "sped",
-    "start": 5.672,
-    "end": 5.992
+    "start": 5.321,
+    "end": 5.601
   },
   {
     "word": "up.",
-    "start": 5.992,
-    "end": 6.132
+    "start": 5.601,
+    "end": 5.741
   },
   {
     "word": "Why",
-    "start": 7.086,
-    "end": 7.266
+    "start": 6.317,
+    "end": 6.497
   },
   {
     "word": "that",
-    "start": 7.266,
-    "end": 7.506
+    "start": 6.497,
+    "end": 6.737
   },
   {
     "word": "one?",
-    "start": 7.506,
-    "end": 7.686
+    "start": 6.737,
+    "end": 6.917
   },
   {
     "word": "Alphaliner's",
-    "start": 9.024,
-    "end": 9.744
+    "start": 7.555,
+    "end": 8.255
   },
   {
     "word": "fleet",
-    "start": 9.744,
-    "end": 9.944
+    "start": 8.255,
+    "end": 8.435
   },
   {
     "word": "average",
-    "start": 9.944,
-    "end": 10.344
+    "start": 8.435,
+    "end": 8.815
   },
   {
     "word": "went",
-    "start": 10.344,
-    "end": 10.924
+    "start": 8.815,
+    "end": 9.335
   },
   {
     "word": "from",
-    "start": 10.924,
-    "end": 11.104
+    "start": 9.335,
+    "end": 9.515
   },
   {
     "word": "15.58",
-    "start": 11.104,
-    "end": 11.544
+    "start": 9.515,
+    "end": 9.935
   },
   {
     "word": "knots",
-    "start": 11.544,
-    "end": 12.344
+    "start": 9.935,
+    "end": 10.715
   },
   {
     "word": "late",
-    "start": 12.344,
-    "end": 12.944
+    "start": 10.715,
+    "end": 11.255
   },
   {
     "word": "last",
-    "start": 12.944,
-    "end": 13.644
+    "start": 11.255,
+    "end": 11.935
   },
   {
     "word": "year",
-    "start": 13.644,
-    "end": 13.924
+    "start": 11.935,
+    "end": 12.175
   },
   {
     "word": "to",
-    "start": 13.924,
-    "end": 14.444
+    "start": 12.175,
+    "end": 12.655
   },
   {
     "word": "15.18",
-    "start": 14.444,
-    "end": 14.844
+    "start": 12.655,
+    "end": 13.015
   },
   {
     "word": "on",
-    "start": 14.844,
-    "end": 15.464
+    "start": 13.015,
+    "end": 13.595
   },
   {
     "word": "the",
-    "start": 15.464,
-    "end": 16.084
+    "start": 13.595,
+    "end": 14.175
   },
   {
     "word": "14th",
-    "start": 16.084,
-    "end": 16.164
+    "start": 14.175,
+    "end": 14.255
   },
   {
     "word": "of",
-    "start": 16.164,
-    "end": 16.664
+    "start": 14.255,
+    "end": 14.735
   },
   {
     "word": "April.",
-    "start": 16.664,
-    "end": 16.964
+    "start": 14.735,
+    "end": 15.015
   },
   {
     "word": "Almost",
-    "start": 17.494,
-    "end": 17.854
+    "start": 15.535,
+    "end": 15.775
   },
   {
     "word": "all",
-    "start": 17.854,
-    "end": 18.234
+    "start": 15.775,
+    "end": 16.155
   },
   {
     "word": "of",
-    "start": 18.234,
-    "end": 18.334
+    "start": 16.155,
+    "end": 16.275
   },
   {
     "word": "that",
-    "start": 18.334,
-    "end": 18.514
+    "start": 16.275,
+    "end": 16.435
   },
   {
     "word": "drop",
-    "start": 18.514,
-    "end": 18.814
+    "start": 16.435,
+    "end": 16.695
   },
   {
     "word": "came",
-    "start": 18.814,
-    "end": 19.294
+    "start": 16.695,
+    "end": 17.095
   },
   {
     "word": "after",
-    "start": 19.294,
-    "end": 19.634
+    "start": 17.095,
+    "end": 17.415
   },
   {
     "word": "the",
-    "start": 19.634,
-    "end": 19.774
+    "start": 17.415,
+    "end": 17.575
   },
   {
     "word": "28th",
-    "start": 19.774,
-    "end": 20.374
+    "start": 17.575,
+    "end": 18.155
   },
   {
     "word": "of",
-    "start": 20.374,
-    "end": 20.424
+    "start": 18.155,
+    "end": 18.205
   },
   {
     "word": "February.",
-    "start": 20.424,
-    "end": 20.694
+    "start": 18.205,
+    "end": 18.415
   },
   {
     "word": "This",
-    "start": 21.878,
-    "end": 22.218
+    "start": 19.277,
+    "end": 19.537
   },
   {
     "word": "is",
-    "start": 22.218,
-    "end": 22.498
+    "start": 19.537,
+    "end": 19.797
   },
   {
     "word": "what",
-    "start": 22.498,
-    "end": 22.758
+    "start": 19.797,
+    "end": 19.977
   },
   {
     "word": "one",
-    "start": 22.758,
-    "end": 23.138
+    "start": 19.977,
+    "end": 20.257
   },
   {
     "word": "slower",
-    "start": 23.138,
-    "end": 23.718
+    "start": 20.257,
+    "end": 20.697
   },
   {
     "word": "knot",
-    "start": 23.718,
-    "end": 24.158
+    "start": 20.697,
+    "end": 21.057
   },
   {
     "word": "saves",
-    "start": 24.158,
-    "end": 24.618
+    "start": 21.057,
+    "end": 21.397
   },
   {
     "word": "a",
-    "start": 24.618,
-    "end": 24.878
+    "start": 21.397,
+    "end": 21.597
   },
   {
     "word": "shipping",
-    "start": 24.878,
-    "end": 25.178
+    "start": 21.597,
+    "end": 21.817
   },
   {
     "word": "line,",
-    "start": 25.178,
-    "end": 25.638
+    "start": 21.817,
+    "end": 22.217
   },
   {
     "word": "and",
-    "start": 26.138,
-    "end": 26.378
+    "start": 22.777,
+    "end": 22.857
   },
   {
     "word": "who",
-    "start": 26.378,
-    "end": 26.518
+    "start": 22.857,
+    "end": 22.997
   },
   {
     "word": "ends",
-    "start": 26.518,
-    "end": 26.798
+    "start": 22.997,
+    "end": 23.217
   },
   {
     "word": "up",
-    "start": 26.798,
-    "end": 27.018
+    "start": 23.217,
+    "end": 23.397
   },
   {
     "word": "paying",
-    "start": 27.018,
-    "end": 27.418
+    "start": 23.397,
+    "end": 23.697
   },
   {
     "word": "for",
-    "start": 27.418,
-    "end": 27.818
+    "start": 23.697,
+    "end": 23.997
   },
   {
     "word": "it.",
-    "start": 27.818,
-    "end": 27.998
+    "start": 23.997,
+    "end": 24.177
   },
   {
     "word": "A",
-    "start": 28.75,
-    "end": 28.85
+    "start": 24.611,
+    "end": 24.691
   },
   {
     "word": "study",
-    "start": 28.85,
-    "end": 29.05
+    "start": 24.691,
+    "end": 24.891
   },
   {
     "word": "published",
-    "start": 29.05,
-    "end": 29.43
+    "start": 24.891,
+    "end": 25.271
   },
   {
     "word": "by",
-    "start": 29.43,
-    "end": 29.73
+    "start": 25.271,
+    "end": 25.571
   },
   {
     "word": "the",
-    "start": 29.73,
-    "end": 29.83
+    "start": 25.571,
+    "end": 25.671
   },
   {
     "word": "IMO",
-    "start": 29.83,
-    "end": 30.33
+    "start": 25.671,
+    "end": 26.111
   },
   {
     "word": "found",
-    "start": 30.33,
-    "end": 31.01
+    "start": 26.111,
+    "end": 26.731
   },
   {
     "word": "that",
-    "start": 31.01,
-    "end": 31.15
+    "start": 26.731,
+    "end": 26.871
   },
   {
     "word": "ship",
-    "start": 31.15,
-    "end": 31.39
+    "start": 26.871,
+    "end": 27.091
   },
   {
     "word": "speeds",
-    "start": 31.39,
-    "end": 31.81
+    "start": 27.091,
+    "end": 27.471
   },
   {
     "word": "swing",
-    "start": 31.81,
-    "end": 32.15
+    "start": 27.471,
+    "end": 27.811
   },
   {
     "word": "with",
-    "start": 32.15,
-    "end": 32.35
+    "start": 27.811,
+    "end": 28.011
   },
   {
     "word": "market",
-    "start": 32.35,
-    "end": 32.65
+    "start": 28.011,
+    "end": 28.311
   },
   {
     "word": "forces,",
-    "start": 32.65,
-    "end": 33.17
+    "start": 28.311,
+    "end": 28.811
   },
   {
     "word": "not",
-    "start": 33.59,
-    "end": 33.83
+    "start": 29.251,
+    "end": 29.431
   },
   {
     "word": "ship",
-    "start": 33.83,
-    "end": 34.13
+    "start": 29.431,
+    "end": 29.731
   },
   {
     "word": "design.",
-    "start": 34.13,
-    "end": 34.45
+    "start": 29.731,
+    "end": 30.091
   },
   {
     "word": "Ships",
-    "start": 35.608,
-    "end": 35.968
+    "start": 30.871,
+    "end": 31.191
   },
   {
     "word": "have",
-    "start": 35.968,
-    "end": 36.088
+    "start": 31.191,
+    "end": 31.311
   },
   {
     "word": "slowed",
-    "start": 36.088,
-    "end": 36.388
+    "start": 31.311,
+    "end": 31.571
   },
   {
     "word": "like",
-    "start": 36.388,
-    "end": 36.648
+    "start": 31.571,
+    "end": 31.831
   },
   {
     "word": "this",
-    "start": 36.648,
-    "end": 36.868
+    "start": 31.831,
+    "end": 32.031
   },
   {
     "word": "before.",
-    "start": 36.868,
-    "end": 37.148
+    "start": 32.031,
+    "end": 32.311
   },
   {
     "word": "In",
-    "start": 37.87,
-    "end": 37.99
+    "start": 33.005,
+    "end": 33.105
   },
   {
     "word": "the",
-    "start": 37.99,
-    "end": 38.07
+    "start": 33.105,
+    "end": 33.185
   },
   {
     "word": "mid-1970s,",
-    "start": 38.07,
-    "end": 38.23
+    "start": 33.185,
+    "end": 33.325
   },
   {
     "word": "new",
-    "start": 38.23,
-    "end": 39.45
+    "start": 33.325,
+    "end": 34.605
   },
   {
     "word": "container",
-    "start": 39.71,
-    "end": 39.95
+    "start": 34.725,
+    "end": 34.885
   },
   {
     "word": "ships",
-    "start": 39.95,
-    "end": 40.29
+    "start": 34.885,
+    "end": 35.185
   },
   {
     "word": "were",
-    "start": 40.29,
-    "end": 40.87
+    "start": 35.185,
+    "end": 35.685
   },
   {
     "word": "designed",
-    "start": 40.87,
-    "end": 41.15
+    "start": 35.685,
+    "end": 35.945
   },
   {
     "word": "to",
-    "start": 41.15,
-    "end": 41.41
+    "start": 35.945,
+    "end": 36.185
   },
   {
     "word": "run",
-    "start": 41.41,
-    "end": 41.75
+    "start": 36.185,
+    "end": 36.505
   },
   {
     "word": "at",
-    "start": 41.75,
-    "end": 41.97
+    "start": 36.505,
+    "end": 36.745
   },
   {
     "word": "22",
-    "start": 41.97,
-    "end": 42.11
+    "start": 36.745,
+    "end": 36.885
   },
   {
     "word": "to",
-    "start": 42.11,
-    "end": 42.41
+    "start": 36.885,
+    "end": 37.185
   },
   {
     "word": "23",
-    "start": 42.41,
-    "end": 42.85
+    "start": 37.185,
+    "end": 37.585
   },
   {
     "word": "knots.",
-    "start": 42.85,
-    "end": 43.55
+    "start": 37.585,
+    "end": 38.265
   },
   {
     "word": "Then",
-    "start": 44.186,
-    "end": 44.366
+    "start": 38.851,
+    "end": 39.031
   },
   {
     "word": "oil",
-    "start": 44.366,
-    "end": 44.626
+    "start": 39.031,
+    "end": 39.291
   },
   {
     "word": "prices",
-    "start": 44.626,
-    "end": 45.046
+    "start": 39.291,
+    "end": 39.711
   },
   {
     "word": "spiked.",
-    "start": 45.046,
-    "end": 45.586
+    "start": 39.711,
+    "end": 40.211
   },
   {
     "word": "By",
-    "start": 46.064,
-    "end": 46.184
+    "start": 40.687,
+    "end": 40.807
   },
   {
     "word": "1984,",
-    "start": 46.184,
-    "end": 46.984
+    "start": 40.807,
+    "end": 41.587
   },
   {
     "word": "new",
-    "start": 47.484,
-    "end": 47.724
+    "start": 42.087,
+    "end": 42.287
   },
   {
     "word": "designs",
-    "start": 47.724,
-    "end": 48.184
+    "start": 42.287,
+    "end": 42.667
   },
   {
     "word": "had",
-    "start": 48.184,
-    "end": 48.404
+    "start": 42.667,
+    "end": 42.907
   },
   {
     "word": "dropped",
-    "start": 48.404,
-    "end": 48.684
+    "start": 42.907,
+    "end": 43.147
   },
   {
     "word": "below",
-    "start": 48.684,
-    "end": 48.944
+    "start": 43.147,
+    "end": 43.407
   },
   {
     "word": "20",
-    "start": 48.944,
-    "end": 49.304
+    "start": 43.407,
+    "end": 43.727
   },
   {
     "word": "knots.",
-    "start": 49.304,
-    "end": 49.544
+    "start": 43.727,
+    "end": 43.967
   },
   {
     "word": "Then,",
-    "start": 50.211,
-    "end": 50.491
+    "start": 44.528,
+    "end": 44.768
   },
   {
     "word": "from",
-    "start": 50.751,
-    "end": 50.831
+    "start": 45.028,
+    "end": 45.108
   },
   {
     "word": "1986",
-    "start": 50.831,
-    "end": 51.491
+    "start": 45.108,
+    "end": 45.708
   },
   {
     "word": "to",
-    "start": 51.491,
-    "end": 52.111
+    "start": 45.708,
+    "end": 46.268
   },
   {
     "word": "1999,",
-    "start": 52.111,
-    "end": 52.951
+    "start": 46.268,
+    "end": 47.088
   },
   {
     "word": "design",
-    "start": 53.511,
-    "end": 53.851
+    "start": 47.608,
+    "end": 47.928
   },
   {
     "word": "speeds",
-    "start": 53.851,
-    "end": 54.211
+    "start": 47.928,
+    "end": 48.268
   },
   {
     "word": "climbed",
-    "start": 54.211,
-    "end": 54.651
+    "start": 48.268,
+    "end": 48.728
   },
   {
     "word": "back",
-    "start": 54.651,
-    "end": 54.991
+    "start": 48.728,
+    "end": 49.048
   },
   {
     "word": "to",
-    "start": 54.991,
-    "end": 55.271
+    "start": 49.048,
+    "end": 49.288
   },
   {
     "word": "about",
-    "start": 55.271,
-    "end": 55.491
+    "start": 49.288,
+    "end": 49.488
   },
   {
     "word": "24",
-    "start": 55.491,
-    "end": 56.031
+    "start": 49.488,
+    "end": 49.988
   },
   {
     "word": "knots.",
-    "start": 56.031,
-    "end": 56.331
+    "start": 49.988,
+    "end": 50.288
   },
   {
     "word": "Then",
-    "start": 57.275,
-    "end": 57.495
+    "start": 50.886,
+    "end": 51.066
   },
   {
     "word": "fuel",
-    "start": 57.495,
-    "end": 57.815
+    "start": 51.066,
+    "end": 51.326
   },
   {
     "word": "doubled.",
-    "start": 57.815,
-    "end": 58.135
+    "start": 51.326,
+    "end": 51.646
   },
   {
     "word": "Between",
-    "start": 58.812,
-    "end": 59.052
+    "start": 52.316,
+    "end": 52.536
   },
   {
     "word": "July",
-    "start": 59.052,
-    "end": 59.372
+    "start": 52.536,
+    "end": 52.856
   },
   {
     "word": "2007",
-    "start": 59.372,
-    "end": 60.332
+    "start": 52.856,
+    "end": 53.796
   },
   {
     "word": "and",
-    "start": 60.332,
-    "end": 60.792
+    "start": 53.796,
+    "end": 54.256
   },
   {
     "word": "July",
-    "start": 60.792,
-    "end": 61.092
+    "start": 54.256,
+    "end": 54.556
   },
   {
     "word": "2008,",
-    "start": 61.092,
-    "end": 61.972
+    "start": 54.556,
+    "end": 55.376
   },
   {
     "word": "it",
-    "start": 62.412,
-    "end": 62.712
+    "start": 55.816,
+    "end": 56.036
   },
   {
     "word": "went",
-    "start": 62.712,
-    "end": 62.892
+    "start": 56.036,
+    "end": 56.196
   },
   {
     "word": "from",
-    "start": 62.892,
-    "end": 63.072
+    "start": 56.196,
+    "end": 56.396
   },
   {
     "word": "about",
-    "start": 63.072,
-    "end": 63.312
+    "start": 56.396,
+    "end": 56.616
   },
   {
     "word": "350",
-    "start": 63.312,
-    "end": 64.072
+    "start": 56.616,
+    "end": 57.316
   },
   {
     "word": "dollars",
-    "start": 64.072,
-    "end": 64.672
+    "start": 57.316,
+    "end": 57.916
   },
   {
     "word": "a",
-    "start": 64.672,
-    "end": 64.932
+    "start": 57.916,
+    "end": 58.176
   },
   {
     "word": "tonne",
-    "start": 64.932,
-    "end": 65.672
+    "start": 58.176,
+    "end": 58.616
   },
   {
     "word": "to",
-    "start": 65.672,
-    "end": 65.732
+    "start": 58.616,
+    "end": 58.956
   },
   {
     "word": "about",
-    "start": 65.732,
-    "end": 65.972
+    "start": 58.956,
+    "end": 59.216
   },
   {
     "word": "700.",
-    "start": 65.972,
-    "end": 66.392
+    "start": 59.216,
+    "end": 59.636
   },
   {
     "word": "Shipping",
-    "start": 67.354,
-    "end": 67.654
+    "start": 60.488,
+    "end": 60.748
   },
   {
     "word": "lines",
-    "start": 67.654,
-    "end": 68.034
+    "start": 60.748,
+    "end": 61.068
   },
   {
     "word": "answered",
-    "start": 68.034,
-    "end": 68.534
+    "start": 61.068,
+    "end": 61.508
   },
   {
     "word": "by",
-    "start": 68.534,
-    "end": 68.794
+    "start": 61.508,
+    "end": 61.748
   },
   {
     "word": "slowing",
-    "start": 68.794,
-    "end": 69.094
+    "start": 61.748,
+    "end": 62.068
   },
   {
     "word": "down,",
-    "start": 69.094,
-    "end": 69.514
+    "start": 62.068,
+    "end": 62.448
   },
   {
     "word": "starting",
-    "start": 69.874,
-    "end": 70.234
+    "start": 62.748,
+    "end": 63.088
   },
   {
     "word": "in",
-    "start": 70.234,
-    "end": 70.434
+    "start": 63.088,
+    "end": 63.248
   },
   {
     "word": "2007.",
-    "start": 70.434,
-    "end": 71.174
+    "start": 63.248,
+    "end": 63.928
   },
   {
     "word": "Maersk",
-    "start": 71.928,
-    "end": 72.568
+    "start": 64.585,
+    "end": 65.105
   },
   {
     "word": "says",
-    "start": 72.568,
-    "end": 72.808
+    "start": 65.105,
+    "end": 65.265
   },
   {
     "word": "it",
-    "start": 72.808,
-    "end": 72.988
+    "start": 65.265,
+    "end": 65.425
   },
   {
     "word": "began",
-    "start": 72.988,
-    "end": 73.348
+    "start": 65.425,
+    "end": 65.705
   },
   {
     "word": "its",
-    "start": 73.348,
-    "end": 73.608
+    "start": 65.705,
+    "end": 65.925
   },
   {
     "word": "own",
-    "start": 73.608,
-    "end": 73.848
+    "start": 65.925,
+    "end": 66.125
   },
   {
     "word": "trials",
-    "start": 73.848,
-    "end": 74.228
+    "start": 66.125,
+    "end": 66.625
   },
   {
     "word": "that",
-    "start": 74.228,
-    "end": 74.808
+    "start": 66.625,
+    "end": 66.825
   },
   {
     "word": "year.",
-    "start": 74.808,
-    "end": 75.068
+    "start": 66.825,
+    "end": 67.045
   },
   {
     "word": "By",
-    "start": 75.598,
-    "end": 75.718
+    "start": 67.53,
+    "end": 67.65
   },
   {
     "word": "early",
-    "start": 75.718,
-    "end": 75.938
+    "start": 67.65,
+    "end": 67.87
   },
   {
     "word": "2009,",
-    "start": 75.938,
-    "end": 76.658
+    "start": 67.87,
+    "end": 68.57
   },
   {
     "word": "Maersk",
-    "start": 77.138,
-    "end": 77.558
+    "start": 69.01,
+    "end": 69.41
   },
   {
     "word": "says,",
-    "start": 77.558,
-    "end": 77.818
+    "start": 69.41,
+    "end": 69.65
   },
   {
     "word": "its",
-    "start": 78.338,
-    "end": 78.498
+    "start": 70.07,
+    "end": 70.23
   },
   {
     "word": "whole",
-    "start": 78.498,
-    "end": 78.738
+    "start": 70.23,
+    "end": 70.47
   },
   {
     "word": "fleet",
-    "start": 78.738,
-    "end": 79.058
+    "start": 70.47,
+    "end": 70.77
   },
   {
     "word": "of",
-    "start": 79.058,
-    "end": 79.238
+    "start": 70.77,
+    "end": 70.97
   },
   {
     "word": "about",
-    "start": 79.238,
-    "end": 79.418
+    "start": 70.97,
+    "end": 71.15
   },
   {
     "word": "500",
-    "start": 79.418,
-    "end": 79.978
+    "start": 71.15,
+    "end": 71.67
   },
   {
     "word": "ships",
-    "start": 79.978,
-    "end": 80.518
+    "start": 71.67,
+    "end": 72.21
   },
   {
     "word": "ran",
-    "start": 80.518,
-    "end": 80.898
+    "start": 72.21,
+    "end": 72.57
   },
   {
     "word": "on",
-    "start": 80.898,
-    "end": 81.078
+    "start": 72.57,
+    "end": 72.75
   },
   {
     "word": "one",
-    "start": 81.078,
-    "end": 81.298
+    "start": 72.75,
+    "end": 72.93
   },
   {
     "word": "policy",
-    "start": 81.298,
-    "end": 81.778
+    "start": 72.93,
+    "end": 73.41
   },
   {
     "word": "of",
-    "start": 81.778,
-    "end": 82.038
+    "start": 73.41,
+    "end": 73.67
   },
   {
     "word": "low",
-    "start": 82.038,
-    "end": 82.278
+    "start": 73.67,
+    "end": 73.89
   },
   {
     "word": "engine",
-    "start": 82.278,
-    "end": 82.598
+    "start": 73.89,
+    "end": 74.15
   },
   {
     "word": "load.",
-    "start": 82.598,
-    "end": 82.918
+    "start": 74.15,
+    "end": 74.45
   },
   {
     "word": "The",
-    "start": 83.707,
-    "end": 83.807
+    "start": 74.934,
+    "end": 75.034
   },
   {
     "word": "swing",
-    "start": 83.807,
-    "end": 84.087
+    "start": 75.034,
+    "end": 75.294
   },
   {
     "word": "runs",
-    "start": 84.087,
-    "end": 84.467
+    "start": 75.294,
+    "end": 75.634
   },
   {
     "word": "both",
-    "start": 84.467,
-    "end": 84.747
+    "start": 75.634,
+    "end": 75.894
   },
   {
     "word": "ways:",
-    "start": 84.747,
-    "end": 85.067
+    "start": 75.894,
+    "end": 76.214
   },
   {
     "word": "that",
-    "start": 85.587,
-    "end": 85.887
+    "start": 76.674,
+    "end": 76.954
   },
   {
     "word": "same",
-    "start": 85.887,
-    "end": 86.147
+    "start": 76.954,
+    "end": 77.174
   },
   {
     "word": "IMO",
-    "start": 86.147,
-    "end": 86.767
+    "start": 77.174,
+    "end": 77.794
   },
   {
     "word": "study",
-    "start": 86.767,
-    "end": 87.147
+    "start": 77.794,
+    "end": 78.154
   },
   {
     "word": "found",
-    "start": 87.147,
-    "end": 87.527
+    "start": 78.154,
+    "end": 78.514
   },
   {
     "word": "container",
-    "start": 87.527,
-    "end": 87.967
+    "start": 78.514,
+    "end": 78.894
   },
   {
     "word": "ships",
-    "start": 87.967,
-    "end": 88.447
+    "start": 78.894,
+    "end": 79.314
   },
   {
     "word": "sped",
-    "start": 88.447,
-    "end": 88.827
+    "start": 79.314,
+    "end": 79.654
   },
   {
     "word": "up",
-    "start": 88.827,
-    "end": 88.907
+    "start": 79.654,
+    "end": 79.734
   },
   {
     "word": "again",
-    "start": 88.907,
-    "end": 89.147
+    "start": 79.734,
+    "end": 79.974
   },
   {
     "word": "in",
-    "start": 89.147,
-    "end": 89.367
+    "start": 79.974,
+    "end": 80.174
   },
   {
     "word": "2015",
-    "start": 89.367,
-    "end": 89.927
+    "start": 80.174,
+    "end": 80.714
   },
   {
     "word": "and",
-    "start": 89.927,
-    "end": 90.467
+    "start": 80.714,
+    "end": 81.194
   },
   {
     "word": "2016.",
-    "start": 90.467,
-    "end": 90.907
+    "start": 81.194,
+    "end": 81.754
   },
   {
     "word": "In",
-    "start": 91.965,
-    "end": 92.085
+    "start": 82.359,
+    "end": 82.479
   },
   {
     "word": "2026,",
-    "start": 92.085,
-    "end": 92.885
+    "start": 82.479,
+    "end": 83.239
   },
   {
     "word": "the",
-    "start": 93.305,
-    "end": 93.405
+    "start": 83.679,
+    "end": 83.729
   },
   {
     "word": "same",
-    "start": 93.405,
-    "end": 93.685
+    "start": 83.729,
+    "end": 83.979
   },
   {
     "word": "swing",
-    "start": 93.685,
-    "end": 93.945
+    "start": 83.979,
+    "end": 84.239
   },
   {
     "word": "came",
-    "start": 93.945,
-    "end": 94.185
+    "start": 84.239,
+    "end": 84.479
   },
   {
     "word": "back,",
-    "start": 94.185,
-    "end": 94.465
+    "start": 84.479,
+    "end": 84.719
   },
   {
     "word": "in",
-    "start": 94.805,
-    "end": 94.905
+    "start": 85.059,
+    "end": 85.139
   },
   {
     "word": "weeks",
-    "start": 94.905,
-    "end": 95.125
+    "start": 85.139,
+    "end": 85.379
   },
   {
     "word": "rather",
-    "start": 95.125,
-    "end": 95.425
+    "start": 85.379,
+    "end": 85.639
   },
   {
     "word": "than",
-    "start": 95.425,
-    "end": 95.685
+    "start": 85.639,
+    "end": 85.879
   },
   {
     "word": "years.",
-    "start": 95.685,
-    "end": 95.965
+    "start": 85.879,
+    "end": 86.099
   },
   {
     "word": "So",
-    "start": 97.053,
-    "end": 97.313
+    "start": 86.869,
+    "end": 87.089
   },
   {
     "word": "what",
-    "start": 97.313,
-    "end": 97.573
+    "start": 87.089,
+    "end": 87.329
   },
   {
     "word": "is",
-    "start": 97.573,
-    "end": 97.753
+    "start": 87.329,
+    "end": 87.469
   },
   {
     "word": "one",
-    "start": 97.753,
-    "end": 98.033
+    "start": 87.469,
+    "end": 87.669
   },
   {
     "word": "knot",
-    "start": 98.033,
-    "end": 98.373
+    "start": 87.669,
+    "end": 87.909
   },
   {
     "word": "actually",
-    "start": 98.373,
-    "end": 98.933
+    "start": 87.909,
+    "end": 88.349
   },
   {
     "word": "worth?",
-    "start": 98.933,
-    "end": 99.293
+    "start": 88.349,
+    "end": 88.609
   },
   {
     "word": "Alphaliner's",
-    "start": 100.255,
-    "end": 100.955
+    "start": 89.259,
+    "end": 89.919
   },
   {
     "word": "rule",
-    "start": 100.955,
-    "end": 101.155
+    "start": 89.919,
+    "end": 90.119
   },
   {
     "word": "of",
-    "start": 101.155,
-    "end": 101.295
+    "start": 90.119,
+    "end": 90.279
   },
   {
     "word": "thumb",
-    "start": 101.295,
-    "end": 101.675
+    "start": 90.279,
+    "end": 90.659
   },
   {
     "word": "is",
-    "start": 101.675,
-    "end": 102.095
+    "start": 90.659,
+    "end": 91.019
   },
   {
     "word": "that",
-    "start": 102.095,
-    "end": 102.235
+    "start": 91.019,
+    "end": 91.159
   },
   {
     "word": "going",
-    "start": 102.235,
-    "end": 102.475
+    "start": 91.159,
+    "end": 91.379
   },
   {
     "word": "10",
-    "start": 102.475,
-    "end": 102.835
+    "start": 91.379,
+    "end": 91.719
   },
   {
     "word": "percent",
-    "start": 102.835,
-    "end": 103.175
+    "start": 91.719,
+    "end": 92.079
   },
   {
     "word": "faster",
-    "start": 103.175,
-    "end": 103.475
+    "start": 92.079,
+    "end": 92.339
   },
   {
     "word": "takes",
-    "start": 103.475,
-    "end": 104.375
+    "start": 92.339,
+    "end": 93.219
   },
   {
     "word": "roughly",
-    "start": 104.375,
-    "end": 104.675
+    "start": 93.219,
+    "end": 93.559
   },
   {
     "word": "30",
-    "start": 104.675,
-    "end": 105.055
+    "start": 93.559,
+    "end": 93.879
   },
   {
     "word": "percent",
-    "start": 105.055,
-    "end": 105.475
+    "start": 93.879,
+    "end": 94.299
   },
   {
     "word": "more",
-    "start": 105.475,
-    "end": 105.635
+    "start": 94.299,
+    "end": 94.459
   },
   {
     "word": "fuel.",
-    "start": 105.635,
-    "end": 105.935
+    "start": 94.459,
+    "end": 94.739
   },
   {
     "word": "Run",
-    "start": 106.514,
-    "end": 106.794
+    "start": 95.255,
+    "end": 95.475
   },
   {
     "word": "that",
-    "start": 106.794,
-    "end": 107.114
+    "start": 95.475,
+    "end": 95.695
   },
   {
     "word": "backwards,",
-    "start": 107.114,
-    "end": 107.634
+    "start": 95.695,
+    "end": 96.135
   },
   {
     "word": "and",
-    "start": 108.154,
-    "end": 108.414
+    "start": 96.495,
+    "end": 96.815
   },
   {
     "word": "a",
-    "start": 108.414,
-    "end": 108.514
+    "start": 96.815,
+    "end": 96.915
   },
   {
     "word": "small",
-    "start": 108.514,
-    "end": 108.854
+    "start": 96.915,
+    "end": 97.175
   },
   {
     "word": "cut",
-    "start": 108.854,
-    "end": 109.194
+    "start": 97.175,
+    "end": 97.475
   },
   {
     "word": "in",
-    "start": 109.194,
-    "end": 109.394
+    "start": 97.475,
+    "end": 97.615
   },
   {
     "word": "speed",
-    "start": 109.394,
-    "end": 109.734
+    "start": 97.615,
+    "end": 97.875
   },
   {
     "word": "buys",
-    "start": 109.734,
-    "end": 110.254
+    "start": 97.875,
+    "end": 98.275
   },
   {
     "word": "a",
-    "start": 110.254,
-    "end": 110.554
+    "start": 98.275,
+    "end": 98.535
   },
   {
     "word": "big",
-    "start": 110.554,
-    "end": 110.754
+    "start": 98.535,
+    "end": 98.715
   },
   {
     "word": "cut",
-    "start": 110.754,
-    "end": 111.134
+    "start": 98.715,
+    "end": 98.975
   },
   {
     "word": "in",
-    "start": 111.134,
-    "end": 111.334
+    "start": 98.975,
+    "end": 99.135
   },
   {
     "word": "fuel.",
-    "start": 111.334,
-    "end": 111.694
+    "start": 99.135,
+    "end": 99.415
   },
   {
     "word": "Lloyd's",
-    "start": 112.596,
-    "end": 112.996
+    "start": 99.971,
+    "end": 100.331
   },
   {
     "word": "Register",
-    "start": 112.996,
-    "end": 113.436
+    "start": 100.331,
+    "end": 100.751
   },
   {
     "word": "worked",
-    "start": 113.436,
-    "end": 113.796
+    "start": 100.751,
+    "end": 101.111
   },
   {
     "word": "one",
-    "start": 113.796,
-    "end": 114.096
+    "start": 101.111,
+    "end": 101.371
   },
   {
     "word": "example,",
-    "start": 114.096,
-    "end": 114.536
+    "start": 101.371,
+    "end": 101.771
   },
   {
     "word": "a",
-    "start": 115.076,
-    "end": 115.196
+    "start": 102.251,
+    "end": 102.391
   },
   {
     "word": "ship",
-    "start": 115.196,
-    "end": 115.436
+    "start": 102.391,
+    "end": 102.631
   },
   {
     "word": "sized",
-    "start": 115.436,
-    "end": 115.816
+    "start": 102.631,
+    "end": 102.991
   },
   {
     "word": "for",
-    "start": 115.816,
-    "end": 116.136
+    "start": 102.991,
+    "end": 103.311
   },
   {
     "word": "6,800",
-    "start": 116.136,
-    "end": 116.436
+    "start": 103.311,
+    "end": 103.611
   },
   {
     "word": "twenty-foot",
-    "start": 116.436,
-    "end": 117.456
+    "start": 103.611,
+    "end": 104.631
   },
   {
     "word": "boxes.",
-    "start": 117.456,
-    "end": 118.056
+    "start": 104.631,
+    "end": 105.211
   },
   {
     "word": "Slowing",
-    "start": 118.634,
-    "end": 119.054
+    "start": 105.753,
+    "end": 106.173
   },
   {
     "word": "it",
-    "start": 119.054,
-    "end": 119.174
+    "start": 106.173,
+    "end": 106.293
   },
   {
     "word": "from",
-    "start": 119.174,
-    "end": 119.334
+    "start": 106.293,
+    "end": 106.453
   },
   {
     "word": "25",
-    "start": 119.334,
-    "end": 119.894
+    "start": 106.453,
+    "end": 106.953
   },
   {
     "word": "knots",
-    "start": 119.894,
-    "end": 120.234
+    "start": 106.953,
+    "end": 107.293
   },
   {
     "word": "to",
-    "start": 120.234,
-    "end": 120.514
+    "start": 107.293,
+    "end": 107.593
   },
   {
     "word": "22",
-    "start": 120.514,
-    "end": 120.994
+    "start": 107.593,
+    "end": 108.033
   },
   {
     "word": "would",
-    "start": 120.994,
-    "end": 121.634
+    "start": 108.033,
+    "end": 108.633
   },
   {
     "word": "cut",
-    "start": 121.634,
-    "end": 121.854
+    "start": 108.633,
+    "end": 108.853
   },
   {
     "word": "fuel",
-    "start": 121.854,
-    "end": 122.174
+    "start": 108.853,
+    "end": 109.153
   },
   {
     "word": "use",
-    "start": 122.174,
-    "end": 122.554
+    "start": 109.153,
+    "end": 109.533
   },
   {
     "word": "by",
-    "start": 122.554,
-    "end": 122.934
+    "start": 109.533,
+    "end": 109.893
   },
   {
     "word": "an",
-    "start": 122.934,
-    "end": 123.054
+    "start": 109.893,
+    "end": 109.993
   },
   {
     "word": "estimated",
-    "start": 123.054,
-    "end": 123.534
+    "start": 109.993,
+    "end": 110.453
   },
   {
     "word": "61",
-    "start": 123.534,
-    "end": 124.114
+    "start": 110.453,
+    "end": 111.133
   },
   {
     "word": "tonnes",
-    "start": 124.114,
-    "end": 124.754
+    "start": 111.133,
+    "end": 111.653
   },
   {
     "word": "a",
-    "start": 124.754,
-    "end": 124.814
+    "start": 111.653,
+    "end": 111.703
   },
   {
     "word": "day.",
-    "start": 124.814,
-    "end": 124.994
+    "start": 111.703,
+    "end": 111.853
   },
   {
     "word": "The",
-    "start": 125.74,
-    "end": 125.84
+    "start": 112.282,
+    "end": 112.382
   },
   {
     "word": "engine",
-    "start": 125.84,
-    "end": 126.12
+    "start": 112.382,
+    "end": 112.662
   },
   {
     "word": "maker",
-    "start": 126.12,
-    "end": 126.5
+    "start": 112.662,
+    "end": 113.002
   },
   {
     "word": "Wartsila",
-    "start": 126.5,
-    "end": 127.12
+    "start": 113.002,
+    "end": 113.582
   },
   {
     "word": "worked",
-    "start": 127.12,
-    "end": 127.46
+    "start": 113.582,
+    "end": 113.902
   },
   {
     "word": "a",
-    "start": 127.46,
-    "end": 127.62
+    "start": 113.902,
+    "end": 114.062
   },
   {
     "word": "deeper",
-    "start": 127.62,
-    "end": 127.86
+    "start": 114.062,
+    "end": 114.302
   },
   {
     "word": "cut,",
-    "start": 127.86,
-    "end": 128.2
+    "start": 114.302,
+    "end": 114.622
   },
   {
     "word": "from",
-    "start": 128.64,
-    "end": 128.78
+    "start": 114.942,
+    "end": 115.142
   },
   {
     "word": "27",
-    "start": 128.78,
-    "end": 129.36
+    "start": 115.142,
+    "end": 115.622
   },
   {
     "word": "knots",
-    "start": 129.36,
-    "end": 129.66
+    "start": 115.622,
+    "end": 115.942
   },
   {
     "word": "to",
-    "start": 129.66,
-    "end": 129.96
+    "start": 115.942,
+    "end": 116.222
   },
   {
     "word": "18.",
-    "start": 129.96,
-    "end": 130.26
+    "start": 116.222,
+    "end": 116.462
   },
   {
     "word": "It",
-    "start": 130.882,
-    "end": 130.982
+    "start": 117.04,
+    "end": 117.14
   },
   {
     "word": "calculated",
-    "start": 130.982,
-    "end": 131.382
+    "start": 117.14,
+    "end": 117.42
   },
   {
     "word": "that",
-    "start": 131.382,
-    "end": 131.822
+    "start": 117.42,
+    "end": 117.98
   },
   {
     "word": "this",
-    "start": 131.822,
-    "end": 132.042
+    "start": 117.98,
+    "end": 118.16
   },
   {
     "word": "would",
-    "start": 132.042,
-    "end": 132.182
+    "start": 118.16,
+    "end": 118.28
   },
   {
     "word": "cut",
-    "start": 132.182,
-    "end": 132.402
+    "start": 118.28,
+    "end": 118.48
   },
   {
     "word": "fuel",
-    "start": 132.402,
-    "end": 132.702
+    "start": 118.48,
+    "end": 118.78
   },
   {
     "word": "per",
-    "start": 132.702,
-    "end": 132.942
+    "start": 118.78,
+    "end": 119.0
   },
   {
     "word": "hour",
-    "start": 132.942,
-    "end": 133.262
+    "start": 119.0,
+    "end": 119.3
   },
   {
     "word": "by",
-    "start": 133.262,
-    "end": 133.802
+    "start": 119.3,
+    "end": 119.8
   },
   {
     "word": "75",
-    "start": 133.802,
-    "end": 134.402
+    "start": 119.8,
+    "end": 120.38
   },
   {
     "word": "percent.",
-    "start": 134.402,
-    "end": 134.942
+    "start": 120.38,
+    "end": 120.8
   },
   {
     "word": "But",
-    "start": 135.87,
-    "end": 136.03
+    "start": 121.393,
+    "end": 121.533
   },
   {
     "word": "a",
-    "start": 136.03,
-    "end": 136.13
+    "start": 121.533,
+    "end": 121.583
   },
   {
     "word": "slower",
-    "start": 136.13,
-    "end": 136.49
+    "start": 121.583,
+    "end": 121.913
   },
   {
     "word": "ship",
-    "start": 136.49,
-    "end": 136.89
+    "start": 121.913,
+    "end": 122.333
   },
   {
     "word": "spends",
-    "start": 136.89,
-    "end": 137.31
+    "start": 122.333,
+    "end": 122.713
   },
   {
     "word": "longer",
-    "start": 137.31,
-    "end": 137.67
+    "start": 122.713,
+    "end": 123.073
   },
   {
     "word": "at",
-    "start": 137.67,
-    "end": 137.91
+    "start": 123.073,
+    "end": 123.313
   },
   {
     "word": "sea,",
-    "start": 137.91,
-    "end": 138.21
+    "start": 123.313,
+    "end": 123.593
   },
   {
     "word": "so",
-    "start": 138.61,
-    "end": 138.89
+    "start": 124.033,
+    "end": 124.213
   },
   {
     "word": "the",
-    "start": 138.89,
-    "end": 139.01
+    "start": 124.213,
+    "end": 124.353
   },
   {
     "word": "saving",
-    "start": 139.01,
-    "end": 139.37
+    "start": 124.353,
+    "end": 124.673
   },
   {
     "word": "per",
-    "start": 139.37,
-    "end": 139.59
+    "start": 124.673,
+    "end": 124.913
   },
   {
     "word": "voyage",
-    "start": 139.59,
-    "end": 140.03
+    "start": 124.913,
+    "end": 125.333
   },
   {
     "word": "is",
-    "start": 140.03,
-    "end": 140.33
+    "start": 125.333,
+    "end": 125.573
   },
   {
     "word": "smaller.",
-    "start": 140.33,
-    "end": 140.69
+    "start": 125.573,
+    "end": 125.913
   },
   {
     "word": "For",
-    "start": 142.011,
-    "end": 142.191
+    "start": 126.514,
+    "end": 126.654
   },
   {
     "word": "a",
-    "start": 142.191,
-    "end": 142.331
+    "start": 126.654,
+    "end": 126.794
   },
   {
     "word": "round",
-    "start": 142.331,
-    "end": 142.551
+    "start": 126.794,
+    "end": 126.994
   },
   {
     "word": "trip",
-    "start": 142.551,
-    "end": 142.871
+    "start": 126.994,
+    "end": 127.334
   },
   {
     "word": "from",
-    "start": 142.871,
-    "end": 143.071
+    "start": 127.334,
+    "end": 127.534
   },
   {
     "word": "Asia",
-    "start": 143.071,
-    "end": 143.411
+    "start": 127.534,
+    "end": 127.794
   },
   {
     "word": "to",
-    "start": 143.411,
-    "end": 143.751
+    "start": 127.794,
+    "end": 128.114
   },
   {
     "word": "Europe",
-    "start": 143.751,
-    "end": 144.091
+    "start": 128.114,
+    "end": 128.454
   },
   {
     "word": "and",
-    "start": 144.091,
-    "end": 144.291
+    "start": 128.454,
+    "end": 128.654
   },
   {
     "word": "back,",
-    "start": 144.291,
-    "end": 144.591
+    "start": 128.654,
+    "end": 128.954
   },
   {
     "word": "Wartsila",
-    "start": 145.151,
-    "end": 145.591
+    "start": 129.414,
+    "end": 129.794
   },
   {
     "word": "put",
-    "start": 145.591,
-    "end": 145.811
+    "start": 129.794,
+    "end": 130.014
   },
   {
     "word": "it",
-    "start": 145.811,
-    "end": 145.951
+    "start": 130.014,
+    "end": 130.134
   },
   {
     "word": "at",
-    "start": 145.951,
-    "end": 146.091
+    "start": 130.134,
+    "end": 130.234
   },
   {
     "word": "59",
-    "start": 146.091,
-    "end": 146.591
+    "start": 130.234,
+    "end": 130.654
   },
   {
     "word": "percent",
-    "start": 146.591,
-    "end": 147.111
+    "start": 130.654,
+    "end": 131.134
   },
   {
     "word": "less",
-    "start": 147.111,
-    "end": 147.411
+    "start": 131.134,
+    "end": 131.394
   },
   {
     "word": "fuel.",
-    "start": 147.411,
-    "end": 147.691
+    "start": 131.394,
+    "end": 131.674
   },
   {
     "word": "That",
-    "start": 148.291,
-    "end": 148.451
+    "start": 132.211,
+    "end": 132.351
   },
   {
     "word": "is",
-    "start": 148.451,
-    "end": 148.611
+    "start": 132.351,
+    "end": 132.491
   },
   {
     "word": "a",
-    "start": 148.611,
-    "end": 148.711
+    "start": 132.491,
+    "end": 132.591
   },
   {
     "word": "calculation,",
-    "start": 148.711,
-    "end": 149.291
+    "start": 132.591,
+    "end": 133.131
   },
   {
     "word": "not",
-    "start": 149.711,
-    "end": 149.871
+    "start": 133.591,
+    "end": 133.691
   },
   {
     "word": "a",
-    "start": 149.871,
-    "end": 149.991
+    "start": 133.691,
+    "end": 133.811
   },
   {
     "word": "measured",
-    "start": 149.991,
-    "end": 150.311
+    "start": 133.811,
+    "end": 134.111
   },
   {
     "word": "result.",
-    "start": 150.311,
-    "end": 150.611
+    "start": 134.111,
+    "end": 134.391
   },
   {
     "word": "At",
-    "start": 151.557,
-    "end": 151.757
+    "start": 134.964,
+    "end": 135.104
   },
   {
     "word": "numbers",
-    "start": 151.757,
-    "end": 151.977
+    "start": 135.104,
+    "end": 135.304
   },
   {
     "word": "like",
-    "start": 151.977,
-    "end": 152.217
+    "start": 135.304,
+    "end": 135.544
   },
   {
     "word": "these,",
-    "start": 152.217,
-    "end": 152.657
+    "start": 135.544,
+    "end": 135.904
   },
   {
     "word": "slowing",
-    "start": 153.037,
-    "end": 153.417
+    "start": 136.204,
+    "end": 136.524
   },
   {
     "word": "down",
-    "start": 153.417,
-    "end": 153.797
+    "start": 136.524,
+    "end": 136.864
   },
   {
     "word": "looks",
-    "start": 153.797,
-    "end": 154.097
+    "start": 136.864,
+    "end": 137.164
   },
   {
     "word": "like",
-    "start": 154.097,
-    "end": 154.357
+    "start": 137.164,
+    "end": 137.404
   },
   {
     "word": "an",
-    "start": 154.357,
-    "end": 154.457
+    "start": 137.404,
+    "end": 137.524
   },
   {
     "word": "easy",
-    "start": 154.457,
-    "end": 154.797
+    "start": 137.524,
+    "end": 137.824
   },
   {
     "word": "win.",
-    "start": 154.797,
-    "end": 155.117
+    "start": 137.824,
+    "end": 138.104
   },
   {
     "word": "So",
-    "start": 156.197,
-    "end": 156.377
+    "start": 138.856,
+    "end": 139.036
   },
   {
     "word": "why",
-    "start": 156.377,
-    "end": 156.637
+    "start": 139.036,
+    "end": 139.296
   },
   {
     "word": "did",
-    "start": 156.637,
-    "end": 156.857
+    "start": 139.296,
+    "end": 139.516
   },
   {
     "word": "shipping",
-    "start": 156.857,
-    "end": 157.137
+    "start": 139.516,
+    "end": 139.776
   },
   {
     "word": "lines",
-    "start": 157.137,
-    "end": 157.477
+    "start": 139.776,
+    "end": 140.096
   },
   {
     "word": "take",
-    "start": 157.477,
-    "end": 158.077
+    "start": 140.096,
+    "end": 140.636
   },
   {
     "word": "that",
-    "start": 158.077,
-    "end": 158.257
+    "start": 140.636,
+    "end": 140.816
   },
   {
     "word": "win",
-    "start": 158.257,
-    "end": 158.537
+    "start": 140.816,
+    "end": 141.076
   },
   {
     "word": "in",
-    "start": 158.537,
-    "end": 158.757
+    "start": 141.076,
+    "end": 141.276
   },
   {
     "word": "2026?",
-    "start": 158.757,
-    "end": 159.477
+    "start": 141.276,
+    "end": 141.976
   },
   {
     "word": "Between",
-    "start": 160.53,
-    "end": 160.75
+    "start": 142.676,
+    "end": 142.876
   },
   {
     "word": "October",
-    "start": 160.75,
-    "end": 161.15
+    "start": 142.876,
+    "end": 143.236
   },
   {
     "word": "last",
-    "start": 161.15,
-    "end": 161.59
+    "start": 143.236,
+    "end": 143.656
   },
   {
     "word": "year",
-    "start": 161.59,
-    "end": 161.85
+    "start": 143.656,
+    "end": 143.876
   },
   {
     "word": "and",
-    "start": 161.85,
-    "end": 161.97
+    "start": 143.876,
+    "end": 144.016
   },
   {
     "word": "April,",
-    "start": 161.97,
-    "end": 162.31
+    "start": 144.016,
+    "end": 144.336
   },
   {
     "word": "the",
-    "start": 162.79,
-    "end": 162.85
+    "start": 144.776,
+    "end": 144.856
   },
   {
     "word": "price",
-    "start": 162.85,
-    "end": 163.15
+    "start": 144.856,
+    "end": 145.156
   },
   {
     "word": "of",
-    "start": 163.15,
-    "end": 163.27
+    "start": 145.156,
+    "end": 145.276
   },
   {
     "word": "ship",
-    "start": 163.27,
-    "end": 163.47
+    "start": 145.276,
+    "end": 145.456
   },
   {
     "word": "fuel",
-    "start": 163.47,
-    "end": 163.77
+    "start": 145.456,
+    "end": 145.776
   },
   {
     "word": "in",
-    "start": 163.77,
-    "end": 163.97
+    "start": 145.776,
+    "end": 145.976
   },
   {
     "word": "Singapore",
-    "start": 163.97,
-    "end": 164.39
+    "start": 145.976,
+    "end": 146.356
   },
   {
     "word": "almost",
-    "start": 164.39,
-    "end": 164.89
+    "start": 146.356,
+    "end": 146.816
   },
   {
     "word": "doubled.",
-    "start": 164.89,
-    "end": 165.29
+    "start": 146.816,
+    "end": 147.176
   },
   {
     "word": "In",
-    "start": 165.907,
-    "end": 166.067
+    "start": 147.754,
+    "end": 147.874
   },
   {
     "word": "March,",
-    "start": 166.067,
-    "end": 166.387
+    "start": 147.874,
+    "end": 148.194
   },
   {
     "word": "tensions",
-    "start": 166.387,
-    "end": 167.427
+    "start": 148.634,
+    "end": 149.074
   },
   {
     "word": "in",
-    "start": 167.427,
-    "end": 167.707
+    "start": 149.074,
+    "end": 149.314
   },
   {
     "word": "the",
-    "start": 167.707,
-    "end": 167.767
+    "start": 149.314,
+    "end": 149.394
   },
   {
     "word": "Middle",
-    "start": 167.767,
-    "end": 167.967
+    "start": 149.394,
+    "end": 149.574
   },
   {
     "word": "East",
-    "start": 167.967,
-    "end": 168.407
+    "start": 149.574,
+    "end": 149.894
   },
   {
     "word": "pushed",
-    "start": 168.407,
-    "end": 168.767
+    "start": 149.894,
+    "end": 150.174
   },
   {
     "word": "one",
-    "start": 168.767,
-    "end": 169.087
+    "start": 150.174,
+    "end": 150.454
   },
   {
     "word": "grade",
-    "start": 169.087,
-    "end": 169.367
+    "start": 150.454,
+    "end": 150.694
   },
   {
     "word": "to",
-    "start": 169.367,
-    "end": 169.687
+    "start": 150.694,
+    "end": 150.974
   },
   {
     "word": "a",
-    "start": 169.687,
-    "end": 169.827
+    "start": 150.974,
+    "end": 151.094
   },
   {
     "word": "record",
-    "start": 169.827,
-    "end": 170.167
+    "start": 151.094,
+    "end": 151.334
   },
   {
     "word": "high.",
-    "start": 170.167,
-    "end": 170.627
+    "start": 151.334,
+    "end": 151.674
   },
   {
     "word": "ENGINE",
-    "start": 171.227,
-    "end": 171.647
+    "start": 152.192,
+    "end": 152.592
   },
   {
     "word": "reported",
-    "start": 171.647,
-    "end": 172.047
+    "start": 152.592,
+    "end": 152.992
   },
   {
     "word": "Alphaliner's",
-    "start": 172.047,
-    "end": 172.867
+    "start": 152.992,
+    "end": 153.812
   },
   {
     "word": "view,",
-    "start": 172.867,
-    "end": 173.027
+    "start": 153.812,
+    "end": 153.972
   },
   {
     "word": "that",
-    "start": 173.027,
-    "end": 173.687
+    "start": 153.972,
+    "end": 154.572
   },
   {
     "word": "those",
-    "start": 173.687,
-    "end": 173.907
+    "start": 154.572,
+    "end": 154.832
   },
   {
     "word": "prices",
-    "start": 173.907,
-    "end": 174.347
+    "start": 154.832,
+    "end": 155.272
   },
   {
     "word": "prompted",
-    "start": 174.347,
-    "end": 174.807
+    "start": 155.272,
+    "end": 155.712
   },
   {
     "word": "lines",
-    "start": 174.807,
-    "end": 175.227
+    "start": 155.712,
+    "end": 156.152
   },
   {
     "word": "to",
-    "start": 175.227,
-    "end": 175.647
+    "start": 156.152,
+    "end": 156.512
   },
   {
     "word": "slow",
-    "start": 175.647,
-    "end": 175.907
+    "start": 156.512,
+    "end": 156.752
   },
   {
     "word": "their",
-    "start": 175.907,
-    "end": 176.167
+    "start": 156.752,
+    "end": 157.032
   },
   {
     "word": "ships",
-    "start": 176.167,
-    "end": 176.407
+    "start": 157.032,
+    "end": 157.252
   },
   {
     "word": "to",
-    "start": 176.407,
-    "end": 176.587
+    "start": 157.252,
+    "end": 157.432
   },
   {
     "word": "cut",
-    "start": 176.587,
-    "end": 176.787
+    "start": 157.432,
+    "end": 157.632
   },
   {
     "word": "fuel",
-    "start": 176.787,
-    "end": 177.047
+    "start": 157.632,
+    "end": 157.872
   },
   {
     "word": "costs.",
-    "start": 177.047,
-    "end": 177.507
+    "start": 157.872,
+    "end": 158.272
   },
   {
     "word": "Alphaliner's",
-    "start": 178.105,
-    "end": 178.945
+    "start": 158.806,
+    "end": 159.506
   },
   {
     "word": "figures",
-    "start": 178.945,
-    "end": 179.245
+    "start": 159.506,
+    "end": 159.806
   },
   {
     "word": "put",
-    "start": 179.245,
-    "end": 179.605
+    "start": 159.806,
+    "end": 160.106
   },
   {
     "word": "the",
-    "start": 179.605,
-    "end": 179.705
+    "start": 160.106,
+    "end": 160.206
   },
   {
     "word": "fleet's",
-    "start": 179.705,
-    "end": 180.125
+    "start": 160.206,
+    "end": 160.606
   },
   {
     "word": "cut",
-    "start": 180.125,
-    "end": 180.345
+    "start": 160.606,
+    "end": 160.806
   },
   {
     "word": "at",
-    "start": 180.345,
-    "end": 180.545
+    "start": 160.806,
+    "end": 160.946
   },
   {
     "word": "2.3",
-    "start": 180.545,
-    "end": 180.825
+    "start": 160.946,
+    "end": 161.246
   },
   {
     "word": "percent,",
-    "start": 180.825,
-    "end": 181.405
+    "start": 161.246,
+    "end": 161.766
   },
   {
     "word": "just",
-    "start": 181.405,
-    "end": 181.865
+    "start": 161.766,
+    "end": 162.166
   },
   {
     "word": "over",
-    "start": 182.305,
-    "end": 182.685
+    "start": 162.486,
+    "end": 162.826
   },
   {
     "word": "a",
-    "start": 182.685,
-    "end": 182.945
+    "start": 162.826,
+    "end": 163.086
   },
   {
     "word": "third",
-    "start": 182.945,
-    "end": 183.125
+    "start": 163.086,
+    "end": 163.266
   },
   {
     "word": "of",
-    "start": 183.125,
-    "end": 183.345
+    "start": 163.266,
+    "end": 163.406
   },
   {
     "word": "a",
-    "start": 183.345,
-    "end": 183.505
+    "start": 163.406,
+    "end": 163.546
   },
   {
     "word": "knot.",
-    "start": 183.505,
-    "end": 183.805
+    "start": 163.546,
+    "end": 163.826
   },
   {
     "word": "With",
-    "start": 184.399,
-    "end": 184.619
+    "start": 164.396,
+    "end": 164.576
   },
   {
     "word": "fuel",
-    "start": 184.619,
-    "end": 185.019
+    "start": 164.576,
+    "end": 164.876
   },
   {
     "word": "at",
-    "start": 185.019,
-    "end": 185.299
+    "start": 164.876,
+    "end": 165.096
   },
   {
     "word": "nearly",
-    "start": 185.299,
-    "end": 185.519
+    "start": 165.096,
+    "end": 165.256
   },
   {
     "word": "twice",
-    "start": 185.519,
-    "end": 186.179
+    "start": 165.256,
+    "end": 165.796
   },
   {
     "word": "the",
-    "start": 186.179,
-    "end": 186.379
+    "start": 165.796,
+    "end": 165.976
   },
   {
     "word": "price,",
-    "start": 186.379,
-    "end": 186.719
+    "start": 165.976,
+    "end": 166.256
   },
   {
     "word": "that",
-    "start": 187.379,
-    "end": 187.539
+    "start": 166.796,
+    "end": 166.956
   },
   {
     "word": "third",
-    "start": 187.539,
-    "end": 187.899
+    "start": 166.956,
+    "end": 167.216
   },
   {
     "word": "of",
-    "start": 187.899,
-    "end": 188.059
+    "start": 167.216,
+    "end": 167.356
   },
   {
     "word": "a",
-    "start": 188.059,
-    "end": 188.159
+    "start": 167.356,
+    "end": 167.436
   },
   {
     "word": "knot",
-    "start": 188.159,
-    "end": 188.459
+    "start": 167.436,
+    "end": 167.656
   },
   {
     "word": "was",
-    "start": 188.459,
-    "end": 188.759
+    "start": 167.656,
+    "end": 167.876
   },
   {
     "word": "worth",
-    "start": 188.759,
-    "end": 189.019
+    "start": 167.876,
+    "end": 168.076
   },
   {
     "word": "taking.",
-    "start": 189.019,
-    "end": 189.519
+    "start": 168.076,
+    "end": 168.516
   },
   {
     "word": "But",
-    "start": 190.639,
-    "end": 190.839
+    "start": 169.133,
+    "end": 169.333
   },
   {
     "word": "the",
-    "start": 190.839,
-    "end": 190.959
+    "start": 169.333,
+    "end": 169.453
   },
   {
     "word": "saving",
-    "start": 190.959,
-    "end": 191.399
+    "start": 169.453,
+    "end": 169.913
   },
   {
     "word": "is",
-    "start": 191.399,
-    "end": 191.759
+    "start": 169.913,
+    "end": 170.253
   },
   {
     "word": "not",
-    "start": 191.759,
-    "end": 192.019
+    "start": 170.253,
+    "end": 170.533
   },
   {
     "word": "free.",
-    "start": 192.019,
-    "end": 192.439
+    "start": 170.533,
+    "end": 170.933
   },
   {
     "word": "Go",
-    "start": 193.115,
-    "end": 193.255
+    "start": 171.609,
+    "end": 171.729
   },
   {
     "word": "back",
-    "start": 193.255,
-    "end": 193.535
+    "start": 171.729,
+    "end": 171.989
   },
   {
     "word": "to",
-    "start": 193.535,
-    "end": 193.755
+    "start": 171.989,
+    "end": 172.189
   },
   {
     "word": "Wartsila's",
-    "start": 193.755,
-    "end": 194.315
+    "start": 172.189,
+    "end": 172.749
   },
   {
     "word": "deeper",
-    "start": 194.315,
-    "end": 194.555
+    "start": 172.749,
+    "end": 172.969
   },
   {
     "word": "cut,",
-    "start": 194.555,
-    "end": 194.915
+    "start": 172.969,
+    "end": 173.289
   },
   {
     "word": "from",
-    "start": 195.235,
-    "end": 195.455
+    "start": 173.689,
+    "end": 173.769
   },
   {
     "word": "27",
-    "start": 195.455,
-    "end": 195.975
+    "start": 173.769,
+    "end": 174.249
   },
   {
     "word": "knots",
-    "start": 195.975,
-    "end": 196.295
+    "start": 174.249,
+    "end": 174.549
   },
   {
     "word": "to",
-    "start": 196.295,
-    "end": 196.595
+    "start": 174.549,
+    "end": 174.829
   },
   {
     "word": "18.",
-    "start": 196.595,
-    "end": 196.895
+    "start": 174.829,
+    "end": 175.089
   },
   {
     "word": "It",
-    "start": 197.553,
-    "end": 197.773
+    "start": 175.706,
+    "end": 175.826
   },
   {
     "word": "reckons",
-    "start": 197.773,
-    "end": 198.493
+    "start": 175.826,
+    "end": 176.386
   },
   {
     "word": "that",
-    "start": 198.493,
-    "end": 198.773
+    "start": 176.386,
+    "end": 176.586
   },
   {
     "word": "adds",
-    "start": 198.773,
-    "end": 199.213
+    "start": 176.586,
+    "end": 176.966
   },
   {
     "word": "about",
-    "start": 199.213,
-    "end": 199.453
+    "start": 176.966,
+    "end": 177.186
   },
   {
     "word": "a",
-    "start": 199.453,
-    "end": 199.633
+    "start": 177.186,
+    "end": 177.346
   },
   {
     "word": "week",
-    "start": 199.633,
-    "end": 199.853
+    "start": 177.346,
+    "end": 177.506
   },
   {
     "word": "of",
-    "start": 199.853,
-    "end": 200.013
+    "start": 177.506,
+    "end": 177.646
   },
   {
     "word": "sailing",
-    "start": 200.013,
-    "end": 200.453
+    "start": 177.646,
+    "end": 178.006
   },
   {
     "word": "from",
-    "start": 200.453,
-    "end": 200.793
+    "start": 178.006,
+    "end": 178.266
   },
   {
     "word": "Asia",
-    "start": 200.793,
-    "end": 201.273
+    "start": 178.266,
+    "end": 178.646
   },
   {
     "word": "to",
-    "start": 201.273,
-    "end": 201.693
+    "start": 178.646,
+    "end": 179.026
   },
   {
     "word": "Europe.",
-    "start": 201.693,
-    "end": 202.013
+    "start": 179.026,
+    "end": 179.306
   },
   {
     "word": "To",
-    "start": 202.66,
-    "end": 202.88
+    "start": 179.867,
+    "end": 180.047
   },
   {
     "word": "keep",
-    "start": 202.88,
-    "end": 203.18
+    "start": 180.047,
+    "end": 180.287
   },
   {
     "word": "calling",
-    "start": 203.18,
-    "end": 203.68
+    "start": 180.287,
+    "end": 180.727
   },
   {
     "word": "at",
-    "start": 203.68,
-    "end": 204.02
+    "start": 180.727,
+    "end": 181.027
   },
   {
     "word": "each",
-    "start": 204.02,
-    "end": 204.36
+    "start": 181.027,
+    "end": 181.267
   },
   {
     "word": "port",
-    "start": 204.36,
-    "end": 204.82
+    "start": 181.267,
+    "end": 181.587
   },
   {
     "word": "every",
-    "start": 204.82,
-    "end": 205.28
+    "start": 181.587,
+    "end": 181.927
   },
   {
     "word": "week,",
-    "start": 205.28,
-    "end": 205.78
+    "start": 181.927,
+    "end": 182.327
   },
   {
     "word": "a",
-    "start": 206.22,
-    "end": 206.48
+    "start": 182.767,
+    "end": 182.967
   },
   {
     "word": "line",
-    "start": 206.48,
-    "end": 206.84
+    "start": 182.967,
+    "end": 183.247
   },
   {
     "word": "then",
-    "start": 206.84,
-    "end": 207.2
+    "start": 183.247,
+    "end": 183.587
   },
   {
     "word": "has",
-    "start": 207.2,
-    "end": 207.5
+    "start": 183.587,
+    "end": 183.787
   },
   {
     "word": "to",
-    "start": 207.5,
-    "end": 207.68
+    "start": 183.787,
+    "end": 183.947
   },
   {
     "word": "put",
-    "start": 207.68,
-    "end": 207.9
+    "start": 183.947,
+    "end": 184.107
   },
   {
     "word": "more",
-    "start": 207.9,
-    "end": 208.18
+    "start": 184.107,
+    "end": 184.347
   },
   {
     "word": "ships",
-    "start": 208.18,
-    "end": 208.62
+    "start": 184.347,
+    "end": 184.647
   },
   {
     "word": "on",
-    "start": 208.62,
-    "end": 208.98
+    "start": 184.647,
+    "end": 184.907
   },
   {
     "word": "the",
-    "start": 208.98,
-    "end": 209.1
+    "start": 184.907,
+    "end": 184.987
   },
   {
     "word": "loop.",
-    "start": 209.1,
-    "end": 209.38
+    "start": 184.987,
+    "end": 185.187
   },
   {
     "word": "In",
-    "start": 209.986,
-    "end": 210.106
+    "start": 185.713,
+    "end": 185.833
   },
   {
     "word": "2008,",
-    "start": 210.106,
-    "end": 210.806
+    "start": 185.833,
+    "end": 186.513
   },
   {
     "word": "a",
-    "start": 211.266,
-    "end": 211.426
+    "start": 186.973,
+    "end": 187.093
   },
   {
     "word": "CMA",
-    "start": 211.426,
-    "end": 212.006
+    "start": 187.093,
+    "end": 187.633
   },
   {
     "word": "CGM",
-    "start": 212.006,
-    "end": 212.686
+    "start": 187.633,
+    "end": 188.293
   },
   {
     "word": "director",
-    "start": 212.686,
-    "end": 213.046
+    "start": 188.293,
+    "end": 188.633
   },
   {
     "word": "said",
-    "start": 213.046,
-    "end": 213.506
+    "start": 188.633,
+    "end": 189.033
   },
   {
     "word": "lines",
-    "start": 213.506,
-    "end": 213.926
+    "start": 189.033,
+    "end": 189.413
   },
   {
     "word": "running",
-    "start": 213.926,
-    "end": 214.566
+    "start": 189.413,
+    "end": 189.993
   },
   {
     "word": "eight",
-    "start": 214.566,
-    "end": 214.906
+    "start": 189.993,
+    "end": 190.313
   },
   {
     "word": "ships",
-    "start": 214.906,
-    "end": 215.186
+    "start": 190.313,
+    "end": 190.573
   },
   {
     "word": "per",
-    "start": 215.186,
-    "end": 215.426
+    "start": 190.573,
+    "end": 190.813
   },
   {
     "word": "loop",
-    "start": 215.426,
-    "end": 215.606
+    "start": 190.813,
+    "end": 191.013
   },
   {
     "word": "were",
-    "start": 215.606,
-    "end": 215.786
+    "start": 191.013,
+    "end": 191.173
   },
   {
     "word": "looking",
-    "start": 215.786,
-    "end": 215.986
+    "start": 191.173,
+    "end": 191.373
   },
   {
     "word": "for",
-    "start": 215.986,
-    "end": 216.226
+    "start": 191.373,
+    "end": 191.613
   },
   {
     "word": "a",
-    "start": 216.226,
-    "end": 216.326
+    "start": 191.613,
+    "end": 191.693
   },
   {
     "word": "ninth.",
-    "start": 216.326,
-    "end": 216.526
+    "start": 191.693,
+    "end": 191.893
   },
   {
     "word": "And",
-    "start": 217.141,
-    "end": 217.401
+    "start": 192.434,
+    "end": 192.634
   },
   {
     "word": "that",
-    "start": 217.401,
-    "end": 217.641
+    "start": 192.634,
+    "end": 192.814
   },
   {
     "word": "ninth",
-    "start": 217.641,
-    "end": 218.041
+    "start": 192.814,
+    "end": 193.094
   },
   {
     "word": "ship",
-    "start": 218.041,
-    "end": 218.521
+    "start": 193.094,
+    "end": 193.474
   },
   {
     "word": "costs",
-    "start": 218.521,
-    "end": 219.001
+    "start": 193.474,
+    "end": 193.914
   },
   {
     "word": "money",
-    "start": 219.001,
-    "end": 219.281
+    "start": 193.914,
+    "end": 194.214
   },
   {
     "word": "to",
-    "start": 219.281,
-    "end": 219.581
+    "start": 194.214,
+    "end": 194.454
   },
   {
     "word": "own",
-    "start": 219.581,
-    "end": 220.001
+    "start": 194.454,
+    "end": 194.814
   },
   {
     "word": "and",
-    "start": 220.001,
-    "end": 220.381
+    "start": 194.814,
+    "end": 195.174
   },
   {
     "word": "to",
-    "start": 220.381,
-    "end": 220.541
+    "start": 195.174,
+    "end": 195.334
   },
   {
     "word": "run.",
-    "start": 220.541,
-    "end": 220.801
+    "start": 195.334,
+    "end": 195.574
   },
   {
     "word": "Count",
-    "start": 221.709,
-    "end": 221.949
+    "start": 196.147,
+    "end": 196.367
   },
   {
     "word": "it,",
-    "start": 221.949,
-    "end": 222.189
+    "start": 196.367,
+    "end": 196.567
   },
   {
     "word": "and",
-    "start": 222.349,
-    "end": 222.409
+    "start": 196.687,
+    "end": 196.747
   },
   {
     "word": "the",
-    "start": 222.409,
-    "end": 222.509
+    "start": 196.747,
+    "end": 196.847
   },
   {
     "word": "59",
-    "start": 222.509,
-    "end": 222.949
+    "start": 196.847,
+    "end": 197.247
   },
   {
     "word": "percent",
-    "start": 222.949,
-    "end": 223.349
+    "start": 197.247,
+    "end": 197.607
   },
   {
     "word": "shrinks.",
-    "start": 223.349,
-    "end": 223.849
+    "start": 197.607,
+    "end": 198.027
   },
   {
     "word": "Industry",
-    "start": 225.341,
-    "end": 225.721
+    "start": 198.516,
+    "end": 198.896
   },
   {
     "word": "estimates",
-    "start": 225.721,
-    "end": 226.221
+    "start": 198.896,
+    "end": 199.356
   },
   {
     "word": "cited",
-    "start": 226.221,
-    "end": 226.741
+    "start": 199.356,
+    "end": 199.856
   },
   {
     "word": "by",
-    "start": 226.741,
-    "end": 227.021
+    "start": 199.856,
+    "end": 200.156
   },
   {
     "word": "Wartsila",
-    "start": 227.021,
-    "end": 227.581
+    "start": 200.156,
+    "end": 200.676
   },
   {
     "word": "put",
-    "start": 227.581,
-    "end": 228.121
+    "start": 200.676,
+    "end": 201.176
   },
   {
     "word": "the",
-    "start": 228.121,
-    "end": 228.281
+    "start": 201.176,
+    "end": 201.316
   },
   {
     "word": "overall",
-    "start": 228.281,
-    "end": 228.681
+    "start": 201.316,
+    "end": 201.696
   },
   {
     "word": "saving",
-    "start": 228.681,
-    "end": 229.101
+    "start": 201.696,
+    "end": 202.076
   },
   {
     "word": "for",
-    "start": 229.101,
-    "end": 229.361
+    "start": 202.076,
+    "end": 202.336
   },
   {
     "word": "carriers",
-    "start": 229.361,
-    "end": 229.741
+    "start": 202.336,
+    "end": 202.716
   },
   {
     "word": "at",
-    "start": 229.741,
-    "end": 230.201
+    "start": 202.716,
+    "end": 203.116
   },
   {
     "word": "10",
-    "start": 230.201,
-    "end": 230.521
+    "start": 203.116,
+    "end": 203.416
   },
   {
     "word": "to",
-    "start": 230.521,
-    "end": 230.741
+    "start": 203.416,
+    "end": 203.576
   },
   {
     "word": "25",
-    "start": 230.741,
-    "end": 231.281
+    "start": 203.576,
+    "end": 204.076
   },
   {
     "word": "percent.",
-    "start": 231.281,
-    "end": 231.561
+    "start": 204.076,
+    "end": 204.456
   },
   {
     "word": "For",
-    "start": 232.711,
-    "end": 232.851
+    "start": 204.96,
+    "end": 205.08
   },
   {
     "word": "some",
-    "start": 232.851,
-    "end": 233.111
+    "start": 205.08,
+    "end": 205.34
   },
   {
     "word": "goods,",
-    "start": 233.111,
-    "end": 233.351
+    "start": 205.34,
+    "end": 205.58
   },
   {
     "word": "Wartsila",
-    "start": 233.731,
-    "end": 234.171
+    "start": 205.98,
+    "end": 206.38
   },
   {
     "word": "adds,",
-    "start": 234.171,
-    "end": 234.571
+    "start": 206.38,
+    "end": 206.7
   },
   {
     "word": "cargo",
-    "start": 234.991,
-    "end": 235.311
+    "start": 207.08,
+    "end": 207.36
   },
   {
     "word": "owners",
-    "start": 235.311,
-    "end": 235.771
+    "start": 207.36,
+    "end": 207.82
   },
   {
     "word": "might",
-    "start": 235.771,
-    "end": 236.091
+    "start": 207.82,
+    "end": 208.1
   },
   {
     "word": "also",
-    "start": 236.091,
-    "end": 236.331
+    "start": 208.1,
+    "end": 208.32
   },
   {
     "word": "pay",
-    "start": 236.331,
-    "end": 236.591
+    "start": 208.32,
+    "end": 208.58
   },
   {
     "word": "more",
-    "start": 236.591,
-    "end": 236.811
+    "start": 208.58,
+    "end": 208.82
   },
   {
     "word": "for",
-    "start": 236.811,
-    "end": 237.031
+    "start": 208.82,
+    "end": 209.02
   },
   {
     "word": "what",
-    "start": 237.031,
-    "end": 237.171
+    "start": 209.02,
+    "end": 209.18
   },
   {
     "word": "it",
-    "start": 237.171,
-    "end": 237.271
+    "start": 209.18,
+    "end": 209.28
   },
   {
     "word": "calls",
-    "start": 237.271,
-    "end": 237.471
+    "start": 209.28,
+    "end": 209.46
   },
   {
     "word": "goods",
-    "start": 237.471,
-    "end": 237.791
+    "start": 209.46,
+    "end": 209.78
   },
   {
     "word": "in",
-    "start": 237.791,
-    "end": 237.991
+    "start": 209.78,
+    "end": 209.94
   },
   {
     "word": "progress.",
-    "start": 237.991,
-    "end": 238.291
+    "start": 209.94,
+    "end": 210.26
   },
   {
     "word": "And",
-    "start": 239.463,
-    "end": 239.703
+    "start": 210.87,
+    "end": 211.13
   },
   {
     "word": "the",
-    "start": 239.703,
-    "end": 239.883
+    "start": 211.13,
+    "end": 211.31
   },
   {
     "word": "one",
-    "start": 239.883,
-    "end": 240.183
+    "start": 211.31,
+    "end": 211.59
   },
   {
     "word": "route",
-    "start": 240.183,
-    "end": 240.543
+    "start": 211.59,
+    "end": 211.95
   },
   {
     "word": "that",
-    "start": 240.543,
-    "end": 240.863
+    "start": 211.95,
+    "end": 212.29
   },
   {
     "word": "sped",
-    "start": 240.863,
-    "end": 241.283
+    "start": 212.29,
+    "end": 212.69
   },
   {
     "word": "up?",
-    "start": 241.283,
-    "end": 241.423
+    "start": 212.69,
+    "end": 212.85
   },
   {
     "word": "It",
-    "start": 242.388,
-    "end": 242.508
+    "start": 213.495,
+    "end": 213.615
   },
   {
     "word": "was",
-    "start": 242.508,
-    "end": 242.608
+    "start": 213.615,
+    "end": 213.715
   },
   {
     "word": "the",
-    "start": 242.608,
-    "end": 242.748
+    "start": 213.715,
+    "end": 213.835
   },
   {
     "word": "Far",
-    "start": 242.748,
-    "end": 243.048
+    "start": 213.835,
+    "end": 214.095
   },
   {
     "word": "East",
-    "start": 243.048,
-    "end": 243.328
+    "start": 214.095,
+    "end": 214.355
   },
   {
     "word": "to",
-    "start": 243.328,
-    "end": 243.548
+    "start": 214.355,
+    "end": 214.575
   },
   {
     "word": "Europe,",
-    "start": 243.548,
-    "end": 243.908
+    "start": 214.575,
+    "end": 214.875
   },
   {
     "word": "up",
-    "start": 244.428,
-    "end": 244.988
+    "start": 215.335,
+    "end": 215.855
   },
   {
     "word": "1.3",
-    "start": 244.988,
-    "end": 245.648
+    "start": 215.855,
+    "end": 216.515
   },
   {
     "word": "percent",
-    "start": 245.648,
-    "end": 246.108
+    "start": 216.515,
+    "end": 216.935
   },
   {
     "word": "between",
-    "start": 246.108,
-    "end": 246.408
+    "start": 216.935,
+    "end": 217.235
   },
   {
     "word": "late",
-    "start": 246.408,
-    "end": 246.748
+    "start": 217.235,
+    "end": 217.555
   },
   {
     "word": "last",
-    "start": 246.748,
-    "end": 247.068
+    "start": 217.555,
+    "end": 217.875
   },
   {
     "word": "year",
-    "start": 247.068,
-    "end": 247.408
+    "start": 217.875,
+    "end": 218.195
   },
   {
     "word": "and",
-    "start": 247.408,
-    "end": 247.648
+    "start": 218.195,
+    "end": 218.395
   },
   {
     "word": "mid-April.",
-    "start": 247.648,
-    "end": 248.268
+    "start": 218.395,
+    "end": 218.895
   },
   {
     "word": "Ships",
-    "start": 248.732,
-    "end": 249.232
+    "start": 219.299,
+    "end": 219.679
   },
   {
     "word": "on",
-    "start": 249.232,
-    "end": 249.432
+    "start": 219.679,
+    "end": 219.859
   },
   {
     "word": "that",
-    "start": 249.432,
-    "end": 249.652
+    "start": 219.859,
+    "end": 220.039
   },
   {
     "word": "route",
-    "start": 249.652,
-    "end": 250.012
+    "start": 220.039,
+    "end": 220.259
   },
   {
     "word": "were",
-    "start": 250.012,
-    "end": 250.272
+    "start": 220.259,
+    "end": 220.459
   },
   {
     "word": "going",
-    "start": 250.272,
-    "end": 250.552
+    "start": 220.459,
+    "end": 220.679
   },
   {
     "word": "the",
-    "start": 250.552,
-    "end": 250.812
+    "start": 220.679,
+    "end": 220.899
   },
   {
     "word": "long",
-    "start": 250.812,
-    "end": 251.152
+    "start": 220.899,
+    "end": 221.159
   },
   {
     "word": "way,",
-    "start": 251.152,
-    "end": 251.612
+    "start": 221.159,
+    "end": 221.539
   },
   {
     "word": "around",
-    "start": 252.072,
-    "end": 252.452
+    "start": 221.859,
+    "end": 222.219
   },
   {
     "word": "the",
-    "start": 252.452,
-    "end": 252.752
+    "start": 222.219,
+    "end": 222.499
   },
   {
     "word": "Cape",
-    "start": 252.752,
-    "end": 252.972
+    "start": 222.499,
+    "end": 222.659
   },
   {
     "word": "of",
-    "start": 252.972,
-    "end": 253.252
+    "start": 222.659,
+    "end": 222.919
   },
   {
     "word": "Good",
-    "start": 253.252,
-    "end": 253.532
+    "start": 222.919,
+    "end": 223.119
   },
   {
     "word": "Hope.",
-    "start": 253.532,
-    "end": 253.832
+    "start": 223.119,
+    "end": 223.359
   },
   {
     "word": "ENGINE",
-    "start": 254.472,
-    "end": 254.872
+    "start": 223.929,
+    "end": 224.309
   },
   {
     "word": "reported",
-    "start": 254.872,
-    "end": 255.192
+    "start": 224.309,
+    "end": 224.609
   },
   {
     "word": "that",
-    "start": 255.192,
-    "end": 255.632
+    "start": 224.609,
+    "end": 225.069
   },
   {
     "word": "carriers",
-    "start": 255.632,
-    "end": 255.972
+    "start": 225.069,
+    "end": 225.389
   },
   {
     "word": "there",
-    "start": 255.972,
-    "end": 256.312
+    "start": 225.389,
+    "end": 225.709
   },
   {
     "word": "were",
-    "start": 256.312,
-    "end": 256.392
+    "start": 225.709,
+    "end": 225.789
   },
   {
     "word": "steaming",
-    "start": 256.392,
-    "end": 256.752
+    "start": 225.789,
+    "end": 226.149
   },
   {
     "word": "harder",
-    "start": 256.752,
-    "end": 257.012
+    "start": 226.149,
+    "end": 226.389
   },
   {
     "word": "to",
-    "start": 257.012,
-    "end": 257.332
+    "start": 226.389,
+    "end": 226.669
   },
   {
     "word": "keep",
-    "start": 257.332,
-    "end": 257.492
+    "start": 226.669,
+    "end": 226.809
   },
   {
     "word": "their",
-    "start": 257.492,
-    "end": 257.692
+    "start": 226.809,
+    "end": 227.029
   },
   {
     "word": "schedules.",
-    "start": 257.692,
-    "end": 258.112
+    "start": 227.029,
+    "end": 227.369
   },
   {
     "word": "But",
-    "start": 259.04,
-    "end": 259.16
+    "start": 228.069,
+    "end": 228.189
   },
   {
     "word": "after",
-    "start": 259.16,
-    "end": 259.38
+    "start": 228.189,
+    "end": 228.369
   },
   {
     "word": "the",
-    "start": 259.38,
-    "end": 259.52
+    "start": 228.369,
+    "end": 228.529
   },
   {
     "word": "1st",
-    "start": 259.52,
-    "end": 259.82
+    "start": 228.529,
+    "end": 228.829
   },
   {
     "word": "of",
-    "start": 259.82,
-    "end": 259.88
+    "start": 228.829,
+    "end": 228.879
   },
   {
     "word": "March,",
-    "start": 259.88,
-    "end": 260.14
+    "start": 228.879,
+    "end": 229.129
   },
   {
     "word": "even",
-    "start": 260.54,
-    "end": 260.74
+    "start": 229.449,
+    "end": 229.669
   },
   {
     "word": "that",
-    "start": 260.74,
-    "end": 261.0
+    "start": 229.669,
+    "end": 229.929
   },
   {
     "word": "route",
-    "start": 261.0,
-    "end": 261.2
+    "start": 229.929,
+    "end": 230.129
   },
   {
     "word": "slowed,",
-    "start": 261.2,
-    "end": 261.58
+    "start": 230.129,
+    "end": 230.489
   },
   {
     "word": "by",
-    "start": 262.12,
-    "end": 262.28
+    "start": 230.969,
+    "end": 231.189
   },
   {
     "word": "about",
-    "start": 262.28,
-    "end": 262.5
+    "start": 231.189,
+    "end": 231.409
   },
   {
     "word": "0.7",
-    "start": 262.5,
-    "end": 262.88
+    "start": 231.409,
+    "end": 231.749
   },
   {
     "word": "percent.",
-    "start": 262.88,
-    "end": 263.88
+    "start": 231.749,
+    "end": 232.769
   },
   {
     "word": "And",
-    "start": 265.266,
-    "end": 265.526
+    "start": 233.603,
+    "end": 233.823
   },
   {
     "word": "the",
-    "start": 265.526,
-    "end": 265.646
+    "start": 233.823,
+    "end": 233.923
   },
   {
     "word": "slowdown",
-    "start": 265.646,
-    "end": 266.326
+    "start": 233.923,
+    "end": 234.503
   },
   {
     "word": "may",
-    "start": 266.326,
-    "end": 266.666
+    "start": 234.503,
+    "end": 234.823
   },
   {
     "word": "not",
-    "start": 266.666,
-    "end": 266.926
+    "start": 234.823,
+    "end": 235.003
   },
   {
     "word": "be",
-    "start": 266.926,
-    "end": 267.126
+    "start": 235.003,
+    "end": 235.183
   },
   {
     "word": "over.",
-    "start": 267.126,
-    "end": 267.446
+    "start": 235.183,
+    "end": 235.443
   },
   {
     "word": "In",
-    "start": 268.126,
-    "end": 268.246
+    "start": 236.1,
+    "end": 236.22
   },
   {
     "word": "September,",
-    "start": 268.246,
-    "end": 268.566
+    "start": 236.22,
+    "end": 236.54
   },
   {
     "word": "BIMCO",
-    "start": 269.106,
-    "end": 269.446
+    "start": 237.0,
+    "end": 237.34
   },
   {
     "word": "said",
-    "start": 269.446,
-    "end": 269.706
+    "start": 237.34,
+    "end": 237.6
   },
   {
     "word": "container",
-    "start": 269.706,
-    "end": 270.146
+    "start": 237.6,
+    "end": 237.98
   },
   {
     "word": "ships",
-    "start": 270.146,
-    "end": 270.546
+    "start": 237.98,
+    "end": 238.34
   },
   {
     "word": "were",
-    "start": 270.546,
-    "end": 270.726
+    "start": 238.34,
+    "end": 238.52
   },
   {
     "word": "sailing",
-    "start": 270.726,
-    "end": 271.046
+    "start": 238.52,
+    "end": 238.8
   },
   {
     "word": "slower,",
-    "start": 271.046,
-    "end": 271.486
+    "start": 238.8,
+    "end": 239.22
   },
   {
     "word": "possibly",
-    "start": 272.006,
-    "end": 272.306
+    "start": 239.64,
+    "end": 239.92
   },
   {
     "word": "to",
-    "start": 272.306,
-    "end": 272.626
+    "start": 239.92,
+    "end": 240.28
   },
   {
     "word": "save",
-    "start": 272.626,
-    "end": 272.846
+    "start": 240.28,
+    "end": 240.48
   },
   {
     "word": "fuel.",
-    "start": 272.846,
-    "end": 273.166
+    "start": 240.48,
+    "end": 240.8
   },
   {
     "word": "It",
-    "start": 273.695,
-    "end": 273.815
+    "start": 241.328,
+    "end": 241.428
   },
   {
     "word": "expects",
-    "start": 273.815,
-    "end": 274.135
+    "start": 241.428,
+    "end": 241.748
   },
   {
     "word": "them",
-    "start": 274.135,
-    "end": 274.535
+    "start": 241.748,
+    "end": 242.108
   },
   {
     "word": "to",
-    "start": 274.535,
-    "end": 274.895
+    "start": 242.108,
+    "end": 242.408
   },
   {
     "word": "keep",
-    "start": 274.895,
-    "end": 275.055
+    "start": 242.408,
+    "end": 242.568
   },
   {
     "word": "slowing",
-    "start": 275.055,
-    "end": 275.415
+    "start": 242.568,
+    "end": 242.908
   },
   {
     "word": "through",
-    "start": 275.415,
-    "end": 275.755
+    "start": 242.908,
+    "end": 243.248
   },
   {
     "word": "2027.",
-    "start": 275.755,
-    "end": 276.475
+    "start": 243.248,
+    "end": 243.948
   },
   {
     "word": "It",
-    "start": 277.245,
-    "end": 277.365
+    "start": 244.636,
+    "end": 244.736
   },
   {
     "word": "also",
-    "start": 277.365,
-    "end": 277.665
+    "start": 244.736,
+    "end": 244.976
   },
   {
     "word": "counts",
-    "start": 277.665,
-    "end": 278.045
+    "start": 244.976,
+    "end": 245.336
   },
   {
     "word": "new",
-    "start": 278.045,
-    "end": 278.345
+    "start": 245.336,
+    "end": 245.596
   },
   {
     "word": "ships",
-    "start": 278.345,
-    "end": 278.665
+    "start": 245.596,
+    "end": 245.876
   },
   {
     "word": "on",
-    "start": 278.665,
-    "end": 278.925
+    "start": 245.876,
+    "end": 246.116
   },
   {
     "word": "order",
-    "start": 278.925,
-    "end": 279.165
+    "start": 246.116,
+    "end": 246.356
   },
   {
     "word": "with",
-    "start": 279.165,
-    "end": 279.345
+    "start": 246.356,
+    "end": 246.536
   },
   {
     "word": "room",
-    "start": 279.345,
-    "end": 279.605
+    "start": 246.536,
+    "end": 246.756
   },
   {
     "word": "for",
-    "start": 279.605,
-    "end": 280.125
+    "start": 246.756,
+    "end": 247.216
   },
   {
     "word": "more",
-    "start": 280.125,
-    "end": 280.325
+    "start": 247.216,
+    "end": 247.416
   },
   {
     "word": "than",
-    "start": 280.325,
-    "end": 280.525
+    "start": 247.416,
+    "end": 247.596
   },
   {
     "word": "14",
-    "start": 280.525,
-    "end": 280.945
+    "start": 247.596,
+    "end": 247.996
   },
   {
     "word": "million",
-    "start": 280.945,
-    "end": 281.305
+    "start": 247.996,
+    "end": 248.336
   },
   {
     "word": "twenty-foot",
-    "start": 281.305,
-    "end": 281.765
+    "start": 248.336,
+    "end": 248.796
   },
   {
     "word": "boxes.",
-    "start": 281.765,
-    "end": 282.325
+    "start": 248.796,
+    "end": 249.276
   },
   {
     "word": "That",
-    "start": 282.921,
-    "end": 283.121
+    "start": 249.821,
+    "end": 249.961
   },
   {
     "word": "is",
-    "start": 283.121,
-    "end": 283.321
+    "start": 249.961,
+    "end": 250.121
   },
   {
     "word": "about",
-    "start": 283.321,
-    "end": 283.521
+    "start": 250.121,
+    "end": 250.321
   },
   {
     "word": "42",
-    "start": 283.521,
-    "end": 284.061
+    "start": 250.321,
+    "end": 250.821
   },
   {
     "word": "percent",
-    "start": 284.061,
-    "end": 284.501
+    "start": 250.821,
+    "end": 251.301
   },
   {
     "word": "of",
-    "start": 284.501,
-    "end": 284.821
+    "start": 251.301,
+    "end": 251.581
   },
   {
     "word": "today's",
-    "start": 284.821,
-    "end": 285.221
+    "start": 251.581,
+    "end": 251.981
   },
   {
     "word": "whole",
-    "start": 285.221,
-    "end": 285.381
+    "start": 251.981,
+    "end": 252.141
   },
   {
     "word": "fleet.",
-    "start": 285.381,
-    "end": 285.661
+    "start": 252.141,
+    "end": 252.381
   },
   {
     "word": "Slower",
-    "start": 286.486,
-    "end": 286.866
+    "start": 252.915,
+    "end": 253.295
   },
   {
     "word": "loops",
-    "start": 286.866,
-    "end": 287.046
+    "start": 253.295,
+    "end": 253.475
   },
   {
     "word": "need",
-    "start": 287.046,
-    "end": 287.326
+    "start": 253.475,
+    "end": 253.755
   },
   {
     "word": "more",
-    "start": 287.326,
-    "end": 287.546
+    "start": 253.755,
+    "end": 253.935
   },
   {
     "word": "ships.",
-    "start": 287.546,
-    "end": 287.786
+    "start": 253.935,
+    "end": 254.175
   },
   {
     "word": "In",
-    "start": 288.45,
-    "end": 288.55
+    "start": 254.793,
+    "end": 254.913
   },
   {
     "word": "2010,",
-    "start": 288.55,
-    "end": 289.03
+    "start": 254.913,
+    "end": 255.373
   },
   {
     "word": "Wartsila",
-    "start": 289.49,
-    "end": 289.93
+    "start": 255.793,
+    "end": 256.233
   },
   {
     "word": "reported",
-    "start": 289.93,
-    "end": 290.37
+    "start": 256.233,
+    "end": 256.653
   },
   {
     "word": "that",
-    "start": 290.37,
-    "end": 290.67
+    "start": 256.653,
+    "end": 256.933
   },
   {
     "word": "about",
-    "start": 290.67,
-    "end": 290.85
+    "start": 256.933,
+    "end": 257.133
   },
   {
     "word": "450",
-    "start": 290.85,
-    "end": 291.85
+    "start": 257.133,
+    "end": 258.053
   },
   {
     "word": "idle",
-    "start": 291.85,
-    "end": 292.39
+    "start": 258.053,
+    "end": 258.593
   },
   {
     "word": "container",
-    "start": 292.39,
-    "end": 292.77
+    "start": 258.593,
+    "end": 258.953
   },
   {
     "word": "ships",
-    "start": 292.77,
-    "end": 293.35
+    "start": 258.953,
+    "end": 259.413
   },
   {
     "word": "had",
-    "start": 293.35,
-    "end": 293.61
+    "start": 259.413,
+    "end": 259.713
   },
   {
     "word": "gone",
-    "start": 293.61,
-    "end": 293.79
+    "start": 259.713,
+    "end": 259.893
   },
   {
     "word": "back",
-    "start": 293.79,
-    "end": 294.05
+    "start": 259.893,
+    "end": 260.153
   },
   {
     "word": "to",
-    "start": 294.05,
-    "end": 294.23
+    "start": 260.153,
+    "end": 260.353
   },
   {
     "word": "work",
-    "start": 294.23,
-    "end": 294.47
+    "start": 260.353,
+    "end": 260.573
   },
   {
     "word": "that",
-    "start": 294.47,
-    "end": 294.67
+    "start": 260.573,
+    "end": 260.773
   },
   {
     "word": "year,",
-    "start": 294.67,
-    "end": 294.91
+    "start": 260.773,
+    "end": 261.013
   },
   {
     "word": "and",
-    "start": 295.45,
-    "end": 295.63
+    "start": 261.373,
+    "end": 261.653
   },
   {
     "word": "that",
-    "start": 295.63,
-    "end": 295.77
+    "start": 261.653,
+    "end": 261.793
   },
   {
     "word": "slow",
-    "start": 295.77,
-    "end": 296.07
+    "start": 261.793,
+    "end": 262.093
   },
   {
     "word": "steaming",
-    "start": 296.07,
-    "end": 296.67
+    "start": 262.093,
+    "end": 262.673
   },
   {
     "word": "had",
-    "start": 296.67,
-    "end": 296.85
+    "start": 262.673,
+    "end": 262.873
   },
   {
     "word": "greatly",
-    "start": 296.85,
-    "end": 297.23
+    "start": 262.873,
+    "end": 263.233
   },
   {
     "word": "contributed.",
-    "start": 297.23,
-    "end": 297.79
+    "start": 263.233,
+    "end": 263.793
   },
   {
     "word": "So",
-    "start": 298.85,
-    "end": 299.03
+    "start": 264.351,
+    "end": 264.531
   },
   {
     "word": "when",
-    "start": 299.03,
-    "end": 299.21
+    "start": 264.531,
+    "end": 264.691
   },
   {
     "word": "fuel",
-    "start": 299.21,
-    "end": 299.51
+    "start": 264.691,
+    "end": 264.971
   },
   {
     "word": "gets",
-    "start": 299.51,
-    "end": 299.81
+    "start": 264.971,
+    "end": 265.251
   },
   {
     "word": "cheap",
-    "start": 299.81,
-    "end": 300.09
+    "start": 265.251,
+    "end": 265.531
   },
   {
     "word": "again,",
-    "start": 300.09,
-    "end": 300.45
+    "start": 265.531,
+    "end": 265.871
   },
   {
     "word": "will",
-    "start": 300.87,
-    "end": 301.07
+    "start": 266.191,
+    "end": 266.351
   },
   {
     "word": "the",
-    "start": 301.07,
-    "end": 301.23
+    "start": 266.351,
+    "end": 266.471
   },
   {
     "word": "throttle",
-    "start": 301.23,
-    "end": 301.65
+    "start": 266.471,
+    "end": 266.831
   },
   {
     "word": "open,",
-    "start": 301.65,
-    "end": 302.09
+    "start": 266.831,
+    "end": 267.211
   },
   {
     "word": "or",
-    "start": 302.73,
-    "end": 302.93
+    "start": 267.771,
+    "end": 267.951
   },
   {
     "word": "will",
-    "start": 302.93,
-    "end": 303.17
+    "start": 267.951,
+    "end": 268.151
   },
   {
     "word": "all",
-    "start": 303.17,
-    "end": 303.43
+    "start": 268.151,
+    "end": 268.391
   },
   {
     "word": "those",
-    "start": 303.43,
-    "end": 303.67
+    "start": 268.391,
+    "end": 268.631
   },
   {
     "word": "new",
-    "start": 303.67,
-    "end": 303.89
+    "start": 268.631,
+    "end": 268.831
   },
   {
     "word": "ships",
-    "start": 303.89,
-    "end": 304.21
+    "start": 268.831,
+    "end": 269.091
   },
   {
     "word": "keep",
-    "start": 304.21,
-    "end": 304.43
+    "start": 269.091,
+    "end": 269.331
   },
   {
     "word": "the",
-    "start": 304.43,
-    "end": 304.63
+    "start": 269.331,
+    "end": 269.471
   },
   {
     "word": "world",
-    "start": 304.63,
-    "end": 304.85
+    "start": 269.471,
+    "end": 269.691
   },
   {
     "word": "sailing",
-    "start": 304.85,
-    "end": 305.25
+    "start": 269.691,
+    "end": 270.011
   },
   {
     "word": "slow?",
-    "start": 305.25,
-    "end": 305.67
+    "start": 270.011,
+    "end": 270.351
   }
 ]
