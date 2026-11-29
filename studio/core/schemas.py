@@ -357,6 +357,9 @@ class StoryboardShot(BaseModel):
         default=None, description="For motion='drawn': the page that draws the cutaway, and its params.")
     ambience: Ambience | None = Field(
         default=None, description="The sound of this shot's place; omitted, the storyboard's own ambience.")
+    take: int = Field(
+        default=0, ge=0, description="For motion='presenter': another seed for the same shot when a "
+        "render is rejected (e.g. text burned into the frame); 0 is the original.")
 
     @model_validator(mode="after")
     def _asset(self) -> "StoryboardShot":

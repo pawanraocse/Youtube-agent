@@ -25,7 +25,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 1,
@@ -44,7 +45,8 @@
           "end": 1.3
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 2,
@@ -59,7 +61,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 3,
@@ -74,7 +77,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 3,
@@ -107,20 +111,22 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 3,
-      "prompt": "A container ship far out on a flat, calm sea, moving slowly with almost no wake, seen from high on a sea cliff, bare rock and tufts of grass at the cliff edge in the foreground, soft morning daylight from the left, haze on the horizon, the sea below open water with no people, no swimmers and no boats other than the ship",
+      "prompt": "Looking down past a ship's plain steel side rail at calm deep-teal water folding slowly away from the ship's dark, plain unmarked flank, only a thin ribbon of white foam at the waterline, soft daylight from the left, shallow depth of field",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "drift",
+      "framing": "close",
+      "camera": "tilt_down",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 4,
@@ -159,7 +165,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 5,
@@ -186,7 +193,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 5,
@@ -201,7 +209,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 6,
@@ -223,7 +232,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 6,
@@ -236,11 +246,12 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 7,
-      "prompt": "An older, narrower container ship of an earlier era carrying a modest load of boxes, seen from the air high above and far off its side, a calm swell all around it, soft daylight from the left, open water with no people, no swimmers and no boats other than the ship",
+      "prompt": "An old harbour quay from an earlier era, a riveted steel dockside crane with a small wooden cab standing over worn stone setts, plain wooden crates, cargo nets and coiled hemp rope stacked by the quay edge, calm water beside it, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
       "camera": "pan_right",
@@ -249,7 +260,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 8,
@@ -268,7 +280,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 9,
@@ -281,7 +294,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 10,
@@ -300,7 +314,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 11,
@@ -313,7 +328,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 11,
@@ -332,7 +348,8 @@
           "end": 2.3
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 12,
@@ -345,20 +362,22 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 13,
-      "prompt": "A small bunker barge moored alongside a container ship at anchor, both seen from low on the water at a great distance, calm sea, soft daylight from the left",
+      "prompt": "On the open deck of a small bunker barge, a thick black fuel hose rising from the barge's plain steel pipework in a long slow curve up out of frame, calm water and a dark plain steel ship's side close beyond, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
-      "camera": "pan_left",
+      "camera": "pull_out",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 13,
@@ -399,7 +418,8 @@
         "caption": ""
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 14,
@@ -419,24 +439,26 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 15,
-      "prompt": "A long container ship sailing slowly far off on open grey-green water, seen from the empty deck of a small research vessel, its plain steel rail and a coil of rope in the near foreground, calm swell, soft daylight from the left, a wide pale sky, the water between them open sea with no people, no swimmers and no other boats",
+      "prompt": "A giant bronze ship's propeller seen from the floor of a dry dock at human scale, its broad polished blades towering overhead, plain unmarked steel hull plating curving above it, scaffolding to one side, puddles on the dock floor, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
-      "camera": "drift",
+      "camera": "tilt_up",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 16,
-      "prompt": "Several container ships riding at anchor across a calm roadstead, seen from far away across the water in soft hazy daylight, a rocky shore in the foreground",
+      "prompt": "A long row of heavy steel bollards along a quiet sunlit quay seen at ground level, a thick mooring line running taut from each one out of frame toward ships berthed side by side, calm water at the quay edge, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
       "camera": "pan_right",
@@ -445,7 +467,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 16,
@@ -477,7 +500,8 @@
         "caption": "on one policy of low engine load, by Maersk's own account"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 17,
@@ -490,7 +514,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 17,
@@ -510,7 +535,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 18,
@@ -530,7 +556,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 19,
@@ -538,14 +565,15 @@
       "character_ids": [
         "host-01"
       ],
-      "framing": "wide",
+      "framing": "medium",
       "camera": "drift",
       "motion": "presenter",
       "transition": "dissolve",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 1
     },
     {
       "chunk": 20,
@@ -564,7 +592,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 21,
@@ -583,7 +612,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 22,
@@ -596,7 +626,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 22,
@@ -609,7 +640,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 23,
@@ -642,7 +674,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 23,
@@ -674,7 +707,8 @@
         "caption": "estimated fuel saved, 25 knots down to 22"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 24,
@@ -687,7 +721,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 24,
@@ -720,7 +755,8 @@
           "end": 1.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 25,
@@ -752,7 +788,8 @@
         "caption": "less fuel burned per hour, calculated"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 26,
@@ -765,7 +802,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 26,
@@ -778,7 +816,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 27,
@@ -819,7 +858,8 @@
         "caption": ""
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 28,
@@ -842,33 +882,36 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 29,
-      "prompt": "A container ship leaving a calm harbour mouth far off, a stone breakwater in the foreground, gulls over the water, soft daylight from the left, an unhurried pace",
+      "prompt": "Close on a heavy plain steel mooring winch at rest on a ship's open deck, its drum neatly spooled with thick rope, a calm sea and a pale sky soft and out of focus beyond the rail, soft daylight from the left, no people",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "pull_out",
+      "framing": "close",
+      "camera": "push_in",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 30,
-      "prompt": "A hazy tropical anchorage with many distant container ships and tankers riding at anchor, a small launch crossing the calm water in the foreground, soft daylight from the left",
+      "prompt": "At ground level on a hazy tropical container quay, the giant plain steel legs and wheel bogies of a quay crane standing on their rails in the foreground, plain stacked containers and a line of palm trees beyond, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
-      "camera": "pan_left",
+      "camera": "tilt_up",
       "motion": "kenburns",
       "transition": "dissolve",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 31,
@@ -903,7 +946,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 32,
@@ -916,7 +960,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 32,
@@ -929,20 +974,22 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 33,
-      "prompt": "A container ship easing slowly through a calm strait, seen from a far headland with dry grass in the foreground, a gentle wake, soft daylight from the left",
+      "prompt": "Low over the stern rail of a ship at sea, its wake spreading out and flattening into calm deep-teal water as the ship slows, only a soft trail of foam left behind, a plain steel rail in the near foreground, soft daylight from the left",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "drift",
+      "framing": "close",
+      "camera": "pull_out",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 33,
@@ -964,20 +1011,22 @@
           "end": 2.2
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 34,
-      "prompt": "Several container ships spaced far apart along a wide, calm shipping lane, each trailing only a short gentle wake, seen from high on a rocky island shore with sea grass in the foreground, soft daylight from the left, the water between them open sea with no people, no swimmers and no small boats",
+      "prompt": "Inside a ship's long shaft tunnel, the massive polished steel propeller shaft turning slowly on its bearings, plain steel walkway and handrail beside it, deep teal paintwork, soft light falling from an opening high on the left, no crew present",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "pan_left",
+      "framing": "close",
+      "camera": "push_in",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 34,
@@ -1009,11 +1058,12 @@
         "caption": "just over a third of a knot"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 35,
-      "prompt": "A container ship moving slowly across a glassy sea far off, soft late daylight from the left, a single seabird crossing the foreground",
+      "prompt": "Seen from ground level between tall plain unmarked fuel storage tanks at a harbour fuel terminal, their curved grey-teal walls rising on both sides, steel stairways spiralling up them, thick pipework running along the ground, soft daylight from the left, no people",
       "character_ids": [],
       "framing": "medium",
       "camera": "push_in",
@@ -1022,7 +1072,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 35,
@@ -1035,7 +1086,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 36,
@@ -1050,7 +1102,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 37,
@@ -1083,7 +1136,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 38,
@@ -1102,7 +1156,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 39,
@@ -1115,7 +1170,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 39,
@@ -1134,7 +1190,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 40,
@@ -1147,7 +1204,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 40,
@@ -1166,7 +1224,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 41,
@@ -1179,7 +1238,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 42,
@@ -1198,7 +1258,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 43,
@@ -1211,7 +1272,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 43,
@@ -1230,7 +1292,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 44,
@@ -1243,7 +1306,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 44,
@@ -1256,7 +1320,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 45,
@@ -1269,7 +1334,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 46,
@@ -1288,7 +1354,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 47,
@@ -1307,11 +1374,12 @@
           "end": 1.8
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 47,
-      "prompt": "A container ship far out at sea off a high rocky headland, a long ocean swell, spray on the rocks in the foreground, soft daylight from the left",
+      "prompt": "Big grey-green ocean swells rolling in under a wide windy sky, white spray blowing off their crests, seen low from just above the water, soft daylight from the left, open water with no people and no boats",
       "character_ids": [],
       "framing": "medium",
       "camera": "pan_left",
@@ -1320,7 +1388,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 48,
@@ -1339,7 +1408,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 49,
@@ -1358,11 +1428,12 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 50,
-      "prompt": "A single far-off container ship under a wide sky over a calm sea, seen from a rocky shore in the foreground, soft daylight from the left",
+      "prompt": "A long, low bank of soft grey cloud drifting slowly in over a wide calm sea, seen from a quiet beach of wet sand and pebbles with a line of gentle surf in the foreground, soft daylight from the left, open water with no people and no boats",
       "character_ids": [],
       "framing": "medium",
       "camera": "pull_out",
@@ -1371,7 +1442,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 51,
@@ -1393,7 +1465,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 52,
@@ -1433,7 +1506,8 @@
           "end": 2.4
         }
       },
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 53,
@@ -1446,7 +1520,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 53,
@@ -1478,7 +1553,8 @@
         "caption": "room for more than 14 million twenty-foot boxes"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 54,
@@ -1519,20 +1595,22 @@
         "caption": ""
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 55,
-      "prompt": "Several brand-new container ships moored side by side at a shipyard's fitting-out quay, plain unmarked dark-teal hulls in fresh, even paint, empty decks with nothing stacked on them, a few simple slender cranes standing well clear of the ships on the quay behind, seen from low on the water far across the shipyard basin, soft hazy daylight from the left",
+      "prompt": "A giant curved block of a new ship's hull, bare rust-red and grey primer steel with no paint yet, hanging high from the hooks of a gantry crane against a pale sky, seen from the shipyard floor, taut steel cables above, soft hazy daylight from the left, no people",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "pan_left",
+      "framing": "close",
+      "camera": "push_in",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 56,
@@ -1545,7 +1623,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 56,
@@ -1577,20 +1656,22 @@
         "caption": "idle container ships returned to service; Wartsila said slow steaming greatly contributed"
       },
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 56,
-      "prompt": "Seen from the air high above a harbour entrance, a long procession of container ships under way one behind another, leaving a sheltered bay for the open sea, each trailing a white wake, a tug beside the leading ship, soft daylight from the left, the water between them with no people and no swimmers",
+      "prompt": "Close on a heavy wet anchor chain being heaved up onto a ship's foredeck, its links running over a plain steel windlass, water dripping from the chain, calm sea and a pale sky beyond, soft daylight from the left, no people",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "pull_out",
+      "framing": "close",
+      "camera": "tilt_up",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     },
     {
       "chunk": 57,
@@ -1605,7 +1686,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": "interior"
+      "ambience": "interior",
+      "take": 0
     },
     {
       "chunk": 57,
@@ -1618,7 +1700,8 @@
       "asset": null,
       "chart": null,
       "drawn": null,
-      "ambience": null
+      "ambience": null,
+      "take": 0
     }
   ]
 }

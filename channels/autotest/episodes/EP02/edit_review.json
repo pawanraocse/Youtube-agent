@@ -1,44 +1,47 @@
 {
-  "target_sha": "27c75bf36858621e",
-  "score": 80.0,
+  "target_sha": "2d07b0e890c6a2bd",
+  "score": 90.0,
   "dimensions": {
-    "pacing": 7,
+    "pacing": 8,
     "continuity": 8,
     "line_match": 8,
-    "variety": 7
+    "variety": 8
   },
   "worst": [
     {
-      "where": "shot 27",
-      "problem": "New regression from the re-render. The wide host clip (86.9-89.3 s, under 'So what is one knot actually worth?') has a hallucinated two-line lower third burned into the picture: white 'MAHRE ROS VHANS' over yellow 'IGKS1RIEGT.JIY'. It sits across her waist for about 2 s of the 2.4 s shot, and it shows in the 20-frame contact sheet (frame 7). Of all the gibberish in this cut, this is the most visible, because it looks like a broken name caption.",
-      "fix": "Re-render shot 27 from its approved still. Add 'caption, subtitles, lower third, name tag, text, letters' to the clip negative and keep the seed apart from this take. Then gate every presenter clip by OCR on 4 frames (10/40/70/95%) and reject any clip where glyphs are found. If two re-renders still carry text, cut shot 27 as the approved still with a slow push_in for 2.4 s, or crop the bottom 30% off the clip to a medium framing."
+      "where": "shot 63",
+      "problem": "Under 'For some goods, Wartsila adds, cargo owners might also pay more', the container aisle has AI pseudo-text on the nearest left-hand container. A white placard about 30 x 130 px at 1080p (around x298-332, y405-535 in the frame at 3:25.9) carries rows of garbled black glyphs. Under it is a second garbled label block, with a yellow glyph sticker above (x290-305, y100-140). The next container has a column of coloured glyphs (x575-600, y215-315). The push_in enlarges them over the 1.9 s shot, and at full size they read as broken lettering.",
+      "fix": "Inpaint the placard, sticker and glyph-column regions on the 1080p still (x280-340, y90-545 and x570-605, y210-320) to plain ribbed steel, then re-run the push_in. Or re-render with 'blank unmarked container doors and sides, no labels, placards, stickers or codes' and frame the aisle so that no container face is within about 15 m of the lens. Next storyboard: add that clause to every prompt that puts containers near the camera."
     },
     {
-      "where": "shot 77",
-      "problem": "Not fixed. The re-prompted shipyard shot (252.9-254.8 s, 'Slower loops need more ships') now shows new dark-teal hulls at a quay, which matches the prompt better, but the nearest bow still carries a pseudo ship name in white block glyphs (roughly 'BIL INMIRIGBE', about x1290-1540, y380-420 at 1080p), readable as fake letters at full size. The 'brand-new' ships are also loaded with containers, so they do not read as fresh off the yard.",
-      "fix": "Do not re-prompt a third time. Inpaint the bow band of still 77 (about x1250-1600, y360-440) to plain hull teal, leaving the rest of the frame untouched, and re-run the Ken Burns. Or replace shot 77 with a second crop of the clean dry-dock still from shot 74 (pan_left on the hull flank) and give it 2.4 s by taking 0.5 s from shot 78. Add an OCR-reject gate to the still stage so hull lettering cannot reach the cut again."
+      "where": "shot 3",
+      "problem": "A dark grey matte halo still sits beside her hair in the medium host shots: shot 3 (x340-400, y340-430, and a fainter one at x780-800, y380-420), shot 8, shot 27 (left of the hair at about x480, y540, through all 2.4 s) and shot 81 (about x370, y530). The blurred map-room background makes the soft dark blob obvious. The close-ups (2, 52) are nearly clean, so the fault is in the medium-framing composite. It is the one thing that makes the host look composited.",
+      "fix": "Before the background blur in the presenter composite for shots 3, 8, 27 and 81, dilate the person matte by about 12 px and feather it by 8 px, or fill the background from a clean plate instead of blurring the source frame, which still contains her hair. Then re-render only those four host clips."
     },
     {
-      "where": "shot 44",
-      "problem": "Pacing and variety break down together in 138.9-169.1 s. Shot 44 (the Middle East strait tanker) is a 0.66 s flash cut, the shortest shot in the cut. Around it, five of the eight shots are the same composition, a distant ship on calm water seen from a shore or height: shots 42, 44, 46, 48 and 50. Across the episode about 20 of the 38 photo cutaways repeat that composition (0, 5, 11, 15, 21, 22, 24, 30, 37, 41, 42, 46, 48, 50, 65, 68, 71, 78, 80, 82), which is why variety stays at 7.",
-      "fix": "Retime shots 44/45 to 2.0 s / 2.4 s (take the 1.3 s from shot 45). Replace shot 48 ('fleet's cut at 2.3 percent') with a close insert: a ship's engine telegraph or a gauge needle easing back, with no legible text. Replace shot 50 ('that third of a knot was worth taking') with the bunker-barge hose detail reframed tighter, or a close of a fuel meter dial. For the next storyboard, cap 'far-off ship on calm sea' at one shot per 30 s and require a close or insert between any two wide ship shots."
+      "where": "shot 65",
+      "problem": "Under 'And the one route that sped up?' the container ship has thick white plumes rising from mid-deck and beside the bridge. The prompt's 'flying spray' rendered as smoke or steam coming off the cargo, so at viewing size the ship reads as on fire, not as a ship pushing hard. Variety also remains thin: shots 17 and 18 are two fuel hoses back to back, shots 41 and 80 are twin grey deck machines against a blurred sea, and five high aerials of a lone ship (0, 15, 24, 37, 65) appear.",
+      "fix": "Re-render shot 65 with 'white spray bursting only at the bow and along the waterline, clear air above the deck, containers and funnel'. Or reuse shot 15's aerial with a faster 1.3x pan_right. For variety, swap shot 17 (1.4 s, 'Then fuel doubled') for a bunker-barge gauge with no legible numerals, so shot 18 is the only hose. Next storyboard: allow one shot per prop and at most three lone-ship aerials."
     }
   ],
   "issues": [
-    "shot 27: gibberish lower third ('MAHRE ROS VHANS' / 'IGKS1RIEGT.JIY') burned into the wide host clip for about 2 of its 2.4 s, introduced by the re-render (-10)",
-    "shot 77: pseudo ship-name glyphs on the nearest bow, readable at 1080p. Hull-lettering problem from last round NOT fixed (-10). Prompt match improved (new teal hulls at a fitting-out quay), but the decks are laden with containers (no points)",
-    "shot 2: wall map FIXED. In all six host shots (2, 3, 8, 27, 52, 81) the chart behind her is now out of focus, with no legible lettering. Only a few faint marks along the map's top edge remain, too blurred to read (no points)",
-    "shot 3: the shallow-focus matte leaves a dark smudge halo off the left side of her hair in shots 3, 8 and 81 (visible at 1080p next to the hair at about x360-420, y330-430 in shot 81). It is a compositing artifact, not a malformed face, so no points, but it is the next thing that gives the host away",
-    "shot 2: host continuity holds across 2, 3, 8, 27, 52 and 81: the same woman, clear rectangular glasses, wavy dark shoulder-length hair, white collar, teal crew-neck, stud earrings, with no age or hair drift. Shot 27's open-palm hands are well formed (no points)",
-    "shot 0: pacing fix for the cold open APPLIED. It now opens on a ship under way (4.5 s), with the lanes card only once (shot 1, 1.8 s, 'Except one, which sped up'). Weak line match, no points: the ship pushes a big bow wave and a long wake under 'container ships slowed', which reads as fast",
-    "shot 3: medium host after 'Why that one?' APPLIED, so 2+3 now run 3.6 s of host with a close-to-medium size change. Shot 2 is still only 1.24 s (pacing, no points)",
-    "shot 81: closing host APPLIED. It now runs 3.14 s with the dial card removed, then shot 82 closes on ships heading to the horizon (pacing fixed for the ending)",
-    "shot 44: 0.66 s flash cut under 'tensions in the Middle East pushed one grade to a record high'. Other sub-2 s cutaways: 17 (1.43 s), 13, 1, 67 and 77 (1.8-1.9 s) (pacing, no points)",
-    "shot 48: the distant-ship-on-calm-water composition repeats about 20 times across 38 photo cutaways, five of them in 138.9-169.1 s (42, 44, 46, 48, 50), and every photo cutaway is a slow Ken Burns still (variety, no points)",
-    "shot 25: shots 25 and 26 are the same pendulum card back to back, and 28 and 29 are the same curve card. No three look-alike frames in a row on the contact sheet, so no slideshow points",
-    "shot 19: every chart carries its source label (19, 23, 33, 36, 39, 49, 75, 76, 79), and every data-bearing drawn page shows its source top right (no points)",
-    "shot 28: no shot runs over 8 s (the longest is 6.0 s, shot 28, an animated drawn page) and the mean shot is 3.26 s, under the format's 5.0 s cap (no points)",
-    "shot 21: weak but related line matches, no points: a small vessel's empty deck for 'Maersk began its own trials' (21), and an empty bridge chair for 'that third of a knot was worth taking' (51)"
+    "shot 63: garbled pseudo-text on the near containers: a white placard with rows of broken black glyphs (about 30 x 130 px at 1080p), a second label block, a yellow glyph sticker, and a coloured glyph column on the next container. The push_in magnifies them (text malformed, -10)",
+    "shot 42: re-planned crane-leg still checked at full 1080p at 139.1, 139.9, 140.8, 141.7 and 142.55 s. The containers behind the leg carry no text or glyphs. There is only one plain yellow blank placard (about 50 x 35 px) and a small blank white tag on the left red box, with no characters, and the right-hand stack shows rusty doors only. The earlier glyph columns are gone (no points). Four small figures in the background go against the prompt's 'no people'. It is a neutral fit for 'So why did shipping lines take that win in 2026?' (no points)",
+    "shot 59: the tug's bow still carries a row of tiny white pseudo-glyphs about 7 px tall and 70 px wide at 1080p. They read as an illegible ship's name at viewing size, not as malformed lettering (no points)",
+    "shot 65: the white plumes off the deck and beside the bridge read as smoke or fire, not bow spray. This is a line-match risk, not a hands/text/face fault (no points)",
+    "shot 2: host continuity holds across 2, 3, 8, 27, 52 and 81: the same face and freckles, clear rectangular glasses, wavy dark shoulder-length hair, white collar, teal crew-neck and pearl studs (no points)",
+    "shot 3: the dark matte halo beside her hair persists in medium host shots 3, 8, 27 and 81. It is a compositing artifact, not a malformed face (no points; continuity dimension)",
+    "shot 27: the visible hand at bottom right has four fingertips plus a thumb edge and is not malformed. Shot 8's hand is cut by the frame edge and is not malformed (no points)",
+    "shot 10: the hand on the brass throttle lever has a correct thumb and fingers (no points)",
+    "shot 19: every chart (19, 23, 33, 36, 39, 49, 75, 76, 79) carries its source line. The data-bearing drawn pages (1, 4, 6, 12-16, 20, 25, 26, 28, 29, 32, 35, 43, 53, 54, 56, 58, 60, 62, 66, 67, 69, 70, 72, 73) show a source top right (no points)",
+    "shot 28: no shot runs over 8 s (the longest is 6.0 s, an animated drawn page, and shot 12 is 5.8 s). The mean shot is about 3.3 s against the 5.0 s cap. The shortest are 2 (1.2 s) and 17 (1.4 s) (no points)",
+    "shot 25: pendulum cards 25 and 26, curve cards 28 and 29, quote and span 72 and 73, and charts 75 and 76 each sit in back-to-back pairs, but each animates a new step and the next shot changes medium. No run of three look-alike frames appears on the contact sheet or the per-shot strip (no slideshow points)",
+    "shot 22: the bollard row with a small coaster and a ferry at berth is a weak fit for 'its whole fleet of about 500 ships'. Pedestrians appear against 'no people' (no points)",
+    "shot 21: the bronze propeller in dry dock is clean and well formed. It is a weak but related fit for 'Maersk says it began its own trials that year' (no points)",
+    "shot 31: the prompt asked for lashing rods and twist locks, but the still shows hemp rope lashings with padlocks. There is no text, and it fits the 6,800-box ship line loosely (no points)",
+    "shot 80: the wet anchor chain over the windlass is well formed with no text. A crewman at top right goes against 'no people'. It repeats shot 41's grey-machine-against-sea look (no points; variety)",
+    "shot 17: shots 17 and 18 are two fuel-hose pictures back to back (5.7 s together). Five lone-ship aerials (0, 15, 24, 37, 65) recur (no points; variety)",
+    "shot 30: the container ship side-on, shots 55, 61, 64, 74, 77 and 78, and the quay aisle apart from shot 63 were checked for lettering. None was found (no points)"
   ],
-  "passed": false
+  "passed": true
 }

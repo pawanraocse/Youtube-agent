@@ -70,7 +70,9 @@ def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
                               # V-1: the join into the planned shot; its later splits are cuts.
                               "transition": plan.get("transition", "cut") if k == 0 else "cut",
                               "ambience": plan.get("ambience") or board.get("ambience") or "none",
-                              "still_key": f"{ci}.{pi}"})
+                              "still_key": f"{ci}.{pi}",
+                              # best-of-N for a presenter shot: a new seed, read by `_present`
+                              **({"take": plan["take"]} if plan.get("take") else {})})
                 idx += 1
     return _snap_to_clauses(shots, words or [], max_ms) if words else shots
 
@@ -109,7 +111,10 @@ def _snap_to_clauses(shots: list[dict], words: list[dict], max_ms: int) -> list[
             fit = [(t, clause) for t, clause in gaps
                    if cur + MIN_SHOT_MS <= t <= cur + caps[k - 1]
                    and MIN_SHOT_MS * rest <= end - t <= sum(caps[k:])]
-            pick = (min((t for t, c in fit if c), key=lambda t: abs(t - target), default=None)
+            # A clause gap wins only near the even split: a comma 1.5 s early once left
+            # a 0.66 s flash cut and moved the picture off its words (EP02 shot 44).
+            near = (end - cur) / (rest + 1) / 2
+            pick = (min((t for t, c in fit if c and abs(t - target) <= near), key=lambda t: abs(t - target), default=None)
                     or min((t for t, _ in fit), key=lambda t: abs(t - target), default=None))
             if pick is None:
                 # No word gap fits: keep the even split, but never past this piece's
