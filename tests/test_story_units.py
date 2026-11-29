@@ -225,6 +225,31 @@ def test_cuts_inside_a_chunk_land_in_the_pause_after_a_clause():
     assert plan_shots(FMT.mean_shot_seconds_max, timeline, board)[0]["end_ms"] == 3000   # no words: even split
 
 
+def test_a_clause_far_from_the_even_split_does_not_make_a_flash_cut():
+    """EP02 shot 44: a comma 0.66 s into a 4.4 s chunk split in two was taken over the
+    plain gap near the middle. A clause wins only within half a piece of the target."""
+    from studio.render.shotplan import plan_shots
+    tokens = ["In", "March,", "tensions", "in", "the", "Middle", "East", "pushed", "one", "grade"]
+    words = [{"word": w, "start": i * 0.44, "end": i * 0.44 + 0.4} for i, w in enumerate(tokens)]
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 4400, "text": " ".join(tokens)}]
+    board = {"shots": [{"chunk": 0, "prompt": "tanker"}, {"chunk": 0, "prompt": "manifold"}]}
+    first = plan_shots(FMT.mean_shot_seconds_max, timeline, board, words)[0]
+    assert first["end_ms"] == 2180          # the gap after "Middle", not the comma at 860
+
+
+def test_a_storyboard_take_reaches_the_shot_and_only_when_set():
+    """A presenter shot that came out with text burned in is re-rendered on a new seed by
+    giving it `take: 1` in the storyboard; shots without one are unchanged."""
+    from studio.core.schemas import StoryboardShot
+    from studio.render.shotplan import plan_shots
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 2000, "text": "a"},
+                {"beat_id": "b0", "start_ms": 2000, "end_ms": 4000, "text": "b"}]
+    board = {"shots": [StoryboardShot(chunk=0, prompt="host at the map", motion="presenter", take=1).model_dump(),
+                       StoryboardShot(chunk=1, prompt="a ship at sea").model_dump()]}
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, board)
+    assert shots[0]["take"] == 1 and "take" not in shots[1]
+
+
 def test_clause_snap_never_breaks_a_cap_when_no_gap_fits():
     """Review MINOR: one held word across a boundary used to leave a 4.9 s piece."""
     from studio.render.shotplan import plan_shots
