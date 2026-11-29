@@ -194,3 +194,106 @@ def test_only_the_hero_renderer_is_asked_for_another_take(tmp_path):
     video.animate(tmp_path / "s.png", tmp_path / "c.mp4", duration_ms=1000, motion="kenburns:push_in")
     video.animate(tmp_path / "s.png", tmp_path / "c.mp4", duration_ms=1000, motion="aivideo:drift", take=2)
     assert seen == [("camera", "kenburns:push_in"), ("hero", 2)]
+
+
+# --- camera cutaways: frames of the clip, remedied by the still's next take -------------------
+
+def _blob_detector(min_height: int):
+    """A fake detector: the bright mark is 'text' once it is `min_height` pixels tall."""
+    def regions(img):
+        import numpy as np
+        ys, xs = np.nonzero(np.asarray(img.convert("L")) > 128)
+        if not len(ys) or ys.max() - ys.min() + 1 < min_height:
+            return []
+        return [[int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)]]
+    return regions
+
+
+def test_a_mark_too_small_on_the_still_is_caught_where_the_push_in_enlarges_it(tmp_path, monkeypatch):
+    from PIL import Image, ImageDraw
+    from studio.providers.kenburns import KenBurns
+    still = tmp_path / "s.png"
+    img = Image.new("RGB", (1280, 720), (20, 20, 20))
+    ImageDraw.Draw(img).rectangle((634, 354, 645, 365), fill=(255, 255, 255))    # 12 px tall
+    img.save(still)
+    monkeypatch.setattr(text_gate, "text_regions", _blob_detector(13))
+    assert text_gate.measure(still)["boxes"] == []
+    clip = KenBurns().animate(still, tmp_path / "c.mp4", duration_ms=2000, motion="kenburns:push_in")
+    assert text_gate.measure(clip)["boxes"], "the push-in's last frames show the mark enlarged"
+
+
+def _camera_case(tmp_path, lettered_stills: set[int]):
+    """One Ken Burns cutaway whose still takes are files t<n>.png; clip k<n>.mp4 shows still n."""
+    from studio.stages.media import _gate_camera
+    drawn, animated, scored = [], [], []
+    path_for = lambda take: tmp_path / f"t{take}.png"
+
+    def make(take, out):
+        drawn.append(take)
+        out.write_bytes(b"x")
+
+    def gate(p):
+        scored.append(p.name)
+        dirty = int(p.stem[1:]) in lettered_stills
+        return {"boxes": [[0, 0, 9, 30]] if dirty else [], "area": 0.01 if dirty else 0.0}
+
+    shot = _shot(63, "kenburns", "containers on a quay")
+    path_for(0).write_bytes(b"x")
+    (tmp_path / "k0.mp4").write_bytes(b"x")          # rendered by the pool from the kept still
+    gated: list[dict] = []
+    out = _gate_camera([(63, tmp_path / "k0.mp4")], [shot], {63: "kenburns:push_in"},
+                       {"63.0": (path_for, make, 0)}, lambda s, still: tmp_path / f"k{still.stem[1:]}.mp4",
+                       gate, gated, lambda s, still, dest: animated.append(still.name) or dest.write_bytes(b"x"))
+    return out, drawn, animated, scored, gated
+
+
+def test_a_camera_clip_with_text_draws_the_still_again_and_renders_from_it(tmp_path):
+    out, drawn, animated, scored, gated = _camera_case(tmp_path, {0})
+    assert drawn == [1] and animated == ["t1.png"]
+    assert out == [(63, tmp_path / "k1.mp4")] and scored == ["k0.mp4", "k1.mp4"]
+    assert gated[0]["kind"] == "clip" and gated[0]["clean"] and gated[0]["kept"] == "k1.mp4"
+
+
+def test_a_clean_cached_camera_clip_is_scored_once_and_kept(tmp_path):
+    out, drawn, animated, scored, gated = _camera_case(tmp_path, set())
+    assert out == [(63, tmp_path / "k0.mp4")] and drawn == [] and animated == [] and scored == ["k0.mp4"]
+    assert gated == []
+
+
+def test_presenter_and_hero_clips_are_left_to_their_own_gates(tmp_path):
+    from studio.stages.media import _gate_camera
+    shots = [_shot(0, "presenter", "host"), _shot(1, "aivideo", "a ship")]
+    rendered = [(0, tmp_path / "a.mp4"), (1, tmp_path / "b.mp4")]
+    redraw = {"0.0": (None, None, 0), "1.0": (None, None, 0)}
+    assert _gate_camera(rendered, shots, {0: "kenburns:push_in", 1: "aivideo:drift"}, redraw, None,
+                        lambda p: pytest.fail("scored"), [], None) == rendered
+
+
+def test_text_in_one_sampled_frame_of_a_clip_is_not_text(tmp_path, monkeypatch):
+    from PIL import Image
+    clip = tmp_path / "c.mp4"
+    clip.write_bytes(b"x")
+    frames = [Image.new("RGB", (64, 36), (n, n, n)) for n in range(len(text_gate.CLIP_SAMPLES))]
+    monkeypatch.setattr(text_gate, "_frames", lambda p: frames)
+    monkeypatch.setattr(text_gate, "text_regions", lambda img: [[1, 2, 30, 10]] if img is frames[1] else [])
+    assert text_gate.measure(clip)["boxes"] == []
+    (tmp_path / "c.text.json").unlink()
+    monkeypatch.setattr(text_gate, "text_regions", lambda img: [[1, 2, 30, 10]] if img is not frames[0] else [])
+    assert text_gate.measure(clip)["boxes"] == [[1, 2, 30, 10]]
+
+
+def test_a_box_found_only_turned_is_mapped_back_onto_the_upright_frame(monkeypatch):
+    from PIL import Image
+    seen = []
+
+    def detector(img):
+        seen.append(img.size)
+        if img.size != (720, 1280):             # only the turned frame has the label
+            return SimpleNamespace(boxes=None, scores=None)
+        # in the turned frame, a label lying along x: 100 px long, 24 px tall, at (300, 1700-1280)
+        quad = [[300, 400], [400, 400], [400, 424], [300, 424]]
+        side = [[50, 50], [90, 50], [90, 80], [50, 80]]          # turned, not a line: dropped
+        return SimpleNamespace(boxes=[quad, side], scores=[0.7, 0.9])
+    monkeypatch.setattr(text_gate, "_detector", lambda: detector)
+    assert text_gate.text_regions(Image.new("RGB", (1280, 720))) == [[400, 320, 24, 100]]
+    assert seen == [(1280, 720), (720, 1280)]
