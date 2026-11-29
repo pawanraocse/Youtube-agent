@@ -281,7 +281,7 @@ def b9_master_qc(ctx: Context) -> Path:
         findings += check_captions(ctx.read_json("captions.json"), spec)
     shots = ctx.read_json("shots.json", [])
     score, measured = q.master_measurements(
-        ctx.read_json("voice_report.json", {}), ctx.read_json("lipsync.json", []),
+        ctx.read_json("voice_report.json", {}), q.mark_unmeasurable(ctx.read_json("lipsync.json", []), shots),
         ctx.read_json("identity.json", []), presenter_shots=sum(s.get("motion") == "presenter" for s in shots),
         real=real, policy=ctx.policy)
     reasons: list[str] = []

@@ -133,6 +133,26 @@ def test_an_unmeasured_real_presenter_master_is_a_finding_not_a_pass():
     assert {f.check for f in found} == {"asr", "lipsync", "identity"}
 
 
+def test_a_presenter_shot_too_short_for_syncnet_is_recorded_unmeasurable_and_does_not_block():
+    # 1238 ms is 31 frames at 25 fps; SyncNet needs a 16-frame window with 8 frames of offset search either side.
+    shots = [{"idx": 2, "start_ms": 6317, "end_ms": 7555}, {"idx": 3, "start_ms": 7555, "end_ms": 9935}]
+    log = q.mark_unmeasurable([{"idx": 2, "confidence": None}, {"idx": 3, "confidence": 1.0}], shots)
+    assert log[0]["measurable"] is False and "1238 ms" in log[0]["reason"]
+    assert "reason" not in log[1]
+    _, found = q.master_measurements({"wer": [0.0]}, log, [], presenter_shots=2, real=True,
+                                     policy=ChannelPolicy(slug="x", require_identity_check=False))
+    assert not [f for f in found if f.check == "lipsync"]
+
+
+def test_a_long_enough_presenter_shot_with_no_lipsync_still_blocks():
+    shots = [{"idx": 0, "start_ms": 0, "end_ms": q.SYNCNET_MIN_MS}]
+    log = q.mark_unmeasurable([{"idx": 0, "confidence": None}], shots)
+    assert "measurable" not in log[0]
+    _, found = q.master_measurements({"wer": [0.0]}, log, [], presenter_shots=1, real=True,
+                                     policy=ChannelPolicy(slug="x", require_identity_check=False))
+    assert [f.check for f in found] == ["lipsync"]
+
+
 def test_a_measured_good_master_scores_high_and_a_mispronounced_one_is_flagged():
     score, found = q.master_measurements({"wer": [0.02, 0.0]}, [], [], presenter_shots=0, real=True,
                                          policy=ChannelPolicy(slug="x"))

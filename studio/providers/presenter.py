@@ -415,6 +415,8 @@ class Presenter:
             score = self.scorer(out, audio, reference, work)
             rec["lipsync"] = {"provider": "syncnet", **{k: score["lipsync"].get(k) for k in
                                                         ("confidence", "offset_ms")}}
+            if score["lipsync"].get("reason"):      # why SyncNet gave no number, kept for LOCK 3
+                rec["lipsync"]["reason"] = score["lipsync"]["reason"]
             rec["score"] = {k: score.get(k) for k in ("identity", "face_sharpness", "noise_sigma", "flicker",
                                                       "body_motion", "head_motion", "mouth_activity")}
         else:

@@ -241,6 +241,7 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     (the channel's `renderers/<name>.yaml`), one at a time, finished to the master's clip spec
     and scored. Writes the lipsync.json and identity.json LOCK 3 reads, and presenter.json: per
     clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback."""
+    from studio.checks.quality import mark_unmeasurable
     from studio.providers.lipsync import cut_audio
     from studio.providers.presenter import shot_seed, start_still
     pres, ident = ctx.providers["presenter"], ctx.providers.get("identity")
@@ -264,7 +265,7 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
         id_log.append({"idx": i, "similarity": ident.similarity(clip, refs.get(host)) if ident else None})
         done.append((i, clip))
     ctx.write_json("presenter.json", records)
-    ctx.write_json("lipsync.json", sync_log)
+    ctx.write_json("lipsync.json", mark_unmeasurable(sync_log, shots))
     ctx.write_json("identity.json", id_log)
     return done
 
