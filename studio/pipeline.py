@@ -250,6 +250,7 @@ def b7_animatic_review(ctx: Context) -> Path:
     review, reasons = None, []
     if ctx.policy.auto:
         findings += q.check_picture_quality(risk, ctx.policy)
+        findings += q.check_text_gate(ctx.read_json("text_gate.json", []))
         contact_sheet(ctx.path("picture.mp4"), ctx.path("review", "picture_sheet.jpg"))
         review = _review(ctx, Stage.B7E_EDIT_REVIEW)
     score = q.picture_score(risk, review)

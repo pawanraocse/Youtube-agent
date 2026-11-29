@@ -92,6 +92,14 @@ allowed:
                       checkpoint: "numz/SeedVR2_comfyUI@09ced710 seedvr2_ema_3b_fp8_e4m3fn.safetensors (3,391,544,696 bytes, Hub LFS sha256 3bf1e43ebedd570e) + ema_vae_fp16.safetensors (501,324,814 bytes, sha256 20678548f420d98d); that card is apache-2.0 too",
                       note: "Card front matter 'license: apache-2.0' and 'SeedVR and SeedVR2 are licensed under the Apache 2.0'; github.com/ByteDance-Seed/SeedVR LICENSE is Apache-2.0. Runner: numz/ComfyUI-SeedVR2_VideoUpscaler v2.5.23 (5a4bf42), LICENSE Apache-2.0 (its README: 'Reverted License from MIT to Apache 2.0'). Training data is not named on the card; the agent did not read its terms."}
 
+  # Added 2026-11-29 for B6's text gate (studio/checks/text_gate.py). The agent read the wheel's
+  # MODEL_LICENSES.md that day; a human must read it and set verified_on. It only scores pictures,
+  # nothing it computes reaches the master, and no format names it as a provider.
+  pp-ocrv6-det-small: {licence: Apache-2.0,       commercial: true,  verified_on: null, card_read: 2026-11-29,
+                      card: "rapidocr 3.10.0 wheel: rapidocr-3.10.0.dist-info/licenses/MODEL_LICENSES.md",
+                      checkpoint: "rapidocr/models/PP-OCRv6_det_small.onnx, bundled in the rapidocr 3.10.0 wheel",
+                      note: "MODEL_LICENSES.md: PaddleOCR (Baidu) weights, Apache-2.0 per the official PaddlePaddle model cards. Runtime deps: opencv-python-headless (Apache-2.0), shapely (BSD-3-Clause), pyclipper (MIT), omegaconf (BSD), colorlog (MIT), six (MIT)."}
+
 forbidden:
   flux2-klein-9b: {reason: "FLUX Non-Commercial License (only the 4B klein is Apache-2.0)"}
   qwen-image-2.1: {reason: "Qwen Research License — non-commercial"}
