@@ -31,4 +31,5 @@ channels/**/*.wav
 channels/**/*.png
 channels/**/*.ass
 channels/**/*.motion.txt
+channels/**/*.text.json
 channels/*/drop/
