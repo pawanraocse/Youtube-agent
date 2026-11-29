@@ -1297,10 +1297,10 @@
     },
     {
       "chunk": 44,
-      "prompt": "Long rows of plain stacked containers waiting on a quiet quay, seen down the aisle between the stacks, soft daylight from the left, a distant crane",
+      "prompt": "Straight-down aerial view of a quiet container terminal: a grid of plain unmarked container roofs in muted rust, blue and grey, narrow empty lanes between the stacks, soft daylight from the left, long shadows",
       "character_ids": [],
-      "framing": "medium",
-      "camera": "push_in",
+      "framing": "wide",
+      "camera": "drift",
       "motion": "kenburns",
       "transition": "cut",
       "asset": null,

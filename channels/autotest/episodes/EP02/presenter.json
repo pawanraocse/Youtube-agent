@@ -466,16 +466,16 @@
   },
   {
     "idx": 27,
-    "clip": "f91513b09f2f15e4.mp4",
+    "clip": "331eb0b2c3d5e054.mp4",
     "renderer": "longcat",
     "model": "longcat-video-avatar-1.6",
     "config": "presenter-v2.3",
     "config_sha256": "776173a4c2a498c07851e6e2458c4339db933e871bdbd452c5ae49b366c308d4",
-    "framing": "wide",
-    "seed": 1897259799,
+    "framing": "medium",
+    "seed": 1630257368,
     "duration_ms": 2400,
     "fallback": null,
-    "work": "data/cache/presenter/work/f91513b09f2f15e4",
+    "work": "data/cache/presenter/work/331eb0b2c3d5e054",
     "render": {
       "frames_generated": 93,
       "native_fps": 25,
@@ -483,25 +483,25 @@
         832,
         480
       ],
-      "wall_s": 1110.4,
+      "wall_s": 1088.7,
       "peaks": {
         "render": {
           "name": "longcat-render",
           "exit": 0.0,
           "killed": 0.0,
-          "wall_s": 733.0,
-          "peak_vram_mib": 6862.0,
-          "peak_power_w": 76.32,
+          "wall_s": 750.0,
+          "peak_vram_mib": 7045.0,
+          "peak_power_w": 71.44,
           "peak_gpu_temp_c": 70.0,
-          "mean_busy_util_pct": 97.0,
-          "min_memavailable_mib": 16628.0,
-          "peak_sys_ram_used_mib": 3374.0,
-          "cgroup_peak_mib": 11754.0,
-          "cgroup_peak_anon_mib": 1704.0,
-          "cgroup_peak_swap_mib": 653.0,
-          "peak_disk_read_mb_s": 244.0,
-          "mean_disk_read_mb_s": 23.0,
-          "samples_over_300": 0.0
+          "mean_busy_util_pct": 96.0,
+          "min_memavailable_mib": 13470.0,
+          "peak_sys_ram_used_mib": 6532.0,
+          "cgroup_peak_mib": 16245.0,
+          "cgroup_peak_anon_mib": 1707.0,
+          "cgroup_peak_swap_mib": 1024.0,
+          "peak_disk_read_mb_s": 349.0,
+          "mean_disk_read_mb_s": 70.0,
+          "samples_over_300": 5.0
         }
       },
       "conditioning": "data/cache/presenter/cond/abd9a80c06d58f0d"
@@ -526,51 +526,51 @@
         "interpolated": 94,
         "src_fps": 25.0,
         "fps": 30.0,
-        "seconds": 3.0,
+        "seconds": 3.1,
         "peak_vram_mib_torch": 402,
         "peaks": {
           "name": "rife",
           "exit": 0.0,
           "killed": 0.0,
-          "wall_s": 7.0,
-          "peak_vram_mib": 700.0,
-          "peak_power_w": 15.62,
-          "peak_gpu_temp_c": 60.0,
-          "mean_busy_util_pct": 56.0,
-          "min_memavailable_mib": 17603.0,
-          "peak_sys_ram_used_mib": 2399.0,
-          "cgroup_peak_mib": 1320.0,
-          "cgroup_peak_anon_mib": 901.0,
+          "wall_s": 6.0,
+          "peak_vram_mib": 883.0,
+          "peak_power_w": 41.58,
+          "peak_gpu_temp_c": 61.0,
+          "mean_busy_util_pct": 61.0,
+          "min_memavailable_mib": 16070.0,
+          "peak_sys_ram_used_mib": 3932.0,
+          "cgroup_peak_mib": 1397.0,
+          "cgroup_peak_anon_mib": 918.0,
           "cgroup_peak_swap_mib": 0.0,
-          "peak_disk_read_mb_s": 69.0,
-          "mean_disk_read_mb_s": 30.0,
+          "peak_disk_read_mb_s": 81.0,
+          "mean_disk_read_mb_s": 27.0,
           "samples_over_300": 0.0
         }
       },
       {
         "step": "camera",
-        "framing": "wide",
+        "framing": "medium",
         "zoom": [
-          1.05,
-          1.07
+          1.08,
+          1.08
         ],
         "centre": [
-          0.49,
-          0.4808
+          0.523,
+          0.4657
         ],
         "face_centre": [
-          0.49,
-          0.2669
+          0.3392,
+          0.229
         ],
-        "drift_px_s": -18,
-        "sway_px": 5,
+        "drift_px_s": -20,
+        "sway_px": 3,
         "sway_hz": [
           0.23,
           0.31
         ],
         "sway_phase": [
-          5.8169,
-          3.6816
+          4.8842,
+          0.0982
         ],
         "upscale": 2
       },
@@ -587,31 +587,32 @@
     ],
     "lipsync": {
       "provider": "syncnet",
-      "confidence": 1.0,
-      "offset_ms": 0
+      "confidence": 0.875,
+      "offset_ms": -40
     },
     "score": {
       "identity": {
         "ref_image": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
-        "cosine_mean": 0.663,
-        "cosine_min": 0.603,
+        "cosine_mean": 0.709,
+        "cosine_min": 0.66,
         "frames_sampled": 12,
         "frames_without_face": 0
       },
-      "face_sharpness": 108.822,
-      "noise_sigma": 0.483,
-      "flicker": 0.337,
+      "face_sharpness": 83.879,
+      "noise_sigma": 0.537,
+      "flicker": 0.289,
       "body_motion": {
-        "mean_px_s": 7.54,
-        "p95_px_s": 15.62
+        "mean_px_s": 9.03,
+        "p95_px_s": 20.78
       },
       "head_motion": {
-        "yaw_range_deg": 18.03,
-        "pitch_range_deg": 18.93
+        "yaw_range_deg": 24.17,
+        "pitch_range_deg": 11.43
       },
-      "mouth_activity": 0.025
+      "mouth_activity": 0.0237
     },
-    "wall_s": 1249.2
+    "wall_s": 1223.4,
+    "take": 1
   },
   {
     "idx": 52,

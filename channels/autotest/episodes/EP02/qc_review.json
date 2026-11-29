@@ -1,43 +1,40 @@
 {
-  "target_sha": "972004e0428febd0",
-  "score": 90.0,
+  "target_sha": "ae3257ebb52eb408",
+  "score": 95.0,
   "dimensions": {
-    "promise": 8,
+    "promise": 9,
     "host": 8,
-    "artefacts": 9,
-    "voice": 9
+    "artefacts": 8,
+    "voice": 8
   },
   "worst": [
     {
-      "where": "shot 80",
-      "problem": "The closing host (cut in at 299.03 s, out at 300.83 s, 1.8 s) reads about ten years older than the same woman in shots 2, 7, 26 and 51. Her face is narrower and more lined, with heavier under-eye shadow. Hair, glasses, forehead freckles, white collar, teal sweater and watch all match, so she is plausibly the same person, but she has aged. identity.json has similarity null for every host shot, so nothing measured catches this.",
-      "fix": "Re-render shot 80 with shot 51's frame at 191.0 s as the identity reference and run it to about 302.4 s so it covers all of 'So when fuel gets cheap again, will the throttle open,'. Cut shot 81's dial to 1.5 s with the '?' drawn by 0.6 s. Until a face-embedding model is wired (DEBT-005), compare every presenter still with shot 2's before rendering."
+      "where": "shot 8",
+      "problem": "A dark matte halo sits left of the host's hair at shoulder height in all four medium host shots: 3 (0:08.2-0:09.4), 8 (0:22.4-0:24.0), 27 (1:27.4) and 81 (4:25.0-4:26.8). Against the blurred map-room background it shows she is a composite.",
+      "fix": "Dilate the person matte by 12 px and feather it by 8 px before blurring the background, or fill from a clean plate. Re-render only host clips 3, 8, 27 and 81 and rebuild the master."
     },
     {
-      "where": "chunk 44",
-      "problem": "The title's 'who pays' gets a thin answer on the shipper side. Carriers paying for the ninth ship is shown well (shots 53-61, 59% shrinking to 10-25%). Cargo owners, the other payer the promise names, get one hedged line ('might also pay more for what it calls goods in progress') over a stock carton shot (63), with no figure and no card.",
-      "fix": "For the next episode, give each payer the title names its own number and its own drawn card. Here that would be the ledger page in 'pays' mode ticking 'cargo owners' with the extra week in transit shown as inventory tied up at sea, not a stock shot. If research has no figure, write that plainly in one line rather than hedging."
+      "where": "shot 65",
+      "problem": "At 3:30.9-3:33.5, under 'And the one route that sped up?', white plumes rise off the deck and beside the bridge. They read as smoke or a fire on board, not as bow spray.",
+      "fix": "Re-render shot 65 with 'spray only at the bow and along the waterline, clear air above the deck and funnel, no smoke'. Next storyboard: put the lively-sea look in the water, not above the hull."
     },
     {
-      "where": "shot 27",
-      "problem": "Shots 27 and 28 play the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s), right after the 3.2 s shot 26 host. Counting the pendulum cards in shots 24-25, the 25 s from 88 s to 112.6 s has only one non-card shot. This is the slowest stretch of the episode, inside the payoff beat.",
-      "fix": "Hold shot 27 only through 'roughly 30 percent more fuel' (about 3.5 s). Put the engine-room or throttle still (shot 9's lever) under 'Run that backwards' for 2.5 s, then bring back the backward curve for its last 3 s. No card page should run more than 6 s back to back with the same page."
+      "where": "chunk 47",
+      "problem": "The read is rushed. 34 of 58 chunks run over the 120-185 wpm band, peaking at 208 wpm on chunk 47 (3:39.3-3:43.6) and 204-206 wpm on number-dense lines 4, 15, 21, 34 and 39, so figures go past faster than a viewer can take them in.",
+      "fix": "Lower the voice speed factor by about 10% so the worst chunk lands near 185 wpm (the master grows about 15-20 s and stays inside the 4-8 min format). Add 200 ms to pause_ms after chunks that carry a figure (3, 23, 25, 27, 34, 46, 53)."
     }
   ],
   "issues": [
-    "promise: paid off. Every candidate title is answered: 15.18 knots and the 2026 slowdown (shots 3, 5, 48), fuel nearly doubling (42), 59% less fuel (38), and who pays (carriers through extra ships, shots 53-61; cargo owners, chunk 44). The cargo-owner answer is one hedged line with no figure (-3)",
-    "shot 80: the closing host looks older than in shot 51 and is on screen for only 1.8 s (299.03-300.83 s by scene cut). Clothing and props match. identity.json similarity is null for all five host shots, so identity is unmeasured (-4)",
-    "shot 82: the four horizon ships trail no wake, so on 'keep the world sailing slow' they read as stopped. The foreground water is flat. Checked at 302.6, 304.2 and 305.9 s: no swimmers, no signature, no text, no watermark (-1)",
-    "shot 27: shots 27-28 replay the same curve for 12.3 s, the longest stretch on one card page (-2)",
-    "shot 40: two people stand on the foreground rocks, and shots 33 (engine room) and 37 (bridge wing) have small crew figures in places the prompts called empty. All are plausible, with no hands, faces or bodies malformed (-0)",
-    "shot 81: the dial's '?' is drawn only in the last ~0.2 s of its 1.8 s (visible at 302.5 s) (-0)",
-    "shot 14: fixed. At 50.4, 52.0 and 53.7 s one ship sails bow-first to the left with a bow wave and a stern wake. No swimmers, no signature",
-    "shot 2: host lip-sync is plausible in all five presenter shots (2, 7, 26, 51, 80). The mouth opens on speech and stays closed in the pauses between lines (8.0-8.7 s, 99.7 s, 192.9 s). No jaw warping in sampled frames. The lowest syncnet confidence is shot 2 at 0.80",
-    "shot 7: captions sit at y 0.86 at 100 px and never cover a face. In every host shot they fall at chest or hands",
-    "captions: all 737 caption words match the script exactly. No misspelt burned-in text was found on the cards ('Wartsila' is spelt the same way throughout, without the umlauts)",
-    "picture: blackdetect (0.3 s, pix_th 0.08) and freezedetect (1.5 s) find no black or frozen stretch across 306.067 s. No watermarks",
-    "chunk 22: WER 0.143 ('6,800 twenty-foot boxes'), just under the 0.15 line. Every other chunk scores 0.0. No points taken (-0)",
-    "audio: -14.1 LUFS integrated, LRA 2.4 LU, per the launch context"
+    "promise: the published title 'Fuel Nearly Doubled, So the World's Container Ships Slowed Down' is paid off at 2:22.7-2:28 (Singapore fuel 'almost doubled', shot 43) and 2:44-2:49 (slowing to cut fuel costs). The packaging promise 'what a slower knot saves, and who pays' is paid off too: savings at 1:49-2:12 (61 t/day, 75% per hour, 59% per round trip) and costs at 2:59-3:30 (a ninth ship, net 10-25%, cargo owners paying for goods in progress). The 'who pays' half rests on one hedged line about cargo owners (-0, promise 9/10)",
+    "shot 3: matte halo left of the hair in medium host shots 3, 8, 27 and 81 (0:08.2, 0:22.4, 1:27.4, 4:25.0). A visible compositing artefact on the host (-3)",
+    "shot 65: deck plumes at 3:30.9-3:33.5 read as smoke or fire, not spray, under the line about the route that sped up (-2)",
+    "shot 2: host identity holds across shots 2, 3, 8, 27, 52 and 81: same face, glasses, freckles, hair, white collar and teal crew-neck. identity.json similarity is null for every shot because the identity check is off on this channel (DEBT-005, require_identity_check: false), so this rests on the frames alone (no points)",
+    "shot 2: lipsync.json has no confidence for shot 2 (1.3 s, 'Why that one?'). In the frames her mouth is open and moving on the line. Shots 3, 8, 52 and 81 measured 1.0 and shot 27 measured 0.875 at -40 ms. No jaw warping in any host frame checked (no points)",
+    "captions: no caption covers a face. Host captions sit on the sweater in shots 3, 8, 27, 52 and 81 (no points)",
+    "artefacts: blackdetect (0.3 s, pix_th 0.10) and freezedetect (1.5 s) found no black or frozen frames over the full 270.7 s. No watermarks, and no misspelt burned-in text in the per-shot midpoint frames of all 83 shots ('Wartsila' is consistently unaccented, as in the script) (no points)",
+    "chunk 22: WER 0.143, the highest in the episode and just under 0.15. It is probably the '6,800' read. Chunks 26 and 36 were revoiced and now score 0.067 and 0.0. No line is over 0.15 (no points)",
+    "chunk 47: 34 of 58 chunks are over the 185 wpm band (peak 208 wpm). A voice-pace issue, not a mispronunciation (voice 8/10, no points)",
+    "shot 76: the orderbook bars are in proportion (14M against 34M, about 42%) and every chart carries its source line (no points)"
   ],
   "passed": true
 }
