@@ -145,6 +145,9 @@ class ChannelPolicy:
     host_style: str | None = None
     #: The style of every still without a character, in place of the episode's style. None keeps it.
     cutaway_style: str | None = None
+    #: B6's text gate: a generated cutaway still or hero clip with lettering in it is drawn again
+    #: from another seed (`checks/text_gate.py`). On unless a channel turns it off.
+    text_gate: bool = True
 
     @property
     def auto(self) -> bool:
@@ -177,7 +180,7 @@ class ChannelPolicy:
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
             require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style"),
-            cutaway_style=d.get("cutaway_style"))
+            cutaway_style=d.get("cutaway_style"), text_gate=bool(d.get("text_gate", True)))
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":

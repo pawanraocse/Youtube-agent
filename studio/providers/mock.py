@@ -39,12 +39,12 @@ class MockText:
 
 class MockImage:
     def generate(self, prompt: str, out: Path, *, width: int, height: int,
-                 reference: Path | None = None, lora: str | None = None) -> Path:
+                 reference: Path | None = None, lora: str | None = None, take: int = 0) -> Path:
         out.parent.mkdir(parents=True, exist_ok=True)
         # A grid over the deterministic colour. A flat field looks identical under
         # any camera move, so the still must carry structure for the video stage
         # to have something to move across — see MockVideo.animate.
-        _run(FFMPEG + ["-f", "lavfi", "-i", f"color=c={_hue(prompt)}:s={width}x{height}",
+        _run(FFMPEG + ["-f", "lavfi", "-i", f"color=c={_hue(f'{prompt}|{take}' if take else prompt)}:s={width}x{height}",
                        "-vf", "drawgrid=w=96:h=96:t=3:color=white@0.35",
                        "-frames:v", "1", str(out)])
         return out
@@ -53,7 +53,7 @@ class MockImage:
 class MockVideo:
     """Stands in for both parallax and AI video; the caller cannot tell which."""
 
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path:
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
         """A slow pan, which is what parallax2d will actually do.
 
         The mock used to hold a single frame, and `check_master` rightly called

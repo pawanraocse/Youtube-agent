@@ -118,7 +118,7 @@ class Flux2KleinImage:
         return _RESIDENT["flux"]
 
     def generate(self, prompt: str, out: Path, *, width: int, height: int,
-                 reference: Path | list[Path] | None = None, lora: str | None = None) -> Path:
+                 reference: Path | list[Path] | None = None, lora: str | None = None, take: int = 0) -> Path:
         import torch
         from PIL import Image
         refs = [reference] if isinstance(reference, (str, Path)) else list(reference or [])
@@ -135,7 +135,7 @@ class Flux2KleinImage:
                 kwargs["image"] = [_fit(Image.open(r).convert("RGB"), 768) for r in refs]
             image = pipe(prompt=prompt, width=gw, height=gh, num_inference_steps=self.steps,
                          guidance_scale=1.0,
-                         generator=torch.Generator("cuda").manual_seed(_seed(prompt, *refs)),
+                         generator=torch.Generator("cuda").manual_seed(_seed(prompt, *refs, *([take] if take else []))),
                          **kwargs).images[0]
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".tmp.png")
@@ -242,7 +242,7 @@ class WanI2V:
             _RESIDENT["wan"] = pipe
         return _RESIDENT["wan"]
 
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path:
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
         import torch
         from diffusers.utils import export_to_video
         from PIL import Image
@@ -258,7 +258,7 @@ class WanI2V:
                          negative_prompt_embeds=self._embeds[self.NEGATIVE].to("cuda"),
                          height=self.height, width=self.width, num_frames=frames,
                          num_inference_steps=self.steps, guidance_scale=5.0,
-                         generator=torch.Generator("cpu").manual_seed(_seed(still.name, prompt))
+                         generator=torch.Generator("cpu").manual_seed(_seed(still.name, prompt, *([take] if take else [])))
                          ).frames[0]
             # Release this clip's activations before the next one: frame counts differ
             # per shot, and cached blocks of the old sizes otherwise accumulate.
@@ -305,8 +305,9 @@ class HybridVideo:
         if hero_jobs and self.hero is not None and hasattr(self.hero, "prepare"):
             self.hero.prepare(hero_jobs)
 
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path:
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
         kind = motion.partition(":")[0]
         target = (self.hero if kind == "aivideo" and self.hero is not None
                   else self.flat if kind == "flat" and self.flat is not None else self.camera)
-        return target.animate(still, out, duration_ms=duration_ms, motion=motion)
+        # Only the hero takes another seed (B6's text gate); the camera moves are deterministic.
+        return target.animate(still, out, duration_ms=duration_ms, motion=motion, **({"take": take} if take else {}))

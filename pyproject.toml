@@ -24,6 +24,8 @@ media = [
     "bitsandbytes>=0.50",
     "pillow>=11",
     "numpy>=2",
+    # B6's text gate: PP-OCRv6 text detection on the CPU through ONNX (Apache-2.0).
+    "rapidocr>=3.10",
 ]
 
 [project.scripts]

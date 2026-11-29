@@ -32,6 +32,13 @@ def check_picture_quality(slideshow_risk: float, policy: ChannelPolicy) -> list[
     return []
 
 
+def check_text_gate(records: list[dict]) -> list[Finding]:
+    """B6's text gate (`checks/text_gate.py`): a picture that kept lettering after every retake."""
+    return [Finding("text", f"{r['kind']} for shots {r['shots']} still has text after {len(r['tried'])} takes; "
+                            f"kept {r['kept']} (least text, {min(t['area'] for t in r['tried']):.2%} of the frame)")
+            for r in records if not r["clean"]]
+
+
 def master_measurements(voice_report: dict, lipsync: list[dict], identity: list[dict], *,
                         presenter_shots: int, real: bool, policy: ChannelPolicy
                         ) -> tuple[float, list[Finding]]:
