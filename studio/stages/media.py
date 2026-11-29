@@ -287,11 +287,13 @@ def _gate_record(gated: list[dict], kind: str, shots: list[int], tried: list[dic
 
 
 def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: dict[str, Path], image,
-            gate, gated: list[dict]) -> dict[str, Path]:
+            gate, gated: list[dict], redraw: dict | None = None) -> dict[str, Path]:
     """One still per storyboard entry, content-addressed by prompt and references. With a `gate`,
     a cutaway still (no presenter on screen) is scored for lettering and drawn again from another
     seed while text remains (`checks/text_gate.best_take`). Take 0 keeps the original key and seed,
-    so a clean cached still is scored once and kept; only one with text is ever drawn again."""
+    so a clean cached still is scored once and kept; only one with text is ever drawn again.
+    `redraw`, when given, receives each gated still's (path_for, make, kept take), so B6 can draw
+    it again when its camera move enlarges lettering the full still hid."""
     stills: dict[str, Path] = {}
     for s in shots:
         key = s["still_key"]
@@ -303,17 +305,20 @@ def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: di
         prompt = compose(_still_style(ctx.policy.host_style, ctx.policy.cutaway_style, board, s), s, cast)
         ref = [plates[c] for c in s["character_ids"] if c in plates]
 
-        def path_for(take: int) -> Path:
+        def path_for(take: int, prompt=prompt, ref=ref) -> Path:     # bound now: redraw calls it later
             sha = hash_inputs(prompt, *[str(r) for r in ref], *([take] if take else []))[:16]
             return ctx.path("stills", f"{sha}.png")
 
-        def make(take: int, out: Path) -> None:
+        def make(take: int, out: Path, prompt=prompt, ref=ref, motion_prompt=s["prompt"]) -> None:
             image.generate(prompt, out, width=1920, height=1080, reference=ref or None,
                            **({"take": take} if take else {}))
+            out.with_suffix(".motion.txt").write_text(motion_prompt, encoding="utf-8")
 
         if gate is not None and s["motion"] != "presenter":
             out, tried = best_take(path_for, make, gate)
             _gate_record(gated, "still", [x["idx"] for x in shots if x["still_key"] == key], tried)
+            if redraw is not None:
+                redraw[key] = (path_for, make, next(t["take"] for t in tried if t["file"] == out.name))
         else:
             out = path_for(0)
             if not out.exists():
@@ -321,6 +326,35 @@ def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: di
         out.with_suffix(".motion.txt").write_text(s["prompt"], encoding="utf-8")
         stills[key] = out
     return stills
+
+
+def _gate_camera(rendered: list[tuple[int, Path]], shots: list[dict], motion: dict[int, str], redraw: dict,
+                 clip_for, gate, gated: list[dict], animate) -> list[tuple[int, Path]]:
+    """A camera move shows its still enlarged (a push-in ends 14% closer, at 1080p), and lettering
+    too small to score on the still can be plain in the clip (EP02 shot 63, B7E 2026-11-29). So
+    every camera cutaway's frames are scored too, and the remedy is the still's next take, since
+    all its text comes from the still. Take 0 is the clip as rendered, so a clean cached clip is
+    scored once and kept. Run after the pool, one at a time: a retake draws on the GPU."""
+    by_idx = {s["idx"]: s for s in shots}
+    out = []
+    for i, clip in rendered:
+        s = by_idx[i]
+        if s["still_key"] not in redraw or s["motion"] == "presenter" or motion[i].startswith("aivideo:"):
+            out.append((i, clip))
+            continue
+        path_for, make, start = redraw[s["still_key"]]
+
+        def make_clip(take: int, dest: Path, s=s, path_for=path_for, make=make, start=start) -> None:
+            still = path_for(start + take)
+            if not still.exists():
+                make(start + take, still)
+            animate(s, still, dest)
+
+        kept, tried = best_take(lambda take, s=s, path_for=path_for, start=start: clip_for(s, path_for(start + take)),
+                                make_clip, gate)
+        _gate_record(gated, "clip", [i], tried)
+        out.append((i, kept))
+    return out
 
 
 def b6_shots(ctx: Context) -> Path:
@@ -344,7 +378,8 @@ def b6_shots(ctx: Context) -> Path:
     # Pass 1: stills (GPU image model resident). One per storyboard entry.
     gate = _text_gate(ctx)
     gated: list[dict] = []
-    stills = _stills(ctx, shots, board, cast, plates, image, gate, gated)
+    redraw: dict[str, tuple] = {}
+    stills = _stills(ctx, shots, board, cast, plates, image, gate, gated, redraw)
 
     # Pass 2: motion. Camera moves are CPU subprocesses and run in parallel; hero
     # clips take the GPU lock inside their provider and so run one at a time.
@@ -373,7 +408,9 @@ def b6_shots(ctx: Context) -> Path:
             from studio.render.drawn import VERSION as drawn_version
             page = ROOT_DIR / s["drawn"]["page"]
             return ctx.path("clips", f"{hash_inputs(sha256_file(page), json.dumps(s['drawn'].get('params', {}), sort_keys=True), 'drawn', drawn_version, frame_ms(s), plat.width, plat.height)[:16]}.mp4")
-        still = stills[s["still_key"]]
+        return clip_for(s, stills[s["still_key"]])
+
+    def clip_for(s: dict, still: Path) -> Path:
         ident = still.name if still.parent.name == "stills" else sha256_file(still)
         return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
 
@@ -418,6 +455,9 @@ def b6_shots(ctx: Context) -> Path:
     with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 4)) as pool:
         rendered = sorted(pool.map(render, camera_shots))
     if gate is not None:
+        rendered = _gate_camera(rendered, camera_shots, motion, redraw, clip_for, gate, gated,
+                                lambda s, still, out: video.animate(still, out, duration_ms=frame_ms(s),
+                                                                    motion=motion[s["idx"]]))
         ctx.write_json("text_gate.json", sorted(gated, key=lambda r: (r["kind"], r["shots"])))
     rendered = (sorted(rendered + _present(ctx, shots, stills, refs, frame_ms)) if presenter is not None
                 else _lipsync(ctx, shots, rendered, refs))
