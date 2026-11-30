@@ -88,7 +88,7 @@
 - `8ce9746`: EP02's B10P publish plan was rewritten for the final master. LinkedIn uses packaging title 4 instead of the 59% title, and captions now match the final script. `recorded: False` on B10P ingest is by design (records_step=False, studio/core/briefs.py:196).
 
 ### Open
-- **The OCR detector cannot see the hull lettering A14B drew on shot 0**, at any sample time or zoom; it returns only whole-frame boxes there. For generated clips, the B7E editor review is still the only check that catches this kind of lettering. A stronger detector (or a vision-model check) is the next step if A14B is used on a channel.
+- The OCR detector does not flag the hull marking A14B drew on shot 0. Checked by eye on 2026-11-30: it is an illegible white smudge about 12 px tall in the 1080p frame, under the B7E standard (illegible marks of 20 px or less cost nothing), so this is not a defect. Larger lettering on generated clips is still caught only if the detector sees it; the B7E editor review remains the backstop.
 - Three licenses.yaml rows need a human to read the source and set `verified_on`: pp-ocrv6-det-small (the wheel's MODEL_LICENSES.md says Baidu/PaddleOCR weights under Apache-2.0), the A14B Q4_K_M experts and the Lightning LoRA. Until the A14B rows are verified, B9 fails any master made with them.
 - `studio licence-audit` reads only the format, so it does not see a channel's `hero_video` opt-in.
 - A shot that falls back to Ken Burns still goes through hero retakes, which can re-render the same move up to three times (CPU only).
