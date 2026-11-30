@@ -180,6 +180,7 @@ class WanI2V:
     def prepare(self, jobs: list[tuple[Path, str]]) -> None:
         """Phase 1: embed every prompt (and the negative) with the encoder alone."""
         import torch
+        from safetensors import safe_open
         from transformers import AutoTokenizer, BitsAndBytesConfig, UMT5EncoderModel
         texts = []
         for t in {self._prompt(s, m) for s, m in jobs} | {self.NEGATIVE}:
@@ -201,12 +202,18 @@ class WanI2V:
                     self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16, device_map="cuda",
                     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                            bnb_4bit_compute_dtype=torch.bfloat16)),
-                lambda p: UMT5EncoderModel.from_pretrained(p, torch_dtype=torch.bfloat16, device_map="cuda"))
+                self._load_saved_encoder)
+            # The embedding table is 1.96 GiB of bf16 that NF4 leaves unquantised. On the
+            # card, the reload of the saved copy ran out of memory under the VRAM cap
+            # (2026-11-30); looked up on the CPU, the encode peaks at 3.9 GiB instead of 5.7.
+            with safe_open(str(NF4_DIR / "wan-umt5" / "model.safetensors"), "pt") as f:
+                table = f.get_tensor("shared.weight")
             for text in texts:
                 ids = tok([text], padding="max_length", max_length=512, truncation=True,
                           return_tensors="pt")
                 with torch.no_grad():
-                    e = enc(ids.input_ids.cuda(), ids.attention_mask.cuda()).last_hidden_state
+                    x = torch.nn.functional.embedding(ids.input_ids, table).cuda()
+                    e = enc(inputs_embeds=x, attention_mask=ids.attention_mask.cuda()).last_hidden_state
                 n = int(ids.attention_mask.sum())
                 # Zero the padding exactly as the pipeline's own encode does.
                 e = torch.cat([e[:, :n], e.new_zeros(1, 512 - n, e.shape[-1])], 1)
@@ -215,8 +222,22 @@ class WanI2V:
                 tmp = self._embed_path(text).with_suffix(".tmp")
                 torch.save(self._embeds[text], tmp)
                 tmp.replace(self._embed_path(text))
-            del enc
+            del enc, table
             _evict("")
+
+    @staticmethod
+    def _load_saved_encoder(path: Path):
+        """Every module on the card except the embedding table, which stays on the CPU
+        (see `prepare`). bitsandbytes refuses a CPU module without the offload flag, and
+        the flag must go in through the saved config, which overrides a passed one."""
+        import torch
+        from transformers import AutoConfig, UMT5EncoderModel
+        cfg = AutoConfig.from_pretrained(path)
+        cfg.quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
+        return UMT5EncoderModel.from_pretrained(
+            path, config=cfg, torch_dtype=torch.bfloat16,
+            device_map={"shared": "cpu", "encoder.embed_tokens": "cpu", "encoder.block": "cuda",
+                        "encoder.final_layer_norm": "cuda", "encoder.dropout": "cuda"})
 
     @staticmethod
     def _embed_path(text: str) -> Path:
