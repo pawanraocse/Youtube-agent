@@ -61,6 +61,25 @@
 ### Load next session
 `studio/providers/gpu.py`, `studio/checks/text_gate.py`, `studio/stages/media.py`, `channels/autotest/episodes/EP02/shots.json`
 
+## 2026-11-30 (morning) — Wan2.2-I2V-A14B spike: adopt for motion cutaways, with a stricter text check
+
+### Done
+- Rendered EP02 shots 0 (ship under way), 34 (engine room) and 63 (container aerial) three ways: the current Ken Burns clip, Wan2.2-TI2V-5B and Wan2.2-I2V-A14B. EP02 never used the 5B (its video provider is `kenburns`), so the 5B column is a fresh baseline. Nothing in `studio/` was changed.
+- A14B setup: the existing ComfyUI checkout in `data/models/comfyui` (f99de88) with ComfyUI-GGUF (6ea2651), the umt5 fp8 encoder and the Wan 2.1 VAE. New files in `data/models/comfyui/dl/`: QuantStack high- and low-noise Q4_K_M experts (9651728896 bytes each) and the lightx2v Seko-V1 4-step Lightning LoRAs (1226977424 bytes each), all Apache-2.0. Encode, high-noise and low-noise each ran as a separate guarded process at 832x480, 16 fps, 4 steps, VRAM fraction 0.93.
+- Results (A14B vs 5B): shot 0 319 s vs 313 s, 5518 vs 7420 MiB VRAM, a real push-in and moving wake against a near-static 5B ship, but small hull lettering appears near the end. Shot 34 204 s vs 320 s, about equal and slightly softer. Shot 63 198 s vs 293 s, better: the camera moves forward and figures walk. Worst memory case was shot 0's 69 frames: cgroup peak 16313 MiB of the 17 GB cap, 390 MiB swap, minimum MemAvailable 7103 MiB, so about 69 frames at 832x480 is the practical ceiling on this box.
+- Comparisons are in the session scratchpad (`wan14b_spike/shot*/side_by_side_*.mp4` and `grid_*.jpg`); a reboot clears them.
+
+### Corrections
+- The studio's own `WanI2V.prepare` runs out of VRAM reloading its saved NF4 umT5 encoder under the 0.93 cap ("Tried to allocate 1.96 GiB … 7.40 GiB allowed"). Any 5B run whose prompt is not already in `data/cache/wan-embeds` will fail the same way.
+- A download left running overnight stalled with its connection dead. Long curl downloads need `--speed-limit 102400 --speed-time 60 --retry 10 --retry-all-errors`.
+
+### Open
+- Decision for the operator: integrate A14B as a ComfyUI subprocess provider for photo cutaways that need motion. The work is to replace `WanI2V.prepare`, `_pipe` and `animate` in `studio/providers/gpu.py`, reuse `guarded` and the graph pattern from `studio/providers/presenter.py`, and register a provider name in `_video()` in `studio/providers/__init__.py`. Cap clips at 69 frames. Before adopting, the text gate must sample more frames on generated (not Ken Burns) clips, because it passed shot 0's hull lettering.
+- Q5_K_M is worth one trial, since A14B peaked below 6.3 GB of VRAM.
+
+### Load next session
+`studio/providers/gpu.py`, `studio/providers/__init__.py`, `studio/providers/presenter.py`, `studio/checks/text_gate.py`
+
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261121-193351.md`. Nothing is deleted.
 - **2026-11-20 (closing the agent-doable gaps)** — The operator asked for every gap the agent could close to be fixed. Done: DEBT-002 (no raw SQL outside `studio
