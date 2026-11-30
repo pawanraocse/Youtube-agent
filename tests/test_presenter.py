@@ -51,6 +51,18 @@ def test_close_ups_go_to_longcat_and_every_other_framing_to_s2v():
     assert {CFG.renderer_for(f) for f in ("medium", "wide", "establishing", "insert", "new")} == {"s2v"}
 
 
+def test_v1_1_sends_medium_shots_to_longcat_and_changes_nothing_else():
+    """Task 8 (08-MOUTH.md): S2V's medium shots had empty mouths. v1.1 differs from v1 only in that
+    route, so its LongCat renders are v1's, a shot keeps its seed, and its clips get new cache keys."""
+    v11 = PresenterRender.load("presenter-v1.1")
+    assert v11.renderer_for("medium") == v11.renderer_for("close") == "longcat"
+    assert {v11.renderer_for(f) for f in ("wide", "establishing", "insert", "new")} == {"s2v"}
+    assert CFG.renderer_for("medium") == "s2v"                           # v1 is kept as it was
+    same = ("default", "fallback", "seed_salt", "renderers", "post", "guard", "score")
+    assert all(getattr(v11, k) == getattr(CFG, k) for k in same)
+    assert v11.sha != CFG.sha and P.Presenter(v11).VERSION != P.Presenter(CFG).VERSION
+
+
 def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_render(tmp_path, monkeypatch):
     import hashlib
     import studio.core.config as config

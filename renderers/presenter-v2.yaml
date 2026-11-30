@@ -1,0 +1,182 @@
+# Presenter renderers, version 2 (video-quality Task 9; docs/video-quality/10-LIVELY.md).
+#
+# presenter-v1.yaml with three changes, each measured in 10-LIVELY.md:
+#   1. `medium` shots go to LongCat, as in presenter-v1.1 (S2V's open mouths were empty, 08-MOUTH.md).
+#   2. LongCat's prompt no longer says "Static camera" or lists generic "natural head movement ...":
+#      the storyboard prompt (`{shot}`) carries the shot's timed acting direction (a sequence of
+#      visible actions with end points, timed from the line's word alignment, no spoken words quoted:
+#      quoting them drew a caption box, E31), and the template adds a CHARACTER ACTING line. LongCat
+#      runs at cfg 1.0, so only this positive prompt steers it.
+#   3. `post.camera`: each shot is framed by its storyboard framing around the face and the camera
+#      drifts and sways slowly (presenter_post.camera_plan), so no shot is locked off and cuts change
+#      framing. The zoom is held where face sharpness stays over its floor (E32).
+# `seed_salt` stays v1's, so every shot keeps its seed.
+#
+# A channel opts in with `presenter_render: presenter-v2` in its channel.yaml. Without that
+# line a presenter shot is a Ken Burns still with a MuseTalk mouth, exactly as before.
+#
+# This file is the whole configuration: routing, every generation setting, the post chain and
+# the memory guard. Its sha256 is in every clip's cache key and record, so any edit re-renders.
+# Make a change that alters pictures in a new file (presenter-v2.yaml) and point the channel at
+# it, so the clips already made stay explained by the file that made them.
+#
+# Every number below was measured on this machine on 2026-11-22 (05-SELECTION.md, 06-PIPELINE.md).
+
+version: 2
+
+# Storyboard framing -> renderer. The storyboard's framings are establishing, wide, medium,
+# close and insert; there is no medium close-up, so `close` is the face-acting route.
+route:
+  close: longcat
+  medium: longcat          # v1.1 (08-MOUTH.md §4.4)
+default: s2v               # wide, establishing, insert and anything new
+
+# When a shot's renderer is not installed (venv, ComfyUI checkout, pinned commit or a weight
+# missing): `kenburns-musetalk` renders it the original way and records the fallback;
+# null stops B6 with every missing path named.
+fallback: kenburns-musetalk
+
+# seed = first 31 bits of sha256("<seed_salt>:<episode id>:<start_ms>:<end_ms>"): the same
+# shot gets the same seed on every run, and the seed is in the clip's record.
+seed_salt: presenter-v1     # kept: the same shot keeps its seed
+
+# Every renderer and scorer subprocess runs under scripts/run_capped.sh: a systemd user scope
+# capped at memory_max with swap_max of swap, killed when MemAvailable drops under
+# kill_below_mib, with nvidia-smi (memory, power, utilisation, temperature) logged every 5 s.
+# cooldown_s of idle GPU comes first (four 0x154/WHEA bugchecks under sustained GPU load).
+guard:
+  memory_max: 17G
+  swap_max: 1G
+  kill_below_mib: 2500
+  cooldown_s: 300
+
+# SyncNet lip-sync (for LOCK 3) and the picture metrics, on every finished clip, scored from a
+# lanczos copy at a 480 short side: the scorer's face crops are in pixels, and its floors were
+# calibrated on clips of that size (06-PIPELINE.md §4.4 has the same clip at both sizes).
+score:
+  python: data/models/musetalk/.venv/bin/python
+  src: data/models/musetalk/src
+  script: scripts/video_quality_score.py
+  short_side: 480
+  cooldown_s: 60
+
+renderers:
+  longcat:
+    kind: longcat
+    model: longcat-video-avatar-1.6
+    licences: [longcat-video-avatar-1.6, longcat-whisper-large-v3, wan-umt5-xxl-fp8, wan-2.1-vae]
+    python: data/models/longcat/.venv/bin/python
+    comfyui: data/models/longcat/ComfyUI
+    commit: a0737b1d81c550931f8c9088889629727afe55f0   # f99de88 + ComfyUI PR #17831 (head e245f09), unmerged upstream
+    weights:
+      - data/models/longcat/dl/diffusion_models/longcat-avatar-1.6_int8_convrot.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/audio_encoders/whisper_large_v3_encoder_fp16.safetensors
+      - data/models/comfyui/dl/text_encoders/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+      - data/models/comfyui/dl/vae/split_files/vae/wan_2.1_vae.safetensors
+    unet: longcat-avatar-1.6_int8_convrot.safetensors
+    lora_dmd: longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+    lora_opsd: longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+    audio_encoder: whisper_large_v3_encoder_fp16.safetensors
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan_2.1_vae.safetensors
+    width: 832
+    height: 480
+    fps: 25
+    segment_frames: 93       # one segment is 3.72 s; a longer shot adds 80-frame continuations
+    overlap_frames: 13
+    steps: 8                 # 4 DMD-LoRA steps, then 4 OPSD-LoRA steps
+    split_step: 4
+    sampler: euler
+    scheduler: simple
+    cfg: 1.0                 # distilled: no text-guidance pass
+    audio_cfg: 1.0           # audio_strength
+    shift: 7.0               # the model's own (supported_models.LongCatVideo); the graph does not patch it
+    ref_frame_index: 10
+    lipsync_delay_ms: 80     # the mouth leads by 2 frames at 25 fps (05-SELECTION §3)
+    # {shot} is the storyboard prompt with the shot's timed acting direction (10-LIVELY.md §2).
+    prompt: >-
+      {shot}. Character acting: she articulates every word clearly, and whenever her mouth opens her upper and lower teeth and her tongue are clearly visible; she keeps eye contact with the lens with one quick glance aside, takes a visible breath before speaking, blinks irregularly, and her shoulders and torso move with the words. Exactly one woman throughout. Steady framing, photographic, 35mm lens, soft window light.
+    negative: >-
+      Close-up, Bright tones, overexposed, static, blurred details, subtitles, style, works,
+      paintings, images, static, overall gray, worst quality, low quality, JPEG compression
+      residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed,
+      disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs,
+      many people in the background, walking backwards
+  s2v:
+    kind: s2v
+    model: wan2.2-s2v-14b
+    licences: [wan2.2-s2v-14b-q4km, wan-wav2vec2-large-english, wan-umt5-xxl-fp8, wan-2.1-vae]
+    python: data/models/comfyui/.venv/bin/python
+    comfyui: data/models/comfyui/ComfyUI
+    commit: f99de883d5e65317c7f4a4b617b5aa7936622029
+    weights:
+      - data/models/comfyui/ComfyUI/custom_nodes/ComfyUI-GGUF
+      - data/models/comfyui/dl/unet/Wan2.2-S2V-14B-Q4_K_M.gguf
+      - data/models/comfyui/dl/audio_encoders/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors
+      - data/models/comfyui/dl/text_encoders/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+      - data/models/comfyui/dl/vae/split_files/vae/wan_2.1_vae.safetensors
+    unet: Wan2.2-S2V-14B-Q4_K_M.gguf
+    audio_encoder: wav2vec2_large_english_fp16.safetensors
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan_2.1_vae.safetensors
+    width: 832
+    height: 480
+    fps: 16
+    steps: 20
+    sampler: uni_pc
+    scheduler: simple
+    cfg: 6.0                 # one guidance scale: S2V's graph has no separate audio CFG
+    shift: 8.0
+    lipsync_delay_ms: 40     # 1 frame at the scorer's 25 fps; held as round(40 x 16 / 1000) = 1 native frame
+    prompt: >-
+      {shot}. The presenter speaks to the camera, making a point. Natural head movement,
+      blinking, small hand gestures, steady camera, photographic, 35mm lens, soft window light.
+    negative: >-
+      blurry, distorted face, extra fingers, deformed hands, static, frozen, text, watermark,
+      cartoon, painting, low quality
+
+# The post chain, in this order (06-PIPELINE.md §4 has each step's measured effect):
+#   lip-sync delay (first frame held, at the renderer's own rate) -> denoise -> frame rate to 30
+#   -> scale to the master -> exact shot length, H.264 yuv420p, no audio.
+# Each value is the exact FFmpeg filter; null skips the step. `interpolate: rife` uses RIFE 4.25
+# (scripts/rife_run.py); an FFmpeg filter such as
+#   minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1
+# works too, but tore moving hands into blocks where RIFE kept them whole (06-PIPELINE.md §4.3).
+post:
+  denoise: hqdn3d=4:3:6:6
+  interpolate: rife
+  rife:
+    licence: rife-4.25
+    python: data/models/musetalk/.venv/bin/python   # torch + CUDA; nothing installed for RIFE
+    root: data/models/rife                         # train_log/{IFNet_HDv3.py,flownet.pkl}, model/warplayer.py
+    script: scripts/rife_run.py
+    cooldown_s: 10                                 # 6 M parameters, 0.4 GB of VRAM, 3 s a clip
+  upscale: scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080
+  width: 1920
+  height: 1080
+  fps: 30
+  preset: veryfast         # the camera clips' encoder settings (kenburns.py), so the all-cut
+  crf: 18                  # stream-copy concat joins clips that were encoded alike
+  # Step 4 with a camera (presenter_post.camera_plan / camera_filter; 10-LIVELY.md §3): the window
+  # is placed on the face (scripts/face_box.py on the raw clip's first frame), the face centre
+  # face_y of the way down it; zoom per storyboard framing, pushing by `push` over the shot; a
+  # sideways drift of drift_px_s master pixels per second (direction from the seed) and a sway of
+  # sway_px at sway_hz. Close shots stop at 1.15: past about 1.2 the 480 copy's face sharpness
+  # falls under its floor of 80 (832x480 native frames; E32).
+  camera:
+    face_y: 0.40
+    drift_px_s: 20
+    sway_px: 3
+    sway_hz: [0.23, 0.31]
+    upscale: 2
+    framings:
+      close: {zoom: 1.15, push: 0.015}
+      medium: {zoom: 1.06, push: 0.01}
+    default: {zoom: 1.06, push: 0.01}
+    locate:
+      python: data/models/musetalk/.venv/bin/python   # OpenCV; nothing installed for this
+      script: scripts/face_box.py
+      model: data/models/face-id/face_detection_yunet_2023mar.onnx
+      cooldown_s: 0                                   # YuNet on the CPU, one frame
