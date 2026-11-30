@@ -211,19 +211,23 @@ def cmd_ingest(a: argparse.Namespace) -> int:
                       "findings": [str(f) for f in findings], "warnings": warnings})
             return 4
         out = root / spec.artefact
+        text = json.dumps(data, indent=2)
+        ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
+        prev = store.completed(a.episode, spec.stage, ihash) if spec.records_step else None
+        unchanged = bool(prev) and Path(prev).is_file() and Path(prev).read_text(encoding="utf-8") == text
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        out.write_text(text, encoding="utf-8")
         if spec.stage in briefs.REVIEW_DIMENSIONS:
             lessons.record(root, spec.stage.value, data["worst"])
         if spec.records_step:
-            ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
             with store.step(a.episode, spec.stage, ihash) as holder:
                 holder[0] = str(out)
         superseded = 0
-        if spec.records_step and spec.stage in fmt.stages:
+        if spec.records_step and spec.stage in fmt.stages and not unchanged:
             # A step's identity does not hash its inputs, so everything built from the
             # previous artefact would still read as done: a changed storyboard would be
             # mastered from the old picture under the old LOCK 2 (EP02, 2026-11-29).
+            # A byte-identical re-ingest changes nothing downstream, so its locks stand.
             later = fmt.stages[fmt.stages.index(spec.stage) + 1:]
             superseded = store.supersede(a.episode, [s.value for s in later],
                                          [GATES[s] for s in later if s in GATES])
