@@ -52,9 +52,12 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
                 "publish": mock.MockPublish(drop_dir), "_real": False, "_publish_real": False}
 
     want = fmt.providers
+    from studio.core.config import PlatformSpec
+    frame = PlatformSpec.load(fmt.master)
+    size = (frame.width, frame.height)
     chosen = {"text": mock.MockText(), "stock": mock.MockStock(), "depth": mock.MockDepth(),
               "image": _image(want.get("image", "flux2-klein-4b")),
-              "video": _video(want.get("video", "kenburns"), want.get("hero_video")),
+              "video": _video(want.get("video", "kenburns"), want.get("hero_video"), size),
               "tts": _tts(want.get("tts", "kokoro-82m"), float(want.get("tts_speed", "1.0"))),
               "align": _align(want.get("align", "faster-whisper")),
               "music": _music(want.get("music", "procedural")),
@@ -126,25 +129,37 @@ def _image(name: str):
     raise SystemExit(f"image provider {name!r} is not wired")
 
 
-def _hero(name: str | None):
-    """The renderer for `aivideo` shots, by `hero_video` (a format's, or a channel's opt-in)."""
+#: Each hero model's native render size, landscape; a portrait master renders it turned.
+HERO_NATIVE = {"wan-2.2-5b-ti2v": (1280, 704), "wan-2.2-i2v-a14b": (832, 480)}
+
+
+def _hero(name: str | None, size: tuple[int, int] = (1920, 1080)):
+    """The renderer for `aivideo` shots, by `hero_video` (a format's, or a channel's opt-in).
+    `size` is the master's frame; a 9:16 master renders the model at its native size turned on
+    its side, so the clip is never cropped from a landscape render."""
     if name is None:
         return None
+    w, h = HERO_NATIVE.get(name, (0, 0))
+    native = {} if size == (1920, 1080) else (
+        {"width": w, "height": h} if size[0] >= size[1] else {"width": h, "height": w})
+    native.update({} if size == (1920, 1080) else {"out_width": size[0], "out_height": size[1]})
     if name == "wan-2.2-5b-ti2v":
         from studio.providers.gpu import WanI2V
-        return WanI2V()
+        return WanI2V(**native)
     if name == "wan-2.2-i2v-a14b":
         from studio.providers.wan_a14b import WanA14B
-        return WanA14B()
+        return WanA14B(**native)
     raise SystemExit(f"hero video provider {name!r} is not wired")
 
 
-def _video(name: str, hero: str | None):
+def _video(name: str, hero: str | None, size: tuple[int, int] = (1920, 1080)):
     from studio.providers.gpu import HybridVideo, WanI2V
     from studio.providers.kenburns import KenBurns
-    hero_p = _hero(hero)
+    hero_p = _hero(hero, size)
     if name == "kenburns":
-        return HybridVideo(KenBurns(), hero_p)
+        return HybridVideo(KenBurns(*size), hero_p)
+    if size != (1920, 1080):
+        raise SystemExit(f"video provider {name!r} renders 1920x1080 only; a {size[0]}x{size[1]} master needs kenburns")
     if name == "parallax":
         from studio.providers.parallax import Parallax
         return HybridVideo(Parallax(), hero_p, flat=KenBurns())

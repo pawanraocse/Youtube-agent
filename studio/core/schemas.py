@@ -145,7 +145,11 @@ class SeriesMap(BaseModel):
 
 
 class Character(BaseModel):
-    """A host or cast member. Registered once at studio level, reused anywhere.
+    """A host, cast member or recurring prop. Registered once at studio level, reused anywhere.
+
+    A `prop` is a story's recurring object (the 1919 molasses tank): it has a canon and a
+    reference image like a character, so every shot naming it draws the same object, but no
+    voice and no face, so no likeness sign-off.
 
     The sign-off that a portrait resembles no real person is not stored here: it is
     `channels/<slug>/characters/<id>/likeness.json`, written by `studio cast-attest` and
@@ -153,7 +157,7 @@ class Character(BaseModel):
 
     id: str
     name: str
-    role: Literal["host", "cast"]
+    role: Literal["host", "cast", "prop"]
     version: int = 1
     canon: dict[str, str] = Field(
         default_factory=dict,

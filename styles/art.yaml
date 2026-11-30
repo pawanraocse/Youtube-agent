@@ -1,0 +1,27 @@
+# Art-style presets for a channel's stills (channel.yaml `art_style`), ROADMAP F2. Each is the
+# style prose that becomes both host_style and cutaway_style, so every still in a series shares
+# one look. Our own wording: no studio, brand or artist names.
+realism: >-
+  A true-to-life cinematic photograph on a thirty-five millimetre lens, natural light, real
+  materials, shallow depth of field, unretouched, no illustration, no text or lettering anywhere
+polaroid: >-
+  An instant-film photograph with a soft vintage colour cast, gentle vignette, slightly faded
+  blacks and fine grain, candid framing, no border text, no lettering anywhere
+toy-bricks: >-
+  A scene built entirely from glossy plastic toy construction bricks and minifigure-style
+  figures, studio macro photograph, shallow depth of field, no logos, no text anywhere
+animated-3d: >-
+  A frame from a warm family 3D animated feature, soft global illumination, expressive
+  stylised characters with large eyes, rich saturated colour, no text or lettering anywhere
+anime: >-
+  A hand-drawn Japanese animation still, clean line art, cel shading, painted sky and
+  backgrounds, dramatic composition, no text, no speech bubbles, no lettering anywhere
+watercolour: >-
+  A pastoral hand-painted watercolour illustration, soft washes, visible paper texture,
+  gentle natural light, lush greens and skies, no text or lettering anywhere
+oil-painting: >-
+  A classical oil painting with visible brush strokes, chiaroscuro lighting, deep rich
+  colour, museum-quality composition, no signature, no text or lettering anywhere
+comic: >-
+  A bold graphic-novel panel, heavy ink outlines, flat colour with halftone shading,
+  dramatic angles, no speech bubbles, no captions, no lettering anywhere

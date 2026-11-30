@@ -17,8 +17,9 @@ for cfg in channels/*/channel.yaml; do
   [ -e "$cfg" ] || continue
   grep -Eq '^[[:space:]]*"?lock_policy"?[[:space:]]*:[[:space:]]*"?auto' "$cfg" || continue
   slug="$(basename "$(dirname "$cfg")")"
+  # A series channel (channel.yaml `niche`) always runs: an empty backlog is refilled by the tick.
   [ "$(python -m studio --json backlog list --channel "$slug" | python -c \
-        'import json,sys; print(any(i["status"] in ("queued","running") for i in json.load(sys.stdin)["items"]))')" = "True" ] \
+        'import json,sys; d=json.load(sys.stdin); print(bool(d.get("niche")) or any(i["status"] in ("queued","running") for i in d["items"]))')" = "True" ] \
     || continue
   echo "== $slug $(date -Is)" | tee -a "$log"
   # [MEDIUM] tool names as of Claude Code 2026; check `claude --help` if a tool is refused.

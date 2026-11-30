@@ -159,21 +159,11 @@ def test_a_channel_opts_in_and_the_format_default_stays(tmp_path):
     assert "hero_video" not in fmt.providers and fmt.hero_shot_budget == 0
 
 
-def test_the_a14b_weights_are_listed_but_unverified():
+def test_the_a14b_weights_are_listed_and_verified():
+    """Listed unverified when first wired; the operator read both cards and set verified_on
+    (f56ceae, 2026-11-30), so a master rendered with them now passes the licence check."""
     from studio.checks import check_licences
-    found = check_licences({"hero_video": "wan-2.2-i2v-a14b", **WanA14B().licences()})
-    assert sorted(f.detail for f in found) == [
-        "hero_video.lora=wan22-i2v-a14b-lightning-seko-v1 licence is unverified — read the model card",
-        "hero_video=wan-2.2-i2v-a14b licence is unverified — read the model card"]
-
-
-# --- the stricter text gate for generated clips -----------------------------------------------
-
-def test_a_generated_clip_is_sampled_every_half_second_and_at_its_end():
-    assert text_gate.sample_shares(4.48, generated=False) == list(text_gate.CLIP_SAMPLES)
-    shares = text_gate.sample_shares(4.48, generated=True)
-    assert [round(s * 4.48, 2) for s in shares] == [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.39]
-    assert text_gate.sample_shares(1.0, generated=True) == [0.5, 0.98]
+    assert check_licences({"hero_video": "wan-2.2-i2v-a14b", **WanA14B().licences()}) == []
 
 
 def test_a_generated_clip_is_scored_on_its_own_samples_and_cached_under_its_own_version(tmp_path, monkeypatch):

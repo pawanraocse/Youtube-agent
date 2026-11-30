@@ -146,10 +146,19 @@ def appearance(character: dict) -> str:
     return ", ".join(v for k, v in character.get("canon", {}).items() if k != "setting")
 
 
+def on_screen(shot: dict, cast: dict[str, dict], props: bool = False) -> list[str]:
+    """The registered ids a shot names: its people, or with `props=True` its recurring objects."""
+    return [c for c in shot.get("character_ids", []) if c in cast and (cast[c].get("role") == "prop") == props]
+
+
 def compose(style: str, shot: dict, cast: dict[str, dict]) -> str:
-    """The only place a prompt is assembled. Appearance comes from the registry."""
-    people = "; ".join(appearance(cast[c]) for c in shot.get("character_ids", []) if c in cast)
+    """The only place a prompt is assembled. Appearance comes from the registry, for a
+    recurring prop as for a person, so the storyboard never describes either."""
+    people = "; ".join(appearance(cast[c]) for c in on_screen(shot, cast))
+    things = "; ".join(appearance(cast[c]) for c in on_screen(shot, cast, props=True))
     framing = FRAMING if people else SCENE_FRAMING
     parts = [style, framing.get(shot.get("framing", "medium"), ""), shot["prompt"]]
+    if things:
+        parts.append(f"In frame, exactly as described — {things}")
     parts.append(f"On screen — {people}" if people else NO_FACES)
     return ". ".join([*(p for p in parts if p), CLEAN_FRAME]) + "."

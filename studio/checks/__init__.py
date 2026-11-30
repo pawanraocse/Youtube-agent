@@ -174,6 +174,8 @@ def check_master(master: Path, platforms: list[str], music_track: dict | None,
                            f"{spec.width}x{spec.height}"))
     if v["fps"] < 29.0 and spec is not None and spec.height > spec.width:
         out.append(Finding("framerate", f"{v['fps']:.2f} fps — vertical judders below 30"))
+    if spec is not None and spec.height > spec.width and (secs := _duration(master)) > spec.max_seconds:
+        out.append(Finding("duration", f"{secs:.1f} s is over the {spec.name} limit of {spec.max_seconds} s"))
 
     frozen = _freeze_spans(master, threshold_s=2.5)
     if frozen:
@@ -318,6 +320,12 @@ def _video_props(path: Path) -> dict:
     return {"width": st["width"], "height": st["height"], "fps": fps}
 
 
+def _duration(path: Path) -> float:
+    proc = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
+                          check=True, capture_output=True, text=True)
+    return float(json.loads(proc.stdout)["format"]["duration"])
+
+
 def _freeze_spans(path: Path, *, threshold_s: float) -> list[float]:
     """Timestamps where picture stopped moving for longer than the limit."""
     proc = subprocess.run(
@@ -395,6 +403,10 @@ def check_cast(cast: list[dict], fmt: Format, voices: set[str] | None = None) ->
         if not c.get("canon", {}).get("look"):
             out.append(Finding("canon", f"{c['id']} has no canon 'look' — the face cannot be locked"))
         v = c.get("voice_id")
+        if c["role"] == "prop":         # an object: drawn from its canon, never speaks
+            if v:
+                out.append(Finding("voice", f"{c['id']} is a prop and cannot have a voice_id"))
+            continue
         if not v:
             out.append(Finding("voice", f"{c['id']} has no voice_id"))
         elif voices is not None and v not in voices:
@@ -423,9 +435,11 @@ CODE_OR_SUPPLIED = ("chart", "asset", "drawn")
 
 
 def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: Format,
-                     *, root: Path | None = None, sources: set[str] | None = None) -> list[Finding]:
+                     *, root: Path | None = None, sources: set[str] | None = None,
+                     props: set[str] = frozenset()) -> list[Finding]:
     """B4S's exit. Every line of narration has a picture, every face on screen is
-    registered, and AI video stays inside the format's hero budget."""
+    registered, every registered prop is named by a shot (or its reference conditions
+    nothing), and AI video stays inside the format's hero budget."""
     out: list[Finding] = []
     shots = board.get("shots", [])
     covered = {s["chunk"] for s in shots}
@@ -450,13 +464,20 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
             out.append(Finding("geography", f"storyboard shot {i} prompt asks for {m.group(0)!r}: the image "
                                             "model draws the world's shape wrong. Show a place on the "
                                             "ground or at sea, or put the route in a chart"))
-        if s.get("motion") == "presenter" and not s.get("character_ids"):
+        if s.get("motion") == "presenter" and set(s.get("character_ids", [])) <= props:
             out.append(Finding("presenter", f"storyboard shot {i} is a presenter shot with no host named"))
         if s.get("motion") == "asset" and root is not None and not (root / s["asset"]).exists():
             out.append(Finding("asset", f"storyboard shot {i} asset {s['asset']!r} does not exist"))
         page = (s.get("drawn") or {}).get("page")
         if s.get("motion") == "drawn" and page and root is not None and not (root / page).is_file():
             out.append(Finding("drawn", f"storyboard shot {i} page {page!r} does not exist"))
+    named = {cid for s in shots for cid in s.get("character_ids", [])}
+    for pid in sorted(props - named):
+        out.append(Finding("prop", f"prop {pid!r} is registered but no storyboard shot names it in "
+                                   "character_ids, so no still is drawn from its reference"))
+    if fmt.opening_motion and shots and shots[0].get("motion") != fmt.opening_motion:
+        out.append(Finding("opening", f"storyboard shot 0 is {shots[0].get('motion')!r}; the {fmt.name} format "
+                                      f"opens on {fmt.opening_motion!r}"))
     hero = sum(1 for s in shots if s.get("motion") == "aivideo")
     if hero > fmt.hero_shot_budget:
         out.append(Finding("budget", f"{hero} AI-video shots exceed the format's hero budget of "

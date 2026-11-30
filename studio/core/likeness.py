@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from studio.core.cas import hash_inputs, sha256_file
-from studio.render.shotplan import NO_TEXT
+from studio.render.shotplan import NO_TEXT, appearance
 
 FILE = "likeness.json"      # beside the portraits: {sha256: {checked_at, by, ref, note}}
 
@@ -27,10 +27,21 @@ def portrait_prompt(style: str, character: dict) -> str:
             f"shoulders, even soft light, plain neutral background, sharp focus. {NO_TEXT}.")
 
 
+def prop_prompt(style: str, prop: dict) -> str:
+    """A recurring prop's reference: the whole object on a plain ground, drawn once from its
+    canon. Plain already, so it needs no plate, and faceless, so it needs no sign-off."""
+    return (f"{style}. Object reference: {appearance(prop)}. The whole object in three-quarter view, "
+            f"even soft light, plain neutral background, no people, sharp focus. {NO_TEXT}.")
+
+
+def reference_prompt(style: str, character: dict) -> str:
+    return (prop_prompt if character.get("role") == "prop" else portrait_prompt)(style, character)
+
+
 def portrait_path(char_dir: Path, character: dict, style: str) -> Path:
     """Named by the prompt, so a changed canon or style draws a new face even when the
     version was not bumped; the still keys include this path, so they follow."""
-    digest = hash_inputs(portrait_prompt(style, character))[:12]
+    digest = hash_inputs(reference_prompt(style, character))[:12]
     return char_dir / f"ref-v{character.get('version', 1)}-{digest}.png"
 
 

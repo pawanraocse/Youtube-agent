@@ -24,7 +24,11 @@ around.
 python -m studio --json backlog next --channel <slug>
 ```
 
-- `item` is null: there is nothing to make. Go to §3.
+- `item` is null and there is no `refill`: there is nothing to make. Go to §3.
+- `item` is null and `refill` is present: the channel is a series with a niche (faceless
+  shorts). Give studio-producer the `ask` and the `already_made` list verbatim, and nothing
+  else of your own. Record each topic it returns with the `add` argv, the topic in place of
+  `<topic>`, then run `backlog next` again. If the producer returns no usable topic, go to §3.
 - Otherwise run `make` (the argv the command printed) with `--providers "$STUDIO_PROVIDERS"`
   (default `local`) and `--json` before the subcommand.
 

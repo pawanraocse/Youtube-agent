@@ -89,7 +89,8 @@ SPECS: dict[Stage, StageSpec] = {
         agent="studio-director",
         artefact="cast.json",
         schema=list[Character],
-        produces="The recurring cast: a host and characters, each with a fixed canon look and a voice.",
+        produces="The recurring cast: a host and characters, each with a fixed canon look and a voice, and "
+                 "any recurring prop the story turns on (role `prop`: a canon look, no voice).",
         needs=("series.json", "sources.json"),
     ),
     Stage.B1_PACKAGE: StageSpec(
@@ -272,6 +273,10 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
             "gpu_budget_hours": fmt.gpu_budget_hours,
             "mean_shot_seconds_max": fmt.mean_shot_seconds_max,
             "shot_vocabulary": fmt.shot_vocabulary,
+            "master": fmt.master,
+            "hero_shot_budget": fmt.hero_shot_budget,
+            "opening_motion": fmt.opening_motion,
+            "notes": fmt.notes,
         },
         "pack": {
             "name": pack.name,
@@ -374,11 +379,13 @@ def _checks(stage: Stage, data: Any, *, root: Path, fmt: Format, pack: Pack) -> 
         from studio.core.config import ROOT
         found = check_storyboard(data, json.loads((root / "script.json").read_text()),
                                  {c["id"] for c in cast}, fmt, root=ROOT,
+                                 props={c["id"] for c in cast if c.get("role") == "prop"},
                                  sources={x["id"] for x in json.loads((root / "sources.json").read_text())}
                                  if (root / "sources.json").exists() else None)
         on_screen = {cid for s in data.get("shots", []) for cid in s.get("character_ids", [])}
         return found + treatment.check(data, root) + check_series_look(
-            data.get("style", ""), [c for c in cast if c["id"] in on_screen], root.parent.parent / "characters")
+            data.get("style", ""), [c for c in cast if c["id"] in on_screen and c.get("role") != "prop"],
+            root.parent.parent / "characters")
     return []
 
 

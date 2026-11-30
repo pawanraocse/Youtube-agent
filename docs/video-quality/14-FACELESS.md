@@ -65,3 +65,21 @@ A six-step wizard creates a "series", which then posts on a schedule:
 
 To reproduce a contact sheet, download a showcase file and run
 `ffmpeg -i preview_1.mp4 -vf "fps=1/2,scale=180:-1,tile=8x4" -frames:v 1 sheet.jpg`.
+
+## Built (2026-11-30)
+
+ROADMAP F1 and F2 are in the studio as the `faceless` format and a series channel. How to run
+them is in `docs/HOW-TO-RUN.md`; the template series is `channels/faceless-stories/channel.yaml`.
+What maps to what from the wizard above:
+
+| FacelessReels step | The studio |
+|---|---|
+| Format and niche | `kind: faceless`, `niche:`; studio-producer proposes topics in the niche |
+| Voice | `voice:` (Kokoro; `am_adam` by default) |
+| Background music | the format's procedural score, or a pinned library track |
+| Art style | `art_style:`, a preset in `styles/art.yaml` (own wording, no brand names) |
+| Caption style | `caption_style: bold-stroke`, `red-highlight` or `sleek` |
+| Connect accounts | `platforms:` plus the existing token files; `STUDIO_PROVIDERS=live` |
+
+Unlike FacelessReels, every episode still passes the studio's checks and reviews (fact-check,
+critic, compliance, edit review, QC) and the A1 money gate.

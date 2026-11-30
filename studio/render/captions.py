@@ -90,6 +90,39 @@ def _split(phrase: list[dict], max_chars: int) -> list[list[dict]]:
     return [[w] for w in phrase]
 
 
+#: One word at a time, uppercase, centred in the frame: the short-form look (ROADMAP F1,
+#: `docs/video-quality/14-FACELESS.md`). Each names its size against the phrase size, its fill,
+#: its outline (BorderStyle 1) or box (3) and the box colour. ASS colours are &HAABBGGRR.
+WORD_STYLES = {
+    "bold-stroke": {"scale": 1.6, "fill": "&H00FFFFFF", "edge": "&H00000000", "border": 1, "outline": 8,
+                    "shadow": 0},
+    "red-highlight": {"scale": 1.5, "fill": "&H00FFFFFF", "edge": "&H002020E0", "border": 3, "outline": 14,
+                      "shadow": 0},
+    "sleek": {"scale": 1.3, "fill": "&H00FFFFFF", "edge": "&H40000000", "border": 1, "outline": 2,
+              "shadow": 4},
+}
+CAPTION_STYLES = ("phrase", *WORD_STYLES)
+WORD_Y = 0.5            # a one-word cue's baseline: the middle of the frame, where the eye already is
+_TRIM = "\"'“”‘’,.;:—–-…()"
+
+
+def build_word_cues(words: list[dict], spec: PlatformSpec, style: str) -> list[dict]:
+    """One cue per spoken word, held until the next word starts unless a pause ends it,
+    so the screen never blinks empty mid-sentence."""
+    size = math.ceil(caption_font_px(spec.width) * WORD_STYLES[style]["scale"])
+    words = [w for w in words if str(w["word"]).strip(_TRIM + " ")]
+    cues = []
+    for i, w in enumerate(words):
+        end = w["end"]
+        if i + 1 < len(words) and words[i + 1]["start"] - w["end"] <= MAX_GAP_S:
+            end = words[i + 1]["start"]
+        text = str(w["word"]).strip().strip(_TRIM).upper()
+        cues.append({"start": w["start"], "end": max(end, w["start"] + 0.05), "lines": [text],
+                     "size_px": size, "y_frac": WORD_Y, "style": style,
+                     "words": [{"word": text, "start": w["start"]}]})
+    return cues
+
+
 def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = None) -> list[dict]:
     """Group aligned words into cues of at most two lines inside the safe area."""
     size = font_px or caption_font_px(spec.width)
@@ -147,10 +180,19 @@ def _events(c: dict, highlight: str | None) -> list[tuple[float, float, str]]:
 
 
 def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "DejaVu Sans",
-              highlight: str | None = HIGHLIGHT) -> Path:
+              highlight: str | None = HIGHLIGHT, style: str = "phrase") -> Path:
     size = cues[0]["size_px"] if cues else math.ceil(56 * spec.width / 1080)
     margin_v = round(spec.height * (1 - (cues[0]["y_frac"] if cues else 0.88)))
     margin_h = round(spec.width * spec.caption_safe_area.get("left", 0.05))
+    look = WORD_STYLES.get(style)
+    if look is None:
+        line = (f"Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
+                f"-1,0,0,0,100,100,0,0,1,{max(3, size // 18)},2,2,{margin_h},{margin_h},{margin_v},1\n\n")
+    else:
+        highlight = None        # one word on screen: nothing to pick out
+        line = (f"Style: Cap,{font},{size},{look['fill']},{look['fill']},{look['edge']},{look['edge']},"
+                f"-1,0,0,0,100,100,0,0,{look['border']},{look['outline']},{look['shadow']},2,"
+                f"{margin_h},{margin_h},{margin_v},1\n\n")
     head = (
         "[Script Info]\nScriptType: v4.00+\n"
         f"PlayResX: {spec.width}\nPlayResY: {spec.height}\nWrapStyle: 2\n\n"
@@ -158,8 +200,7 @@ def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "D
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,"
         " BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle,"
         " BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
-        f"-1,0,0,0,100,100,0,0,1,{max(3, size // 18)},2,2,{margin_h},{margin_h},{margin_v},1\n\n"
+        f"{line}"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     body = "".join(
@@ -172,11 +213,13 @@ def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "D
 
 
 def burn_captions(video: Path, words: list[dict], out: Path, *, spec: PlatformSpec,
-                  font: str = "DejaVu Sans") -> tuple[Path, list[dict]]:
+                  font: str = "DejaVu Sans", style: str = "phrase") -> tuple[Path, list[dict]]:
     """Burn word-timed captions into `video`. Returns the output and the cues burned,
     so the caller can run `check_captions` on exactly what reached the frame."""
-    cues = build_cues(words, spec)
-    ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font)
+    if style not in CAPTION_STYLES:
+        raise ValueError(f"caption style {style!r} is unknown — choose from {', '.join(CAPTION_STYLES)}")
+    cues = build_cues(words, spec) if style == "phrase" else build_word_cues(words, spec, style)
+    ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font, style=style)
     out.parent.mkdir(parents=True, exist_ok=True)
     # The filter argument is a path inside a filtergraph: colons and quotes must be
     # escaped, or a path with either silently loses its captions.

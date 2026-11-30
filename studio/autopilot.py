@@ -55,9 +55,12 @@ def _next_episode(slug: str, items: list[dict]) -> int:
 def cmd_backlog(a: argparse.Namespace) -> int:
     cli = _cli()
     items = load_backlog(a.channel)
+    policy = _policy(a.channel)
+    kind = a.kind or policy.kind or "talk"
     if a.action == "add":
         if not a.topic:
             raise SystemExit("backlog add needs a topic")
+        a.kind = kind
         if a.kind not in cli.MAKE_KINDS:
             raise SystemExit(f"kind {a.kind!r} is unknown — choose from {', '.join(sorted(cli.MAKE_KINDS))}")
         item = {"id": f"{len(items) + 1:03d}", "topic": a.topic.strip(), "kind": a.kind, "status": "queued",
@@ -71,7 +74,7 @@ def cmd_backlog(a: argparse.Namespace) -> int:
         if item is None:
             item = next((i for i in items if i["status"] == "queued"), None)
             if item is None:
-                cli._emit(a, {"ok": True, "channel": a.channel, "item": None})
+                cli._emit(a, {"ok": True, "channel": a.channel, "item": None, **_refill(a.channel, policy, kind, items)})
                 return 0
             item.update(status="running", episode=_next_episode(a.channel, items))
             _save(a.channel, items)
@@ -89,8 +92,32 @@ def cmd_backlog(a: argparse.Namespace) -> int:
         _save(a.channel, items)
         cli._emit(a, {"ok": True, "channel": a.channel, "item": item})
         return 0
-    cli._emit(a, {"ok": True, "channel": a.channel, "items": items})
+    cli._emit(a, {"ok": True, "channel": a.channel, "items": items, "niche": policy.niche})
     return 0
+
+
+#: Topics a series asks its producer for when its backlog runs dry: enough for a few ticks.
+REFILL = 3
+
+
+def _policy(slug: str):
+    from studio.core.config import ChannelPolicy
+    return ChannelPolicy.load(_cli().ROOT / "channels" / slug)
+
+
+def _refill(slug: str, policy, kind: str, items: list[dict]) -> dict:
+    """A series (channel.yaml `niche`) never runs dry: with nothing queued, the tick asks
+    studio-producer for new topics in the niche and adds them. Topics are judgement, so the
+    CLI only says what to ask for and how to record the answer; it never invents one."""
+    if not policy.niche:
+        return {}
+    return {"refill": {
+        "agent": "studio-producer", "niche": policy.niche, "kind": kind, "count": REFILL,
+        "ask": (f"Propose {REFILL} new topics for the series niche \"{policy.niche}\". Each is one specific "
+                "story that fits a one-minute vertical video, is safe to monetise, and repeats none of "
+                "the topics already made. Reply with the topics only, one per line."),
+        "already_made": [i["topic"] for i in items],
+        "add": ["studio", "backlog", "add", "<topic>", "--channel", slug, "--kind", kind]}}
 
 
 def cmd_pause(a: argparse.Namespace) -> int:
@@ -246,7 +273,8 @@ def register(sub) -> None:
     bl.add_argument("action", choices=("add", "next", "done", "list"))
     bl.add_argument("topic", nargs="?", help="for add: the topic, in your own words")
     bl.add_argument("--channel", required=True)
-    bl.add_argument("--kind", default="talk", help="for add: a `studio make` kind (default talk)")
+    bl.add_argument("--kind", default=None,
+                    help="for add: a `studio make` kind (default: channel.yaml `kind`, else talk)")
     bl.add_argument("--id", help="for done: the item id")
     bl.add_argument("--status", default="done", help="for done: done, refused or failed")
     bl.add_argument("--note", default="")

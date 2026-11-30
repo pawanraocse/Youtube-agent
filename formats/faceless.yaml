@@ -1,0 +1,45 @@
+# Faceless shorts (ROADMAP F1; research in docs/video-quality/14-FACELESS.md). A volume format
+# for its own channels, apart from the studio's "publish less, at higher quality": a ~150-word
+# story over 10 to 14 stills in one art style, a slow camera move on each, one animated hook
+# clip, one word of caption at a time, music under the voice, and a 9:16 master that is posted
+# whole to every vertical platform. No presenter, so no lip-sync and no talking-head render:
+# it renders in minutes, not hours.
+name: faceless
+description: A one-minute vertical story over AI stills, one animated hook shot and one-word captions.
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
+length_minutes: [0.75, 1.25]
+gpu_budget_hours: 0.25       # [LOW] 12 FLUX stills at ~15 s and one Wan 5B clip at ~5 min
+master: vertical
+caption_style: bold-stroke
+opening_motion: aivideo
+providers:
+  image: flux2-klein-4b
+  video: kenburns
+  hero_video: wan-2.2-5b-ti2v
+  stock: none
+  tts: kokoro-82m
+  tts_speed: 1.1
+  pause_cap_ms: 250
+  beat_pause_cap_ms: 400
+  align: faster-whisper
+  music: procedural
+  narrator_voice: am_adam
+shot_vocabulary: [wide, medium, close, insert]
+host_required: false
+cast_required: true          # one recurring character carries the story's look
+hero_shot_budget: 1          # the opening shot only
+mean_shot_seconds_max: 5.0
+notes: >-
+  Faceless short. Script: about 150 words (55 to 65 seconds read aloud), one story told in
+  the present tense of its moment, opening on its most striking image, no greeting and no
+  "in this video". Cast: exactly one recurring character, registered at A4 with a full
+  canon, so the same description reaches every prompt. If the story turns on one object seen
+  in more than one shot (a tank, a ship, a machine), also register it at A4 as a prop: role
+  `prop`, an id, a `canon.look` fixing its shape, proportions, material and colour, and no
+  voice_id; where it stands goes in each shot's prompt, the same place every time. Storyboard:
+  10 to 14 shots of about 5 seconds; shot 0 is `aivideo` (the animated hook, the only one) and every other shot is
+  `kenburns`; name the character, and the prop, in `character_ids` on every shot it appears in,
+  and never describe either in the prompt; no chart,
+  presenter, drawn or asset shots; no text, signs, letters, numbers or logos anywhere in a
+  prompt. The picture is 9:16, so frame for a tall image: one subject, centred, with room
+  above and below for the caption in the middle of the frame.
