@@ -15,7 +15,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from studio.checks import Finding, check_cohort, check_licences
-from studio.core import briefs
+from studio.core import briefs, lessons
 from studio.core.briefs import SPECS
 from studio.core.cas import AssetStore
 from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PlatformSpec
@@ -26,9 +26,10 @@ from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
 DB = ROOT / "data" / "studio.db"
 
 
-def _providers(kind: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = ()) -> dict:
+def _providers(kind: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = (),
+               presenter: str | None = None) -> dict:
     from studio.providers import build
-    return build(kind, fmt, drop_dir, platforms)
+    return build(kind, fmt, drop_dir, platforms, presenter)
 
 
 def episode_paths(slug: str, season: int, number: int) -> tuple[str, str, Path]:
@@ -55,9 +56,11 @@ def cmd_run(a: argparse.Namespace) -> int:
     store.create_episode(episode_id, series_id, a.episode, a.topic)
 
     policy = ChannelPolicy.load(ROOT / "channels" / slug)
+    fmt = policy.apply(fmt)      # a channel's opt-ins (hero_video), before anything renders with it
     ctx = Context(episode_id=episode_id, topic=a.topic, root=ep_root, store=store, cas=cas,
                   fmt=fmt, pack=pack,
-                  providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms),
+                  providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms,
+                                       policy.presenter_render),
                   auto_approve_as=a.auto_approve, policy=policy,
                   text_mode="mock" if a.providers == "mock" else "agent")
     if a.auto_approve and ctx.providers.get("_publish_real"):
@@ -208,14 +211,28 @@ def cmd_ingest(a: argparse.Namespace) -> int:
                       "findings": [str(f) for f in findings], "warnings": warnings})
             return 4
         out = root / spec.artefact
+        text = json.dumps(data, indent=2)
+        ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
+        prev = store.completed(a.episode, spec.stage, ihash) if spec.records_step else None
+        unchanged = bool(prev) and Path(prev).is_file() and Path(prev).read_text(encoding="utf-8") == text
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        out.write_text(text, encoding="utf-8")
+        if spec.stage in briefs.REVIEW_DIMENSIONS:
+            lessons.record(root, spec.stage.value, data["worst"])
         if spec.records_step:
-            ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
             with store.step(a.episode, spec.stage, ihash) as holder:
                 holder[0] = str(out)
+        superseded = 0
+        if spec.records_step and spec.stage in fmt.stages and not unchanged:
+            # A step's identity does not hash its inputs, so everything built from the
+            # previous artefact would still read as done: a changed storyboard would be
+            # mastered from the old picture under the old LOCK 2 (EP02, 2026-11-29).
+            # A byte-identical re-ingest changes nothing downstream, so its locks stand.
+            later = fmt.stages[fmt.stages.index(spec.stage) + 1:]
+            superseded = store.supersede(a.episode, [s.value for s in later],
+                                         [GATES[s] for s in later if s in GATES])
         _emit(a, {"ok": True, "stage": spec.stage.value, "artefact": str(out),
-                  "recorded": spec.records_step, "warnings": warnings,
+                  "recorded": spec.records_step, "superseded_steps": superseded, "warnings": warnings,
                   "computed": {k: data[k] for k in ("niche_score", "revenue_per_gpu_hour")}
                   if spec.stage is Stage.A1_VALIDATE else {}})
         return 0

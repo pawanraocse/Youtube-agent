@@ -179,3 +179,78 @@ def test_audition_speaks_one_passage_per_voice(tmp_path, capsys):
                      "--out", str(tmp_path)]) == 0
     files = json.loads(capsys.readouterr().out)["files"]
     assert set(files) == {"am_michael", "bm_george"} and all(Path(f).exists() for f in files.values())
+
+
+def test_reingesting_a_storyboard_reruns_the_picture_and_resets_later_locks(studio_dir, monkeypatch):
+    """EP02, 2026-11-29: a changed storyboard was ingested and `make` went straight to B9
+    on the old picture, because B6 and B7 still read as done. A recorded ingest must
+    supersede every later stage and lock; earlier ones stand."""
+    from studio.core import briefs
+    from studio.core.schemas import Stage
+    eid, root = _episode(studio_dir, fmt="character-narrative")
+    st = Store(studio_dir / "s.db")
+    for s in ("B4S", "B5", "B6", "B7", "B8"):
+        with st.step(eid, Stage(s), "h") as out:
+            out[0] = "x"
+    for g in ("LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER"):
+        st.record_gate(eid, g, 1, {"total": 90}, decided_by="pawan")
+    st.close()
+    monkeypatch.setattr(briefs, "validate", lambda spec, raw, **kw: (raw, []))
+    board = root / "storyboard.json"
+    board.write_text(json.dumps({"shots": [{"chunk": 0, "prompt": "a changed shot"}]}))
+    assert cli.main(["--json", "ingest", "--episode", eid, "--stage", "B4S", "--input", str(board)]) == 0
+    st = Store(studio_dir / "s.db")
+    assert not any(st.completed(eid, Stage(s), "h") for s in ("B5", "B6", "B7", "B8"))
+    assert st.gate_is_open(eid, "LOCK1_SCRIPT")
+    assert not st.gate_is_open(eid, "LOCK2_PICTURE") and not st.gate_is_open(eid, "LOCK3_MASTER")
+    st.close()
+
+
+def test_lock2_refuses_an_edit_review_of_another_picture(studio_dir):
+    """The B7E review must name the picture that is on disk now, not one rendered before."""
+    from studio.core.briefs import target_sha
+    from studio.core.config import ChannelPolicy, Format, Pack
+    from studio.core.schemas import Stage
+    from studio.pipeline import AwaitingAgent, Context, _review
+    eid, root = _episode(studio_dir, fmt="character-narrative")
+    (root / "picture.mp4").write_bytes(b"old picture")
+    (root / "edit_review.json").write_text(json.dumps(
+        {"target_sha": target_sha(Stage.B7E_EDIT_REVIEW, root), "passed": True, "score": 100}))
+    (root / "picture.mp4").write_bytes(b"new picture")
+    ctx = Context(episode_id=eid, topic="t", root=root, store=Store(studio_dir / "s.db"), cas=None,
+                  fmt=Format.load("character-narrative"), pack=Pack.load("mythology"), providers={},
+                  text_mode="agent", policy=ChannelPolicy.for_episode(root))
+    with pytest.raises(AwaitingAgent) as e:
+        _review(ctx, Stage.B7E_EDIT_REVIEW)
+    assert e.value.agent == "studio-editor"
+
+
+def test_reingesting_an_identical_storyboard_keeps_later_steps_and_locks(studio_dir, monkeypatch):
+    """Only a changed artefact invalidates what was built from it; the same bytes again
+    must not make the operator re-approve LOCK 2 and LOCK 3."""
+    from studio.core import briefs
+    from studio.core.schemas import Stage
+    eid, root = _episode(studio_dir, fmt="character-narrative")
+    monkeypatch.setattr(briefs, "validate", lambda spec, raw, **kw: (raw, []))
+    board = root / "board-in.json"
+    board.write_text(json.dumps({"shots": [{"chunk": 0, "prompt": "a shot"}]}))
+    ingest = ["--json", "ingest", "--episode", eid, "--stage", "B4S", "--input", str(board)]
+    assert cli.main(ingest) == 0
+    st = Store(studio_dir / "s.db")
+    for s in ("B5", "B6", "B7", "B8"):
+        with st.step(eid, Stage(s), "h") as out:
+            out[0] = "x"
+    for g in ("LOCK2_PICTURE", "LOCK3_MASTER"):
+        st.record_gate(eid, g, 1, {"total": 90}, decided_by="pawan")
+    st.close()
+    assert cli.main(ingest) == 0
+    st = Store(studio_dir / "s.db")
+    assert all(st.completed(eid, Stage(s), "h") for s in ("B5", "B6", "B7", "B8"))
+    assert st.gate_is_open(eid, "LOCK2_PICTURE") and st.gate_is_open(eid, "LOCK3_MASTER")
+    st.close()
+    board.write_text(json.dumps({"shots": [{"chunk": 0, "prompt": "a changed shot"}]}))
+    assert cli.main(ingest) == 0
+    st = Store(studio_dir / "s.db")
+    assert not any(st.completed(eid, Stage(s), "h") for s in ("B5", "B6", "B7", "B8"))
+    assert not st.gate_is_open(eid, "LOCK2_PICTURE") and not st.gate_is_open(eid, "LOCK3_MASTER")
+    st.close()

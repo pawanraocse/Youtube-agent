@@ -96,6 +96,28 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
 - `motion: chart` plots real numbers: give `chart` a spec (`kind` bar/line/stat, `labels`,
   `values`, `source_ids` from sources.json, `source_label`, `title`). Every number must be in
   a cited source. One chart is one shot, never split.
+- `motion: drawn` is a cutaway drawn in code, on the CPU, with no image model: give `drawn` a
+  `page` (repo-relative `.html`, written into the episode folder, e.g.
+  `channels/<slug>/episodes/<EP>/pages/route.html`) and optional `params`. The page draws a
+  1920x1080 frame in `window.render(t, params)`, where `t` is seconds from the shot's start.
+  It must be deterministic: no `Math.random` without a fixed seed, no `Date.now` or
+  `performance.now`, no network (it is switched off), and local or system fonts only. Labels,
+  numbers and maps are allowed here because code draws them exactly, but every number still
+  needs a cited source. One drawn shot is one clip, never split.
+- **The cutaway rule (presenter episodes).** Only a mouth on screen is lip-synced. Put the
+  host on camera for a line's opening clause, then let the voice carry on over a `drawn` or
+  `chart` cutaway for the rest of a long line (over about 6 s). Also put a cutaway between two
+  presenter shots of the same framing, which would otherwise be a jump cut. Cutaways cost no
+  GPU time, so they also shorten the render.
+- **A fresh treatment.** The brief's `style_rules` is the channel's `STYLE.md`: the look every
+  episode keeps. Follow all of it. Then, before opening the brief's `demo` file, write
+  `treatment`: six choices about how this episode is told (structure, opening, ending,
+  host_share, cutaway, rhythm), chosen from this script, not from any earlier episode. Only
+  then open the demo, to learn techniques, never to borrow its story or shots. Ingest refuses a
+  treatment that differs from the demo in fewer than `treatment_min_different` of the six, and
+  one whose `opening` is not what shot 0 is. Make every shot carry out the treatment.
+- **Lessons.** The brief's `lessons` lists the worst problems the last reviews found, with
+  their fixes. Read them before writing any prompt, and do not repeat one.
 - `ambience` is the sound of the place: `wind`, `water`, `rain`, `fire`, `night`, `crowd`,
   `forest`, `interior` or `none`. Set it once on the storyboard and override it per shot when
   the scene moves somewhere that sounds different.

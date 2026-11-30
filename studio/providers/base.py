@@ -19,12 +19,13 @@ class TextProvider(Protocol):
 @runtime_checkable
 class ImageProvider(Protocol):
     def generate(self, prompt: str, out: Path, *, width: int, height: int,
-                 reference: Path | list[Path] | None = None, lora: str | None = None) -> Path: ...
+                 reference: Path | list[Path] | None = None, lora: str | None = None, take: int = 0) -> Path: ...
+    # `take` > 0 draws the same picture from another seed (B6's text gate); 0 is the original.
 
 
 @runtime_checkable
 class VideoProvider(Protocol):
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path: ...
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path: ...
     # Optional: `prepare(jobs: list[tuple[Path, str]])` batches setup (e.g. prompt
     # embedding) before the first `animate`. Callers use it only if present.
 

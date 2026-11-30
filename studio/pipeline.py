@@ -250,6 +250,7 @@ def b7_animatic_review(ctx: Context) -> Path:
     review, reasons = None, []
     if ctx.policy.auto:
         findings += q.check_picture_quality(risk, ctx.policy)
+        findings += q.check_text_gate(ctx.read_json("text_gate.json", []))
         contact_sheet(ctx.path("picture.mp4"), ctx.path("review", "picture_sheet.jpg"))
         review = _review(ctx, Stage.B7E_EDIT_REVIEW)
     score = q.picture_score(risk, review)
@@ -266,9 +267,12 @@ def b9_master_qc(ctx: Context) -> Path:
     # Mock pictures are not 1080p; geometry is only meaningful for a real render.
     findings = check_master(ctx.path("master.mp4"), ["youtube-long"], ctx.read_json("music.json", None),
                             spec=spec if real else None)
-    findings += check_licences({k: v for k, v in ctx.fmt.providers.items()
-                                if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
-                                         "lipsync")}
+    presenter = ctx.providers.get("presenter")     # Task 6: every weight a presenter clip can use
+    findings += check_licences({**{k: v for k, v in ctx.fmt.providers.items()
+                                   if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
+                                            "lipsync")},
+                                **(presenter.licences() if presenter is not None else {}),
+                                **getattr(ctx.providers.get("video"), "licences", dict)()}
                                if real else {})
     disclosure = ctx.read_json("disclosure.json", None)
     findings += check_disclosure(disclosure, list(ctx.policy.platforms))
@@ -278,7 +282,7 @@ def b9_master_qc(ctx: Context) -> Path:
         findings += check_captions(ctx.read_json("captions.json"), spec)
     shots = ctx.read_json("shots.json", [])
     score, measured = q.master_measurements(
-        ctx.read_json("voice_report.json", {}), ctx.read_json("lipsync.json", []),
+        ctx.read_json("voice_report.json", {}), q.mark_unmeasurable(ctx.read_json("lipsync.json", []), shots),
         ctx.read_json("identity.json", []), presenter_shots=sum(s.get("motion") == "presenter" for s in shots),
         real=real, policy=ctx.policy)
     reasons: list[str] = []

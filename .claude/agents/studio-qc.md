@@ -27,7 +27,7 @@ Write `qc_review.json` with the brief's `target_sha`, then run `studio ingest --
 
 ## What you produce
 
-A `PictureReview`: `score` from 0 to 100, `issues`, and `passed`.
+A `PictureReview`: `score` from 0 to 100, `issues`, `dimensions` (`promise`, `host`, `artefacts`, `voice`), `worst`, and `passed`.
 
 Score these, in order of cost to the channel:
 
@@ -49,3 +49,14 @@ Score these, in order of cost to the channel:
 `passed` is `score ≥` the channel's `min_quality`. The measured score (WER, lip-sync confidence)
 also caps LOCK 3, so the lower of the two numbers counts. Write an issue for everything you took
 points off for.
+
+## The critique loop
+
+Score each of the brief's `review_dimensions` from 1 to 10 in `dimensions`. The review passes
+only when every dimension is at least the brief's `critique_floor` (8) **and** `score` clears
+the channel's `min_quality`; ingest recomputes `passed` from both. Then name the three worst
+problems in `worst`, each as `where` (`shot <idx>`, `chunk <n>` or a timestamp), `problem` and
+a concrete `fix`, a change a redo or the next episode can make. "Improve pacing" is not a
+fix; "cut shot 7 to 3 s and move its line over a cutaway" is. Always name three, even on a
+pass. Ingest saves them to the channel's lessons file, which the next script and storyboard
+read.

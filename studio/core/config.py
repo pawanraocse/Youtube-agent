@@ -7,7 +7,8 @@ lives in the format file rather than in code.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import hashlib
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -136,10 +137,33 @@ class ChannelPolicy:
     visibility: str = "unlisted"
     daily_caps: dict = field(default_factory=lambda: dict(DAILY_CAPS))
     min_gap_minutes: float = 120.0
+    #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. None keeps
+    #: the original presenter path, a Ken Burns still with a MuseTalk mouth.
+    presenter_render: str | None = None
+    #: The style of every still with a character on screen, in place of the episode's style, so a
+    #: painted episode look never paints the host. None keeps the episode's style for them too.
+    host_style: str | None = None
+    #: The style of every still without a character, in place of the episode's style. None keeps it.
+    cutaway_style: str | None = None
+    #: B6's text gate: a generated cutaway still or hero clip with lettering in it is drawn again
+    #: from another seed (`checks/text_gate.py`). On unless a channel turns it off.
+    text_gate: bool = True
+    #: Opt-in hero renderer for `aivideo` shots, in place of the format's `providers.hero_video`
+    #: (`wan-2.2-i2v-a14b`: photographic cutaways that need motion). None keeps the format's.
+    hero_video: str | None = None
+    #: `aivideo` shots an episode may have, in place of the format's `hero_shot_budget`. None keeps it.
+    hero_shot_budget: int | None = None
 
     @property
     def auto(self) -> bool:
         return self.lock_policy == "auto"
+
+    def apply(self, fmt: "Format") -> "Format":
+        """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
+        if self.hero_video is None and self.hero_shot_budget is None:
+            return fmt
+        return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {})},
+                       hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget)
 
     @staticmethod
     def load(channel_dir: Path) -> "ChannelPolicy":
@@ -166,12 +190,61 @@ class ChannelPolicy:
             platforms=platforms, variety_window=int(d.get("variety_window", 10)),
             min_quality=float(d.get("min_quality", 80)),
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
-            require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility)
+            require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
+            presenter_render=d.get("presenter_render"), host_style=d.get("host_style"),
+            cutaway_style=d.get("cutaway_style"), text_gate=bool(d.get("text_gate", True)),
+            hero_video=d.get("hero_video"),
+            hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":
         """channels/<slug>/episodes/<EP> -> the policy of <slug>."""
         return ChannelPolicy.load(Path(episode_root).parents[1])
+
+
+#: What a presenter shot gets when its renderer is not installed, when the config allows it.
+PRESENTER_FALLBACKS = ("kenburns-musetalk",)
+
+
+@dataclass(frozen=True)
+class PresenterRender:
+    """`renderers/<name>.yaml`: which talking-head model renders each storyboard framing, every
+    setting it renders with, and the post chain that finishes its clip. One file is one
+    reproducible configuration: `sha` is the file's sha256, part of every clip's cache key and
+    of its record, so a changed setting can never reuse a clip made under the old one."""
+
+    name: str
+    route: dict
+    default: str
+    fallback: str | None
+    seed_salt: str
+    renderers: dict
+    post: dict
+    guard: dict
+    score: dict | None
+    sha: str
+    #: framing -> a start still beside the host's reference portrait (presenter-v3: one approved, already
+    #: composed still per framing); a framing not named here starts from the storyboard's still.
+    stills: dict = field(default_factory=dict)
+
+    def renderer_for(self, framing: str) -> str:
+        return self.route.get(framing, self.default)
+
+    @staticmethod
+    def load(name: str) -> "PresenterRender":
+        path = ROOT / "renderers" / f"{name}.yaml"
+        d = _load(path)
+        renderers = d.get("renderers") or {}
+        unknown = sorted({*d.get("route", {}).values(), d.get("default")} - set(renderers))
+        if unknown:
+            raise ValueError(f"{path.name}: routes to renderers it does not define: {unknown}")
+        fallback = d.get("fallback")
+        if fallback is not None and fallback not in PRESENTER_FALLBACKS:
+            raise ValueError(f"{path.name}: fallback must be null or one of {PRESENTER_FALLBACKS}, got {fallback!r}")
+        return PresenterRender(name=name, route=dict(d.get("route", {})), default=d["default"],
+                               fallback=fallback, seed_salt=str(d.get("seed_salt", name)),
+                               renderers=renderers, post=d["post"], guard=d["guard"], score=d.get("score"),
+                               sha=hashlib.sha256(path.read_bytes()).hexdigest(), stills=dict(d.get("stills") or {}))
 
 
 @lru_cache(maxsize=1)

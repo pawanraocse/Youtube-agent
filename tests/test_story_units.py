@@ -225,6 +225,31 @@ def test_cuts_inside_a_chunk_land_in_the_pause_after_a_clause():
     assert plan_shots(FMT.mean_shot_seconds_max, timeline, board)[0]["end_ms"] == 3000   # no words: even split
 
 
+def test_a_clause_far_from_the_even_split_does_not_make_a_flash_cut():
+    """EP02 shot 44: a comma 0.66 s into a 4.4 s chunk split in two was taken over the
+    plain gap near the middle. A clause wins only within half a piece of the target."""
+    from studio.render.shotplan import plan_shots
+    tokens = ["In", "March,", "tensions", "in", "the", "Middle", "East", "pushed", "one", "grade"]
+    words = [{"word": w, "start": i * 0.44, "end": i * 0.44 + 0.4} for i, w in enumerate(tokens)]
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 4400, "text": " ".join(tokens)}]
+    board = {"shots": [{"chunk": 0, "prompt": "tanker"}, {"chunk": 0, "prompt": "manifold"}]}
+    first = plan_shots(FMT.mean_shot_seconds_max, timeline, board, words)[0]
+    assert first["end_ms"] == 2180          # the gap after "Middle", not the comma at 860
+
+
+def test_a_storyboard_take_reaches_the_shot_and_only_when_set():
+    """A presenter shot that came out with text burned in is re-rendered on a new seed by
+    giving it `take: 1` in the storyboard; shots without one are unchanged."""
+    from studio.core.schemas import StoryboardShot
+    from studio.render.shotplan import plan_shots
+    timeline = [{"beat_id": "b0", "start_ms": 0, "end_ms": 2000, "text": "a"},
+                {"beat_id": "b0", "start_ms": 2000, "end_ms": 4000, "text": "b"}]
+    board = {"shots": [StoryboardShot(chunk=0, prompt="host at the map", motion="presenter", take=1).model_dump(),
+                       StoryboardShot(chunk=1, prompt="a ship at sea").model_dump()]}
+    shots = plan_shots(FMT.mean_shot_seconds_max, timeline, board)
+    assert shots[0]["take"] == 1 and "take" not in shots[1]
+
+
 def test_clause_snap_never_breaks_a_cap_when_no_gap_fits():
     """Review MINOR: one held word across a boundary used to leave a 4.9 s piece."""
     from studio.render.shotplan import plan_shots
@@ -282,10 +307,103 @@ def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):
     (tmp_path / "vo").mkdir()
     tts, line = Tts(), "the oceans were never what ran short"
     fast = tts.speak(line, tmp_path / "vo" / "a.wav", voice="v")
-    slow = _paced(ctx, tts, line, "v", "en", fast)
-    assert slow != fast and tts.calls[-1] == round(170 / 240, 3)
-    assert _paced(ctx, tts, line, "v", "en", slow) == slow          # in the band now: kept
-    assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == fast   # no speed control: untouched
+    slow, speed = _paced(ctx, tts, line, "v", "en", fast)
+    assert slow != fast and tts.calls[-1] == speed == round(170 / 240, 3)
+    assert _paced(ctx, tts, line, "v", "en", slow)[0] == slow       # in the band now: kept
+    assert _paced(ctx, SimpleNamespace(), line, "v", "en", fast) == (fast, None)   # no speed control
+
+
+def test_the_pace_band_scales_with_the_chosen_speed(tmp_path):
+    """The operator chose speed 1.1 (2026-11-28). A band fixed at 185 wpm would slow those lines
+    straight back down, so the band is scaled by the base speed: 185 x 1.1 = 203.5 wpm."""
+    from types import SimpleNamespace
+    import numpy as np
+    import soundfile as sf
+    from studio.stages.media import _paced
+
+    class Tts:                                  # 3.25 words a second at speed 1.0 = 195 wpm
+        speed = 1.1
+        calls = []
+
+        def speak(self, text, out, *, voice, lang="en", speed=None):
+            self.calls.append(speed)
+            sf.write(str(out), np.zeros(int(16000 * len(text.split()) / 3.25)), 16000)
+            return out
+
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "k"}))
+    (tmp_path / "vo").mkdir()
+    tts, line = Tts(), "the oceans were never what ran short"
+    wav = tts.speak(line, tmp_path / "vo" / "a.wav", voice="v")
+    assert _paced(ctx, tts, line, "v", "en", wav) == (wav, 1.1)      # 195 wpm is inside 203.5
+
+
+def test_stills_take_the_channel_host_and_cutaway_styles_else_the_episode_style():
+    """EP02's painted episode style made the host look painted, and then the painted cutaways beside
+    her photographed shots did the same (operator and B7E, 2026-11-28)."""
+    from studio.stages.media import _still_style
+    board = {"style": "editorial illustration, painted finish"}
+    host, cutaway = {"character_ids": ["host-01"]}, {"character_ids": []}
+    assert _still_style("a 35mm portrait", "a 35mm landscape", board, host) == "a 35mm portrait"
+    assert _still_style("a 35mm portrait", "a 35mm landscape", board, cutaway) == "a 35mm landscape"
+    assert _still_style("a 35mm portrait", None, board, cutaway) == board["style"]   # no cutaway_style
+    assert _still_style(None, None, board, host) == board["style"]                   # neither: as before
+
+
+def test_pauses_are_capped_by_the_format():
+    from studio.stages.media import _pauses
+    chunks = [{"beat_id": "b1", "pause_ms": 1000}, {"beat_id": "b1", "pause_ms": 200},
+              {"beat_id": "b1", "pause_ms": 800}, {"beat_id": "b2", "pause_ms": 1200}]
+    assert _pauses(chunks, {"pause_cap_ms": 300, "beat_pause_cap_ms": 500}) == [300, 200, 500, 500]
+    assert _pauses(chunks, {}) == [1000, 200, 800, 1200]                 # no caps: as written
+
+
+def test_a_line_heard_wrong_is_voiced_again_and_the_closest_take_kept(tmp_path):
+    """Task 10 (09-LANDSCAPE item 14): a line over WER_LIMIT is retaken slower, retakes stop
+    at the first pass, a worse retake never replaces a better take, and an aligner that does
+    not transcribe triggers nothing."""
+    from types import SimpleNamespace
+    import numpy as np
+    import soundfile as sf
+    from studio.stages.media import _retaken
+
+    class Tts:
+        speed = 1.0
+
+        def __init__(self):
+            self.calls = []
+
+        def speak(self, text, out, *, voice, lang="en", speed=None):
+            self.calls.append(speed)
+            sf.write(str(out), np.zeros(1600), 16000)
+            out.with_suffix(".speed").write_text(str(speed))
+            return out
+
+    class Align:                                # WER by the speed the take was spoken at
+        def __init__(self, wer_at):
+            self.wer_at, self.last_wer = wer_at, None
+
+        def align(self, audio, text):
+            sp = audio.with_suffix(".speed")
+            self.last_wer = self.wer_at.get(float(sp.read_text()) if sp.exists() else 1.0)
+            return [{"word": text, "start": 0.0, "end": 0.1}]
+
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "k"}))
+    (tmp_path / "vo").mkdir()
+    base = tmp_path / "base.wav"
+    sf.write(str(base), np.zeros(1600), 16000)
+    args = ("spoken", "written", "v", "en", base, 1.0)
+
+    tts = Tts()                                 # first retake passes: no second one
+    wav, _, wer, tried = _retaken(ctx, tts, Align({1.0: 0.4, 0.94: 0.1}), *args)
+    assert (wer, tried, tts.calls) == (0.1, [0.4, 0.1], [0.94]) and wav != base
+
+    tts = Tts()                                 # both fail: the closer one is kept
+    wav, _, wer, tried = _retaken(ctx, tts, Align({1.0: 0.4, 0.94: 0.2, 0.88: 0.3}), *args)
+    assert (wer, tried) == (0.2, [0.4, 0.2, 0.3]) and wav.with_suffix(".speed").read_text() == "0.94"
+
+    tts = Tts()                                 # passes first time, or no transcript: untouched
+    for wer_at in ({1.0: 0.1}, {}):
+        assert _retaken(ctx, tts, Align(wer_at), *args)[0] == base and tts.calls == []
 
 
 def test_storyboard_refuses_a_still_that_asks_for_the_shape_of_the_world():
@@ -314,3 +432,27 @@ def test_a_vertical_hook_is_its_own_line_cut_at_a_word_never_a_stub():
     assert hook.endswith("…") and line.startswith(hook[:-1])
     assert line.split()[len(hook[:-1].split()) - 1].rstrip(",") == hook[:-1].split()[-1]   # whole words only
     assert _hook("  Short   line.  ") == "Short line."
+
+
+def test_a_vertical_spans_its_whole_clippable_beat_not_one_chunk():
+    """EP02 posted 1-second verticals: each clippable voice-over chunk was cut on its own."""
+    from studio.stages.media import _clip_spans
+    beats = {"hook": {"clippable": True}, "setup": {"clippable": False}, "payoff": {"clippable": True}}
+    timeline = [{"beat_id": "hook", "start_ms": 0, "end_ms": 4000, "text": "Ships slowed."},
+                {"beat_id": "hook", "start_ms": 4200, "end_ms": 9000, "text": "On every route."},
+                {"beat_id": "setup", "start_ms": 9200, "end_ms": 20000, "text": "Not clipped."},
+                {"beat_id": "payoff", "start_ms": 20000, "end_ms": 60000, "text": "First half."},
+                {"beat_id": "payoff", "start_ms": 60000, "end_ms": 115000, "text": "Second half."},
+                {"beat_id": "hook", "start_ms": 115000, "end_ms": 118000, "text": "A later run."}]
+    spans = _clip_spans(timeline, beats, max_ms=90_000)
+    assert [(s["beat_id"], s["start_ms"], s["end_ms"], s["text"]) for s in spans] == [
+        ("hook", 0, 9000, "Ships slowed."),            # both chunks, one vertical
+        ("payoff", 20000, 60000, "First half."),       # ends on the last sentence that fits 90 s
+        ("hook", 115000, 118000, "A later run.")]      # a beat that recurs later is its own moment
+
+
+def test_a_single_chunk_longer_than_the_cap_is_cut_at_the_cap():
+    from studio.stages.media import _clip_spans
+    spans = _clip_spans([{"beat_id": "b", "start_ms": 1000, "end_ms": 200_000, "text": "Long."}],
+                        {"b": {"clippable": True}}, max_ms=90_000)
+    assert [(s["start_ms"], s["end_ms"]) for s in spans] == [(1000, 91_000)]

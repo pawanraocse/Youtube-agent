@@ -94,6 +94,31 @@ def _fit(img, longest: int):
     return img.resize((max(16, int(w * scale) // 16 * 16), max(16, int(h * scale) // 16 * 16)))
 
 
+#: A generated clip shorter than its shot is slowed to fill it, at most this much: past it,
+#: motion visibly stutters.
+MAX_STRETCH = 2.0
+
+
+def conform(raw: Path, out: Path, *, frames: int, fps: int, duration_ms: int, width: int, height: int) -> Path:
+    """Conform a generated clip to the master: width x height at 30 fps, exactly the shot's length.
+    A clip shorter than its shot is slowed to fill it (at most MAX_STRETCH), then any remainder
+    holds its last frame — under a second, so the freeze check never trips on it."""
+    seconds = duration_ms / 1000
+    natural = frames / fps
+    stretch = min(MAX_STRETCH, max(1.0, seconds / natural))
+    # Fill then crop: a model's native size (1280x704 is 1.818:1) is rarely the master's 1.778:1,
+    # so a plain scale would squash the picture.
+    vf = (f"setpts={stretch:.4f}*PTS,scale={width}:{height}:flags=lanczos"
+          f":force_original_aspect_ratio=increase,crop={width}:{height},fps=30,"
+          f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - natural * stretch) + 0.1:.3f},"
+          f"trim=duration={seconds:.3f},format=yuv420p")
+    subprocess.run([*FFMPEG, "-i", str(raw),
+                    "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                    str(out.with_suffix(".tmp.mp4"))], check=True, capture_output=True)
+    out.with_suffix(".tmp.mp4").replace(out)
+    return out
+
+
 class Flux2KleinImage:
     """Text-to-image, and reference-conditioned image when a character is on screen."""
 
@@ -118,7 +143,7 @@ class Flux2KleinImage:
         return _RESIDENT["flux"]
 
     def generate(self, prompt: str, out: Path, *, width: int, height: int,
-                 reference: Path | list[Path] | None = None, lora: str | None = None) -> Path:
+                 reference: Path | list[Path] | None = None, lora: str | None = None, take: int = 0) -> Path:
         import torch
         from PIL import Image
         refs = [reference] if isinstance(reference, (str, Path)) else list(reference or [])
@@ -135,7 +160,7 @@ class Flux2KleinImage:
                 kwargs["image"] = [_fit(Image.open(r).convert("RGB"), 768) for r in refs]
             image = pipe(prompt=prompt, width=gw, height=gh, num_inference_steps=self.steps,
                          guidance_scale=1.0,
-                         generator=torch.Generator("cuda").manual_seed(_seed(prompt, *refs)),
+                         generator=torch.Generator("cuda").manual_seed(_seed(prompt, *refs, *([take] if take else []))),
                          **kwargs).images[0]
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".tmp.png")
@@ -151,13 +176,17 @@ class WanI2V:
     Two phases, because the 5.7B UMT5 encoder and the 5B transformer do not fit the
     card together even in NF4 (measured: out of memory while loading both). Phase 1
     loads the encoder alone, embeds every pending prompt and frees it; phase 2 loads
-    the transformer and VAE and renders. Measured on the RTX 5070 Laptop, 2026-11-15:
-    encoder peak 5.86 GiB; transformer resident 3.98 GiB, peak 6.18 GiB; 49 frames at
-    1280x704 and 20 steps in 311 s. In a full film (fablelab, 22 clips): 5:08-5:13 per
+    the transformer and VAE and renders. Measured on the RTX 5070 Laptop: encoder peak
+    3996 MiB allocated, 4086 MiB reserved, 11 s per encode with its embedding table on the
+    CPU (2026-11-30); transformer resident 3.98 GiB, peak 6.18 GiB; 49 frames at 1280x704
+    and 20 steps in 311 s (2026-11-15). In a full film (fablelab, 22 clips): 5:08-5:13 per
     clip with the VRAM cap, peak 7735 MiB on the card.
     """
 
     REPO = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    # umT5 with its embedding table on the CPU and every other module on the card.
+    ENCODER_DEVICES = {"shared": "cpu", "encoder.embed_tokens": "cpu", "encoder.block": "cuda",
+                       "encoder.final_layer_norm": "cuda", "encoder.dropout": "cuda"}
     NEGATIVE = ("static, frozen, blurry, distorted face, deformed hands, extra limbs, text, "
                 "watermark, flicker, morphing")
 
@@ -180,6 +209,7 @@ class WanI2V:
     def prepare(self, jobs: list[tuple[Path, str]]) -> None:
         """Phase 1: embed every prompt (and the negative) with the encoder alone."""
         import torch
+        from safetensors import safe_open
         from transformers import AutoTokenizer, BitsAndBytesConfig, UMT5EncoderModel
         texts = []
         for t in {self._prompt(s, m) for s, m in jobs} | {self.NEGATIVE}:
@@ -197,16 +227,26 @@ class WanI2V:
             tok = AutoTokenizer.from_pretrained(self.REPO, subfolder="tokenizer")
             enc = _nf4_once(
                 "wan-umt5",
+                # The build keeps the table on the CPU too: quantising with it on the card
+                # ran out of memory the same way the reload did.
                 lambda: UMT5EncoderModel.from_pretrained(
-                    self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16, device_map="cuda",
+                    self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16,
+                    device_map=self.ENCODER_DEVICES,
                     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                           bnb_4bit_compute_dtype=torch.bfloat16)),
-                lambda p: UMT5EncoderModel.from_pretrained(p, torch_dtype=torch.bfloat16, device_map="cuda"))
+                                                           bnb_4bit_compute_dtype=torch.bfloat16,
+                                                           llm_int8_enable_fp32_cpu_offload=True)),
+                self._load_saved_encoder)
+            # The embedding table is 1.96 GiB of bf16 that NF4 leaves unquantised. On the
+            # card, the reload of the saved copy ran out of memory under the VRAM cap
+            # (2026-11-30); looked up on the CPU, the encode peaks at 3.9 GiB instead of 5.7.
+            with safe_open(str(NF4_DIR / "wan-umt5" / "model.safetensors"), "pt") as f:
+                table = f.get_tensor("shared.weight")
             for text in texts:
                 ids = tok([text], padding="max_length", max_length=512, truncation=True,
                           return_tensors="pt")
                 with torch.no_grad():
-                    e = enc(ids.input_ids.cuda(), ids.attention_mask.cuda()).last_hidden_state
+                    x = torch.nn.functional.embedding(ids.input_ids, table).cuda()
+                    e = enc(inputs_embeds=x, attention_mask=ids.attention_mask.cuda()).last_hidden_state
                 n = int(ids.attention_mask.sum())
                 # Zero the padding exactly as the pipeline's own encode does.
                 e = torch.cat([e[:, :n], e.new_zeros(1, 512 - n, e.shape[-1])], 1)
@@ -215,8 +255,20 @@ class WanI2V:
                 tmp = self._embed_path(text).with_suffix(".tmp")
                 torch.save(self._embeds[text], tmp)
                 tmp.replace(self._embed_path(text))
-            del enc
+            del enc, table
             _evict("")
+
+    @staticmethod
+    def _load_saved_encoder(path: Path):
+        """Every module on the card except the embedding table, which stays on the CPU
+        (see `prepare`). bitsandbytes refuses a CPU module without the offload flag, and
+        the flag must go in through the saved config, which overrides a passed one."""
+        import torch
+        from transformers import AutoConfig, UMT5EncoderModel
+        cfg = AutoConfig.from_pretrained(path)
+        cfg.quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
+        return UMT5EncoderModel.from_pretrained(
+            path, config=cfg, torch_dtype=torch.bfloat16, device_map=WanI2V.ENCODER_DEVICES)
 
     @staticmethod
     def _embed_path(text: str) -> Path:
@@ -242,7 +294,7 @@ class WanI2V:
             _RESIDENT["wan"] = pipe
         return _RESIDENT["wan"]
 
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path:
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
         import torch
         from diffusers.utils import export_to_video
         from PIL import Image
@@ -258,7 +310,7 @@ class WanI2V:
                          negative_prompt_embeds=self._embeds[self.NEGATIVE].to("cuda"),
                          height=self.height, width=self.width, num_frames=frames,
                          num_inference_steps=self.steps, guidance_scale=5.0,
-                         generator=torch.Generator("cpu").manual_seed(_seed(still.name, prompt))
+                         generator=torch.Generator("cpu").manual_seed(_seed(still.name, prompt, *([take] if take else [])))
                          ).frames[0]
             # Release this clip's activations before the next one: frame counts differ
             # per shot, and cached blocks of the old sizes otherwise accumulate.
@@ -266,23 +318,8 @@ class WanI2V:
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = out.with_suffix(".raw.mp4")
         export_to_video(video, str(raw), fps=self.fps)
-        # Conform to the master: 1920x1080 at 30 fps, exactly the shot's length. A
-        # generated clip shorter than its shot is slowed to fill it (at most 2x, the
-        # point past which motion visibly stutters), then any remainder holds its
-        # last frame — under a second, so the freeze check never trips on it.
-        seconds = duration_ms / 1000
-        natural = frames / self.fps
-        stretch = min(2.0, max(1.0, seconds / natural))
-        # Fill then crop: 1280x704 is 1.818:1 and the master 1.778:1, so a plain
-        # scale would squash the picture by 2%.
-        vf = (f"setpts={stretch:.4f}*PTS,scale={self.out_width}:{self.out_height}:flags=lanczos"
-              f":force_original_aspect_ratio=increase,crop={self.out_width}:{self.out_height},fps=30,"
-              f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - natural * stretch) + 0.1:.3f},"
-              f"trim=duration={seconds:.3f},format=yuv420p")
-        subprocess.run([*FFMPEG, "-i", str(raw),
-                        "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-                        str(out.with_suffix(".tmp.mp4"))], check=True, capture_output=True)
-        out.with_suffix(".tmp.mp4").replace(out)
+        conform(raw, out, frames=frames, fps=self.fps, duration_ms=duration_ms,
+                width=self.out_width, height=self.out_height)
         raw.unlink(missing_ok=True)
         return out
 
@@ -298,6 +335,14 @@ class HybridVideo:
         # `flat` is for supplied images — screenshots, charts — which must never be
         # depth-warped: a UI bent by parallax is a misrepresentation of the product.
         self.camera, self.hero, self.flat = camera, hero, flat
+        # A hero with its own VERSION (Wan2.2-I2V-A14B) is in every clip's key, so its clips never
+        # stand in for the 5B's; the 5B has none, which keeps every existing clip's key as it was.
+        if getattr(hero, "VERSION", None):
+            self.VERSION = f"{HybridVideo.VERSION}+{hero.VERSION}"
+
+    def licences(self) -> dict[str, str]:
+        """Weights the hero loads beyond the one its provider name stands for, for check_licences."""
+        return self.hero.licences() if hasattr(self.hero, "licences") else {}
 
     def prepare(self, jobs: list[tuple[Path, str]]) -> None:
         """Batch any per-shot setup the hero renderer needs before the first clip."""
@@ -305,8 +350,9 @@ class HybridVideo:
         if hero_jobs and self.hero is not None and hasattr(self.hero, "prepare"):
             self.hero.prepare(hero_jobs)
 
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str) -> Path:
+    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
         kind = motion.partition(":")[0]
         target = (self.hero if kind == "aivideo" and self.hero is not None
                   else self.flat if kind == "flat" and self.flat is not None else self.camera)
-        return target.animate(still, out, duration_ms=duration_ms, motion=motion)
+        # Only the hero takes another seed (B6's text gate); the camera moves are deterministic.
+        return target.animate(still, out, duration_ms=duration_ms, motion=motion, **({"take": take} if take else {}))
