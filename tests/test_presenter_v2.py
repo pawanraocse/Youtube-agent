@@ -56,3 +56,30 @@ def test_v2_1_writes_the_shots_direction_into_longcats_prompt_once_and_frames_a_
     assert rec["renderer"] == "longcat" and rec["seed"] == fake.seed == 4
     assert fake.prompt.startswith("The host alone. Sequence of events: from 0 to 1 second she nods. Character acting:")
     assert fake.prompt.count("Sequence of events") == 1 and '"' not in fake.prompt
+
+
+# presenter-v2 (Task 9, not adopted): kept in the working tree beside its uncommitted config.
+
+def test_v2_is_v1_with_the_longcat_route_the_acting_prompt_and_a_camera():
+    """presenter-v2 (10-LIVELY.md): medium and close go to LongCat; LongCat's prompt carries the shot's
+    acting direction and no longer asks for a static camera; the post chain has a camera; seeds stay v1's."""
+    v2 = PresenterRender.load("presenter-v2")
+    assert v2.renderer_for("medium") == v2.renderer_for("close") == "longcat"
+    assert {v2.renderer_for(f) for f in ("wide", "establishing", "insert")} == {"s2v"}
+    assert v2.seed_salt == CFG.seed_salt and v2.guard == CFG.guard and v2.score == CFG.score
+    lc = v2.renderers["longcat"]
+    assert lc["prompt"].startswith("{shot}. Character acting:") and "Static camera" not in lc["prompt"]
+    assert {k: v for k, v in lc.items() if k != "prompt"} == {k: v for k, v in CFG.renderers["longcat"].items()
+                                                               if k != "prompt"}
+    assert v2.renderers["s2v"] == CFG.renderers["s2v"]
+    assert {k: v for k, v in v2.post.items() if k != "camera"} == CFG.post
+    cam = v2.post["camera"]
+    assert cam["framings"]["close"]["zoom"] > cam["framings"]["medium"]["zoom"] > 1
+    assert P.Presenter(v2).VERSION != P.Presenter(CFG).VERSION
+    assert P.Presenter(v2).licences() == P.Presenter(CFG).licences()
+
+
+def test_v2_writes_the_shots_direction_into_longcats_prompt_once(tmp_path, monkeypatch):
+    fake, _ = _render_one(PresenterRender.load("presenter-v2"), tmp_path, monkeypatch)
+    assert fake.prompt.startswith("The host alone. Sequence of events: from 0 to 1 second she nods. Character acting:")
+    assert fake.prompt.count("Sequence of events") == 1 and '"' not in fake.prompt

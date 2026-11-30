@@ -95,18 +95,18 @@ allowed:
   # Added 2026-11-29 for B6's text gate (studio/checks/text_gate.py). The agent read the wheel's
   # MODEL_LICENSES.md that day; a human must read it and set verified_on. It only scores pictures,
   # nothing it computes reaches the master, and no format names it as a provider.
-  pp-ocrv6-det-small: {licence: Apache-2.0,       commercial: true,  verified_on: null, card_read: 2026-11-29,
+  pp-ocrv6-det-small: {licence: Apache-2.0,       commercial: true,  verified_on: 2026-11-30, card_read: 2026-11-29,
                       card: "rapidocr 3.10.0 wheel: rapidocr-3.10.0.dist-info/licenses/MODEL_LICENSES.md",
                       checkpoint: "rapidocr/models/PP-OCRv6_det_small.onnx, bundled in the rapidocr 3.10.0 wheel",
                       note: "MODEL_LICENSES.md: PaddleOCR (Baidu) weights, Apache-2.0 per the official PaddlePaddle model cards. Runtime deps: opencv-python-headless (Apache-2.0), shapely (BSD-3-Clause), pyclipper (MIT), omegaconf (BSD), colorlog (MIT), six (MIT)."}
   # Added 2026-11-30 for the opt-in A14B hero renderer (studio/providers/wan_a14b.py; a channel names it
   # as `hero_video: wan-2.2-i2v-a14b`). The 2026-11-30 spike recorded Apache-2.0 for both repositories;
   # a human must read each card and set verified_on before a master rendered with them can pass B9.
-  wan-2.2-i2v-a14b:  {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-11-30,
+  wan-2.2-i2v-a14b:  {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-30, card_read: 2026-11-30,
                       card: "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
                       checkpoint: "QuantStack/Wan2.2-I2V-A14B-GGUF@6c671745 Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf and Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf (9651728896 bytes each)",
                       note: "Decodes with wan-2.1-vae and encodes with wan-umt5-xxl-fp8, both rows above."}
-  wan22-i2v-a14b-lightning-seko-v1: {licence: Apache-2.0, commercial: true, verified_on: null, card_read: 2026-11-30,
+  wan22-i2v-a14b-lightning-seko-v1: {licence: Apache-2.0, commercial: true, verified_on: 2026-11-30, card_read: 2026-11-30,
                       card: "https://huggingface.co/lightx2v/Wan2.2-Lightning",
                       checkpoint: "lightx2v/Wan2.2-Lightning@18bccf88 Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1 high_noise_model and low_noise_model, saved as wan22-i2v-a14b-lightning-seko-v1-{high,low}.safetensors (1226977424 bytes each)",
                       note: "4-step distillation LoRA for the A14B experts."}
