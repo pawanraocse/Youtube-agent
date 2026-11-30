@@ -8,7 +8,7 @@ lives in the format file rather than in code.
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -148,10 +148,22 @@ class ChannelPolicy:
     #: B6's text gate: a generated cutaway still or hero clip with lettering in it is drawn again
     #: from another seed (`checks/text_gate.py`). On unless a channel turns it off.
     text_gate: bool = True
+    #: Opt-in hero renderer for `aivideo` shots, in place of the format's `providers.hero_video`
+    #: (`wan-2.2-i2v-a14b`: photographic cutaways that need motion). None keeps the format's.
+    hero_video: str | None = None
+    #: `aivideo` shots an episode may have, in place of the format's `hero_shot_budget`. None keeps it.
+    hero_shot_budget: int | None = None
 
     @property
     def auto(self) -> bool:
         return self.lock_policy == "auto"
+
+    def apply(self, fmt: "Format") -> "Format":
+        """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
+        if self.hero_video is None and self.hero_shot_budget is None:
+            return fmt
+        return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {})},
+                       hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget)
 
     @staticmethod
     def load(channel_dir: Path) -> "ChannelPolicy":
@@ -180,7 +192,9 @@ class ChannelPolicy:
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
             require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style"),
-            cutaway_style=d.get("cutaway_style"), text_gate=bool(d.get("text_gate", True)))
+            cutaway_style=d.get("cutaway_style"), text_gate=bool(d.get("text_gate", True)),
+            hero_video=d.get("hero_video"),
+            hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":

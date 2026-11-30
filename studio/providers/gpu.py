@@ -94,6 +94,31 @@ def _fit(img, longest: int):
     return img.resize((max(16, int(w * scale) // 16 * 16), max(16, int(h * scale) // 16 * 16)))
 
 
+#: A generated clip shorter than its shot is slowed to fill it, at most this much: past it,
+#: motion visibly stutters.
+MAX_STRETCH = 2.0
+
+
+def conform(raw: Path, out: Path, *, frames: int, fps: int, duration_ms: int, width: int, height: int) -> Path:
+    """Conform a generated clip to the master: width x height at 30 fps, exactly the shot's length.
+    A clip shorter than its shot is slowed to fill it (at most MAX_STRETCH), then any remainder
+    holds its last frame — under a second, so the freeze check never trips on it."""
+    seconds = duration_ms / 1000
+    natural = frames / fps
+    stretch = min(MAX_STRETCH, max(1.0, seconds / natural))
+    # Fill then crop: a model's native size (1280x704 is 1.818:1) is rarely the master's 1.778:1,
+    # so a plain scale would squash the picture.
+    vf = (f"setpts={stretch:.4f}*PTS,scale={width}:{height}:flags=lanczos"
+          f":force_original_aspect_ratio=increase,crop={width}:{height},fps=30,"
+          f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - natural * stretch) + 0.1:.3f},"
+          f"trim=duration={seconds:.3f},format=yuv420p")
+    subprocess.run([*FFMPEG, "-i", str(raw),
+                    "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
+                    str(out.with_suffix(".tmp.mp4"))], check=True, capture_output=True)
+    out.with_suffix(".tmp.mp4").replace(out)
+    return out
+
+
 class Flux2KleinImage:
     """Text-to-image, and reference-conditioned image when a character is on screen."""
 
@@ -266,23 +291,8 @@ class WanI2V:
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = out.with_suffix(".raw.mp4")
         export_to_video(video, str(raw), fps=self.fps)
-        # Conform to the master: 1920x1080 at 30 fps, exactly the shot's length. A
-        # generated clip shorter than its shot is slowed to fill it (at most 2x, the
-        # point past which motion visibly stutters), then any remainder holds its
-        # last frame — under a second, so the freeze check never trips on it.
-        seconds = duration_ms / 1000
-        natural = frames / self.fps
-        stretch = min(2.0, max(1.0, seconds / natural))
-        # Fill then crop: 1280x704 is 1.818:1 and the master 1.778:1, so a plain
-        # scale would squash the picture by 2%.
-        vf = (f"setpts={stretch:.4f}*PTS,scale={self.out_width}:{self.out_height}:flags=lanczos"
-              f":force_original_aspect_ratio=increase,crop={self.out_width}:{self.out_height},fps=30,"
-              f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - natural * stretch) + 0.1:.3f},"
-              f"trim=duration={seconds:.3f},format=yuv420p")
-        subprocess.run([*FFMPEG, "-i", str(raw),
-                        "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-an",
-                        str(out.with_suffix(".tmp.mp4"))], check=True, capture_output=True)
-        out.with_suffix(".tmp.mp4").replace(out)
+        conform(raw, out, frames=frames, fps=self.fps, duration_ms=duration_ms,
+                width=self.out_width, height=self.out_height)
         raw.unlink(missing_ok=True)
         return out
 
@@ -298,6 +308,14 @@ class HybridVideo:
         # `flat` is for supplied images — screenshots, charts — which must never be
         # depth-warped: a UI bent by parallax is a misrepresentation of the product.
         self.camera, self.hero, self.flat = camera, hero, flat
+        # A hero with its own VERSION (Wan2.2-I2V-A14B) is in every clip's key, so its clips never
+        # stand in for the 5B's; the 5B has none, which keeps every existing clip's key as it was.
+        if getattr(hero, "VERSION", None):
+            self.VERSION = f"{HybridVideo.VERSION}+{hero.VERSION}"
+
+    def licences(self) -> dict[str, str]:
+        """Weights the hero loads beyond the one its provider name stands for, for check_licences."""
+        return self.hero.licences() if hasattr(self.hero, "licences") else {}
 
     def prepare(self, jobs: list[tuple[Path, str]]) -> None:
         """Batch any per-shot setup the hero renderer needs before the first clip."""

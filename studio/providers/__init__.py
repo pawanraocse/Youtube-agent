@@ -126,10 +126,23 @@ def _image(name: str):
     raise SystemExit(f"image provider {name!r} is not wired")
 
 
+def _hero(name: str | None):
+    """The renderer for `aivideo` shots, by `hero_video` (a format's, or a channel's opt-in)."""
+    if name is None:
+        return None
+    if name == "wan-2.2-5b-ti2v":
+        from studio.providers.gpu import WanI2V
+        return WanI2V()
+    if name == "wan-2.2-i2v-a14b":
+        from studio.providers.wan_a14b import WanA14B
+        return WanA14B()
+    raise SystemExit(f"hero video provider {name!r} is not wired")
+
+
 def _video(name: str, hero: str | None):
     from studio.providers.gpu import HybridVideo, WanI2V
     from studio.providers.kenburns import KenBurns
-    hero_p = WanI2V() if hero == "wan-2.2-5b-ti2v" else None
+    hero_p = _hero(hero)
     if name == "kenburns":
         return HybridVideo(KenBurns(), hero_p)
     if name == "parallax":

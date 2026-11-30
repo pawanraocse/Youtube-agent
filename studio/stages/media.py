@@ -5,6 +5,7 @@ Each takes the episode `Context` and returns the path of its principal artefact.
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -270,13 +271,14 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     return done
 
 
-def _text_gate(ctx: Context):
+def _text_gate(ctx: Context, generated: bool = False):
     """The text gate's scorer, or None: real renders only, unless the channel turns it off.
-    A mock still is a coloured grid and the detector is not installed for the mock walk."""
+    A mock still is a coloured grid and the detector is not installed for the mock walk.
+    `generated`: the stricter scorer for a hero (Wan) clip, which invents pixels the still never had."""
     if not (ctx.policy.text_gate and ctx.providers.get("_real")):
         return None
     from studio.checks.text_gate import measure
-    return measure
+    return functools.partial(measure, generated=True) if generated else measure
 
 
 def _gate_record(gated: list[dict], kind: str, shots: list[int], tried: list[dict]) -> None:
@@ -377,7 +379,7 @@ def b6_shots(ctx: Context) -> Path:
     plates = _plates(image, refs)
 
     # Pass 1: stills (GPU image model resident). One per storyboard entry.
-    gate = _text_gate(ctx)
+    gate, hero_gate = _text_gate(ctx), _text_gate(ctx, generated=True)
     gated: list[dict] = []
     redraw: dict[str, tuple] = {}
     stills = _stills(ctx, shots, board, cast, plates, image, gate, gated, redraw)
@@ -446,7 +448,7 @@ def b6_shots(ctx: Context) -> Path:
                 lambda take: base if not take else base.with_name(f"{hash_inputs(base.stem, take)[:16]}.mp4"),
                 lambda take, out: video.animate(stills[s["still_key"]], out, duration_ms=frame_ms(s),
                                                 motion=motion[s["idx"]], **({"take": take} if take else {})),
-                gate)
+                hero_gate)
             _gate_record(gated, "clip", [s["idx"]], tried)
         elif not clip.exists():
             video.animate(stills[s["still_key"]], clip, duration_ms=frame_ms(s),
