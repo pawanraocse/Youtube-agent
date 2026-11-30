@@ -1,0 +1,23 @@
+{
+  "target_sha": "ae3257ebb52eb408",
+  "category": "none",
+  "platforms": {
+    "youtube-long": "pass",
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass",
+    "linkedin": "pass"
+  },
+  "issues": [
+    "advisory, not blocking: category is none. The video explains shipping economics using cited figures (Alphaliner, Lloyd's Register, Wartsila, BIMCO, Maersk) and gives no investment, trading or financial advice, so the AI-host sensitive-category rule does not apply",
+    "advisory, not blocking: likeness. The host-01 portrait sha256 a8ec266a... matches the attested file. presenter-v2.3 starts from the attested stills dcc3997ce3a3 (close), a5a703a4d459 (medium) and 21ea197a5e88 (wide), each with its own signed entry dated 2026-11-28. I checked frames from host shots 2, 3, 8, 27, 52 and 81 (about 6.9, 8.7, 23.2, 88.1, 170.4 and 265.9 s) by eye. They match the cast canon, and none resembles a real person I can identify. identity.json similarity is null on all six because DEBT-005 has no face-embedding model, so drift from the reference was not checked by machine",
+    "advisory, not blocking: none of the 38 Ken Burns cutaways shows an identifiable face, a minor, a weapon, violence or a brand livery. Background figures in shots 10, 17, 38, 42, 45 and 55 are small or unfocused",
+    "advisory, not blocking: the cutaways now use a photographic style. Shot 44 (~148.8 s, a generic coastline under the 'tensions in the Middle East' line) and shot 68 (~222.5 s, surf under 'around the Cape of Good Hope') are realistic but generic. Neither names a place on screen or claims to show an event, and disclosure.json flags AI content on every platform. They depend on that label, so it must not be dropped",
+    "advisory, not blocking: packaging title 2 'Slower Ships Burn 59% Less Fuel' states Wartsila's calculated round-trip figure for a cut from 27 to 18 knots as a general fact. The video pays it off and qualifies it (~'That is a calculation', 'Count it, and the 59 percent shrinks'). On LinkedIn, prefer title 1, 3 or 4",
+    "advisory, not blocking: the quote card '\"possibly to save fuel\"' (~271 s) is credited 'BIMCO via The Maritime Executive, September 2026'. It matches script chunk 'BIMCO said container ships were sailing slower, possibly to save fuel' and is not fabricated",
+    "disclosure: disclosure.json is complete. It lists models flux2-klein-4b, kenburns, kokoro-82m and longcat-video-avatar-1.6, and voice kokoro-82m:af_heart. shots.json has no Wan motion, so no model is missing. ai_generated is true and platform_flags are true for all six platforms. B11 must append 'Made with AI' to the description and set TikTok is_aigc, and YouTube needs its altered or synthetic content flag because the host is a realistic AI person",
+    "out of scope: music.json cleared_for still omits linkedin. The bed is procedural own work, so this is not a policy failure, but check_master's music_clearance check will flag it"
+  ],
+  "passed": true
+}

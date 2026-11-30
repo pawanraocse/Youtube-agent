@@ -1,0 +1,39 @@
+{
+  "target_sha": "c29ba91a748fcf11",
+  "score": 100.0,
+  "dimensions": {
+    "pacing": 8,
+    "continuity": 8,
+    "line_match": 8,
+    "variety": 8
+  },
+  "worst": [
+    {
+      "where": "shot 81",
+      "problem": "The dark matte halo beside the host's hair is still there in medium host shots 3, 8, 27 and 81 (left of the hair, about x340-380, y380-440 in 81). Against the blurred map-room background it gives the composite away.",
+      "fix": "Dilate the person matte by about 12 px and feather it by 8 px before blurring the background, or fill from a clean plate. Re-render only host clips 3, 8, 27 and 81."
+    },
+    {
+      "where": "shot 65",
+      "problem": "Under 'And the one route that sped up?' the white plumes rising off the deck and beside the bridge read as smoke or fire, not as bow spray.",
+      "fix": "Re-render shot 65 with 'spray only at the bow and along the waterline, clear air above deck'."
+    },
+    {
+      "where": "shot 17",
+      "problem": "Variety stays thin: fuel hoses back to back in 17 and 18, grey deck machines in 41 and 80, and five lone-ship aerials (0, 15, 24, 37, 65). The new shot 63 is a terminal aerial, not a sixth lone-ship one.",
+      "fix": "Swap shot 17 for a bunker-barge gauge with no numerals, and swap 80 for a crew-side insert. Next storyboard: one shot per prop and at most three lone-ship aerials."
+    }
+  ],
+  "issues": [
+    "shot 63: the new clip b7276f641bdc8359.mp4 fits 'For some goods, Wartsila adds, cargo owners might also pay more': rows of stacked containers waiting in a terminal. Checked at 0.25/0.5/0.9/0.98 (3:25.4-3:26.85). The container-door lettering is gone. What is left is under the 20 px bar and illegible at viewing size: door marks about 6-8 px high on the rust, blue and yellow doors at the bottom of frame (y about 950-1060 at 1080p), and a red stripe with white marks about 8 px high on the right-hand blue box (x about 1795-1840, y about 790-860). They read as weathering and labels, not words (no points)",
+    "shot 63: the clip is an oblique high aerial at about 45 degrees, not the straight-down view the prompt asked for, and a few tiny workers walk the lanes the prompt called empty. Neither costs points or hurts the line match",
+    "shot 63: no near-repeat. It is the only terminal aerial. 55 is the terminal seen from across the harbour at water level, 61 is a lifted box close-up, 62 is a drawn ledger chart, 64 is a carton interior, and 65 is a lone ship at sea. It does not add to the five lone-ship aerials (no points)",
+    "shot 2: host continuity holds across shots 2, 3, 8, 27, 52 and 81: same face, glasses, hair, collar and teal crew-neck (no points)",
+    "shot 81: the matte halo persists in medium host shots 3, 8, 27 and 81. It is a compositing artifact (no points; continuity)",
+    "shot 19: every chart (19, 23, 33, 36, 39, 49, 62, 75, 76, 79) carries its source line. 62 shows 'Wartsila Technical Journal, 2010' (no points)",
+    "shot 28: no shot runs over 8 s. The longest is 28 at 6.0 s and the mean is about 3.3 s (no points)",
+    "shot 65: the deck plumes read as smoke, not spray. This is a line-match risk only (no points)",
+    "shot 17: near-repeats 17/18 and 41/80, plus five lone-ship aerials (0, 15, 24, 37, 65) (no points; variety)"
+  ],
+  "passed": true
+}

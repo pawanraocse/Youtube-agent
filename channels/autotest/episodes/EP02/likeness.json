@@ -1,0 +1,13 @@
+[
+  {
+    "character_id": "host-01",
+    "ref": "/home/pawan/personal/content-creation-ai/channels/autotest/characters/host-01/ref-v1-3bd216cdee2a.png",
+    "sha256": "a8ec266a44302892d8936d92ad0c040374cfed5bf2ed26e4365bae3364738ef0",
+    "attested": {
+      "checked_at": "2026-11-19T04:58:25+00:00",
+      "by": "pawan",
+      "ref": "ref-v1-3bd216cdee2a.png",
+      "note": "looked at portrait; resembles no real person I know"
+    }
+  }
+]

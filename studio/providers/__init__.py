@@ -35,7 +35,10 @@ def kokoro_voice_ids() -> set[str] | None:
     return set(np.load(path).keys())
 
 
-def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = ()) -> dict:
+def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...] = (),
+          presenter: str | None = None) -> dict:
+    """`presenter` names a channel's `renderers/<name>.yaml` (channel.yaml `presenter_render`).
+    On a real set it adds the talking-head `presenter` provider; mock sets never have one."""
     if set_name not in SETS:
         raise SystemExit(f"provider set {set_name!r} is unknown — choose from {', '.join(SETS)}")
     from studio.providers import mock
@@ -59,6 +62,8 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
               # unmeasured on a real render, which LOCK 3 reports as a finding.
               "lipsync": _lipsync(want.get("lipsync")), "identity": None,
               "_real": True, "_publish_real": set_name in ("youtube", "live")}
+    if presenter is not None:
+        chosen["presenter"] = _presenter(presenter, chosen["lipsync"])
     if set_name in ("youtube", "live"):
         from studio.providers.youtube import YouTubePublish
         yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json",
@@ -100,6 +105,17 @@ def _lipsync(name: str | None):
     raise SystemExit(f"lipsync provider {name!r} is not wired")
 
 
+def _presenter(name: str, lips):
+    from studio.core.config import PresenterRender
+    from studio.providers.kenburns import KenBurns
+    from studio.providers.presenter import Presenter
+    cfg = PresenterRender.load(name)
+    if cfg.fallback == "kenburns-musetalk" and lips is None:
+        raise SystemExit(f"renderers/{name}.yaml falls back to Ken Burns + MuseTalk, but the format names no "
+                         "lip-sync model — set providers.lipsync or fallback: null")
+    return Presenter(cfg, camera=KenBurns(), lips=lips)
+
+
 def _image(name: str):
     if name == "flux2-klein-4b":
         from studio.providers.gpu import Flux2KleinImage
@@ -110,10 +126,23 @@ def _image(name: str):
     raise SystemExit(f"image provider {name!r} is not wired")
 
 
+def _hero(name: str | None):
+    """The renderer for `aivideo` shots, by `hero_video` (a format's, or a channel's opt-in)."""
+    if name is None:
+        return None
+    if name == "wan-2.2-5b-ti2v":
+        from studio.providers.gpu import WanI2V
+        return WanI2V()
+    if name == "wan-2.2-i2v-a14b":
+        from studio.providers.wan_a14b import WanA14B
+        return WanA14B()
+    raise SystemExit(f"hero video provider {name!r} is not wired")
+
+
 def _video(name: str, hero: str | None):
     from studio.providers.gpu import HybridVideo, WanI2V
     from studio.providers.kenburns import KenBurns
-    hero_p = WanI2V() if hero == "wan-2.2-5b-ti2v" else None
+    hero_p = _hero(hero)
     if name == "kenburns":
         return HybridVideo(KenBurns(), hero_p)
     if name == "parallax":

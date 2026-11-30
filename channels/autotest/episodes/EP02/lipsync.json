@@ -1,0 +1,40 @@
+[
+  {
+    "idx": 2,
+    "provider": "syncnet",
+    "confidence": null,
+    "offset_ms": null,
+    "measurable": false,
+    "reason": "1238 ms is shorter than SyncNet's 1280 ms window (16 frames plus 8 frames of offset search either side, at 25 fps)"
+  },
+  {
+    "idx": 3,
+    "provider": "syncnet",
+    "confidence": 1.0,
+    "offset_ms": 0
+  },
+  {
+    "idx": 8,
+    "provider": "syncnet",
+    "confidence": 1.0,
+    "offset_ms": 0
+  },
+  {
+    "idx": 27,
+    "provider": "syncnet",
+    "confidence": 0.875,
+    "offset_ms": -40
+  },
+  {
+    "idx": 52,
+    "provider": "syncnet",
+    "confidence": 1.0,
+    "offset_ms": 0
+  },
+  {
+    "idx": 81,
+    "provider": "syncnet",
+    "confidence": 1.0,
+    "offset_ms": 0
+  }
+]

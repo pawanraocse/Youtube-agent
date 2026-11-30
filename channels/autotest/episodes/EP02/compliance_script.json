@@ -1,0 +1,23 @@
+{
+  "target_sha": "682372bab1cfc4fb",
+  "category": "none",
+  "platforms": {
+    "youtube-long": "pass",
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass",
+    "linkedin": "pass"
+  },
+  "issues": [
+    "advisory, all platforms (category): the script covers shipping operations, fuel physics and the operating costs of slow steaming for carriers and cargo owners. It names no shipping stocks and contains no freight-rate or bunker-price speculation, no 'how to profit' framing and no money advice aimed at the viewer. Category is none, not finance, so the bar on monetising an AI host on a sensitive category does not apply. Chunk 29 ('slowing down looks like an easy win') and chunk 35 ('that third of a knot was worth taking') judge what carriers did. They are not advice to the viewer.",
+    "advisory, all platforms (politics), chunk 32 'In March, tensions in the Middle East pushed one grade to a record high': this is the only geopolitical line. It names no country, side or actor and serves only to explain a fuel-price move, so the episode is not politics. On-screen text, charts and inserts must not add country names, flags, conflict maps or sides (for example Iran or Hormuz labels). B9C checks this in the frames.",
+    "advisory, youtube-long/linkedin, packaging title 2 'Slower Ships Burn 59% Less Fuel. So Who Pays the Bill?': the title states Wartsila's calculation for one Asia-Europe round trip at 27 to 18 knots as a general fact. The script pays it off and qualifies it in chunk 27 (the 59 percent figure), chunk 28 ('That is a calculation, not a measured result'), chunk 42 ('the 59 percent shrinks') and chunk 43 (10 to 25 percent overall). Chunks 36 to 44 name who pays. It is not deceptive, so it passes. On LinkedIn, titles 1, 3 and 4 carry the least clickbait risk.",
+    "advisory, all platforms (quotes): no line is a direct quote. Every attributed statement is reported speech: chunks 6 and 17 (IMO, s1), chunks 15 and 16 (Maersk 'says', s12), chunk 40 (CMA CGM director, eight ships looking for a ninth, which matches the s13 summary), chunk 56 (Wartsila, about 450 reactivations, s11) and chunk 51 (BIMCO, which keeps the source's hedge 'possibly to save fuel'). Nothing is fabricated. factcheck.json is still keyed to the earlier script sha fadd6bda2a67f278, not to 682372bab1cfc4fb, so the reworded chunks (for example 34 and 35) have not been re-checked against this sha. That is a factcheck matter, not a policy fail.",
+    "advisory, all platforms (likeness): the cast is host-only. host-01 'Mara' reference portrait ref-v1-3bd216cdee2a.png has sha256 a8ec266a4430..., which matches the file on disk and is attested in characters/host-01/likeness.json, so the 'never checked' concern is cleared. The script depicts and voices no real person. Maersk, CMA CGM, Wartsila, Alphaliner, BIMCO, ENGINE, Lloyd's Register and the IMO appear only as named sources, and no executive is shown. The thumbnail concept has no people, logos or livery. B9C must still check every frame for a real-person resemblance and for any uncast face in close-up.",
+    "advisory, all platforms (expertise/advice/safety): the host claims no credentials and asks the viewer to do nothing. There is no engagement bait (no comment, like or share prompt) for Instagram or Facebook. Chunk 57 is a rhetorical question, not a call to comment. There is no violence, minors, weapons, dangerous acts, or medical or financial misinformation. Calculations and forecasts are hedged as such (chunks 23, 25, 28, 43, 52).",
+    "advisory, all platforms (generated footage): the shot vocabulary is presenter, chart, drawn and insert. The rights notes require ships and routes to be drawn in code, and the thumbnail is explicitly a drawn illustration. Nothing in the script presents generated imagery as footage of a real event. B9C must confirm that no insert passes off a photoreal generated ship or port as real 2026 footage.",
+    "advisory, tiktok and all platforms (disclosure): EP02 has no disclosure.json yet. B9C checks it: it must name the models, and the description must say 'Made with AI'. B11 sets the TikTok is_aigc label in code."
+  ],
+  "passed": true
+}

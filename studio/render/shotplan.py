@@ -22,6 +22,10 @@ CLAUSE_END = (",", ";", ":", "—", "–")
 MIN_SHOT_MS = 600
 
 
+#: Motions drawn by code from a spec, never imagined by a model: one clip per planned shot.
+DRAWN_IN_CODE = ("chart", "drawn")
+
+
 def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
                words: list[dict] | None = None) -> list[dict]:
     """Time the storyboard against the voice-over.
@@ -46,10 +50,10 @@ def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
             p_end = seg_end if pi == len(planned) - 1 else p_start + span
             # AI clips are generated whole, up to five seconds; never split one.
             # Wan renders 49 frames (2 s) and may slow them 2x; a longer shot would hold.
-            # A chart animates its whole span as one clip: splitting it would restart
-            # the bars growing mid-sentence.
+            # A chart, or a drawn cutaway, animates its whole span as one clip: splitting
+            # it would restart the bars growing (or the drawing) mid-sentence.
             limit = (4000 if plan.get("motion") == "aivideo"
-                     else (p_end - p_start) if plan.get("motion") == "chart" else max_ms)
+                     else (p_end - p_start) if plan.get("motion") in DRAWN_IN_CODE else max_ms)
             n = max(1, -(-(p_end - p_start) // limit))
             step = (p_end - p_start) // n
             for k in range(n):
@@ -62,10 +66,13 @@ def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
                               "framing": plan.get("framing", "medium"), "camera": cam,
                               "motion": motion if k == 0 or motion != "aivideo" else "kenburns",
                               "asset": plan.get("asset"), "chart": plan.get("chart"),
+                              "drawn": plan.get("drawn"),
                               # V-1: the join into the planned shot; its later splits are cuts.
                               "transition": plan.get("transition", "cut") if k == 0 else "cut",
                               "ambience": plan.get("ambience") or board.get("ambience") or "none",
-                              "still_key": f"{ci}.{pi}"})
+                              "still_key": f"{ci}.{pi}",
+                              # best-of-N for a presenter shot: a new seed, read by `_present`
+                              **({"take": plan["take"]} if plan.get("take") else {})})
                 idx += 1
     return _snap_to_clauses(shots, words or [], max_ms) if words else shots
 
@@ -96,7 +103,7 @@ def _snap_to_clauses(shots: list[dict], words: list[dict], max_ms: int) -> list[
             groups.append([s])
     for g in groups:
         caps = [4000 if s["motion"] == "aivideo"
-                else s["end_ms"] - s["start_ms"] if s["motion"] == "chart" else max_ms for s in g]
+                else s["end_ms"] - s["start_ms"] if s["motion"] in DRAWN_IN_CODE else max_ms for s in g]
         cur, end = g[0]["start_ms"], g[-1]["end_ms"]
         for k in range(1, len(g)):
             rest = len(g) - k
@@ -104,7 +111,10 @@ def _snap_to_clauses(shots: list[dict], words: list[dict], max_ms: int) -> list[
             fit = [(t, clause) for t, clause in gaps
                    if cur + MIN_SHOT_MS <= t <= cur + caps[k - 1]
                    and MIN_SHOT_MS * rest <= end - t <= sum(caps[k:])]
-            pick = (min((t for t, c in fit if c), key=lambda t: abs(t - target), default=None)
+            # A clause gap wins only near the even split: a comma 1.5 s early once left
+            # a 0.66 s flash cut and moved the picture off its words (EP02 shot 44).
+            near = (end - cur) / (rest + 1) / 2
+            pick = (min((t for t, c in fit if c and abs(t - target) <= near), key=lambda t: abs(t - target), default=None)
                     or min((t for t, _ in fit), key=lambda t: abs(t - target), default=None))
             if pick is None:
                 # No word gap fits: keep the even split, but never past this piece's

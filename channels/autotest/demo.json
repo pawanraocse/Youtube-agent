@@ -1,0 +1,13 @@
+{
+  "episode": "EP01",
+  "topic": "How the Panama Canal drought reshaped world shipping",
+  "note": "The channel's one full episode, kept as the example. Read it for technique only, and only after writing your own treatment. It did not pass LOCK 3 (QC 75: a stranger's face, a caption over a chart, pace).",
+  "treatment": {
+    "structure": "question_answer",
+    "opening": "picture",
+    "ending": "open_question",
+    "host_share": "mostly_cutaway",
+    "cutaway": "data",
+    "rhythm": "steady"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>loop</title><script src="kit.js"></script></head>
+<body><script>
+// A weekly liner loop between Asia and Europe, ships spaced evenly around it.
+// mode: week (the loop stretches: about a week longer Asia to Europe, Wartsila s11),
+//       more (more ships go on the loop, s11), ninth (eight per loop, looking for a ninth,
+//       CMA CGM 2008 via Lloyd's Register s13), cost (the ninth costs money to own and run, s11).
+const CX = 960, CY = 440, RY = 150;
+window.render = function (t, p) {
+  p = p || {};
+  const mode = p.mode || "more", end = p.end || 2.0;
+  const titles = { week: "Slower means a longer trip", more: "Slower loops need more ships",
+                   ninth: "Eight ships per loop, looking for a ninth", cost: "The ninth ship is not free" };
+  const sources = { week: "Wartsila Technical Journal, 2010", more: "Wartsila Technical Journal, 2010",
+                    ninth: "Lloyd's Register, September 2008", cost: "Wartsila Technical Journal, 2010" };
+  K.begin(t, { title: p.title || titles[mode], source: sources[mode] });
+  const stretch = mode === "week" ? K.ease(t, 0.3, 0.8) : 0;
+  const RX = 520 + 120 * stretch;
+  const ring = [];
+  for (let k = 0; k <= 96; k++) { const a = Math.PI * 2 * k / 96; ring.push([CX + RX * Math.cos(a), CY + RY * Math.sin(a)]); }
+  K.stroke(ring, K.ease(t, 0, 0.6), { color: K.C.slate, width: 4, dash: [14, 12] });
+  K.dot(CX - RX, CY, 16, K.C.char); K.dot(CX + RX, CY, 16, K.C.char);
+  K.text("Europe", CX - RX + 40, CY + 10, { color: K.C.char });
+  K.text("Asia", CX + RX - 40, CY + 10, { align: "right", color: K.C.char });
+  const before = 8, after = mode === "week" ? 8 : 9;
+  const grow = mode === "week" ? 0 : (mode === "cost" ? 1 : K.ease(t, Math.min(0.5, end - 1.0), 0.7));
+  const n = before + (after - before) * grow;
+  const drift = t * 0.035;
+  for (let i = 0; i < after; i++) {
+    const isNew = i === after - 1 && after > before;
+    const slot = isNew ? before - 1 + grow : i;
+    const a = -Math.PI / 2 + drift + Math.PI * 2 * slot / n;
+    const sx = CX + RX * Math.cos(a), sy = CY + RY * Math.sin(a);
+    const dir = Math.atan2(RY * Math.cos(a), -RX * Math.sin(a));
+    const col = isNew ? (mode === "more" ? K.C.brass : K.C.red) : K.C.teal;
+    K.ship(sx, sy, dir, col, isNew ? grow : K.ease(t, 0.1 + 0.04 * i, 0.4));
+  }
+  const lab = K.ease(t, Math.min(0.9, end - 0.6), 0.5);
+  if (mode === "week") {
+    K.text("about a week longer", CX, CY + 8, { size: K.BIG, align: "center", color: K.C.red, bold: true, alpha: lab });
+    K.text("Asia to Europe, at 18 knots instead of 27", CX, CY + 62, { align: "center", color: K.C.char, alpha: lab });
+  }
+  if (mode === "more") K.text("+ more ships, same weekly calls", CX, CY + 8, { align: "center", color: K.C.brass, alpha: lab });
+  if (mode === "ninth") K.text("8 + 1", CX, CY + 18, { size: K.BIG, align: "center", color: K.C.red, bold: true, alpha: lab });
+  if (mode === "cost") K.text("costs money to own and to run", CX, CY + 8, { align: "center", color: K.C.red, alpha: lab });
+};
+</script></body></html>

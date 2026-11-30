@@ -133,6 +133,26 @@ def test_an_unmeasured_real_presenter_master_is_a_finding_not_a_pass():
     assert {f.check for f in found} == {"asr", "lipsync", "identity"}
 
 
+def test_a_presenter_shot_too_short_for_syncnet_is_recorded_unmeasurable_and_does_not_block():
+    # 1238 ms is 31 frames at 25 fps; SyncNet needs a 16-frame window with 8 frames of offset search either side.
+    shots = [{"idx": 2, "start_ms": 6317, "end_ms": 7555}, {"idx": 3, "start_ms": 7555, "end_ms": 9935}]
+    log = q.mark_unmeasurable([{"idx": 2, "confidence": None}, {"idx": 3, "confidence": 1.0}], shots)
+    assert log[0]["measurable"] is False and "1238 ms" in log[0]["reason"]
+    assert "reason" not in log[1]
+    _, found = q.master_measurements({"wer": [0.0]}, log, [], presenter_shots=2, real=True,
+                                     policy=ChannelPolicy(slug="x", require_identity_check=False))
+    assert not [f for f in found if f.check == "lipsync"]
+
+
+def test_a_long_enough_presenter_shot_with_no_lipsync_still_blocks():
+    shots = [{"idx": 0, "start_ms": 0, "end_ms": q.SYNCNET_MIN_MS}]
+    log = q.mark_unmeasurable([{"idx": 0, "confidence": None}], shots)
+    assert "measurable" not in log[0]
+    _, found = q.master_measurements({"wer": [0.0]}, log, [], presenter_shots=1, real=True,
+                                     policy=ChannelPolicy(slug="x", require_identity_check=False))
+    assert [f.check for f in found] == ["lipsync"]
+
+
 def test_a_measured_good_master_scores_high_and_a_mispronounced_one_is_flagged():
     score, found = q.master_measurements({"wer": [0.02, 0.0]}, [], [], presenter_shots=0, real=True,
                                          policy=ChannelPolicy(slug="x"))
@@ -349,12 +369,53 @@ def test_a_review_of_an_old_master_is_refused_and_a_passed_flag_is_recomputed(tm
     root.mkdir(parents=True)
     (root / "master.mp4").write_bytes(b"new master")
     fmt, pack = Format.load("presenter"), Pack.load("general")
-    stale = {"target_sha": "0" * 16, "score": 95, "issues": [], "passed": True}
+    stale = {"target_sha": "0" * 16, "score": 95, "issues": [], "passed": True, "worst": WORST,
+             "dimensions": {"promise": 9, "host": 9, "artefacts": 9, "voice": 9}}
     _, found = validate(SPECS[Stage.B9Q_QC_REVIEW], stale, root=root, fmt=fmt, pack=pack)
     assert [f.check for f in found] == ["stale"]
     low = {**stale, "target_sha": target_sha(Stage.B9Q_QC_REVIEW, root), "score": 50}
     data, found = validate(SPECS[Stage.B9Q_QC_REVIEW], low, root=root, fmt=fmt, pack=pack)
     assert data["passed"] is False, "an agent may judge, but not pass a review its own score fails"
+
+
+WORST = [{"where": f"shot {i}", "problem": f"problem number {i}", "fix": f"the fix for {i}"} for i in range(3)]
+
+
+def test_the_critique_loop_fails_a_review_with_any_dimension_under_8_and_keeps_its_lessons(tmp_path):
+    """Task 10: a high total cannot carry one weak dimension; the review must score exactly the
+    brief's dimensions and name three problems; and what it found reaches the next script and
+    storyboard briefs through the channel's lessons file."""
+    from studio.core import lessons
+    from studio.core.briefs import SPECS, build, target_sha, validate
+    from studio.core.config import Pack
+    from studio.core.schemas import Stage
+    root = tmp_path / "channels" / "c" / "episodes" / "EP01"
+    root.mkdir(parents=True)
+    (root / "master.mp4").write_bytes(b"master")
+    fmt, pack, spec = Format.load("presenter"), Pack.load("general"), SPECS[Stage.B9Q_QC_REVIEW]
+    good = {"target_sha": target_sha(Stage.B9Q_QC_REVIEW, root), "score": 95, "passed": False, "worst": WORST,
+            "dimensions": {"promise": 9, "host": 8, "artefacts": 10, "voice": 8}}
+    data, found = validate(spec, good, root=root, fmt=fmt, pack=pack)
+    assert found == [] and data["passed"] is True
+    weak = {**good, "passed": True, "dimensions": {**good["dimensions"], "host": 7}}
+    data, found = validate(spec, weak, root=root, fmt=fmt, pack=pack)
+    assert found == [] and data["passed"] is False
+    renamed = {**good, "dimensions": {"promise": 9, "host": 9, "artefacts": 9, "sound": 9}}
+    assert [f.check for f in validate(spec, renamed, root=root, fmt=fmt, pack=pack)[1]] == ["dimensions"]
+    assert validate(spec, {**good, "worst": WORST[:2]}, root=root, fmt=fmt, pack=pack)[1]
+    assert validate(spec, {**good, "dimensions": {**good["dimensions"], "voice": 11}},
+                    root=root, fmt=fmt, pack=pack)[1]
+
+    lessons.record(root, "B9Q", WORST)
+    lessons.record(root, "B9Q", WORST[1:] + WORST[:1])          # a re-review replaces its entry
+    ep2 = root.parent / "EP02"
+    ep2.mkdir()
+    script_brief = build(SPECS[Stage.B3_SCRIPT], topic="t", root=ep2, fmt=fmt, pack=pack)
+    assert [e["worst"][0]["where"] for e in script_brief["lessons"]] == ["shot 1"]
+    assert build(SPECS[Stage.B1_PACKAGE], topic="t", root=ep2, fmt=fmt, pack=pack)["lessons"] == []
+    qc_brief = build(spec, topic="t", root=ep2, fmt=fmt, pack=pack)
+    assert qc_brief["review_dimensions"] == ["promise", "host", "artefacts", "voice"]
+    assert qc_brief["critique_floor"] == 8
 
 
 def test_an_agent_walk_on_an_auto_channel_waits_for_the_fact_checker(studio, tmp_path):
@@ -417,3 +478,50 @@ def test_a_re_cut_never_posts_the_same_episode_twice(tmp_path):
     b11_distribute(ctx)
     assert pub.calls == [b"first cut"]
     assert st.slot_post("ep", "youtube-long", "master.mp4") == "id1"
+
+
+DEMO = {"structure": "question_answer", "opening": "host", "ending": "summary",
+        "host_share": "mostly_host", "cutaway": "data", "rhythm": "steady"}
+
+
+def test_a_storyboard_must_tell_its_episode_differently_from_the_channel_demo(tmp_path):
+    """Task 10 (09-LANDSCAPE item 15): the look rules reach the director in full, the demo only
+    by path; a channel with a demo refuses a treatment that changes fewer than four of its six
+    aspects, or one that names an opening shot 0 does not have."""
+    from studio.core.briefs import SPECS, _checks, build
+    from studio.core.config import Pack
+    from studio.core.schemas import Stage
+    ch = tmp_path / "channels" / "c"
+    ep = ch / "episodes" / "EP02"
+    ep.mkdir(parents=True)
+    (ep / "cast.json").write_text("[]")
+    (ep / "script.json").write_text(json.dumps([{"text": "Hello."}]))
+    fmt, pack = Format.load("presenter"), Pack.load("general")
+    board = {"style": "35mm lens", "shots": [{"chunk": 0, "prompt": "a quiet harbour at dawn"}]}
+    check = lambda b: [f.detail for f in _checks(Stage.B4S_STORYBOARD, b, root=ep, fmt=fmt, pack=pack)
+                       if f.check == "treatment"]
+    assert check(board) == [], "a channel without a demo asks for no treatment"
+    brief = build(SPECS[Stage.B4S_STORYBOARD], topic="t", root=ep, fmt=fmt, pack=pack)
+    assert brief["style_rules"] is None and brief["demo"] is None
+
+    (ch / "STYLE.md").write_text("Warm 35mm daylight. Drawn pages use the channel's two inks.")
+    (ch / "demo.json").write_text(json.dumps({"episode": "EP01", "treatment": DEMO}))
+    brief = build(SPECS[Stage.B4S_STORYBOARD], topic="t", root=ep, fmt=fmt, pack=pack)
+    assert "two inks" in brief["style_rules"] and brief["demo"].endswith("demo.json")
+    assert "EP01" not in json.dumps(brief), "the demo is not inlined in the brief"
+    assert build(SPECS[Stage.B3_SCRIPT], topic="t", root=ep, fmt=fmt, pack=pack)["style_rules"] is None
+
+    assert "must carry a treatment" in check(board)[0]
+    three = {**DEMO, "structure": "countdown", "ending": "twist", "rhythm": "punchy", "opening": "picture"}
+    assert check({**board, "treatment": three}) == []
+    near = {**three, "rhythm": "steady"}
+    assert check({**board, "treatment": near}) == [
+        "the treatment matches the demo (EP01) in host_share, cutaway, rhythm; change at least 1 of them"]
+    host = {**three, "opening": "host", "cutaway": "map"}
+    assert check({**board, "treatment": host}) == ["the treatment opens on 'host' but shot 0 is 'picture'"]
+    demo_ep = ch / "episodes" / "EP01"
+    demo_ep.mkdir()
+    for name in ("cast.json", "script.json"):
+        (demo_ep / name).write_text((ep / name).read_text())
+    assert [f for f in _checks(Stage.B4S_STORYBOARD, {**board, "treatment": DEMO}, root=demo_ep, fmt=fmt,
+                               pack=pack) if f.check == "treatment"] == [], "the demo matches itself"

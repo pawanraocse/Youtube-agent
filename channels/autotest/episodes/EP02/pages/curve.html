@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>curve</title><script src="kit.js"></script></head>
+<body><script>
+// Fuel per hour against speed. Alphaliner's rule of thumb (American Shipper 2010, s8): 10%
+// faster takes roughly 30% more fuel. The curve is drawn as speed cubed, labelled as a shape.
+// mode "forward": +10% speed -> about +30% fuel. mode "backward": a small cut in speed, a big
+// cut in fuel, with no number (no source gives one for the cut).
+const X0 = 300, X1 = 1700, Y0 = 590, Y1 = 250, S0 = 0.7, S1 = 1.15, F0 = 0.25, F1 = 1.6;
+const px = (s) => X0 + (s - S0) / (S1 - S0) * (X1 - X0);
+const py = (f) => Y0 - (f - F0) / (F1 - F0) * (Y0 - Y1);
+window.render = function (t, p) {
+  p = p || {};
+  const back = p.mode === "backward";
+  K.begin(t, { title: back ? "Run it backwards" : "Speed against fuel burned per hour", source: "Alphaliner, via American Shipper, January 2010" });
+  K.stroke([[X0, Y1 - 20], [X0, Y0], [X1 + 20, Y0]], K.ease(t, 0, 0.5), { color: K.C.slate, width: 3 });
+  K.text("speed", X1 + 20, Y0 + 40, { align: "right", color: K.C.slate });
+  K.text("fuel per hour", X0 + 14, Y1 - 6, { color: K.C.slate });
+  K.text("shape of the curve, not to scale", 1800, 205, { align: "right", color: K.C.slate, alpha: K.ease(t, 0.3) });
+  const pts = [];
+  for (let k = 0; k <= 60; k++) { const s = S0 + (S1 - S0) * k / 60; pts.push([px(s), py(s * s * s)]); }
+  K.stroke(pts, back ? 1 : K.ease(t, 0.1, 0.8), { color: K.C.teal, width: 7 });
+  const a = 1.0, b = back ? 0.9 : 1.1;
+  const q = K.ease(t, back ? 0.3 : 0.9);
+  const fa = a * a * a, fb = b * b * b;
+  K.stroke([[px(a), Y0], [px(a), py(fa)], [X0, py(fa)]], q, { color: K.C.slate, width: 2, dash: [8, 8] });
+  K.stroke([[px(b), Y0], [px(b), py(fb)], [X0, py(fb)]], q, { color: K.C.slate, width: 2, dash: [8, 8] });
+  K.dot(px(a), py(fa), 12, K.C.char, q);
+  K.dot(px(b), py(fb), 12, K.C.red, q);
+  // brackets
+  K.stroke([[px(a), Y0 - 24], [px(b), Y0 - 24]], q, { color: K.C.char, width: 5 });
+  K.stroke([[X0 + 24, py(fa)], [X0 + 24, py(fb)]], q, { color: K.C.red, width: 7 });
+  const lab = K.ease(t, back ? 0.8 : 1.3);
+  const sx = (px(a) + px(b)) / 2;
+  K.text(back ? "a small cut in speed" : "+10% speed", sx, Y0 - 44, { align: "center", color: K.C.char, alpha: lab });
+  K.text(back ? "a big cut in fuel" : "roughly +30% fuel", X0 + 48, (py(fa) + py(fb)) / 2 + 18, { size: K.BIG, color: K.C.red, bold: true, alpha: lab });
+};
+</script></body></html>

@@ -1,0 +1,4042 @@
+[
+  {
+    "start": 0.0,
+    "end": 1.5,
+    "lines": [
+      "From late last year",
+      "to mid-April, container"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "From",
+        "start": 0.0
+      },
+      {
+        "word": "late",
+        "start": 0.16
+      },
+      {
+        "word": "last",
+        "start": 0.4
+      },
+      {
+        "word": "year",
+        "start": 0.64
+      },
+      {
+        "word": "to",
+        "start": 0.84
+      },
+      {
+        "word": "mid-April,",
+        "start": 0.98
+      },
+      {
+        "word": "container",
+        "start": 1.12
+      }
+    ]
+  },
+  {
+    "start": 1.72,
+    "end": 3.98,
+    "lines": [
+      "ships slowed",
+      "on route after route."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "ships",
+        "start": 1.72
+      },
+      {
+        "word": "slowed",
+        "start": 2.08
+      },
+      {
+        "word": "on",
+        "start": 2.52
+      },
+      {
+        "word": "route",
+        "start": 2.84
+      },
+      {
+        "word": "after",
+        "start": 3.08
+      },
+      {
+        "word": "route.",
+        "start": 3.34
+      }
+    ]
+  },
+  {
+    "start": 4.481,
+    "end": 5.741,
+    "lines": [
+      "Except one, which sped up."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Except",
+        "start": 4.481
+      },
+      {
+        "word": "one,",
+        "start": 4.721
+      },
+      {
+        "word": "which",
+        "start": 5.221
+      },
+      {
+        "word": "sped",
+        "start": 5.321
+      },
+      {
+        "word": "up.",
+        "start": 5.601
+      }
+    ]
+  },
+  {
+    "start": 6.317,
+    "end": 6.917,
+    "lines": [
+      "Why that one?"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Why",
+        "start": 6.317
+      },
+      {
+        "word": "that",
+        "start": 6.497
+      },
+      {
+        "word": "one?",
+        "start": 6.737
+      }
+    ]
+  },
+  {
+    "start": 7.555,
+    "end": 10.715,
+    "lines": [
+      "Alphaliner's fleet average",
+      "went from 15.58 knots"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Alphaliner's",
+        "start": 7.555
+      },
+      {
+        "word": "fleet",
+        "start": 8.255
+      },
+      {
+        "word": "average",
+        "start": 8.435
+      },
+      {
+        "word": "went",
+        "start": 8.815
+      },
+      {
+        "word": "from",
+        "start": 9.335
+      },
+      {
+        "word": "15.58",
+        "start": 9.515
+      },
+      {
+        "word": "knots",
+        "start": 9.935
+      }
+    ]
+  },
+  {
+    "start": 10.715,
+    "end": 15.015,
+    "lines": [
+      "late last year to 15.18",
+      "on the 14th of April."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "late",
+        "start": 10.715
+      },
+      {
+        "word": "last",
+        "start": 11.255
+      },
+      {
+        "word": "year",
+        "start": 11.935
+      },
+      {
+        "word": "to",
+        "start": 12.175
+      },
+      {
+        "word": "15.18",
+        "start": 12.655
+      },
+      {
+        "word": "on",
+        "start": 13.015
+      },
+      {
+        "word": "the",
+        "start": 13.595
+      },
+      {
+        "word": "14th",
+        "start": 14.175
+      },
+      {
+        "word": "of",
+        "start": 14.255
+      },
+      {
+        "word": "April.",
+        "start": 14.735
+      }
+    ]
+  },
+  {
+    "start": 15.535,
+    "end": 18.415,
+    "lines": [
+      "Almost all of that drop came",
+      "after the 28th of February."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Almost",
+        "start": 15.535
+      },
+      {
+        "word": "all",
+        "start": 15.775
+      },
+      {
+        "word": "of",
+        "start": 16.155
+      },
+      {
+        "word": "that",
+        "start": 16.275
+      },
+      {
+        "word": "drop",
+        "start": 16.435
+      },
+      {
+        "word": "came",
+        "start": 16.695
+      },
+      {
+        "word": "after",
+        "start": 17.095
+      },
+      {
+        "word": "the",
+        "start": 17.415
+      },
+      {
+        "word": "28th",
+        "start": 17.575
+      },
+      {
+        "word": "of",
+        "start": 18.155
+      },
+      {
+        "word": "February.",
+        "start": 18.205
+      }
+    ]
+  },
+  {
+    "start": 19.277,
+    "end": 21.817,
+    "lines": [
+      "This is what one slower",
+      "knot saves a shipping"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "This",
+        "start": 19.277
+      },
+      {
+        "word": "is",
+        "start": 19.537
+      },
+      {
+        "word": "what",
+        "start": 19.797
+      },
+      {
+        "word": "one",
+        "start": 19.977
+      },
+      {
+        "word": "slower",
+        "start": 20.257
+      },
+      {
+        "word": "knot",
+        "start": 20.697
+      },
+      {
+        "word": "saves",
+        "start": 21.057
+      },
+      {
+        "word": "a",
+        "start": 21.397
+      },
+      {
+        "word": "shipping",
+        "start": 21.597
+      }
+    ]
+  },
+  {
+    "start": 21.817,
+    "end": 24.177,
+    "lines": [
+      "line, and who ends",
+      "up paying for it."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "line,",
+        "start": 21.817
+      },
+      {
+        "word": "and",
+        "start": 22.777
+      },
+      {
+        "word": "who",
+        "start": 22.857
+      },
+      {
+        "word": "ends",
+        "start": 22.997
+      },
+      {
+        "word": "up",
+        "start": 23.217
+      },
+      {
+        "word": "paying",
+        "start": 23.397
+      },
+      {
+        "word": "for",
+        "start": 23.697
+      },
+      {
+        "word": "it.",
+        "start": 23.997
+      }
+    ]
+  },
+  {
+    "start": 24.611,
+    "end": 27.471,
+    "lines": [
+      "A study published by the IMO",
+      "found that ship speeds"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "A",
+        "start": 24.611
+      },
+      {
+        "word": "study",
+        "start": 24.691
+      },
+      {
+        "word": "published",
+        "start": 24.891
+      },
+      {
+        "word": "by",
+        "start": 25.271
+      },
+      {
+        "word": "the",
+        "start": 25.571
+      },
+      {
+        "word": "IMO",
+        "start": 25.671
+      },
+      {
+        "word": "found",
+        "start": 26.111
+      },
+      {
+        "word": "that",
+        "start": 26.731
+      },
+      {
+        "word": "ship",
+        "start": 26.871
+      },
+      {
+        "word": "speeds",
+        "start": 27.091
+      }
+    ]
+  },
+  {
+    "start": 27.471,
+    "end": 30.091,
+    "lines": [
+      "swing with market",
+      "forces, not ship design."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "swing",
+        "start": 27.471
+      },
+      {
+        "word": "with",
+        "start": 27.811
+      },
+      {
+        "word": "market",
+        "start": 28.011
+      },
+      {
+        "word": "forces,",
+        "start": 28.311
+      },
+      {
+        "word": "not",
+        "start": 29.251
+      },
+      {
+        "word": "ship",
+        "start": 29.431
+      },
+      {
+        "word": "design.",
+        "start": 29.731
+      }
+    ]
+  },
+  {
+    "start": 30.871,
+    "end": 32.311,
+    "lines": [
+      "Ships have slowed",
+      "like this before."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Ships",
+        "start": 30.871
+      },
+      {
+        "word": "have",
+        "start": 31.191
+      },
+      {
+        "word": "slowed",
+        "start": 31.311
+      },
+      {
+        "word": "like",
+        "start": 31.571
+      },
+      {
+        "word": "this",
+        "start": 31.831
+      },
+      {
+        "word": "before.",
+        "start": 32.031
+      }
+    ]
+  },
+  {
+    "start": 33.005,
+    "end": 35.685,
+    "lines": [
+      "In the mid-1970s, new",
+      "container ships were"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 33.005
+      },
+      {
+        "word": "the",
+        "start": 33.105
+      },
+      {
+        "word": "mid-1970s,",
+        "start": 33.185
+      },
+      {
+        "word": "new",
+        "start": 33.325
+      },
+      {
+        "word": "container",
+        "start": 34.725
+      },
+      {
+        "word": "ships",
+        "start": 34.885
+      },
+      {
+        "word": "were",
+        "start": 35.185
+      }
+    ]
+  },
+  {
+    "start": 35.685,
+    "end": 38.265,
+    "lines": [
+      "designed to run",
+      "at 22 to 23 knots."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "designed",
+        "start": 35.685
+      },
+      {
+        "word": "to",
+        "start": 35.945
+      },
+      {
+        "word": "run",
+        "start": 36.185
+      },
+      {
+        "word": "at",
+        "start": 36.505
+      },
+      {
+        "word": "22",
+        "start": 36.745
+      },
+      {
+        "word": "to",
+        "start": 36.885
+      },
+      {
+        "word": "23",
+        "start": 37.185
+      },
+      {
+        "word": "knots.",
+        "start": 37.585
+      }
+    ]
+  },
+  {
+    "start": 38.851,
+    "end": 40.211,
+    "lines": [
+      "Then oil prices spiked."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Then",
+        "start": 38.851
+      },
+      {
+        "word": "oil",
+        "start": 39.031
+      },
+      {
+        "word": "prices",
+        "start": 39.291
+      },
+      {
+        "word": "spiked.",
+        "start": 39.711
+      }
+    ]
+  },
+  {
+    "start": 40.687,
+    "end": 43.967,
+    "lines": [
+      "By 1984, new designs had",
+      "dropped below 20 knots."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "By",
+        "start": 40.687
+      },
+      {
+        "word": "1984,",
+        "start": 40.807
+      },
+      {
+        "word": "new",
+        "start": 42.087
+      },
+      {
+        "word": "designs",
+        "start": 42.287
+      },
+      {
+        "word": "had",
+        "start": 42.667
+      },
+      {
+        "word": "dropped",
+        "start": 42.907
+      },
+      {
+        "word": "below",
+        "start": 43.147
+      },
+      {
+        "word": "20",
+        "start": 43.407
+      },
+      {
+        "word": "knots.",
+        "start": 43.727
+      }
+    ]
+  },
+  {
+    "start": 44.528,
+    "end": 48.268,
+    "lines": [
+      "Then, from 1986",
+      "to 1999, design speeds"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Then,",
+        "start": 44.528
+      },
+      {
+        "word": "from",
+        "start": 45.028
+      },
+      {
+        "word": "1986",
+        "start": 45.108
+      },
+      {
+        "word": "to",
+        "start": 45.708
+      },
+      {
+        "word": "1999,",
+        "start": 46.268
+      },
+      {
+        "word": "design",
+        "start": 47.608
+      },
+      {
+        "word": "speeds",
+        "start": 47.928
+      }
+    ]
+  },
+  {
+    "start": 48.268,
+    "end": 50.288,
+    "lines": [
+      "climbed back to about 24 knots."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "climbed",
+        "start": 48.268
+      },
+      {
+        "word": "back",
+        "start": 48.728
+      },
+      {
+        "word": "to",
+        "start": 49.048
+      },
+      {
+        "word": "about",
+        "start": 49.288
+      },
+      {
+        "word": "24",
+        "start": 49.488
+      },
+      {
+        "word": "knots.",
+        "start": 49.988
+      }
+    ]
+  },
+  {
+    "start": 50.886,
+    "end": 51.646,
+    "lines": [
+      "Then fuel doubled."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Then",
+        "start": 50.886
+      },
+      {
+        "word": "fuel",
+        "start": 51.066
+      },
+      {
+        "word": "doubled.",
+        "start": 51.326
+      }
+    ]
+  },
+  {
+    "start": 52.316,
+    "end": 56.196,
+    "lines": [
+      "Between July 2007",
+      "and July 2008, it went"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Between",
+        "start": 52.316
+      },
+      {
+        "word": "July",
+        "start": 52.536
+      },
+      {
+        "word": "2007",
+        "start": 52.856
+      },
+      {
+        "word": "and",
+        "start": 53.796
+      },
+      {
+        "word": "July",
+        "start": 54.256
+      },
+      {
+        "word": "2008,",
+        "start": 54.556
+      },
+      {
+        "word": "it",
+        "start": 55.816
+      },
+      {
+        "word": "went",
+        "start": 56.036
+      }
+    ]
+  },
+  {
+    "start": 56.196,
+    "end": 59.636,
+    "lines": [
+      "from about 350 dollars",
+      "a tonne to about 700."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "from",
+        "start": 56.196
+      },
+      {
+        "word": "about",
+        "start": 56.396
+      },
+      {
+        "word": "350",
+        "start": 56.616
+      },
+      {
+        "word": "dollars",
+        "start": 57.316
+      },
+      {
+        "word": "a",
+        "start": 57.916
+      },
+      {
+        "word": "tonne",
+        "start": 58.176
+      },
+      {
+        "word": "to",
+        "start": 58.616
+      },
+      {
+        "word": "about",
+        "start": 58.956
+      },
+      {
+        "word": "700.",
+        "start": 59.216
+      }
+    ]
+  },
+  {
+    "start": 60.488,
+    "end": 63.928,
+    "lines": [
+      "Shipping lines answered by",
+      "slowing down, starting in 2007."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Shipping",
+        "start": 60.488
+      },
+      {
+        "word": "lines",
+        "start": 60.748
+      },
+      {
+        "word": "answered",
+        "start": 61.068
+      },
+      {
+        "word": "by",
+        "start": 61.508
+      },
+      {
+        "word": "slowing",
+        "start": 61.748
+      },
+      {
+        "word": "down,",
+        "start": 62.068
+      },
+      {
+        "word": "starting",
+        "start": 62.748
+      },
+      {
+        "word": "in",
+        "start": 63.088
+      },
+      {
+        "word": "2007.",
+        "start": 63.248
+      }
+    ]
+  },
+  {
+    "start": 64.585,
+    "end": 67.045,
+    "lines": [
+      "Maersk says it began",
+      "its own trials that year."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Maersk",
+        "start": 64.585
+      },
+      {
+        "word": "says",
+        "start": 65.105
+      },
+      {
+        "word": "it",
+        "start": 65.265
+      },
+      {
+        "word": "began",
+        "start": 65.425
+      },
+      {
+        "word": "its",
+        "start": 65.705
+      },
+      {
+        "word": "own",
+        "start": 65.925
+      },
+      {
+        "word": "trials",
+        "start": 66.125
+      },
+      {
+        "word": "that",
+        "start": 66.625
+      },
+      {
+        "word": "year.",
+        "start": 66.825
+      }
+    ]
+  },
+  {
+    "start": 67.53,
+    "end": 71.15,
+    "lines": [
+      "By early 2009, Maersk says,",
+      "its whole fleet of about"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "By",
+        "start": 67.53
+      },
+      {
+        "word": "early",
+        "start": 67.65
+      },
+      {
+        "word": "2009,",
+        "start": 67.87
+      },
+      {
+        "word": "Maersk",
+        "start": 69.01
+      },
+      {
+        "word": "says,",
+        "start": 69.41
+      },
+      {
+        "word": "its",
+        "start": 70.07
+      },
+      {
+        "word": "whole",
+        "start": 70.23
+      },
+      {
+        "word": "fleet",
+        "start": 70.47
+      },
+      {
+        "word": "of",
+        "start": 70.77
+      },
+      {
+        "word": "about",
+        "start": 70.97
+      }
+    ]
+  },
+  {
+    "start": 71.15,
+    "end": 74.45,
+    "lines": [
+      "500 ships ran on one",
+      "policy of low engine load."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "500",
+        "start": 71.15
+      },
+      {
+        "word": "ships",
+        "start": 71.67
+      },
+      {
+        "word": "ran",
+        "start": 72.21
+      },
+      {
+        "word": "on",
+        "start": 72.57
+      },
+      {
+        "word": "one",
+        "start": 72.75
+      },
+      {
+        "word": "policy",
+        "start": 72.93
+      },
+      {
+        "word": "of",
+        "start": 73.41
+      },
+      {
+        "word": "low",
+        "start": 73.67
+      },
+      {
+        "word": "engine",
+        "start": 73.89
+      },
+      {
+        "word": "load.",
+        "start": 74.15
+      }
+    ]
+  },
+  {
+    "start": 74.934,
+    "end": 78.514,
+    "lines": [
+      "The swing runs both ways:",
+      "that same IMO study found"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "The",
+        "start": 74.934
+      },
+      {
+        "word": "swing",
+        "start": 75.034
+      },
+      {
+        "word": "runs",
+        "start": 75.294
+      },
+      {
+        "word": "both",
+        "start": 75.634
+      },
+      {
+        "word": "ways:",
+        "start": 75.894
+      },
+      {
+        "word": "that",
+        "start": 76.674
+      },
+      {
+        "word": "same",
+        "start": 76.954
+      },
+      {
+        "word": "IMO",
+        "start": 77.174
+      },
+      {
+        "word": "study",
+        "start": 77.794
+      },
+      {
+        "word": "found",
+        "start": 78.154
+      }
+    ]
+  },
+  {
+    "start": 78.514,
+    "end": 81.754,
+    "lines": [
+      "container ships sped up",
+      "again in 2015 and 2016."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "container",
+        "start": 78.514
+      },
+      {
+        "word": "ships",
+        "start": 78.894
+      },
+      {
+        "word": "sped",
+        "start": 79.314
+      },
+      {
+        "word": "up",
+        "start": 79.654
+      },
+      {
+        "word": "again",
+        "start": 79.734
+      },
+      {
+        "word": "in",
+        "start": 79.974
+      },
+      {
+        "word": "2015",
+        "start": 80.174
+      },
+      {
+        "word": "and",
+        "start": 80.714
+      },
+      {
+        "word": "2016.",
+        "start": 81.194
+      }
+    ]
+  },
+  {
+    "start": 82.359,
+    "end": 86.099,
+    "lines": [
+      "In 2026, the same swing came",
+      "back, in weeks rather than years."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 82.359
+      },
+      {
+        "word": "2026,",
+        "start": 82.479
+      },
+      {
+        "word": "the",
+        "start": 83.679
+      },
+      {
+        "word": "same",
+        "start": 83.729
+      },
+      {
+        "word": "swing",
+        "start": 83.979
+      },
+      {
+        "word": "came",
+        "start": 84.239
+      },
+      {
+        "word": "back,",
+        "start": 84.479
+      },
+      {
+        "word": "in",
+        "start": 85.059
+      },
+      {
+        "word": "weeks",
+        "start": 85.139
+      },
+      {
+        "word": "rather",
+        "start": 85.379
+      },
+      {
+        "word": "than",
+        "start": 85.639
+      },
+      {
+        "word": "years.",
+        "start": 85.879
+      }
+    ]
+  },
+  {
+    "start": 86.869,
+    "end": 88.609,
+    "lines": [
+      "So what is one knot",
+      "actually worth?"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "So",
+        "start": 86.869
+      },
+      {
+        "word": "what",
+        "start": 87.089
+      },
+      {
+        "word": "is",
+        "start": 87.329
+      },
+      {
+        "word": "one",
+        "start": 87.469
+      },
+      {
+        "word": "knot",
+        "start": 87.669
+      },
+      {
+        "word": "actually",
+        "start": 87.909
+      },
+      {
+        "word": "worth?",
+        "start": 88.349
+      }
+    ]
+  },
+  {
+    "start": 89.259,
+    "end": 92.079,
+    "lines": [
+      "Alphaliner's rule of thumb",
+      "is that going 10 percent"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Alphaliner's",
+        "start": 89.259
+      },
+      {
+        "word": "rule",
+        "start": 89.919
+      },
+      {
+        "word": "of",
+        "start": 90.119
+      },
+      {
+        "word": "thumb",
+        "start": 90.279
+      },
+      {
+        "word": "is",
+        "start": 90.659
+      },
+      {
+        "word": "that",
+        "start": 91.019
+      },
+      {
+        "word": "going",
+        "start": 91.159
+      },
+      {
+        "word": "10",
+        "start": 91.379
+      },
+      {
+        "word": "percent",
+        "start": 91.719
+      }
+    ]
+  },
+  {
+    "start": 92.079,
+    "end": 94.739,
+    "lines": [
+      "faster takes roughly",
+      "30 percent more fuel."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "faster",
+        "start": 92.079
+      },
+      {
+        "word": "takes",
+        "start": 92.339
+      },
+      {
+        "word": "roughly",
+        "start": 93.219
+      },
+      {
+        "word": "30",
+        "start": 93.559
+      },
+      {
+        "word": "percent",
+        "start": 93.879
+      },
+      {
+        "word": "more",
+        "start": 94.299
+      },
+      {
+        "word": "fuel.",
+        "start": 94.459
+      }
+    ]
+  },
+  {
+    "start": 95.255,
+    "end": 97.475,
+    "lines": [
+      "Run that backwards,",
+      "and a small cut"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Run",
+        "start": 95.255
+      },
+      {
+        "word": "that",
+        "start": 95.475
+      },
+      {
+        "word": "backwards,",
+        "start": 95.695
+      },
+      {
+        "word": "and",
+        "start": 96.495
+      },
+      {
+        "word": "a",
+        "start": 96.815
+      },
+      {
+        "word": "small",
+        "start": 96.915
+      },
+      {
+        "word": "cut",
+        "start": 97.175
+      }
+    ]
+  },
+  {
+    "start": 97.475,
+    "end": 99.415,
+    "lines": [
+      "in speed buys a big cut in fuel."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "in",
+        "start": 97.475
+      },
+      {
+        "word": "speed",
+        "start": 97.615
+      },
+      {
+        "word": "buys",
+        "start": 97.875
+      },
+      {
+        "word": "a",
+        "start": 98.275
+      },
+      {
+        "word": "big",
+        "start": 98.535
+      },
+      {
+        "word": "cut",
+        "start": 98.715
+      },
+      {
+        "word": "in",
+        "start": 98.975
+      },
+      {
+        "word": "fuel.",
+        "start": 99.135
+      }
+    ]
+  },
+  {
+    "start": 99.971,
+    "end": 102.631,
+    "lines": [
+      "Lloyd's Register worked",
+      "one example, a ship"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Lloyd's",
+        "start": 99.971
+      },
+      {
+        "word": "Register",
+        "start": 100.331
+      },
+      {
+        "word": "worked",
+        "start": 100.751
+      },
+      {
+        "word": "one",
+        "start": 101.111
+      },
+      {
+        "word": "example,",
+        "start": 101.371
+      },
+      {
+        "word": "a",
+        "start": 102.251
+      },
+      {
+        "word": "ship",
+        "start": 102.391
+      }
+    ]
+  },
+  {
+    "start": 102.631,
+    "end": 105.211,
+    "lines": [
+      "sized for 6,800",
+      "twenty-foot boxes."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "sized",
+        "start": 102.631
+      },
+      {
+        "word": "for",
+        "start": 102.991
+      },
+      {
+        "word": "6,800",
+        "start": 103.311
+      },
+      {
+        "word": "twenty-foot",
+        "start": 103.611
+      },
+      {
+        "word": "boxes.",
+        "start": 104.631
+      }
+    ]
+  },
+  {
+    "start": 105.753,
+    "end": 109.153,
+    "lines": [
+      "Slowing it from 25 knots",
+      "to 22 would cut fuel"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Slowing",
+        "start": 105.753
+      },
+      {
+        "word": "it",
+        "start": 106.173
+      },
+      {
+        "word": "from",
+        "start": 106.293
+      },
+      {
+        "word": "25",
+        "start": 106.453
+      },
+      {
+        "word": "knots",
+        "start": 106.953
+      },
+      {
+        "word": "to",
+        "start": 107.293
+      },
+      {
+        "word": "22",
+        "start": 107.593
+      },
+      {
+        "word": "would",
+        "start": 108.033
+      },
+      {
+        "word": "cut",
+        "start": 108.633
+      },
+      {
+        "word": "fuel",
+        "start": 108.853
+      }
+    ]
+  },
+  {
+    "start": 109.153,
+    "end": 111.853,
+    "lines": [
+      "use by an estimated",
+      "61 tonnes a day."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "use",
+        "start": 109.153
+      },
+      {
+        "word": "by",
+        "start": 109.533
+      },
+      {
+        "word": "an",
+        "start": 109.893
+      },
+      {
+        "word": "estimated",
+        "start": 109.993
+      },
+      {
+        "word": "61",
+        "start": 110.453
+      },
+      {
+        "word": "tonnes",
+        "start": 111.133
+      },
+      {
+        "word": "a",
+        "start": 111.653
+      },
+      {
+        "word": "day.",
+        "start": 111.703
+      }
+    ]
+  },
+  {
+    "start": 112.282,
+    "end": 113.902,
+    "lines": [
+      "The engine maker Wartsila worked"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "The",
+        "start": 112.282
+      },
+      {
+        "word": "engine",
+        "start": 112.382
+      },
+      {
+        "word": "maker",
+        "start": 112.662
+      },
+      {
+        "word": "Wartsila",
+        "start": 113.002
+      },
+      {
+        "word": "worked",
+        "start": 113.582
+      }
+    ]
+  },
+  {
+    "start": 113.902,
+    "end": 116.462,
+    "lines": [
+      "a deeper cut,",
+      "from 27 knots to 18."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "a",
+        "start": 113.902
+      },
+      {
+        "word": "deeper",
+        "start": 114.062
+      },
+      {
+        "word": "cut,",
+        "start": 114.302
+      },
+      {
+        "word": "from",
+        "start": 114.942
+      },
+      {
+        "word": "27",
+        "start": 115.142
+      },
+      {
+        "word": "knots",
+        "start": 115.622
+      },
+      {
+        "word": "to",
+        "start": 115.942
+      },
+      {
+        "word": "18.",
+        "start": 116.222
+      }
+    ]
+  },
+  {
+    "start": 117.04,
+    "end": 120.8,
+    "lines": [
+      "It calculated that this would",
+      "cut fuel per hour by 75 percent."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "It",
+        "start": 117.04
+      },
+      {
+        "word": "calculated",
+        "start": 117.14
+      },
+      {
+        "word": "that",
+        "start": 117.42
+      },
+      {
+        "word": "this",
+        "start": 117.98
+      },
+      {
+        "word": "would",
+        "start": 118.16
+      },
+      {
+        "word": "cut",
+        "start": 118.28
+      },
+      {
+        "word": "fuel",
+        "start": 118.48
+      },
+      {
+        "word": "per",
+        "start": 118.78
+      },
+      {
+        "word": "hour",
+        "start": 119.0
+      },
+      {
+        "word": "by",
+        "start": 119.3
+      },
+      {
+        "word": "75",
+        "start": 119.8
+      },
+      {
+        "word": "percent.",
+        "start": 120.38
+      }
+    ]
+  },
+  {
+    "start": 121.393,
+    "end": 123.593,
+    "lines": [
+      "But a slower ship",
+      "spends longer at sea,"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "But",
+        "start": 121.393
+      },
+      {
+        "word": "a",
+        "start": 121.533
+      },
+      {
+        "word": "slower",
+        "start": 121.583
+      },
+      {
+        "word": "ship",
+        "start": 121.913
+      },
+      {
+        "word": "spends",
+        "start": 122.333
+      },
+      {
+        "word": "longer",
+        "start": 122.713
+      },
+      {
+        "word": "at",
+        "start": 123.073
+      },
+      {
+        "word": "sea,",
+        "start": 123.313
+      }
+    ]
+  },
+  {
+    "start": 124.033,
+    "end": 125.913,
+    "lines": [
+      "so the saving per",
+      "voyage is smaller."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "so",
+        "start": 124.033
+      },
+      {
+        "word": "the",
+        "start": 124.213
+      },
+      {
+        "word": "saving",
+        "start": 124.353
+      },
+      {
+        "word": "per",
+        "start": 124.673
+      },
+      {
+        "word": "voyage",
+        "start": 124.913
+      },
+      {
+        "word": "is",
+        "start": 125.333
+      },
+      {
+        "word": "smaller.",
+        "start": 125.573
+      }
+    ]
+  },
+  {
+    "start": 126.514,
+    "end": 128.954,
+    "lines": [
+      "For a round trip from Asia",
+      "to Europe and back,"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "For",
+        "start": 126.514
+      },
+      {
+        "word": "a",
+        "start": 126.654
+      },
+      {
+        "word": "round",
+        "start": 126.794
+      },
+      {
+        "word": "trip",
+        "start": 126.994
+      },
+      {
+        "word": "from",
+        "start": 127.334
+      },
+      {
+        "word": "Asia",
+        "start": 127.534
+      },
+      {
+        "word": "to",
+        "start": 127.794
+      },
+      {
+        "word": "Europe",
+        "start": 128.114
+      },
+      {
+        "word": "and",
+        "start": 128.454
+      },
+      {
+        "word": "back,",
+        "start": 128.654
+      }
+    ]
+  },
+  {
+    "start": 129.414,
+    "end": 131.674,
+    "lines": [
+      "Wartsila put it at 59",
+      "percent less fuel."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Wartsila",
+        "start": 129.414
+      },
+      {
+        "word": "put",
+        "start": 129.794
+      },
+      {
+        "word": "it",
+        "start": 130.014
+      },
+      {
+        "word": "at",
+        "start": 130.134
+      },
+      {
+        "word": "59",
+        "start": 130.234
+      },
+      {
+        "word": "percent",
+        "start": 130.654
+      },
+      {
+        "word": "less",
+        "start": 131.134
+      },
+      {
+        "word": "fuel.",
+        "start": 131.394
+      }
+    ]
+  },
+  {
+    "start": 132.211,
+    "end": 134.391,
+    "lines": [
+      "That is a calculation,",
+      "not a measured result."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "That",
+        "start": 132.211
+      },
+      {
+        "word": "is",
+        "start": 132.351
+      },
+      {
+        "word": "a",
+        "start": 132.491
+      },
+      {
+        "word": "calculation,",
+        "start": 132.591
+      },
+      {
+        "word": "not",
+        "start": 133.591
+      },
+      {
+        "word": "a",
+        "start": 133.691
+      },
+      {
+        "word": "measured",
+        "start": 133.811
+      },
+      {
+        "word": "result.",
+        "start": 134.111
+      }
+    ]
+  },
+  {
+    "start": 134.964,
+    "end": 138.104,
+    "lines": [
+      "At numbers like these, slowing",
+      "down looks like an easy win."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "At",
+        "start": 134.964
+      },
+      {
+        "word": "numbers",
+        "start": 135.104
+      },
+      {
+        "word": "like",
+        "start": 135.304
+      },
+      {
+        "word": "these,",
+        "start": 135.544
+      },
+      {
+        "word": "slowing",
+        "start": 136.204
+      },
+      {
+        "word": "down",
+        "start": 136.524
+      },
+      {
+        "word": "looks",
+        "start": 136.864
+      },
+      {
+        "word": "like",
+        "start": 137.164
+      },
+      {
+        "word": "an",
+        "start": 137.404
+      },
+      {
+        "word": "easy",
+        "start": 137.524
+      },
+      {
+        "word": "win.",
+        "start": 137.824
+      }
+    ]
+  },
+  {
+    "start": 138.856,
+    "end": 141.976,
+    "lines": [
+      "So why did shipping lines",
+      "take that win in 2026?"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "So",
+        "start": 138.856
+      },
+      {
+        "word": "why",
+        "start": 139.036
+      },
+      {
+        "word": "did",
+        "start": 139.296
+      },
+      {
+        "word": "shipping",
+        "start": 139.516
+      },
+      {
+        "word": "lines",
+        "start": 139.776
+      },
+      {
+        "word": "take",
+        "start": 140.096
+      },
+      {
+        "word": "that",
+        "start": 140.636
+      },
+      {
+        "word": "win",
+        "start": 140.816
+      },
+      {
+        "word": "in",
+        "start": 141.076
+      },
+      {
+        "word": "2026?",
+        "start": 141.276
+      }
+    ]
+  },
+  {
+    "start": 142.676,
+    "end": 145.156,
+    "lines": [
+      "Between October last",
+      "year and April, the price"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Between",
+        "start": 142.676
+      },
+      {
+        "word": "October",
+        "start": 142.876
+      },
+      {
+        "word": "last",
+        "start": 143.236
+      },
+      {
+        "word": "year",
+        "start": 143.656
+      },
+      {
+        "word": "and",
+        "start": 143.876
+      },
+      {
+        "word": "April,",
+        "start": 144.016
+      },
+      {
+        "word": "the",
+        "start": 144.776
+      },
+      {
+        "word": "price",
+        "start": 144.856
+      }
+    ]
+  },
+  {
+    "start": 145.156,
+    "end": 147.176,
+    "lines": [
+      "of ship fuel in Singapore",
+      "almost doubled."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "of",
+        "start": 145.156
+      },
+      {
+        "word": "ship",
+        "start": 145.276
+      },
+      {
+        "word": "fuel",
+        "start": 145.456
+      },
+      {
+        "word": "in",
+        "start": 145.776
+      },
+      {
+        "word": "Singapore",
+        "start": 145.976
+      },
+      {
+        "word": "almost",
+        "start": 146.356
+      },
+      {
+        "word": "doubled.",
+        "start": 146.816
+      }
+    ]
+  },
+  {
+    "start": 147.754,
+    "end": 149.894,
+    "lines": [
+      "In March, tensions",
+      "in the Middle East"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 147.754
+      },
+      {
+        "word": "March,",
+        "start": 147.874
+      },
+      {
+        "word": "tensions",
+        "start": 148.634
+      },
+      {
+        "word": "in",
+        "start": 149.074
+      },
+      {
+        "word": "the",
+        "start": 149.314
+      },
+      {
+        "word": "Middle",
+        "start": 149.394
+      },
+      {
+        "word": "East",
+        "start": 149.574
+      }
+    ]
+  },
+  {
+    "start": 149.894,
+    "end": 151.674,
+    "lines": [
+      "pushed one grade",
+      "to a record high."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "pushed",
+        "start": 149.894
+      },
+      {
+        "word": "one",
+        "start": 150.174
+      },
+      {
+        "word": "grade",
+        "start": 150.454
+      },
+      {
+        "word": "to",
+        "start": 150.694
+      },
+      {
+        "word": "a",
+        "start": 150.974
+      },
+      {
+        "word": "record",
+        "start": 151.094
+      },
+      {
+        "word": "high.",
+        "start": 151.334
+      }
+    ]
+  },
+  {
+    "start": 152.192,
+    "end": 155.712,
+    "lines": [
+      "ENGINE reported Alphaliner's",
+      "view, that those prices prompted"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "ENGINE",
+        "start": 152.192
+      },
+      {
+        "word": "reported",
+        "start": 152.592
+      },
+      {
+        "word": "Alphaliner's",
+        "start": 152.992
+      },
+      {
+        "word": "view,",
+        "start": 153.812
+      },
+      {
+        "word": "that",
+        "start": 153.972
+      },
+      {
+        "word": "those",
+        "start": 154.572
+      },
+      {
+        "word": "prices",
+        "start": 154.832
+      },
+      {
+        "word": "prompted",
+        "start": 155.272
+      }
+    ]
+  },
+  {
+    "start": 155.712,
+    "end": 158.272,
+    "lines": [
+      "lines to slow their ships",
+      "to cut fuel costs."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "lines",
+        "start": 155.712
+      },
+      {
+        "word": "to",
+        "start": 156.152
+      },
+      {
+        "word": "slow",
+        "start": 156.512
+      },
+      {
+        "word": "their",
+        "start": 156.752
+      },
+      {
+        "word": "ships",
+        "start": 157.032
+      },
+      {
+        "word": "to",
+        "start": 157.252
+      },
+      {
+        "word": "cut",
+        "start": 157.432
+      },
+      {
+        "word": "fuel",
+        "start": 157.632
+      },
+      {
+        "word": "costs.",
+        "start": 157.872
+      }
+    ]
+  },
+  {
+    "start": 158.806,
+    "end": 160.806,
+    "lines": [
+      "Alphaliner's figures",
+      "put the fleet's cut"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Alphaliner's",
+        "start": 158.806
+      },
+      {
+        "word": "figures",
+        "start": 159.506
+      },
+      {
+        "word": "put",
+        "start": 159.806
+      },
+      {
+        "word": "the",
+        "start": 160.106
+      },
+      {
+        "word": "fleet's",
+        "start": 160.206
+      },
+      {
+        "word": "cut",
+        "start": 160.606
+      }
+    ]
+  },
+  {
+    "start": 160.806,
+    "end": 163.826,
+    "lines": [
+      "at 2.3 percent, just",
+      "over a third of a knot."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "at",
+        "start": 160.806
+      },
+      {
+        "word": "2.3",
+        "start": 160.946
+      },
+      {
+        "word": "percent,",
+        "start": 161.246
+      },
+      {
+        "word": "just",
+        "start": 161.766
+      },
+      {
+        "word": "over",
+        "start": 162.486
+      },
+      {
+        "word": "a",
+        "start": 162.826
+      },
+      {
+        "word": "third",
+        "start": 163.086
+      },
+      {
+        "word": "of",
+        "start": 163.266
+      },
+      {
+        "word": "a",
+        "start": 163.406
+      },
+      {
+        "word": "knot.",
+        "start": 163.546
+      }
+    ]
+  },
+  {
+    "start": 164.396,
+    "end": 166.256,
+    "lines": [
+      "With fuel at nearly",
+      "twice the price,"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "With",
+        "start": 164.396
+      },
+      {
+        "word": "fuel",
+        "start": 164.576
+      },
+      {
+        "word": "at",
+        "start": 164.876
+      },
+      {
+        "word": "nearly",
+        "start": 165.096
+      },
+      {
+        "word": "twice",
+        "start": 165.256
+      },
+      {
+        "word": "the",
+        "start": 165.796
+      },
+      {
+        "word": "price,",
+        "start": 165.976
+      }
+    ]
+  },
+  {
+    "start": 166.796,
+    "end": 168.516,
+    "lines": [
+      "that third of a knot",
+      "was worth taking."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "that",
+        "start": 166.796
+      },
+      {
+        "word": "third",
+        "start": 166.956
+      },
+      {
+        "word": "of",
+        "start": 167.216
+      },
+      {
+        "word": "a",
+        "start": 167.356
+      },
+      {
+        "word": "knot",
+        "start": 167.436
+      },
+      {
+        "word": "was",
+        "start": 167.656
+      },
+      {
+        "word": "worth",
+        "start": 167.876
+      },
+      {
+        "word": "taking.",
+        "start": 168.076
+      }
+    ]
+  },
+  {
+    "start": 169.133,
+    "end": 170.933,
+    "lines": [
+      "But the saving is not free."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "But",
+        "start": 169.133
+      },
+      {
+        "word": "the",
+        "start": 169.333
+      },
+      {
+        "word": "saving",
+        "start": 169.453
+      },
+      {
+        "word": "is",
+        "start": 169.913
+      },
+      {
+        "word": "not",
+        "start": 170.253
+      },
+      {
+        "word": "free.",
+        "start": 170.533
+      }
+    ]
+  },
+  {
+    "start": 171.609,
+    "end": 175.089,
+    "lines": [
+      "Go back to Wartsila's deeper",
+      "cut, from 27 knots to 18."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Go",
+        "start": 171.609
+      },
+      {
+        "word": "back",
+        "start": 171.729
+      },
+      {
+        "word": "to",
+        "start": 171.989
+      },
+      {
+        "word": "Wartsila's",
+        "start": 172.189
+      },
+      {
+        "word": "deeper",
+        "start": 172.749
+      },
+      {
+        "word": "cut,",
+        "start": 172.969
+      },
+      {
+        "word": "from",
+        "start": 173.689
+      },
+      {
+        "word": "27",
+        "start": 173.769
+      },
+      {
+        "word": "knots",
+        "start": 174.249
+      },
+      {
+        "word": "to",
+        "start": 174.549
+      },
+      {
+        "word": "18.",
+        "start": 174.829
+      }
+    ]
+  },
+  {
+    "start": 175.706,
+    "end": 179.306,
+    "lines": [
+      "It reckons that adds about a week",
+      "of sailing from Asia to Europe."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "It",
+        "start": 175.706
+      },
+      {
+        "word": "reckons",
+        "start": 175.826
+      },
+      {
+        "word": "that",
+        "start": 176.386
+      },
+      {
+        "word": "adds",
+        "start": 176.586
+      },
+      {
+        "word": "about",
+        "start": 176.966
+      },
+      {
+        "word": "a",
+        "start": 177.186
+      },
+      {
+        "word": "week",
+        "start": 177.346
+      },
+      {
+        "word": "of",
+        "start": 177.506
+      },
+      {
+        "word": "sailing",
+        "start": 177.646
+      },
+      {
+        "word": "from",
+        "start": 178.006
+      },
+      {
+        "word": "Asia",
+        "start": 178.266
+      },
+      {
+        "word": "to",
+        "start": 178.646
+      },
+      {
+        "word": "Europe.",
+        "start": 179.026
+      }
+    ]
+  },
+  {
+    "start": 179.867,
+    "end": 183.247,
+    "lines": [
+      "To keep calling at each",
+      "port every week, a line"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "To",
+        "start": 179.867
+      },
+      {
+        "word": "keep",
+        "start": 180.047
+      },
+      {
+        "word": "calling",
+        "start": 180.287
+      },
+      {
+        "word": "at",
+        "start": 180.727
+      },
+      {
+        "word": "each",
+        "start": 181.027
+      },
+      {
+        "word": "port",
+        "start": 181.267
+      },
+      {
+        "word": "every",
+        "start": 181.587
+      },
+      {
+        "word": "week,",
+        "start": 181.927
+      },
+      {
+        "word": "a",
+        "start": 182.767
+      },
+      {
+        "word": "line",
+        "start": 182.967
+      }
+    ]
+  },
+  {
+    "start": 183.247,
+    "end": 185.187,
+    "lines": [
+      "then has to put more",
+      "ships on the loop."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "then",
+        "start": 183.247
+      },
+      {
+        "word": "has",
+        "start": 183.587
+      },
+      {
+        "word": "to",
+        "start": 183.787
+      },
+      {
+        "word": "put",
+        "start": 183.947
+      },
+      {
+        "word": "more",
+        "start": 184.107
+      },
+      {
+        "word": "ships",
+        "start": 184.347
+      },
+      {
+        "word": "on",
+        "start": 184.647
+      },
+      {
+        "word": "the",
+        "start": 184.907
+      },
+      {
+        "word": "loop.",
+        "start": 184.987
+      }
+    ]
+  },
+  {
+    "start": 185.713,
+    "end": 189.993,
+    "lines": [
+      "In 2008, a CMA CGM",
+      "director said lines running"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 185.713
+      },
+      {
+        "word": "2008,",
+        "start": 185.833
+      },
+      {
+        "word": "a",
+        "start": 186.973
+      },
+      {
+        "word": "CMA",
+        "start": 187.093
+      },
+      {
+        "word": "CGM",
+        "start": 187.633
+      },
+      {
+        "word": "director",
+        "start": 188.293
+      },
+      {
+        "word": "said",
+        "start": 188.633
+      },
+      {
+        "word": "lines",
+        "start": 189.033
+      },
+      {
+        "word": "running",
+        "start": 189.413
+      }
+    ]
+  },
+  {
+    "start": 189.993,
+    "end": 191.893,
+    "lines": [
+      "eight ships per loop",
+      "were looking for a ninth."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "eight",
+        "start": 189.993
+      },
+      {
+        "word": "ships",
+        "start": 190.313
+      },
+      {
+        "word": "per",
+        "start": 190.573
+      },
+      {
+        "word": "loop",
+        "start": 190.813
+      },
+      {
+        "word": "were",
+        "start": 191.013
+      },
+      {
+        "word": "looking",
+        "start": 191.173
+      },
+      {
+        "word": "for",
+        "start": 191.373
+      },
+      {
+        "word": "a",
+        "start": 191.613
+      },
+      {
+        "word": "ninth.",
+        "start": 191.693
+      }
+    ]
+  },
+  {
+    "start": 192.434,
+    "end": 195.574,
+    "lines": [
+      "And that ninth ship costs",
+      "money to own and to run."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "And",
+        "start": 192.434
+      },
+      {
+        "word": "that",
+        "start": 192.634
+      },
+      {
+        "word": "ninth",
+        "start": 192.814
+      },
+      {
+        "word": "ship",
+        "start": 193.094
+      },
+      {
+        "word": "costs",
+        "start": 193.474
+      },
+      {
+        "word": "money",
+        "start": 193.914
+      },
+      {
+        "word": "to",
+        "start": 194.214
+      },
+      {
+        "word": "own",
+        "start": 194.454
+      },
+      {
+        "word": "and",
+        "start": 194.814
+      },
+      {
+        "word": "to",
+        "start": 195.174
+      },
+      {
+        "word": "run.",
+        "start": 195.334
+      }
+    ]
+  },
+  {
+    "start": 196.147,
+    "end": 198.027,
+    "lines": [
+      "Count it, and the 59",
+      "percent shrinks."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Count",
+        "start": 196.147
+      },
+      {
+        "word": "it,",
+        "start": 196.367
+      },
+      {
+        "word": "and",
+        "start": 196.687
+      },
+      {
+        "word": "the",
+        "start": 196.747
+      },
+      {
+        "word": "59",
+        "start": 196.847
+      },
+      {
+        "word": "percent",
+        "start": 197.247
+      },
+      {
+        "word": "shrinks.",
+        "start": 197.607
+      }
+    ]
+  },
+  {
+    "start": 198.516,
+    "end": 201.696,
+    "lines": [
+      "Industry estimates cited",
+      "by Wartsila put the overall"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Industry",
+        "start": 198.516
+      },
+      {
+        "word": "estimates",
+        "start": 198.896
+      },
+      {
+        "word": "cited",
+        "start": 199.356
+      },
+      {
+        "word": "by",
+        "start": 199.856
+      },
+      {
+        "word": "Wartsila",
+        "start": 200.156
+      },
+      {
+        "word": "put",
+        "start": 200.676
+      },
+      {
+        "word": "the",
+        "start": 201.176
+      },
+      {
+        "word": "overall",
+        "start": 201.316
+      }
+    ]
+  },
+  {
+    "start": 201.696,
+    "end": 204.456,
+    "lines": [
+      "saving for carriers",
+      "at 10 to 25 percent."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "saving",
+        "start": 201.696
+      },
+      {
+        "word": "for",
+        "start": 202.076
+      },
+      {
+        "word": "carriers",
+        "start": 202.336
+      },
+      {
+        "word": "at",
+        "start": 202.716
+      },
+      {
+        "word": "10",
+        "start": 203.116
+      },
+      {
+        "word": "to",
+        "start": 203.416
+      },
+      {
+        "word": "25",
+        "start": 203.576
+      },
+      {
+        "word": "percent.",
+        "start": 204.076
+      }
+    ]
+  },
+  {
+    "start": 204.96,
+    "end": 208.32,
+    "lines": [
+      "For some goods, Wartsila",
+      "adds, cargo owners might also"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "For",
+        "start": 204.96
+      },
+      {
+        "word": "some",
+        "start": 205.08
+      },
+      {
+        "word": "goods,",
+        "start": 205.34
+      },
+      {
+        "word": "Wartsila",
+        "start": 205.98
+      },
+      {
+        "word": "adds,",
+        "start": 206.38
+      },
+      {
+        "word": "cargo",
+        "start": 207.08
+      },
+      {
+        "word": "owners",
+        "start": 207.36
+      },
+      {
+        "word": "might",
+        "start": 207.82
+      },
+      {
+        "word": "also",
+        "start": 208.1
+      }
+    ]
+  },
+  {
+    "start": 208.32,
+    "end": 210.26,
+    "lines": [
+      "pay more for what it",
+      "calls goods in progress."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "pay",
+        "start": 208.32
+      },
+      {
+        "word": "more",
+        "start": 208.58
+      },
+      {
+        "word": "for",
+        "start": 208.82
+      },
+      {
+        "word": "what",
+        "start": 209.02
+      },
+      {
+        "word": "it",
+        "start": 209.18
+      },
+      {
+        "word": "calls",
+        "start": 209.28
+      },
+      {
+        "word": "goods",
+        "start": 209.46
+      },
+      {
+        "word": "in",
+        "start": 209.78
+      },
+      {
+        "word": "progress.",
+        "start": 209.94
+      }
+    ]
+  },
+  {
+    "start": 210.87,
+    "end": 212.85,
+    "lines": [
+      "And the one route that sped up?"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "And",
+        "start": 210.87
+      },
+      {
+        "word": "the",
+        "start": 211.13
+      },
+      {
+        "word": "one",
+        "start": 211.31
+      },
+      {
+        "word": "route",
+        "start": 211.59
+      },
+      {
+        "word": "that",
+        "start": 211.95
+      },
+      {
+        "word": "sped",
+        "start": 212.29
+      },
+      {
+        "word": "up?",
+        "start": 212.69
+      }
+    ]
+  },
+  {
+    "start": 213.495,
+    "end": 216.935,
+    "lines": [
+      "It was the Far East",
+      "to Europe, up 1.3 percent"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "It",
+        "start": 213.495
+      },
+      {
+        "word": "was",
+        "start": 213.615
+      },
+      {
+        "word": "the",
+        "start": 213.715
+      },
+      {
+        "word": "Far",
+        "start": 213.835
+      },
+      {
+        "word": "East",
+        "start": 214.095
+      },
+      {
+        "word": "to",
+        "start": 214.355
+      },
+      {
+        "word": "Europe,",
+        "start": 214.575
+      },
+      {
+        "word": "up",
+        "start": 215.335
+      },
+      {
+        "word": "1.3",
+        "start": 215.855
+      },
+      {
+        "word": "percent",
+        "start": 216.515
+      }
+    ]
+  },
+  {
+    "start": 216.935,
+    "end": 218.895,
+    "lines": [
+      "between late last",
+      "year and mid-April."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "between",
+        "start": 216.935
+      },
+      {
+        "word": "late",
+        "start": 217.235
+      },
+      {
+        "word": "last",
+        "start": 217.555
+      },
+      {
+        "word": "year",
+        "start": 217.875
+      },
+      {
+        "word": "and",
+        "start": 218.195
+      },
+      {
+        "word": "mid-April.",
+        "start": 218.395
+      }
+    ]
+  },
+  {
+    "start": 219.299,
+    "end": 221.159,
+    "lines": [
+      "Ships on that route",
+      "were going the long"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Ships",
+        "start": 219.299
+      },
+      {
+        "word": "on",
+        "start": 219.679
+      },
+      {
+        "word": "that",
+        "start": 219.859
+      },
+      {
+        "word": "route",
+        "start": 220.039
+      },
+      {
+        "word": "were",
+        "start": 220.259
+      },
+      {
+        "word": "going",
+        "start": 220.459
+      },
+      {
+        "word": "the",
+        "start": 220.679
+      },
+      {
+        "word": "long",
+        "start": 220.899
+      }
+    ]
+  },
+  {
+    "start": 221.159,
+    "end": 223.359,
+    "lines": [
+      "way, around the Cape",
+      "of Good Hope."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "way,",
+        "start": 221.159
+      },
+      {
+        "word": "around",
+        "start": 221.859
+      },
+      {
+        "word": "the",
+        "start": 222.219
+      },
+      {
+        "word": "Cape",
+        "start": 222.499
+      },
+      {
+        "word": "of",
+        "start": 222.659
+      },
+      {
+        "word": "Good",
+        "start": 222.919
+      },
+      {
+        "word": "Hope.",
+        "start": 223.119
+      }
+    ]
+  },
+  {
+    "start": 223.929,
+    "end": 225.789,
+    "lines": [
+      "ENGINE reported",
+      "that carriers there were"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "ENGINE",
+        "start": 223.929
+      },
+      {
+        "word": "reported",
+        "start": 224.309
+      },
+      {
+        "word": "that",
+        "start": 224.609
+      },
+      {
+        "word": "carriers",
+        "start": 225.069
+      },
+      {
+        "word": "there",
+        "start": 225.389
+      },
+      {
+        "word": "were",
+        "start": 225.709
+      }
+    ]
+  },
+  {
+    "start": 225.789,
+    "end": 227.369,
+    "lines": [
+      "steaming harder to keep",
+      "their schedules."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "steaming",
+        "start": 225.789
+      },
+      {
+        "word": "harder",
+        "start": 226.149
+      },
+      {
+        "word": "to",
+        "start": 226.389
+      },
+      {
+        "word": "keep",
+        "start": 226.669
+      },
+      {
+        "word": "their",
+        "start": 226.809
+      },
+      {
+        "word": "schedules.",
+        "start": 227.029
+      }
+    ]
+  },
+  {
+    "start": 228.069,
+    "end": 229.669,
+    "lines": [
+      "But after the 1st of March, even"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "But",
+        "start": 228.069
+      },
+      {
+        "word": "after",
+        "start": 228.189
+      },
+      {
+        "word": "the",
+        "start": 228.369
+      },
+      {
+        "word": "1st",
+        "start": 228.529
+      },
+      {
+        "word": "of",
+        "start": 228.829
+      },
+      {
+        "word": "March,",
+        "start": 228.879
+      },
+      {
+        "word": "even",
+        "start": 229.449
+      }
+    ]
+  },
+  {
+    "start": 229.669,
+    "end": 232.769,
+    "lines": [
+      "that route slowed,",
+      "by about 0.7 percent."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "that",
+        "start": 229.669
+      },
+      {
+        "word": "route",
+        "start": 229.929
+      },
+      {
+        "word": "slowed,",
+        "start": 230.129
+      },
+      {
+        "word": "by",
+        "start": 230.969
+      },
+      {
+        "word": "about",
+        "start": 231.189
+      },
+      {
+        "word": "0.7",
+        "start": 231.409
+      },
+      {
+        "word": "percent.",
+        "start": 231.749
+      }
+    ]
+  },
+  {
+    "start": 233.603,
+    "end": 235.443,
+    "lines": [
+      "And the slowdown may not be over."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "And",
+        "start": 233.603
+      },
+      {
+        "word": "the",
+        "start": 233.823
+      },
+      {
+        "word": "slowdown",
+        "start": 233.923
+      },
+      {
+        "word": "may",
+        "start": 234.503
+      },
+      {
+        "word": "not",
+        "start": 234.823
+      },
+      {
+        "word": "be",
+        "start": 235.003
+      },
+      {
+        "word": "over.",
+        "start": 235.183
+      }
+    ]
+  },
+  {
+    "start": 236.1,
+    "end": 238.52,
+    "lines": [
+      "In September, BIMCO said",
+      "container ships were"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 236.1
+      },
+      {
+        "word": "September,",
+        "start": 236.22
+      },
+      {
+        "word": "BIMCO",
+        "start": 237.0
+      },
+      {
+        "word": "said",
+        "start": 237.34
+      },
+      {
+        "word": "container",
+        "start": 237.6
+      },
+      {
+        "word": "ships",
+        "start": 237.98
+      },
+      {
+        "word": "were",
+        "start": 238.34
+      }
+    ]
+  },
+  {
+    "start": 238.52,
+    "end": 240.8,
+    "lines": [
+      "sailing slower,",
+      "possibly to save fuel."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "sailing",
+        "start": 238.52
+      },
+      {
+        "word": "slower,",
+        "start": 238.8
+      },
+      {
+        "word": "possibly",
+        "start": 239.64
+      },
+      {
+        "word": "to",
+        "start": 239.92
+      },
+      {
+        "word": "save",
+        "start": 240.28
+      },
+      {
+        "word": "fuel.",
+        "start": 240.48
+      }
+    ]
+  },
+  {
+    "start": 241.328,
+    "end": 243.948,
+    "lines": [
+      "It expects them to keep",
+      "slowing through 2027."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "It",
+        "start": 241.328
+      },
+      {
+        "word": "expects",
+        "start": 241.428
+      },
+      {
+        "word": "them",
+        "start": 241.748
+      },
+      {
+        "word": "to",
+        "start": 242.108
+      },
+      {
+        "word": "keep",
+        "start": 242.408
+      },
+      {
+        "word": "slowing",
+        "start": 242.568
+      },
+      {
+        "word": "through",
+        "start": 242.908
+      },
+      {
+        "word": "2027.",
+        "start": 243.248
+      }
+    ]
+  },
+  {
+    "start": 244.636,
+    "end": 246.756,
+    "lines": [
+      "It also counts new",
+      "ships on order with room"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "It",
+        "start": 244.636
+      },
+      {
+        "word": "also",
+        "start": 244.736
+      },
+      {
+        "word": "counts",
+        "start": 244.976
+      },
+      {
+        "word": "new",
+        "start": 245.336
+      },
+      {
+        "word": "ships",
+        "start": 245.596
+      },
+      {
+        "word": "on",
+        "start": 245.876
+      },
+      {
+        "word": "order",
+        "start": 246.116
+      },
+      {
+        "word": "with",
+        "start": 246.356
+      },
+      {
+        "word": "room",
+        "start": 246.536
+      }
+    ]
+  },
+  {
+    "start": 246.756,
+    "end": 249.276,
+    "lines": [
+      "for more than 14 million",
+      "twenty-foot boxes."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "for",
+        "start": 246.756
+      },
+      {
+        "word": "more",
+        "start": 247.216
+      },
+      {
+        "word": "than",
+        "start": 247.416
+      },
+      {
+        "word": "14",
+        "start": 247.596
+      },
+      {
+        "word": "million",
+        "start": 247.996
+      },
+      {
+        "word": "twenty-foot",
+        "start": 248.336
+      },
+      {
+        "word": "boxes.",
+        "start": 248.796
+      }
+    ]
+  },
+  {
+    "start": 249.821,
+    "end": 252.381,
+    "lines": [
+      "That is about 42 percent",
+      "of today's whole fleet."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "That",
+        "start": 249.821
+      },
+      {
+        "word": "is",
+        "start": 249.961
+      },
+      {
+        "word": "about",
+        "start": 250.121
+      },
+      {
+        "word": "42",
+        "start": 250.321
+      },
+      {
+        "word": "percent",
+        "start": 250.821
+      },
+      {
+        "word": "of",
+        "start": 251.301
+      },
+      {
+        "word": "today's",
+        "start": 251.581
+      },
+      {
+        "word": "whole",
+        "start": 251.981
+      },
+      {
+        "word": "fleet.",
+        "start": 252.141
+      }
+    ]
+  },
+  {
+    "start": 252.915,
+    "end": 254.175,
+    "lines": [
+      "Slower loops need more ships."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "Slower",
+        "start": 252.915
+      },
+      {
+        "word": "loops",
+        "start": 253.295
+      },
+      {
+        "word": "need",
+        "start": 253.475
+      },
+      {
+        "word": "more",
+        "start": 253.755
+      },
+      {
+        "word": "ships.",
+        "start": 253.935
+      }
+    ]
+  },
+  {
+    "start": 254.793,
+    "end": 258.953,
+    "lines": [
+      "In 2010, Wartsila reported",
+      "that about 450 idle container"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "In",
+        "start": 254.793
+      },
+      {
+        "word": "2010,",
+        "start": 254.913
+      },
+      {
+        "word": "Wartsila",
+        "start": 255.793
+      },
+      {
+        "word": "reported",
+        "start": 256.233
+      },
+      {
+        "word": "that",
+        "start": 256.653
+      },
+      {
+        "word": "about",
+        "start": 256.933
+      },
+      {
+        "word": "450",
+        "start": 257.133
+      },
+      {
+        "word": "idle",
+        "start": 258.053
+      },
+      {
+        "word": "container",
+        "start": 258.593
+      }
+    ]
+  },
+  {
+    "start": 258.953,
+    "end": 261.013,
+    "lines": [
+      "ships had gone back",
+      "to work that year,"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "ships",
+        "start": 258.953
+      },
+      {
+        "word": "had",
+        "start": 259.413
+      },
+      {
+        "word": "gone",
+        "start": 259.713
+      },
+      {
+        "word": "back",
+        "start": 259.893
+      },
+      {
+        "word": "to",
+        "start": 260.153
+      },
+      {
+        "word": "work",
+        "start": 260.353
+      },
+      {
+        "word": "that",
+        "start": 260.573
+      },
+      {
+        "word": "year,",
+        "start": 260.773
+      }
+    ]
+  },
+  {
+    "start": 261.373,
+    "end": 263.793,
+    "lines": [
+      "and that slow steaming",
+      "had greatly contributed."
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "and",
+        "start": 261.373
+      },
+      {
+        "word": "that",
+        "start": 261.653
+      },
+      {
+        "word": "slow",
+        "start": 261.793
+      },
+      {
+        "word": "steaming",
+        "start": 262.093
+      },
+      {
+        "word": "had",
+        "start": 262.673
+      },
+      {
+        "word": "greatly",
+        "start": 262.873
+      },
+      {
+        "word": "contributed.",
+        "start": 263.233
+      }
+    ]
+  },
+  {
+    "start": 264.351,
+    "end": 267.211,
+    "lines": [
+      "So when fuel gets cheap",
+      "again, will the throttle open,"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "So",
+        "start": 264.351
+      },
+      {
+        "word": "when",
+        "start": 264.531
+      },
+      {
+        "word": "fuel",
+        "start": 264.691
+      },
+      {
+        "word": "gets",
+        "start": 264.971
+      },
+      {
+        "word": "cheap",
+        "start": 265.251
+      },
+      {
+        "word": "again,",
+        "start": 265.531
+      },
+      {
+        "word": "will",
+        "start": 266.191
+      },
+      {
+        "word": "the",
+        "start": 266.351
+      },
+      {
+        "word": "throttle",
+        "start": 266.471
+      },
+      {
+        "word": "open,",
+        "start": 266.831
+      }
+    ]
+  },
+  {
+    "start": 267.771,
+    "end": 270.351,
+    "lines": [
+      "or will all those new ships",
+      "keep the world sailing slow?"
+    ],
+    "size_px": 100,
+    "y_frac": 0.86,
+    "words": [
+      {
+        "word": "or",
+        "start": 267.771
+      },
+      {
+        "word": "will",
+        "start": 267.951
+      },
+      {
+        "word": "all",
+        "start": 268.151
+      },
+      {
+        "word": "those",
+        "start": 268.391
+      },
+      {
+        "word": "new",
+        "start": 268.631
+      },
+      {
+        "word": "ships",
+        "start": 268.831
+      },
+      {
+        "word": "keep",
+        "start": 269.091
+      },
+      {
+        "word": "the",
+        "start": 269.331
+      },
+      {
+        "word": "world",
+        "start": 269.471
+      },
+      {
+        "word": "sailing",
+        "start": 269.691
+      },
+      {
+        "word": "slow?",
+        "start": 270.011
+      }
+    ]
+  }
+]

@@ -1,0 +1,412 @@
+{
+  "script_sha": "682372bab1cfc4fb",
+  "claims": [
+    {
+      "chunk": 0,
+      "claim": "Ships slowed on route after route, late last year to mid-April",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "ENGINE (30 Apr 2026): Far East-South America and Far East-ANZ -3.6%, Far East-US East Coast -2.2%, West Coast -1.8%, North Atlantic -1.5%, Q4 2025 to mid-April."
+    },
+    {
+      "chunk": 1,
+      "claim": "Except one route, which sped up",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'In the same period, the average speed on the Far-East to Europe route increased by 1.3%.' Exception among the routes the report lists."
+    },
+    {
+      "chunk": 2,
+      "claim": "Why that one?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question; no fact at stake."
+    },
+    {
+      "chunk": 3,
+      "claim": "Fleet average 15.58 knots late last year to 15.18 on 14 April",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": "'Between Q4 2025 and 14 April 2026 ... from 15.58 to 15.22 knots ... On 14 April, Alphaliner recorded an average speed of 15.18 knots.' Both figures are stated; the line pairs a Q4 average with a single-day reading, as the source does."
+    },
+    {
+      "chunk": 4,
+      "claim": "Almost all of the drop came after 28 February",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": "'The slowdown was concentrated entirely after 28 February.' The script's hedge is weaker than the source."
+    },
+    {
+      "chunk": 5,
+      "claim": "What one slower knot saves and who pays",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Promise/framing line."
+    },
+    {
+      "chunk": 6,
+      "claim": "IMO study: speeds swing with market forces, not ship design",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "Operating speeds 'are currently susceptible to fluctuating market forces and behaviour trends (e.g. they are not fixed or constrained by the technical or design specifications of the fleet).' Published by IMO, 2021."
+    },
+    {
+      "chunk": 7,
+      "claim": "Ships have slowed like this before",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "LR: design speeds fell from 22-23 knots (mid-1970s) to below 20 knots (1983-84); 'The cyclical nature of shipping results means there is a recurring need for slow steaming'."
+    },
+    {
+      "chunk": 8,
+      "claim": "Mid-1970s new ships designed for 22-23 knots",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'a reduction in design speeds from an earlier average of between 22-23 knots in the mid-1970s'."
+    },
+    {
+      "chunk": 9,
+      "claim": "Then oil prices spiked",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'The peaks following the first and second oil price hikes in 1973 and 1979/80'; 'The surge in IFO prices has been reflected in a reduction in design speeds'."
+    },
+    {
+      "chunk": 10,
+      "claim": "By 1984 new designs below 20 knots",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'to below 20 knots over 1983-84.'"
+    },
+    {
+      "chunk": 11,
+      "claim": "1986-1999 design speeds climbed back to about 24 knots",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'The cheap energy prices for the period between say 1986 and 1999 were reflected in a gradual increase in speed to around 24 knots.'"
+    },
+    {
+      "chunk": 12,
+      "claim": "Then fuel doubled",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'following the doubling of bunker prices through the course of a year.'"
+    },
+    {
+      "chunk": 13,
+      "claim": "July 2007 to July 2008, about $350 to about $700 a tonne",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'rising fuel costs, from around $350 to $700/tonne between July 2007 and July 2008'."
+    },
+    {
+      "chunk": 14,
+      "claim": "Lines answered by slowing down, starting in 2007",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'Slow-steaming was introduced last year as shipping lines sought to counter rising fuel costs' (newsletter dated September 2008, so 2007)."
+    },
+    {
+      "chunk": 15,
+      "claim": "Maersk began its own trials in 2007",
+      "source_id": "s12",
+      "verdict": "supported",
+      "note": "'Maersk Line's Technical Organisation began recording findings on slow steaming on certain routes in 2007'."
+    },
+    {
+      "chunk": 16,
+      "claim": "Early 2009, Maersk fleet of about 500 ships on one low-load policy",
+      "source_id": "s12",
+      "verdict": "supported",
+      "note": "'Maersk Line introduced its first unified low load policy to its entire container fleet of around 500 vessels in early 2009.'"
+    },
+    {
+      "chunk": 17,
+      "claim": "IMO study: container ships sped up again in 2015 and 2016",
+      "source_id": "s1",
+      "verdict": "supported",
+      "note": "'oil tankers and containers seeing increases in average speeds during 2015 and 2016 relative to other years during the period of study.'"
+    },
+    {
+      "chunk": 18,
+      "claim": "In 2026 the swing came back, in weeks rather than years",
+      "source_id": "s5",
+      "verdict": "supported",
+      "note": "Slowdown 'concentrated entirely after 28 February' and measured to 14 April 2026, i.e. about six weeks; 'rather than years' is framing."
+    },
+    {
+      "chunk": 19,
+      "claim": "What is one knot worth?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question."
+    },
+    {
+      "chunk": 20,
+      "claim": "Alphaliner: 10% faster takes roughly 30% more fuel",
+      "source_id": "s8",
+      "verdict": "supported",
+      "note": "Alphaliner: 'Roughly, a 10 percent increase in speed asks for a 30 percent increase in fuel consumption.'"
+    },
+    {
+      "chunk": 21,
+      "claim": "A small cut in speed buys a big cut in fuel",
+      "source_id": "s8",
+      "verdict": "supported",
+      "note": "Alphaliner: 'fuel oil consumption grows exponentially as speed rises, making high speed a luxury in an expensive fuel era'. Qualitative reversal only; no figure claimed."
+    },
+    {
+      "chunk": 22,
+      "claim": "LR example of a 6,800 TEU ship",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'it takes about 10.5 days for a 6,800 TEU container ship loaded in the Middle East to sail to Tokyo at 25 knots'."
+    },
+    {
+      "chunk": 23,
+      "claim": "25 to 22 knots cuts fuel by an estimated 61 tonnes a day",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "'at 25 knots consuming around 192 tonnes/day of HFO. If the speed is reduced by three knots, fuel consumption is reduced by an estimated 61 tonnes/day.'"
+    },
+    {
+      "chunk": 24,
+      "claim": "Wartsila worked a cut from 27 to 18 knots",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'reducing the nominal ship speed from 27 to 22 knots ... A further reduction down to 18 knots'."
+    },
+    {
+      "chunk": 25,
+      "claim": "27 to 18 knots cuts hourly fuel by 75%",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'hourly main engine fuel oil savings of approximately 58%. A further reduction down to 18 knots saves already 75% of the fuel.'"
+    },
+    {
+      "chunk": 26,
+      "claim": "Longer voyage makes per-voyage saving smaller",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'The reduced speed however results in a longer voyage time; therefore the fuel savings per roundtrip ... are reduced'."
+    },
+    {
+      "chunk": 27,
+      "claim": "Asia-Europe-Asia round trip: 59% less fuel",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'the fuel savings per roundtrip (for example Asia-Europe-Asia) are reduced by 45% at 22 knots, or 59% at 18 knots.'"
+    },
+    {
+      "chunk": 28,
+      "claim": "That is a calculation, not a measured result",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'These are calculated values, and the actual values depend also on a number of external factors'."
+    },
+    {
+      "chunk": 29,
+      "claim": "Slowing down looks like an easy win",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Judgement/framing."
+    },
+    {
+      "chunk": 30,
+      "claim": "Why did lines take that win in 2026?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question; the premise that lines slowed in 2026 is supported at chunks 33-34."
+    },
+    {
+      "chunk": 31,
+      "claim": "Oct last year to April, Singapore fuel price almost doubled",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'In Singapore ... VLSFO and LSMGO prices have almost doubled between October 2025 and April 2026, according to ENGINE's price observations.'"
+    },
+    {
+      "chunk": 32,
+      "claim": "In March, Middle East tensions pushed one grade to a record",
+      "source_id": "s6",
+      "verdict": "supported",
+      "note": "10 March 2026: LSMGO '$1,825/mt today, setting a new record high'; 'The latest rally ... is being driven by escalating Middle East geopolitical tensions'."
+    },
+    {
+      "chunk": 33,
+      "claim": "ENGINE reported Alphaliner: prices prompted lines to slow to cut fuel costs",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'higher bunker prices linked to the Iran conflict have prompted shipping companies to slow vessels to cut fuel costs, container shipping research firm Alphaliner said.'"
+    },
+    {
+      "chunk": 34,
+      "claim": "Fleet cut 2.3%, just over a third of a knot",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'fell by 2.3%' and 'dropped from 15.58 knots to 15.22 knots' = 0.36 knots, honestly 'just over a third'."
+    },
+    {
+      "chunk": 35,
+      "claim": "With fuel near twice the price, the third of a knot was worth taking",
+      "source_id": "s4",
+      "verdict": "opinion",
+      "note": "Judgement. Its factual parts (prices almost doubled; lines slowed to cut fuel costs) are stated in s4."
+    },
+    {
+      "chunk": 36,
+      "claim": "The saving is not free",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Framing; substantiated by chunks 39-43."
+    },
+    {
+      "chunk": 37,
+      "claim": "Wartsila's deeper cut, 27 to 18 knots",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'A further reduction down to 18 knots saves already 75% of the fuel.'"
+    },
+    {
+      "chunk": 38,
+      "claim": "27 to 18 knots adds about a week Asia to Europe",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'a voyage speed of 18 knots rather than 27 knots will require one week's more sailing time.'"
+    },
+    {
+      "chunk": 39,
+      "claim": "Weekly calls need more ships on the loop",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'should he want to maintain a weekly service on a certain trade route, he will need to add vessels to his fleet.'"
+    },
+    {
+      "chunk": 40,
+      "claim": "2008, CMA CGM director: lines with eight ships per loop looking for a ninth",
+      "source_id": "s13",
+      "verdict": "supported",
+      "note": "Sartini (Sept 2008): 'most lines have ordered batches of eight vessels for Asia/Europe and they are now looking actively for a ninth.' Asia/Europe scope dropped by the line."
+    },
+    {
+      "chunk": 41,
+      "claim": "The ninth ship costs money to own and run",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'The capital and operating costs of the additional ships - or the additional chartering costs - need to be taken into account'."
+    },
+    {
+      "chunk": 42,
+      "claim": "Counting it, the 59% shrinks",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'the calculated percentages of fuel savings described above do not reflect the overall operational savings to the carrier.'"
+    },
+    {
+      "chunk": 43,
+      "claim": "Industry estimates via Wartsila: overall carrier saving 10-25%",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'a number of industry players have indicated that the overall savings could be in the range of 10-25%, depending on the proportion of vessels in a fleet that are slow steaming'. Not tied by the source to the 27-to-18 case."
+    },
+    {
+      "chunk": 44,
+      "claim": "Cargo owners may pay more for goods in progress",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'For some goods this requires changes to the cargo owner's logistics, and might increase the costs for \"goods in progress\".'"
+    },
+    {
+      "chunk": 45,
+      "claim": "And the one route that sped up?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical question."
+    },
+    {
+      "chunk": 46,
+      "claim": "Far East-Europe up 1.3%, late last year to mid-April",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'In the same period, the average speed on the Far-East to Europe route increased by 1.3%.'"
+    },
+    {
+      "chunk": 47,
+      "claim": "That route was going around the Cape of Good Hope",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'This reflects the continued rerouting of vessels around the Cape of Good Hope'."
+    },
+    {
+      "chunk": 48,
+      "claim": "ENGINE: carriers steaming harder to keep schedules",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'Carries are steaming harder on these routes to maintain vessel schedules, the report said.'"
+    },
+    {
+      "chunk": 49,
+      "claim": "After 1 March even that route slowed about 0.7%",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "'average speeds on this route have also dropped by around 0.7% since 1 March to date'."
+    },
+    {
+      "chunk": 50,
+      "claim": "The slowdown may not be over",
+      "source_id": "s10",
+      "verdict": "supported",
+      "note": "BIMCO 'is forecasting that carriers will continue to reduce speeds during 2027.'"
+    },
+    {
+      "chunk": 51,
+      "claim": "September: BIMCO said ships sailing slower, possibly to save fuel",
+      "source_id": "s10",
+      "verdict": "supported",
+      "note": "Article dated 2026-09-23: 'Container vessels are also averaging slower speeds, notes BIMCO, possibly to save fuel.'"
+    },
+    {
+      "chunk": 52,
+      "claim": "BIMCO expects slowing through 2027",
+      "source_id": "s10",
+      "verdict": "supported",
+      "note": "'It is forecasting that carriers will continue to reduce speeds during 2027.' A forecast."
+    },
+    {
+      "chunk": 53,
+      "claim": "Orderbook above 14 million TEU",
+      "source_id": "s10",
+      "verdict": "supported",
+      "note": "'the orderbook now exceeds 14 million TEU'."
+    },
+    {
+      "chunk": 54,
+      "claim": "About 42% of today's fleet",
+      "source_id": "s10",
+      "verdict": "supported",
+      "note": "'equal to 42 percent of the existing fleet.'"
+    },
+    {
+      "chunk": 55,
+      "claim": "Slower loops need more ships",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'should he want to maintain a weekly service ... he will need to add vessels to his fleet.'"
+    },
+    {
+      "chunk": 56,
+      "claim": "2010: about 450 idle container ships back to work; slow steaming greatly contributed",
+      "source_id": "s11",
+      "verdict": "supported",
+      "note": "'Since January, the inactive container ship fleet has been globally reduced by approximately 450 ships ... The establishment of slow steaming ... have greatly contributed to this reactivation of inactive vessels.'"
+    },
+    {
+      "chunk": 57,
+      "claim": "Will the throttle open or will new ships keep the world slow?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Closing question; no fact at stake."
+    }
+  ],
+  "passed": true
+}

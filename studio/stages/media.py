@@ -5,12 +5,14 @@ Each takes the episode `Context` and returns the path of its principal artefact.
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from studio.checks import check_durations
+from studio.checks import CODE_OR_SUPPLIED, check_durations
+from studio.checks.text_gate import best_take
 from studio.core.cas import hash_inputs, sha256_file
 from studio.core.config import ROOT as ROOT_DIR
 from studio.core.config import PlatformSpec
@@ -25,7 +27,7 @@ from studio.render.assemble import (concat_with_silence, concat_with_transitions
                                     mux, probe)
 from studio.render.captions import caption_band_top
 from studio.render.sfx import layer, sfx_track
-from studio.render.shotplan import compose, plan_shots
+from studio.render.shotplan import DRAWN_IN_CODE, compose, plan_shots
 from studio.render.verticals import cut_vertical
 
 
@@ -43,8 +45,8 @@ def b5_voice(ctx: Context) -> Path:
     host = next((c for c in cast.values() if c["role"] == "host"), None)
     narrator = (host or {}).get("voice_id") or ctx.fmt.providers.get("narrator_voice", "am_michael")
     tts, align = ctx.providers["tts"], ctx.providers["align"]
-    wavs, voices = [], set()
-    for c in chunks:
+    wavs, takes, voices, revoiced = [], [], set(), []
+    for i, c in enumerate(chunks):
         voice = cast.get(c.get("speaker") or "", {}).get("voice_id") or narrator
         lang = ctx.fmt.providers.get("lang", "en")
         voices.add(voice)
@@ -55,15 +57,20 @@ def b5_voice(ctx: Context) -> Path:
                           getattr(tts, "speed", 1.0))[:16]
         wav = ctx.path("vo", f"{key}.wav")
         wav = wav if wav.exists() else tts.speak(spoken, wav, voice=voice, lang=lang)
-        wavs.append(_paced(ctx, tts, spoken, voice, lang, wav))
+        wav, speed = _paced(ctx, tts, spoken, voice, lang, wav)
+        wav, words, wer, tried = _retaken(ctx, tts, align, spoken, c["text"], voice, lang, wav, speed)
+        if len(tried) > 1:
+            revoiced.append({"chunk": i, "wer": tried})
+        wavs.append(wav)
+        takes.append((words, wer))
     match_levels(wavs, target_lufs=-20.0)
     parts, cursor_ms, timeline = [], 0, []
-    for c, wav in zip(chunks, wavs):
+    for c, wav, pause_ms in zip(chunks, wavs, _pauses(chunks, ctx.fmt.providers)):
         dur_ms = int(float(probe(wav)["format"]["duration"]) * 1000)
         timeline.append({"beat_id": c["beat_id"], "start_ms": cursor_ms, "end_ms": cursor_ms + dur_ms,
                          "text": c["text"], "speaker": c.get("speaker")})
-        cursor_ms += dur_ms + c["pause_ms"]
-        parts.append((wav, c["pause_ms"]))
+        cursor_ms += dur_ms + pause_ms
+        parts.append((wav, pause_ms))
     vo = concat_with_silence(parts, ctx.path("vo_en.wav"))
     ctx.write_json("vo_timeline.json", timeline)
     # Aligned per chunk, then offset by the chunk's exact start. One pass over the
@@ -72,17 +79,14 @@ def b5_voice(ctx: Context) -> Path:
     # caught ‖ him", seen in the first film). Per chunk, drift is bounded by one
     # sentence and every gap between chunks is exact.
     alignment, wers = [], []
-    for c, wav, t in zip(chunks, wavs, timeline):
+    for (words, wer), t in zip(takes, timeline):
         off = t["start_ms"] / 1000
-        words = align.align(wav, c["text"])
-        # Heard-vs-written, per line, when the aligner transcribes (Whisper does; the mock
-        # does not, and reports None). LOCK 3 reads it to catch a mispronounced line.
-        wers.append(getattr(align, "last_wer", None))
+        wers.append(wer)
         alignment += [{**w, "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3)}
                       for w in words]
     ctx.write_json("alignment.json", alignment)
     ctx.write_json("voice_report.json", {
-        "voices": sorted(voices), "wer": wers,
+        "voices": sorted(voices), "wer": wers, "revoiced": revoiced,
         "advisory": [str(f) for f in check_durations(alignment, timeline)]})
     return vo
 
@@ -90,20 +94,84 @@ def b5_voice(ctx: Context) -> Path:
 PACE_MAX, PACE_TARGET, SLOWEST = 185.0, 170.0, 0.7
 
 
-def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> Path:
+def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> tuple[Path, float | None]:
     """REQ-020: a line over the pace band is voiced again, slower in proportion. One speed for
     the whole voice left short lines at 224-237 wpm while long ones sat in the band (real run,
-    2026-11-19). A provider with no speed control is left as it is."""
+    2026-11-19). A provider with no speed control is left as it is. Returns the take and the
+    speed it was spoken at (None without speed control)."""
     base, words = getattr(tts, "speed", None), len(spoken.split())
     if base is None or words < 4:
-        return wav
+        return wav, base
     wpm = words / (float(probe(wav)["format"]["duration"]) / 60)
-    if wpm <= PACE_MAX:
-        return wav
-    speed = round(max(SLOWEST, base * PACE_TARGET / wpm), 3)
+    # The band is set at speed 1.0 and scales with the format's chosen speed; a fixed band
+    # would slow every line of a faster voice straight back down.
+    if wpm <= PACE_MAX * base:
+        return wav, base
+    speed = round(max(SLOWEST, base * PACE_TARGET * base / wpm), 3)
+    return _take(ctx, tts, spoken, voice, lang, speed), speed
+
+
+def _still_style(host_style: str | None, cutaway_style: str | None, board: dict, shot: dict) -> str:
+    """A still with a character on screen takes the channel's `host_style`, and every other still its
+    `cutaway_style`; either one unset falls back to the episode's style. EP02's painted episode style
+    made the host read as AI, and then the painted cutaways beside a photographed host did the same
+    (operator and B7E, 2026-11-28)."""
+    own = host_style if shot.get("character_ids") else cutaway_style
+    return own or board.get("style", "")
+
+
+def _pauses(chunks: list[dict], providers: dict) -> list[int]:
+    """Each chunk's authored pause, capped by the format. `pause_cap_ms` caps a pause inside a
+    beat and `beat_pause_cap_ms` the pause after a beat's last chunk. The operator found the
+    authored pauses (up to 1200 ms, 21% of EP02's runtime) made the host sound slow (2026-11-28).
+    A format without the caps keeps every pause as written."""
+    inner, beat = providers.get("pause_cap_ms"), providers.get("beat_pause_cap_ms")
+    out = []
+    for i, c in enumerate(chunks):
+        last = i == len(chunks) - 1 or chunks[i + 1]["beat_id"] != c["beat_id"]
+        cap = beat if last else inner
+        out.append(c["pause_ms"] if cap is None else min(c["pause_ms"], int(cap)))
+    return out
+
+
+def _take(ctx: Context, tts, spoken: str, voice: str, lang: str, speed: float) -> Path:
     key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""), speed)[:16]
-    slow = ctx.path("vo", f"{key}.wav")
-    return slow if slow.exists() else tts.speak(spoken, slow, voice=voice, lang=lang, speed=speed)
+    out = ctx.path("vo", f"{key}.wav")
+    return out if out.exists() else tts.speak(spoken, out, voice=voice, lang=lang, speed=speed)
+
+
+#: Each retake is spoken this much slower than the take before it was paced at.
+RETAKE_SLOWER = (0.94, 0.88)
+
+
+def _retaken(ctx: Context, tts, align, spoken: str, text: str, voice: str, lang: str, wav: Path,
+             speed: float | None) -> tuple[Path, list[dict], float | None, list[float | None]]:
+    """A line heard more than WER_LIMIT away from its script is voiced again (Task 10;
+    09-LANDSCAPE.md item 14). Kokoro is deterministic, so a retake at the same speed is the
+    same take; speaking a little slower is the free variation. Retakes stop at the first one
+    that passes, and the take heard closest to the script is kept, so a retake that is worse
+    never replaces a better one. An aligner that does not transcribe (WER None) and a TTS
+    without speed control are left as they are. Returns (take, its word timings, its WER,
+    every WER measured in order)."""
+    from studio.checks.quality import WER_LIMIT
+    words = align.align(wav, text)
+    tried = [getattr(align, "last_wer", None)]
+    best = (tried[0], wav, words)
+    if tried[0] is None or tried[0] <= WER_LIMIT or speed is None:
+        return wav, words, tried[0], tried
+    for factor in RETAKE_SLOWER:
+        slower = round(max(SLOWEST, speed * factor), 3)
+        if slower >= speed:
+            break
+        retake = _take(ctx, tts, spoken, voice, lang, slower)
+        retake_words = align.align(retake, text)
+        wer = getattr(align, "last_wer", None)
+        tried.append(wer)
+        if wer is not None and wer < best[0]:
+            best = (wer, retake, retake_words)
+        if wer is not None and wer <= WER_LIMIT:
+            break
+    return best[1], best[2], best[0], tried
 
 
 def _ensure_references(ctx: Context, style: str, cast: list[dict]) -> dict[str, Path]:
@@ -168,6 +236,130 @@ def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
     return sorted(synced.items())
 
 
+def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dict[str, Path],
+             frame_ms) -> list[tuple[int, Path]]:
+    """Task 6: every presenter shot rendered by the talking-head model its framing routes to
+    (the channel's `renderers/<name>.yaml`), one at a time, finished to the master's clip spec
+    and scored. Writes the lipsync.json and identity.json LOCK 3 reads, and presenter.json: per
+    clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback."""
+    from studio.checks.quality import mark_unmeasurable
+    from studio.providers.lipsync import cut_audio
+    from studio.providers.presenter import shot_seed, start_still
+    pres, ident = ctx.providers["presenter"], ctx.providers.get("identity")
+    done, records, sync_log, id_log = [], [], [], []
+    for s in [s for s in shots if s["motion"] == "presenter"]:
+        i, host = s["idx"], next((c for c in s["character_ids"] if c in refs), None)
+        # presenter-v3: a config may start each framing from its own approved still beside the host's portrait
+        still =start_still(getattr(pres, "cfg", None), s["framing"], refs.get(host)) or stills[s["still_key"]]
+        audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
+                          start_ms=s["start_ms"], end_ms=s["end_ms"])
+        take = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
+        seed = shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"], take)
+        # Content-addressed like every clip, and keyed by the config's sha256 through VERSION.
+        key = hash_inputs(still.name if still.parent.name == "stills" else sha256_file(still), sha256_file(audio),
+                          frame_ms(s), s["framing"], s["camera"], s["prompt"], pres.VERSION, seed)[:16]
+        clip = ctx.path("clips", f"{key}.mp4")
+        rec = pres.render(still=still, audio=audio, out=clip, duration_ms=frame_ms(s), framing=s["framing"],
+                          camera=s["camera"], seed=seed, prompt=s["prompt"], reference=refs.get(host))
+        records.append({"idx": i, "clip": clip.name, **rec, **({"take": take} if take else {})})
+        sync_log.append({"idx": i, **rec["lipsync"]})
+        id_log.append({"idx": i, "similarity": ident.similarity(clip, refs.get(host)) if ident else None})
+        done.append((i, clip))
+    ctx.write_json("presenter.json", records)
+    ctx.write_json("lipsync.json", mark_unmeasurable(sync_log, shots))
+    ctx.write_json("identity.json", id_log)
+    return done
+
+
+def _text_gate(ctx: Context, generated: bool = False):
+    """The text gate's scorer, or None: real renders only, unless the channel turns it off.
+    A mock still is a coloured grid and the detector is not installed for the mock walk.
+    `generated`: the stricter scorer for a hero (Wan) clip, which invents pixels the still never had."""
+    if not (ctx.policy.text_gate and ctx.providers.get("_real")):
+        return None
+    from studio.checks.text_gate import measure
+    return functools.partial(measure, generated=True) if generated else measure
+
+
+def _gate_record(gated: list[dict], kind: str, shots: list[int], tried: list[dict]) -> None:
+    """Every gated picture that had text in any take, for text_gate.json and LOCK 2."""
+    if tried[0]["boxes"]:
+        gated.append({"kind": kind, "shots": shots, "tried": tried,
+                      "kept": min(tried, key=lambda t: t["area"])["file"],
+                      "clean": any(not t["boxes"] for t in tried)})
+
+
+def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: dict[str, Path], image,
+            gate, gated: list[dict], redraw: dict | None = None) -> dict[str, Path]:
+    """One still per storyboard entry, content-addressed by prompt and references. With a `gate`,
+    a cutaway still (no presenter on screen) is scored for lettering and drawn again from another
+    seed while text remains (`checks/text_gate.best_take`). Take 0 keeps the original key and seed,
+    so a clean cached still is scored once and kept; only one with text is ever drawn again.
+    `redraw`, when given, receives each gated still's (path_for, make, kept take), so B6 can draw
+    it again when its camera move enlarges lettering the full still hid."""
+    stills: dict[str, Path] = {}
+    for s in shots:
+        key = s["still_key"]
+        if key in stills or s["motion"] in DRAWN_IN_CODE:   # drawn, not imagined
+            continue
+        if s["motion"] == "asset":
+            stills[key] = ROOT_DIR / s["asset"]
+            continue
+        prompt = compose(_still_style(ctx.policy.host_style, ctx.policy.cutaway_style, board, s), s, cast)
+        ref = [plates[c] for c in s["character_ids"] if c in plates]
+
+        def path_for(take: int, prompt=prompt, ref=ref) -> Path:     # bound now: redraw calls it later
+            sha = hash_inputs(prompt, *[str(r) for r in ref], *([take] if take else []))[:16]
+            return ctx.path("stills", f"{sha}.png")
+
+        def make(take: int, out: Path, prompt=prompt, ref=ref, motion_prompt=s["prompt"]) -> None:
+            image.generate(prompt, out, width=1920, height=1080, reference=ref or None,
+                           **({"take": take} if take else {}))
+            out.with_suffix(".motion.txt").write_text(motion_prompt, encoding="utf-8")
+
+        if gate is not None and s["motion"] != "presenter":
+            out, tried = best_take(path_for, make, gate)
+            _gate_record(gated, "still", [x["idx"] for x in shots if x["still_key"] == key], tried)
+            if redraw is not None:
+                redraw[key] = (path_for, make, next(t["take"] for t in tried if t["file"] == out.name))
+        else:
+            out = path_for(0)
+            if not out.exists():
+                make(0, out)
+        out.with_suffix(".motion.txt").write_text(s["prompt"], encoding="utf-8")
+        stills[key] = out
+    return stills
+
+
+def _gate_camera(rendered: list[tuple[int, Path]], shots: list[dict], motion: dict[int, str], redraw: dict,
+                 clip_for, gate, gated: list[dict], animate) -> list[tuple[int, Path]]:
+    """A camera move shows its still enlarged (a push-in ends 14% closer, at 1080p), and lettering
+    too small to score on the still can be plain in the clip (EP02 shot 63, B7E 2026-11-29). So
+    every camera cutaway's frames are scored too, and the remedy is the still's next take, since
+    all its text comes from the still. Take 0 is the clip as rendered, so a clean cached clip is
+    scored once and kept. Run after the pool, one at a time: a retake draws on the GPU."""
+    by_idx = {s["idx"]: s for s in shots}
+    out = []
+    for i, clip in rendered:
+        s = by_idx[i]
+        if s["still_key"] not in redraw or s["motion"] == "presenter" or motion[i].startswith("aivideo:"):
+            out.append((i, clip))
+            continue
+        path_for, make, start = redraw[s["still_key"]]
+
+        def make_clip(take: int, dest: Path, s=s, path_for=path_for, make=make, start=start) -> None:
+            still = path_for(start + take)
+            if not still.exists():
+                make(start + take, still)
+            animate(s, still, dest)
+
+        kept, tried = best_take(lambda take, s=s, path_for=path_for, start=start: clip_for(s, path_for(start + take)),
+                                make_clip, gate)
+        _gate_record(gated, "clip", [i], tried)
+        out.append((i, kept))
+    return out
+
+
 def b6_shots(ctx: Context) -> Path:
     """Shot durations fall out of the narration rather than being guessed. Stills
     are content-addressed by their prompt and references, so a crashed render
@@ -187,22 +379,10 @@ def b6_shots(ctx: Context) -> Path:
     plates = _plates(image, refs)
 
     # Pass 1: stills (GPU image model resident). One per storyboard entry.
-    stills: dict[str, Path] = {}
-    for s in shots:
-        key = s["still_key"]
-        if key in stills or s["motion"] == "chart":     # a chart is drawn, not imagined
-            continue
-        if s["motion"] == "asset":
-            stills[key] = ROOT_DIR / s["asset"]
-            continue
-        prompt = compose(board.get("style", ""), s, cast)
-        ref = [plates[c] for c in s["character_ids"] if c in plates]
-        sha = hash_inputs(prompt, *[str(r) for r in ref])[:16]
-        out = ctx.path("stills", f"{sha}.png")
-        if not out.exists():
-            image.generate(prompt, out, width=1920, height=1080, reference=ref or None)
-        out.with_suffix(".motion.txt").write_text(s["prompt"], encoding="utf-8")
-        stills[key] = out
+    gate, hero_gate = _text_gate(ctx), _text_gate(ctx, generated=True)
+    gated: list[dict] = []
+    redraw: dict[str, tuple] = {}
+    stills = _stills(ctx, shots, board, cast, plates, image, gate, gated, redraw)
 
     # Pass 2: motion. Camera moves are CPU subprocesses and run in parallel; hero
     # clips take the GPU lock inside their provider and so run one at a time.
@@ -226,14 +406,27 @@ def b6_shots(ctx: Context) -> Path:
             ident = json.dumps(s["chart"], sort_keys=True)
             from studio.render.charts import VERSION as chart_version
             return ctx.path("clips", f"{hash_inputs(ident, 'chart', chart_version, frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
-        still = stills[s["still_key"]]
+        if s["motion"] == "drawn":
+            # The page's bytes are in the key, so an edited page is drawn again.
+            from studio.render.drawn import VERSION as drawn_version
+            page = ROOT_DIR / s["drawn"]["page"]
+            return ctx.path("clips", f"{hash_inputs(sha256_file(page), json.dumps(s['drawn'].get('params', {}), sort_keys=True), 'drawn', drawn_version, frame_ms(s), plat.width, plat.height)[:16]}.mp4")
+        return clip_for(s, stills[s["still_key"]])
+
+    def clip_for(s: dict, still: Path) -> Path:
         ident = still.name if still.parent.name == "stills" else sha256_file(still)
         return ctx.path("clips", f"{hash_inputs(ident, motion[s['idx']], frame_ms(s), renderer)[:16]}.mp4")
 
+    # Task 6: a channel whose channel.yaml names `presenter_render` has a `presenter` provider,
+    # and its presenter shots skip the camera pass for a talking-head model (`_present`).
+    # Without one, everything below is the original path.
+    presenter = ctx.providers.get("presenter")
+    camera_shots = [s for s in shots if not (presenter is not None and s["motion"] == "presenter")]
+
     prepare = getattr(video, "prepare", None)
     if prepare is not None:
-        prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in shots
-                 if s["motion"] != "chart" and not clip_path(s).exists()])
+        prepare([(stills[s["still_key"]], motion[s["idx"]]) for s in camera_shots
+                 if s["motion"] not in DRAWN_IN_CODE and not clip_path(s).exists()])
 
     def render(s: dict) -> tuple[int, Path]:
         clip = clip_path(s)
@@ -243,14 +436,34 @@ def b6_shots(ctx: Context) -> Path:
             from studio.render.charts import render_chart
             render_chart(ChartSpec.model_validate(s["chart"]), clip, duration_ms=frame_ms(s),
                          width=plat.width, height=plat.height, safe_area=plat.caption_safe_area)
+        elif not clip.exists() and s["motion"] == "drawn":
+            # Task 10: a cutaway drawn in code, captured by headless Chrome on the CPU.
+            from studio.render.drawn import render_drawn
+            render_drawn(ROOT_DIR / s["drawn"]["page"], clip, duration_ms=frame_ms(s),
+                         params=s["drawn"].get("params"), width=plat.width, height=plat.height)
+        elif gate is not None and motion[s["idx"]].startswith("aivideo:") and getattr(video, "hero", None):
+            # Only Wan invents new pixels; a camera move shows the (already gated) still and no more.
+            base = clip         # take 0 keeps the clip's original key; a retake's key adds the take
+            clip, tried = best_take(
+                lambda take: base if not take else base.with_name(f"{hash_inputs(base.stem, take)[:16]}.mp4"),
+                lambda take, out: video.animate(stills[s["still_key"]], out, duration_ms=frame_ms(s),
+                                                motion=motion[s["idx"]], **({"take": take} if take else {})),
+                hero_gate)
+            _gate_record(gated, "clip", [s["idx"]], tried)
         elif not clip.exists():
             video.animate(stills[s["still_key"]], clip, duration_ms=frame_ms(s),
                           motion=motion[s["idx"]])
         return s["idx"], clip
 
     with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 4)) as pool:
-        rendered = sorted(pool.map(render, shots))
-    rendered = _lipsync(ctx, shots, rendered, refs)
+        rendered = sorted(pool.map(render, camera_shots))
+    if gate is not None:
+        rendered = _gate_camera(rendered, camera_shots, motion, redraw, clip_for, gate, gated,
+                                lambda s, still, out: video.animate(still, out, duration_ms=frame_ms(s),
+                                                                    motion=motion[s["idx"]]))
+        ctx.write_json("text_gate.json", sorted(gated, key=lambda r: (r["kind"], r["shots"])))
+    rendered = (sorted(rendered + _present(ctx, shots, stills, refs, frame_ms)) if presenter is not None
+                else _lipsync(ctx, shots, rendered, refs))
     # V-1: all-cut picture stays a stream copy; a dissolve or dip re-encodes, centred on its cut.
     # V-4: a channel's grade.cube grades every shot except charts and product screens,
     # whose colours carry data or must match the real product.
@@ -260,7 +473,7 @@ def b6_shots(ctx: Context) -> Path:
     return concat_with_transitions([c for _, c in rendered],
                                    [by_idx[i].get("transition", "cut") for i, _ in rendered],
                                    ctx.path("picture.mp4"), lut=lut if lut.is_file() else None,
-                                   graded=[by_idx[i]["motion"] not in ("chart", "asset") for i, _ in rendered])
+                                   graded=[by_idx[i]["motion"] not in CODE_OR_SUPPLIED for i, _ in rendered])
 
 
 def b8_post(ctx: Context) -> Path:
@@ -301,6 +514,9 @@ def _write_disclosure(ctx: Context) -> Path:
     voice_report = ctx.read_json("voice_report.json", {})
     models = ([want.get("image"), want.get("video"), want.get("hero_video"), want.get("tts")]
               if real else ["mock"])
+    # The talking-head models that rendered presenter shots (Task 6), from their records.
+    if ctx.providers.get("presenter") is not None:
+        models += sorted({r["model"] for r in ctx.read_json("presenter.json", []) if not r.get("fallback")})
     return ctx.write_json("disclosure.json", {
         "ai_generated": True,
         "models": [m for m in models if m],
@@ -320,10 +536,9 @@ def b10_multiply(ctx: Context) -> Path:
     timeline = ctx.read_json("vo_timeline.json")
     words = ctx.read_json("alignment.json", [])
     source = ctx.path("master_clean.mp4") if (ctx.root / "master_clean.mp4").exists() else ctx.path("master.mp4")
-    clippable = [t for t in timeline if beats[t["beat_id"]]["clippable"]]
     made = []
-    for i, seg in enumerate(clippable[:8]):
-        end = min(seg["end_ms"], seg["start_ms"] + spec.max_seconds * 1000)
+    for i, seg in enumerate(_clip_spans(timeline, beats, spec.max_seconds * 1000)[:8]):
+        end = seg["end_ms"]
         raw = cut_vertical(source, ctx.path("verticals", f"v{i:02d}.raw.mp4"),
                            start_ms=seg["start_ms"], end_ms=end, width=spec.width, height=spec.height)
         t0, t1 = seg["start_ms"] / 1000, end / 1000
@@ -334,6 +549,26 @@ def b10_multiply(ctx: Context) -> Path:
         made.append({"file": str(out), "beat_id": seg["beat_id"],
                      "hooks": {t: _hook(seg["text"]) for t in spec.targets}})
     return ctx.write_json("verticals.json", made)
+
+
+def _clip_spans(timeline: list[dict], beats: dict[str, dict], max_ms: int) -> list[dict]:
+    """One span per run of a clippable beat's chunks: the beat is the moment designed to
+    stand alone, a chunk is one sentence of it. A run longer than the cap ends on the last
+    chunk that fits, so it closes on a sentence; a single chunk over the cap is cut at it."""
+    spans: list[dict] = []
+    prev = None
+    for t in timeline:
+        if not beats[t["beat_id"]]["clippable"]:
+            prev = None
+            continue
+        if prev is not None and prev["beat_id"] == t["beat_id"]:
+            if t["end_ms"] - prev["start_ms"] <= max_ms:
+                prev["end_ms"] = t["end_ms"]
+            continue
+        prev = {"beat_id": t["beat_id"], "start_ms": t["start_ms"], "text": t["text"],
+                "end_ms": min(t["end_ms"], t["start_ms"] + max_ms)}
+        spans.append(prev)
+    return spans
 
 
 def _hook(text: str, limit: int = 100) -> str:

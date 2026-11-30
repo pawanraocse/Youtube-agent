@@ -7,5 +7,14 @@
     "episode": 1,
     "added": "2026-11-18T20:53:06",
     "note": "LOCK3_MASTER held: licences unverified (flux2-klein-4b, kokoro-82m, faster-whisper); QC 75 < 80 (a stranger's face in shot 31, a second woman in shot 112, caption over a chart in shot 71, pace); compliance failed the master on the shot-31 likeness"
+  },
+  {
+    "id": "002",
+    "topic": "Why the world's container ships deliberately sail slower than they did in 2008, and what slow steaming saves and costs",
+    "kind": "talk",
+    "status": "running",
+    "episode": 2,
+    "added": "2026-11-25T18:25:55",
+    "note": ""
   }
 ]

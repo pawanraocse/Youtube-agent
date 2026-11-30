@@ -9,7 +9,7 @@
 
 | ID | Date Logged | Component | Description | Severity | Fix Effort | Status |
 |----|-------------|-----------|-------------|----------|------------|--------|
-| — | — | — | No open table entries. DEBT-005 and DEBT-007 are open below. | — | — | — |
+| — | — | — | No open table entries. DEBT-005, DEBT-007 and DEBT-010 are open below. | — | — | — |
 
 ## Resolved Debt
 
@@ -145,3 +145,23 @@ stored in the `characters` table, and nothing reads them. The real sign-off is
 compliance reviews of autotest-EP01 reported the null field as drift. Nothing is
 mis-gated; the cost is a reviewer's confusion. Fix: drop the two fields, or fill them from
 `likeness.status()` at B6. Either is a schema change, so it waits for a calm tree.
+
+## DEBT-010 — OPEN 2026-11-22: the original presenter path feeds MuseTalk 30 fps
+
+Logged by video-quality Task 6 (`docs/video-quality/06-PIPELINE.md` §8). On a channel without
+`presenter_render`, `stages/media.py:_lipsync` hands MuseTalk the 30 fps Ken Burns clip. MuseTalk
+keeps a video input's own rate (`get_video_fps` in its `scripts/inference.py`), so its output is
+30 fps and the clip rate is not the defect. Two things are: its 3-frame lead correction
+(`scripts/musetalk_run.py`, `LEAD_FRAMES = 3`, commit 5ed9469) was measured on a **25 fps** clip, so
+at 30 fps it delays 100 ms, not the measured 120 ms; and its audio windows are cut at 50/30 Whisper
+frames per video frame, a rate the model was not trained at. Its clip length is
+`floor(audio_s x 30)` frames, which can differ from the shot's `frame_ms` by a frame. Nothing has
+measured the effect: no episode on disk has a presenter shot (02-AUDIT §1).
+
+The Task 6 fallback (`providers/presenter.py:Presenter._fallback`) already does it right: Ken Burns
+at 30, resampled to 25 for MuseTalk, conformed back to 30 fps and the exact shot length
+(`tests/test_presenter.py::test_an_uninstalled_renderer_falls_back_only_when_the_config_allows_and_says_so`).
+Fix: give `_lipsync` the same 25 fps input and conform, then score one Ken Burns presenter shot with
+`scripts/video_quality_score.py` before and after. It was left alone because Task 6 must keep the
+path without `presenter_render` exactly as it was.
+

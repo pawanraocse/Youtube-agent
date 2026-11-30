@@ -1,0 +1,408 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 0,
+    "end_ms": 4181,
+    "text": "From late last year to mid-April, container ships slowed on route after route.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 4481,
+    "end_ms": 6017,
+    "text": "Except one, which sped up.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 6317,
+    "end_ms": 7255,
+    "text": "Why that one?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 7555,
+    "end_ms": 15235,
+    "text": "Alphaliner's fleet average went from 15.58 knots late last year to 15.18 on the 14th of April.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 15535,
+    "end_ms": 18777,
+    "text": "Almost all of that drop came after the 28th of February.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 19277,
+    "end_ms": 24311,
+    "text": "This is what one slower knot saves a shipping line, and who ends up paying for it.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 24611,
+    "end_ms": 30371,
+    "text": "A study published by the IMO found that ship speeds swing with market forces, not ship design.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 30871,
+    "end_ms": 32705,
+    "text": "Ships have slowed like this before.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 33005,
+    "end_ms": 38551,
+    "text": "In the mid-1970s, new container ships were designed to run at 22 to 23 knots.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 38851,
+    "end_ms": 40387,
+    "text": "Then oil prices spiked.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 40687,
+    "end_ms": 44228,
+    "text": "By 1984, new designs had dropped below 20 knots.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 44528,
+    "end_ms": 50586,
+    "text": "Then, from 1986 to 1999, design speeds climbed back to about 24 knots.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 50886,
+    "end_ms": 52016,
+    "text": "Then fuel doubled.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 52316,
+    "end_ms": 60188,
+    "text": "Between July 2007 and July 2008, it went from about 350 dollars a tonne to about 700.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 60488,
+    "end_ms": 64285,
+    "text": "Shipping lines answered by slowing down, starting in 2007.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 64585,
+    "end_ms": 67230,
+    "text": "Maersk says it began its own trials that year.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 67530,
+    "end_ms": 74634,
+    "text": "By early 2009, Maersk says, its whole fleet of about 500 ships ran on one policy of low engine load.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 74934,
+    "end_ms": 82059,
+    "text": "The swing runs both ways: that same IMO study found container ships sped up again in 2015 and 2016.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_escalation_pendulum",
+    "start_ms": 82359,
+    "end_ms": 86369,
+    "text": "In 2026, the same swing came back, in weeks rather than years.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 86869,
+    "end_ms": 88959,
+    "text": "So what is one knot actually worth?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 89259,
+    "end_ms": 94955,
+    "text": "Alphaliner's rule of thumb is that going 10 percent faster takes roughly 30 percent more fuel.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 95255,
+    "end_ms": 99671,
+    "text": "Run that backwards, and a small cut in speed buys a big cut in fuel.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 99971,
+    "end_ms": 105453,
+    "text": "Lloyd's Register worked one example, a ship sized for 6,800 twenty-foot boxes.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 105753,
+    "end_ms": 111982,
+    "text": "Slowing it from 25 knots to 22 would cut fuel use by an estimated 61 tonnes a day.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 112282,
+    "end_ms": 116740,
+    "text": "The engine maker Wartsila worked a deeper cut, from 27 knots to 18.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 117040,
+    "end_ms": 121093,
+    "text": "It calculated that this would cut fuel per hour by 75 percent.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 121393,
+    "end_ms": 126214,
+    "text": "But a slower ship spends longer at sea, so the saving per voyage is smaller.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 126514,
+    "end_ms": 131911,
+    "text": "For a round trip from Asia to Europe and back, Wartsila put it at 59 percent less fuel.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 132211,
+    "end_ms": 134664,
+    "text": "That is a calculation, not a measured result.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_escalation_saving",
+    "start_ms": 134964,
+    "end_ms": 138356,
+    "text": "At numbers like these, slowing down looks like an easy win.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 138856,
+    "end_ms": 142376,
+    "text": "So why did shipping lines take that win in 2026?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 142676,
+    "end_ms": 147454,
+    "text": "Between October last year and April, the price of ship fuel in Singapore almost doubled.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 147754,
+    "end_ms": 151892,
+    "text": "In March, tensions in the Middle East pushed one grade to a record high.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 152192,
+    "end_ms": 158506,
+    "text": "ENGINE reported Alphaliner's view, that those prices prompted lines to slow their ships to cut fuel costs.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 158806,
+    "end_ms": 164096,
+    "text": "Alphaliner's figures put the fleet's cut at 2.3 percent, just over a third of a knot.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 164396,
+    "end_ms": 168833,
+    "text": "With fuel at nearly twice the price, that third of a knot was worth taking.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 169133,
+    "end_ms": 171309,
+    "text": "But the saving is not free.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 171609,
+    "end_ms": 175406,
+    "text": "Go back to Wartsila's deeper cut, from 27 knots to 18.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 175706,
+    "end_ms": 179567,
+    "text": "It reckons that adds about a week of sailing from Asia to Europe.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 179867,
+    "end_ms": 185413,
+    "text": "To keep calling at each port every week, a line then has to put more ships on the loop.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 185713,
+    "end_ms": 192134,
+    "text": "In 2008, a CMA CGM director said lines running eight ships per loop were looking for a ninth.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 192434,
+    "end_ms": 195847,
+    "text": "And that ninth ship costs money to own and to run.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 196147,
+    "end_ms": 198216,
+    "text": "Count it, and the 59 percent shrinks.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 198516,
+    "end_ms": 204660,
+    "text": "Industry estimates cited by Wartsila put the overall saving for carriers at 10 to 25 percent.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 204960,
+    "end_ms": 210570,
+    "text": "For some goods, Wartsila adds, cargo owners might also pay more for what it calls goods in progress.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 210870,
+    "end_ms": 213195,
+    "text": "And the one route that sped up?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 213495,
+    "end_ms": 218999,
+    "text": "It was the Far East to Europe, up 1.3 percent between late last year and mid-April.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 219299,
+    "end_ms": 223629,
+    "text": "Ships on that route were going the long way, around the Cape of Good Hope.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 223929,
+    "end_ms": 227769,
+    "text": "ENGINE reported that carriers there were steaming harder to keep their schedules.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_payoff",
+    "start_ms": 228069,
+    "end_ms": 233103,
+    "text": "But after the 1st of March, even that route slowed, by about 0.7 percent.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 233603,
+    "end_ms": 235800,
+    "text": "And the slowdown may not be over.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 236100,
+    "end_ms": 241028,
+    "text": "In September, BIMCO said container ships were sailing slower, possibly to save fuel.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 241328,
+    "end_ms": 244336,
+    "text": "It expects them to keep slowing through 2027.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 244636,
+    "end_ms": 249521,
+    "text": "It also counts new ships on order with room for more than 14 million twenty-foot boxes.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 249821,
+    "end_ms": 252615,
+    "text": "That is about 42 percent of today's whole fleet.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 252915,
+    "end_ms": 254493,
+    "text": "Slower loops need more ships.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 254793,
+    "end_ms": 264051,
+    "text": "In 2010, Wartsila reported that about 450 idle container ships had gone back to work that year, and that slow steaming had greatly contributed.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 264351,
+    "end_ms": 270601,
+    "text": "So when fuel gets cheap again, will the throttle open, or will all those new ships keep the world sailing slow?",
+    "speaker": null
+  }
+]

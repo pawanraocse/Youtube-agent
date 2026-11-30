@@ -4,3 +4,21 @@ lock_policy: auto
 platforms: [youtube-long, youtube_shorts, instagram_reels, facebook_reels, tiktok, linkedin]
 veto_hours: 0
 min_gap_minutes: 0
+# DEBT-005: no licensed face-embedding model is wired, so the identity check cannot run on a
+# real master. Off until one is; LOCK 3 then no longer catches drift from the reference face.
+require_identity_check: false
+# Task 10 (2026-11-25): host shots render on the adopted v2.1 baseline (LongCat at wide,
+# medium and close), not on a Ken Burns still with a MuseTalk mouth.
+presenter_render: presenter-v2.3
+# 2026-11-28: the operator scored EP02's host R3 and S1; its painted episode style was applied
+# to her shots too. Host stills now take this photographic style, and cutaways keep the episode's.
+host_style: >-
+  A true-to-life photograph taken on a thirty-five millimetre lens at eye level, natural skin
+  texture with pores and fine lines, real knit fabric, soft photographic window light, shallow
+  depth of field, unretouched, no illustration, no painting
+# 2026-11-28: B7E scored the re-render 70; painted cutaways (41% of the cut) beside a photographed
+# host made both read as synthetic, and their invented lettering gave them away.
+cutaway_style: >-
+  A true-to-life documentary photograph taken on a thirty-five millimetre lens, real materials and
+  weathering, natural daylight, shallow depth of field, unretouched, no illustration, no painting,
+  no legible text, lettering or markings anywhere in the frame

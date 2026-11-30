@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pendulum</title><script src="kit.js"></script></head>
+<body><script>
+// The pendulum. Left: container-ship design speeds (Lloyd's Register 2008, s13). Right: which
+// way operating speeds swung since, with no values, because no source gives a fleet average
+// for those years. `upto` is the newest element; older ones are already on screen.
+// 1 mid-1970s 22-23 kn, 2 oil prices spike, 3 below 20 kn by 1984, 4 about 24 kn by 1999,
+// 5 2007-08 lines slow down, 6 2015-16 speeds rise (IMO study, s1), 7 2026 slow again (s5).
+const X0 = 200, X1 = 1760, Y25 = 260, Y17 = 580;
+const xy = (yr) => X0 + (yr - 1970) / 60 * (X1 - X0);
+const yk = (kn) => Y25 + (25 - kn) / 8 * (Y17 - Y25);
+window.render = function (t, p) {
+  p = p || {};
+  const upto = p.upto || 0;
+  K.begin(t, { title: p.title || "Ship speed follows the fuel price", source: p.source || "Lloyd's Register, September 2008" });
+  const show = (i) => (i < upto ? 1 : i === upto ? K.ease(t, 0.2) : 0);
+  const col = (i) => (i === upto ? K.C.red : K.C.teal);
+  // grid and axes
+  [18, 20, 22, 24].forEach((kn) => {
+    K.stroke([[X0, yk(kn)], [xy(2003), yk(kn)]], 1, { color: K.C.grid, width: 2 });
+    K.text(kn + " kn", X0 - 16, yk(kn) + 10, { align: "right", color: K.C.slate });
+  });
+  [1970, 1980, 1990, 2000, 2010, 2020, 2030].forEach((yr) => K.text(String(yr), xy(yr), 630, { align: "center", color: K.C.slate }));
+  K.stroke([[xy(2003), Y25 - 30], [xy(2003), Y17]], 1, { color: K.C.slate, width: 2, dash: [10, 10] });
+  K.text("design speeds", xy(1986), Y25 - 40, { align: "center", color: K.C.slate });
+  K.text("which way ships swung", xy(2017), Y25 - 40, { align: "center", color: K.C.slate });
+  // 1: mid-1970s
+  const A = [xy(1975), yk(22.5)], B = [xy(1984), yk(19.5)], B2 = [xy(1986), yk(19.5)], Cc = [xy(1999), yk(24)];
+  if (show(1)) { K.dot(A[0], A[1], 12, col(1), show(1)); K.text("22–23 kn, mid-1970s", A[0] - 20, A[1] - 26, { color: col(1), alpha: show(1) }); }
+  if (show(2)) K.text("oil prices spike", xy(1979), 262, { align: "center", color: K.C.brass, alpha: show(2) });
+  if (show(3)) { K.stroke([A, B], show(3), { color: K.C.teal, width: 6 }); K.dot(B[0], B[1], 12, col(3), show(3)); K.text("below 20 kn by 1984", B[0] + 20, B[1] + 44, { color: col(3), alpha: show(3) }); }
+  if (show(4)) { K.stroke([B, B2, Cc], show(4), { color: K.C.teal, width: 6 }); K.dot(Cc[0], Cc[1], 12, col(4), show(4)); K.text("about 24 kn by 1999", Cc[0] - 20, Cc[1] - 26, { align: "right", color: col(4), alpha: show(4) }); }
+  // operating swings: arrows only
+  const arrow = (i, yr, up, label) => {
+    const q = show(i); if (!q) return;
+    const x = xy(yr), ya = up ? 520 : 360, yb = up ? 380 : 500;
+    K.stroke([[x, ya], [x, ya + (yb - ya) * q]], 1, { color: col(i), width: 8 });
+    K.head(x, ya + (yb - ya) * q + (up ? -6 : 6), up ? -Math.PI / 2 : Math.PI / 2, 26, col(i), q);
+    K.text(label, x, up ? 560 : 330, { align: "center", color: col(i), alpha: q });
+  };
+  arrow(5, 2009, false, "2007–09: slower");
+  arrow(6, 2015.5, true, "2015–16: faster");
+  arrow(7, 2026, false, "2026: slower");
+};
+</script></body></html>

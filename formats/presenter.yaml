@@ -10,12 +10,17 @@ providers:
   video: kenburns
   stock: none
   tts: kokoro-82m
+  # Operator's pick from three samples of EP02's opening (2026-11-28): speed 1.1 with pauses
+  # capped at 300 ms inside a beat and 500 ms after it, about 167 wpm overall.
+  tts_speed: 1.1
+  pause_cap_ms: 300
+  beat_pause_cap_ms: 500
   align: faster-whisper
   music: procedural
   lipsync: musetalk
   narrator_voice: af_heart
-shot_vocabulary: [presenter, medium, close, insert, chart]
+shot_vocabulary: [presenter, medium, close, insert, chart, drawn]
 host_required: true
-cast_required: true
+cast_required: false        # the host alone explains; a story cast is optional (Task 10, autotest-EP02)
 hero_shot_budget: 0
 mean_shot_seconds_max: 5.0

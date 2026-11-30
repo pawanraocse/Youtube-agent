@@ -313,6 +313,22 @@ class ChartSpec(BaseModel):
 Ambience = Literal["none", "wind", "water", "rain", "fire", "night", "crowd", "forest", "interior"]
 
 
+class DrawnSpec(BaseModel):
+    """A cutaway drawn in code (Task 10). The page defines `window.render(t, params)`, which
+    draws the frame at `t` seconds from its arguments alone; headless Chrome captures it with
+    the network off (`render/drawn.py`)."""
+
+    page: str = Field(min_length=6, description="Path of the .html page, relative to the repository root.")
+    params: dict = Field(default_factory=dict, description="Passed to render(t, params) on every frame.")
+
+    @field_validator("page")
+    @classmethod
+    def _html(cls, v: str) -> str:
+        if not v.endswith(".html"):
+            raise ValueError("a drawn page must be an .html file")
+        return v
+
+
 class StoryboardShot(BaseModel):
     """One planned picture for one script chunk. Several may share a chunk.
 
@@ -327,8 +343,9 @@ class StoryboardShot(BaseModel):
     framing: Literal["establishing", "wide", "medium", "close", "insert"] = "medium"
     camera: Literal["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down",
                     "drift"] = "push_in"
-    motion: Literal["kenburns", "aivideo", "chart", "asset", "presenter"] = Field(
-        default="kenburns", description="'presenter': the host speaks this line on camera, lip-synced.")
+    motion: Literal["kenburns", "aivideo", "chart", "asset", "presenter", "drawn"] = Field(
+        default="kenburns", description="'presenter': the host speaks this line on camera, lip-synced. "
+        "'drawn': a cutaway drawn in code by an HTML page, no GPU; the voice carries on over it.")
     transition: Literal["cut", "dissolve", "dip_black"] = Field(
         default="cut", description="The join into this shot. A cut is the default; a dissolve or dip "
         "is centred on the cut and never moves it, so the voice-over stays in sync.")
@@ -336,8 +353,13 @@ class StoryboardShot(BaseModel):
         default=None, description="For motion='asset': a supplied image path, e.g. a product screenshot.")
     chart: ChartSpec | None = Field(
         default=None, description="For motion='chart': the chart, drawn from cited numbers, never generated.")
+    drawn: DrawnSpec | None = Field(
+        default=None, description="For motion='drawn': the page that draws the cutaway, and its params.")
     ambience: Ambience | None = Field(
         default=None, description="The sound of this shot's place; omitted, the storyboard's own ambience.")
+    take: int = Field(
+        default=0, ge=0, description="For motion='presenter': another seed for the same shot when a "
+        "render is rejected (e.g. text burned into the frame); 0 is the original.")
 
     @model_validator(mode="after")
     def _asset(self) -> "StoryboardShot":
@@ -345,11 +367,36 @@ class StoryboardShot(BaseModel):
             raise ValueError("an asset shot must name its asset file")
         if self.motion == "chart" and self.chart is None:
             raise ValueError("a chart shot must carry its chart spec")
+        if self.motion == "drawn" and self.drawn is None:
+            raise ValueError("a drawn shot must name its page")
         return self
+
+
+class Treatment(BaseModel):
+    """B4S: how this episode is told, written before the director opens the channel's demo
+    (Task 10). Each aspect is a closed choice, so "differs from the demo" is a comparison,
+    not an opinion. The channel's look (`STYLE.md`) is fixed; these are what may vary."""
+
+    structure: Literal["question_answer", "myth_vs_fact", "countdown", "story", "compare",
+                       "timeline", "problem_solution"]
+    opening: Literal["host", "cutaway", "picture"] = Field(
+        description="What the first shot is: the host on camera, a drawn or chart cutaway, or any other picture.")
+    ending: Literal["callback", "open_question", "summary", "call_to_action", "twist"]
+    host_share: Literal["mostly_host", "balanced", "mostly_cutaway"]
+    cutaway: Literal["diagram", "map", "data", "timeline", "annotation", "object"] = Field(
+        description="The main thing the cutaways show.")
+    rhythm: Literal["steady", "accelerating", "breathe", "punchy"] = Field(
+        description="breathe: long and short shots alternate; punchy: short shots throughout.")
+
+
+TREATMENT_ASPECTS = tuple(Treatment.model_fields)
 
 
 class Storyboard(BaseModel):
     """B4S. The shot plan the operator can read and change before GPU time is spent."""
+
+    treatment: Treatment | None = Field(
+        default=None, description="Required when the channel has a demo.json; must differ from it.")
 
     style: str = Field(min_length=8, description="The look of every frame: medium, palette, era, lens.")
     negative: str = Field(default="text, watermark, logo, extra fingers, deformed hands, blurry")
@@ -421,13 +468,35 @@ class PolicyReview(BaseModel):
     passed: bool
 
 
+class ReviewProblem(BaseModel):
+    """One of a review's three worst problems, with the change that would fix it."""
+
+    where: str = Field(min_length=3, description="Where it is: 'shot 4', 'chunk 7', '0:42'.")
+    problem: str = Field(min_length=8)
+    fix: str = Field(min_length=8, description="A concrete change a redo or the next episode can make.")
+
+
 class PictureReview(BaseModel):
-    """B7E (studio-editor, the picture) and B9Q (studio-qc, the master)."""
+    """B7E (studio-editor, the picture) and B9Q (studio-qc, the master).
+
+    The critique loop (Task 10): every dimension the brief names is scored 1-10, and the
+    review passes only when each is at least 8 as well as the score clearing the channel's
+    floor. The three worst problems, each with its fix, go to the channel's lessons file."""
 
     target_sha: str
     score: float = Field(ge=0, le=100)
+    dimensions: dict[str, int] = Field(description="Each dimension the brief names, scored 1-10.")
+    worst: list[ReviewProblem] = Field(min_length=3, max_length=3)
     issues: list[str] = Field(default_factory=list)
     passed: bool
+
+    @field_validator("dimensions")
+    @classmethod
+    def _one_to_ten(cls, v: dict[str, int]) -> dict[str, int]:
+        bad = {k: n for k, n in v.items() if not 1 <= n <= 10}
+        if bad:
+            raise ValueError(f"dimension scores run 1-10: {bad}")
+        return v
 
 
 class PlatformPost(BaseModel):

@@ -4,5 +4,53 @@
     "by": "pawan",
     "ref": "ref-v1-3bd216cdee2a.png",
     "note": "looked at portrait; resembles no real person I know"
+  },
+  "3a05f94e2ffcf05b5ec2cdb9886d9326d59a48972bf23136b29cbc9f1be1d658": {
+    "checked_at": "2026-11-24T05:18:42+00:00",
+    "by": "pawan",
+    "ref": "still-wide-3a05f94e2ffc.png",
+    "note": "approved per-framing start still (E41 wide-4), looked at; resembles no real person I know"
+  },
+  "4aa9e1f8f1da15f03aebe2d7992cf2d48436b7be2794069ee5d86e153c9d80c8": {
+    "checked_at": "2026-11-24T05:18:49+00:00",
+    "by": "pawan",
+    "ref": "still-medium-4aa9e1f8f1da.png",
+    "note": "approved per-framing start still (E41 medium-0), looked at; resembles no real person I know"
+  },
+  "9596b853efe22e4f414712af1809c2aa7ab5249cff6cc56eecf58b68b2fa5ec2": {
+    "checked_at": "2026-11-24T05:18:55+00:00",
+    "by": "pawan",
+    "ref": "still-close-9596b853efe2.png",
+    "note": "approved per-framing start still (E41 close-2), looked at; resembles no real person I know"
+  },
+  "96adc667de08ee01a596c47c506ba2b3e083283bfa3f0ab2d5c35f49a1b842ed": {
+    "checked_at": "2026-11-24T13:00:14+00:00",
+    "by": "pawan",
+    "ref": "still-wide-96adc667de08.png",
+    "note": "approved per-framing start still (E46 wide-z3), looked at; resembles no real person I know"
+  },
+  "62a798cbefdb7f0dacbc0cbadcb07dce6a5bf1d4e3f27da0b31c333f06bc49af": {
+    "checked_at": "2026-11-24T13:00:18+00:00",
+    "by": "pawan",
+    "ref": "still-close-62a798cbefdb.png",
+    "note": "approved per-framing start still (E46 close-r5), looked at; resembles no real person I know"
+  },
+  "21ea197a5e88e052621344c701c3f2a32253c6fc068697ab88324ebdeeef1a47": {
+    "checked_at": "2026-11-28T15:20:14+00:00",
+    "by": "pawan",
+    "ref": "still-wide-21ea197a5e88.png",
+    "note": "approved still with background blurred, looked at; resembles no real person I know"
+  },
+  "a5a703a4d459308fc88b4d03f2ece37ad76179d5dd00beffb2966e44b9ed89d6": {
+    "checked_at": "2026-11-28T15:20:18+00:00",
+    "by": "pawan",
+    "ref": "still-medium-a5a703a4d459.png",
+    "note": "approved still with background blurred, looked at; resembles no real person I know"
+  },
+  "dcc3997ce3a3049c761c782493935c6f0f26fe39245def0645b2e80301ee17db": {
+    "checked_at": "2026-11-28T15:20:22+00:00",
+    "by": "pawan",
+    "ref": "still-close-dcc3997ce3a3.png",
+    "note": "approved still with background blurred, looked at; resembles no real person I know"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "target_sha": "ae3257ebb52eb408",
+  "score": 95.0,
+  "dimensions": {
+    "promise": 9,
+    "host": 8,
+    "artefacts": 8,
+    "voice": 8
+  },
+  "worst": [
+    {
+      "where": "shot 8",
+      "problem": "A dark matte halo sits left of the host's hair at shoulder height in all four medium host shots: 3 (0:08.2-0:09.4), 8 (0:22.4-0:24.0), 27 (1:27.4) and 81 (4:25.0-4:26.8). Against the blurred map-room background it shows she is a composite.",
+      "fix": "Dilate the person matte by 12 px and feather it by 8 px before blurring the background, or fill from a clean plate. Re-render only host clips 3, 8, 27 and 81 and rebuild the master."
+    },
+    {
+      "where": "shot 65",
+      "problem": "At 3:30.9-3:33.5, under 'And the one route that sped up?', white plumes rise off the deck and beside the bridge. They read as smoke or a fire on board, not as bow spray.",
+      "fix": "Re-render shot 65 with 'spray only at the bow and along the waterline, clear air above the deck and funnel, no smoke'. Next storyboard: put the lively-sea look in the water, not above the hull."
+    },
+    {
+      "where": "chunk 47",
+      "problem": "The read is rushed. 34 of 58 chunks run over the 120-185 wpm band, peaking at 208 wpm on chunk 47 (3:39.3-3:43.6) and 204-206 wpm on number-dense lines 4, 15, 21, 34 and 39, so figures go past faster than a viewer can take them in.",
+      "fix": "Lower the voice speed factor by about 10% so the worst chunk lands near 185 wpm (the master grows about 15-20 s and stays inside the 4-8 min format). Add 200 ms to pause_ms after chunks that carry a figure (3, 23, 25, 27, 34, 46, 53)."
+    }
+  ],
+  "issues": [
+    "promise: the published title 'Fuel Nearly Doubled, So the World's Container Ships Slowed Down' is paid off at 2:22.7-2:28 (Singapore fuel 'almost doubled', shot 43) and 2:44-2:49 (slowing to cut fuel costs). The packaging promise 'what a slower knot saves, and who pays' is paid off too: savings at 1:49-2:12 (61 t/day, 75% per hour, 59% per round trip) and costs at 2:59-3:30 (a ninth ship, net 10-25%, cargo owners paying for goods in progress). The 'who pays' half rests on one hedged line about cargo owners (-0, promise 9/10)",
+    "shot 3: matte halo left of the hair in medium host shots 3, 8, 27 and 81 (0:08.2, 0:22.4, 1:27.4, 4:25.0). A visible compositing artefact on the host (-3)",
+    "shot 65: deck plumes at 3:30.9-3:33.5 read as smoke or fire, not spray, under the line about the route that sped up (-2)",
+    "shot 2: host identity holds across shots 2, 3, 8, 27, 52 and 81: same face, glasses, freckles, hair, white collar and teal crew-neck. identity.json similarity is null for every shot because the identity check is off on this channel (DEBT-005, require_identity_check: false), so this rests on the frames alone (no points)",
+    "shot 2: lipsync.json has no confidence for shot 2 (1.3 s, 'Why that one?'). In the frames her mouth is open and moving on the line. Shots 3, 8, 52 and 81 measured 1.0 and shot 27 measured 0.875 at -40 ms. No jaw warping in any host frame checked (no points)",
+    "captions: no caption covers a face. Host captions sit on the sweater in shots 3, 8, 27, 52 and 81 (no points)",
+    "artefacts: blackdetect (0.3 s, pix_th 0.10) and freezedetect (1.5 s) found no black or frozen frames over the full 270.7 s. No watermarks, and no misspelt burned-in text in the per-shot midpoint frames of all 83 shots ('Wartsila' is consistently unaccented, as in the script) (no points)",
+    "chunk 22: WER 0.143, the highest in the episode and just under 0.15. It is probably the '6,800' read. Chunks 26 and 36 were revoiced and now score 0.067 and 0.0. No line is over 0.15 (no points)",
+    "chunk 47: 34 of 58 chunks are over the 185 wpm band (peak 208 wpm). A voice-pace issue, not a mispronunciation (voice 8/10, no points)",
+    "shot 76: the orderbook bars are in proportion (14M against 34M, about 42%) and every chart carries its source line (no points)"
+  ],
+  "passed": true
+}
