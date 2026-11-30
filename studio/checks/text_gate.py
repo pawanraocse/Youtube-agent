@@ -46,10 +46,20 @@ CLIP_SAMPLES = (0.25, 0.5, 0.9, 0.98)
 #: A clip has text only when this many sampled frames do. Lettering in the picture stays through
 #: a camera move; on EP02's 38 cutaway clips each one-frame hit was a hull, a crane or a person.
 CLIP_MIN_FRAMES = 2
+#: A generated (Wan) clip is sampled every GEN_STEP_S and at 0.98 instead: a model invents pixels
+#: at any moment, and the A14B spike's shot 0 grew hull lettering only in its last second, between
+#: CLIP_SAMPLES. Calibrated on the spike's A14B clips of EP02 shots 0, 34 and 63 (2026-11-30): one
+#: hit was enough to flag shot 63 on two frames of a roof stain (0.95-1.0 s, score 0.64, 235x117
+#: px), so a generated clip, too, needs GEN_MIN_FRAMES. Shot 0's lettering is not seen by the
+#: detector at any time or zoom (2x and 3x tiles), so this gate does not catch it.
+GEN_STEP_S = 0.5
+GEN_MIN_FRAMES = 2
 #: Takes drawn after the first one when text remains.
 RETAKES = 3
 #: In every cached verdict; a verdict scored under other thresholds is scored again.
 VERSION = f"pp-ocrv6-det:turns{len(TURNS)}:frames{len(CLIP_SAMPLES)}/{CLIP_MIN_FRAMES}:{MIN_SCORE}:{MIN_AREA}-{MAX_AREA}@{LINE_ASPECT}:{MIN_HEIGHT}:{ASPECT[0]}-{ASPECT[1]}"
+
+GEN_VERSION = f"{VERSION}:gen{GEN_STEP_S}s/{GEN_MIN_FRAMES}"
 
 _LOCK = threading.Lock()      # B6 renders clips on a thread pool; one detector, one call at a time
 _DETECTOR = None
@@ -93,12 +103,21 @@ def text_regions(image) -> list[list[int]]:
     return kept
 
 
-def _frames(clip: Path) -> list:
+def sample_shares(duration: float, generated: bool) -> list[float]:
+    """Where a clip is sampled, as shares of its length."""
+    if not generated or duration <= 0:
+        return list(CLIP_SAMPLES)
+    steps = int(duration / GEN_STEP_S)
+    return sorted({round(k * GEN_STEP_S / duration, 4) for k in range(1, steps + 1)
+                   if k * GEN_STEP_S < duration * 0.98} | {0.98})
+
+
+def _frames(clip: Path, generated: bool = False) -> list:
     from PIL import Image
     from studio.render.assemble import probe
     duration = float(probe(clip)["format"]["duration"])
     frames = []
-    for share in CLIP_SAMPLES:
+    for share in sample_shares(duration, generated):
         at = min(duration * share, max(0.0, duration - 0.1))    # a seek past the last frame yields none
         png = subprocess.run(FFMPEG + ["-ss", f"{at:.3f}", "-i", str(clip), "-frames:v", "1",
                                        "-f", "image2pipe", "-vcodec", "png", "-"],
@@ -107,17 +126,20 @@ def _frames(clip: Path) -> list:
     return frames
 
 
-def measure(path: Path) -> dict:
+def measure(path: Path, generated: bool = False) -> dict:
     """{boxes, area}: the regions found and the share of the frame they cover; for a clip, the
-    sampled frame with the most text, when at least CLIP_MIN_FRAMES of them have any. Cached at
-    `<path stem>.text.json` under VERSION."""
+    sampled frame with the most text, when at least CLIP_MIN_FRAMES of them have any. A `generated`
+    clip (Wan) is sampled densely (`sample_shares`) and needs GEN_MIN_FRAMES. Cached at
+    `<path stem>.text.json` under VERSION, or GEN_VERSION for a generated clip."""
+    clip = path.suffix == ".mp4"
+    version = GEN_VERSION if generated and clip else VERSION
     cache = path.with_suffix(".text.json")
     if cache.exists():
         verdict = json.loads(cache.read_text(encoding="utf-8"))
-        if verdict.get("version") == VERSION:
+        if verdict.get("version") == version:
             return verdict
     from PIL import Image
-    images = _frames(path) if path.suffix == ".mp4" else [Image.open(path)]
+    images = (_frames(path, generated=True) if generated else _frames(path)) if clip else [Image.open(path)]
     best, hits = {"boxes": [], "area": 0.0}, 0
     for img in images:
         boxes = text_regions(img)
@@ -125,9 +147,9 @@ def measure(path: Path) -> dict:
         area = round(sum(w * h for _, _, w, h in boxes) / (img.size[0] * img.size[1]), 5)
         if area > best["area"]:
             best = {"boxes": boxes, "area": area}
-    if len(images) > 1 and hits < CLIP_MIN_FRAMES:
+    if len(images) > 1 and hits < (GEN_MIN_FRAMES if generated else CLIP_MIN_FRAMES):
         best = {"boxes": [], "area": 0.0}
-    verdict = {"version": VERSION, **best}
+    verdict = {"version": version, **best}
     cache.write_text(json.dumps(verdict), encoding="utf-8")
     return verdict
 

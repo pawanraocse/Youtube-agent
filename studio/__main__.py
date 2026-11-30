@@ -56,6 +56,7 @@ def cmd_run(a: argparse.Namespace) -> int:
     store.create_episode(episode_id, series_id, a.episode, a.topic)
 
     policy = ChannelPolicy.load(ROOT / "channels" / slug)
+    fmt = policy.apply(fmt)      # a channel's opt-ins (hero_video), before anything renders with it
     ctx = Context(episode_id=episode_id, topic=a.topic, root=ep_root, store=store, cas=cas,
                   fmt=fmt, pack=pack,
                   providers=_providers(a.providers, fmt, ep_root / "drop", policy.platforms,

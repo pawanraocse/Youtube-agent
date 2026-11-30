@@ -271,7 +271,8 @@ def b9_master_qc(ctx: Context) -> Path:
     findings += check_licences({**{k: v for k, v in ctx.fmt.providers.items()
                                    if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
                                             "lipsync")},
-                                **(presenter.licences() if presenter is not None else {})}
+                                **(presenter.licences() if presenter is not None else {}),
+                                **getattr(ctx.providers.get("video"), "licences", dict)()}
                                if real else {})
     disclosure = ctx.read_json("disclosure.json", None)
     findings += check_disclosure(disclosure, list(ctx.policy.platforms))
