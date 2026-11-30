@@ -62,3 +62,50 @@ def test_saved_encoder_reload_keeps_the_embedding_table_on_cpu(tmp_path, monkeyp
     assert e.shape == (1, 512, DIM)
     assert torch.equal(e[0, :3], table[[7, 2, 5]])
     assert not e[0, 3:].any()
+
+
+def test_first_build_of_the_nf4_encoder_keeps_the_embedding_table_on_cpu(tmp_path, monkeypatch):
+    """With no saved copy, quantising on load put the table on the card and ran out of
+    memory the same way the reload did. The build must use the same CPU placement."""
+    monkeypatch.setattr(gpu, "NF4_DIR", tmp_path / "nf4")
+    monkeypatch.setattr(gpu, "EMBED_DIR", tmp_path / "embeds")
+    monkeypatch.setattr(gpu, "_evict", lambda keep: None)
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda self, *a, **k: self)
+    table = torch.arange(VOCAB * DIM, dtype=torch.bfloat16).reshape(VOCAB, DIM)
+
+    class Encoder:
+        def __call__(self, input_ids=None, attention_mask=None, inputs_embeds=None):
+            assert input_ids is None
+            return SimpleNamespace(last_hidden_state=inputs_embeds)
+
+        def save_pretrained(self, path):
+            path.mkdir(parents=True)
+            (path / "config.json").write_text("{}")
+            safetensors_torch.save_file({"shared.weight": table}, str(path / "model.safetensors"))
+
+    loads = []
+
+    def from_pretrained(path, **kw):
+        loads.append((path, kw))
+        return Encoder()
+
+    def tokenize(texts, **kw):
+        ids = torch.zeros(1, 512, dtype=torch.long)
+        ids[0, :2] = torch.tensor([3, 9])
+        return SimpleNamespace(input_ids=ids, attention_mask=(torch.arange(512) < 2).long().unsqueeze(0))
+
+    monkeypatch.setattr(transformers.UMT5EncoderModel, "from_pretrained", from_pretrained)
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", lambda *a, **k: tokenize)
+
+    w = gpu.WanI2V()
+    still = tmp_path / "s.png"
+    w.prepare([(still, "aivideo")])
+
+    ((path, kw),) = loads
+    assert path == gpu.WanI2V.REPO
+    assert kw["device_map"]["shared"] == "cpu" and kw["device_map"]["encoder.embed_tokens"] == "cpu"
+    assert kw["device_map"]["encoder.block"] == "cuda"
+    assert kw["quantization_config"].llm_int8_enable_fp32_cpu_offload is True
+    assert (tmp_path / "nf4" / "wan-umt5" / "config.json").exists()
+    e = w._embeds[w._prompt(still, "aivideo")]
+    assert torch.equal(e[0, :2], table[[3, 9]]) and not e[0, 2:].any()

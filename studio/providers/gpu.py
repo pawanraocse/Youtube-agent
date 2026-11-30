@@ -176,13 +176,17 @@ class WanI2V:
     Two phases, because the 5.7B UMT5 encoder and the 5B transformer do not fit the
     card together even in NF4 (measured: out of memory while loading both). Phase 1
     loads the encoder alone, embeds every pending prompt and frees it; phase 2 loads
-    the transformer and VAE and renders. Measured on the RTX 5070 Laptop, 2026-11-15:
-    encoder peak 5.86 GiB; transformer resident 3.98 GiB, peak 6.18 GiB; 49 frames at
-    1280x704 and 20 steps in 311 s. In a full film (fablelab, 22 clips): 5:08-5:13 per
+    the transformer and VAE and renders. Measured on the RTX 5070 Laptop: encoder peak
+    3996 MiB allocated, 4086 MiB reserved, 11 s per encode with its embedding table on the
+    CPU (2026-11-30); transformer resident 3.98 GiB, peak 6.18 GiB; 49 frames at 1280x704
+    and 20 steps in 311 s (2026-11-15). In a full film (fablelab, 22 clips): 5:08-5:13 per
     clip with the VRAM cap, peak 7735 MiB on the card.
     """
 
     REPO = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    # umT5 with its embedding table on the CPU and every other module on the card.
+    ENCODER_DEVICES = {"shared": "cpu", "encoder.embed_tokens": "cpu", "encoder.block": "cuda",
+                       "encoder.final_layer_norm": "cuda", "encoder.dropout": "cuda"}
     NEGATIVE = ("static, frozen, blurry, distorted face, deformed hands, extra limbs, text, "
                 "watermark, flicker, morphing")
 
@@ -223,10 +227,14 @@ class WanI2V:
             tok = AutoTokenizer.from_pretrained(self.REPO, subfolder="tokenizer")
             enc = _nf4_once(
                 "wan-umt5",
+                # The build keeps the table on the CPU too: quantising with it on the card
+                # ran out of memory the same way the reload did.
                 lambda: UMT5EncoderModel.from_pretrained(
-                    self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16, device_map="cuda",
+                    self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16,
+                    device_map=self.ENCODER_DEVICES,
                     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                           bnb_4bit_compute_dtype=torch.bfloat16)),
+                                                           bnb_4bit_compute_dtype=torch.bfloat16,
+                                                           llm_int8_enable_fp32_cpu_offload=True)),
                 self._load_saved_encoder)
             # The embedding table is 1.96 GiB of bf16 that NF4 leaves unquantised. On the
             # card, the reload of the saved copy ran out of memory under the VRAM cap
@@ -260,9 +268,7 @@ class WanI2V:
         cfg = AutoConfig.from_pretrained(path)
         cfg.quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
         return UMT5EncoderModel.from_pretrained(
-            path, config=cfg, torch_dtype=torch.bfloat16,
-            device_map={"shared": "cpu", "encoder.embed_tokens": "cpu", "encoder.block": "cuda",
-                        "encoder.final_layer_norm": "cuda", "encoder.dropout": "cuda"})
+            path, config=cfg, torch_dtype=torch.bfloat16, device_map=WanI2V.ENCODER_DEVICES)
 
     @staticmethod
     def _embed_path(text: str) -> Path:
