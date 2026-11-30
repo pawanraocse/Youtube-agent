@@ -218,8 +218,16 @@ def cmd_ingest(a: argparse.Namespace) -> int:
             ihash = step_hash(ec["topic"], fmt.name, pack.name, spec.stage)
             with store.step(a.episode, spec.stage, ihash) as holder:
                 holder[0] = str(out)
+        superseded = 0
+        if spec.records_step and spec.stage in fmt.stages:
+            # A step's identity does not hash its inputs, so everything built from the
+            # previous artefact would still read as done: a changed storyboard would be
+            # mastered from the old picture under the old LOCK 2 (EP02, 2026-11-29).
+            later = fmt.stages[fmt.stages.index(spec.stage) + 1:]
+            superseded = store.supersede(a.episode, [s.value for s in later],
+                                         [GATES[s] for s in later if s in GATES])
         _emit(a, {"ok": True, "stage": spec.stage.value, "artefact": str(out),
-                  "recorded": spec.records_step, "warnings": warnings,
+                  "recorded": spec.records_step, "superseded_steps": superseded, "warnings": warnings,
                   "computed": {k: data[k] for k in ("niche_score", "revenue_per_gpu_hour")}
                   if spec.stage is Stage.A1_VALIDATE else {}})
         return 0
