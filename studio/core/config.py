@@ -39,6 +39,15 @@ class Format:
     mean_shot_seconds_max: float
     hero_shot_budget: int = 0
     shot_vocabulary: list[str] = field(default_factory=list)
+    #: The platform the master is made for (`platforms/<name>.yaml`): its frame size is every still's,
+    #: clip's and caption's. `vertical` makes a 9:16 master that is itself the post (faceless shorts).
+    master: str = "youtube-long"
+    #: `phrase` (two-line phrases in a bottom band) or a one-word style from `captions.WORD_STYLES`.
+    caption_style: str = "phrase"
+    #: The motion the storyboard's first shot must have (`aivideo`: an animated hook), or None.
+    opening_motion: str | None = None
+    #: The format's own rules for the writer and the director, given verbatim in every brief.
+    notes: str = ""
 
     @staticmethod
     def load(name: str) -> "Format":
@@ -54,6 +63,10 @@ class Format:
             mean_shot_seconds_max=float(d.get("mean_shot_seconds_max", 4.0)),
             hero_shot_budget=int(d.get("hero_shot_budget", 0)),
             shot_vocabulary=d.get("shot_vocabulary", []),
+            master=d.get("master", "youtube-long"),
+            caption_style=d.get("caption_style", "phrase"),
+            opening_motion=d.get("opening_motion"),
+            notes=d.get("notes", ""),
         )
 
 
@@ -153,6 +166,15 @@ class ChannelPolicy:
     hero_video: str | None = None
     #: `aivideo` shots an episode may have, in place of the format's `hero_shot_budget`. None keeps it.
     hero_shot_budget: int | None = None
+    #: A series chosen once (faceless shorts, ROADMAP F2): the narrator's Kokoro voice and the caption
+    #: style in place of the format's, and the niche the producer proposes topics in when the backlog
+    #: runs dry. `art_style` names a preset in `styles/art.yaml` and fills host_style and cutaway_style.
+    voice: str | None = None
+    caption_style: str | None = None
+    niche: str | None = None
+    art_style: str | None = None
+    #: The `studio make` kind a backlog item gets when none is given (`faceless` for a series).
+    kind: str | None = None
 
     @property
     def auto(self) -> bool:
@@ -160,10 +182,13 @@ class ChannelPolicy:
 
     def apply(self, fmt: "Format") -> "Format":
         """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
-        if self.hero_video is None and self.hero_shot_budget is None:
+        if (self.hero_video is None and self.hero_shot_budget is None and self.voice is None
+                and self.caption_style is None):
             return fmt
-        return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {})},
-                       hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget)
+        return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {}),
+                                       **({"narrator_voice": self.voice} if self.voice else {})},
+                       hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget,
+                       caption_style=self.caption_style or fmt.caption_style)
 
     @staticmethod
     def load(channel_dir: Path) -> "ChannelPolicy":
@@ -179,6 +204,17 @@ class ChannelPolicy:
         visibility = d.get("visibility", "unlisted")
         if visibility not in ("private", "unlisted", "public"):
             raise ValueError(f"{path}: visibility must be private, unlisted or public, got {visibility!r}")
+        caption_style = d.get("caption_style")
+        from studio.render.captions import CAPTION_STYLES
+        if caption_style is not None and caption_style not in CAPTION_STYLES:
+            raise ValueError(f"{path}: caption_style must be one of {', '.join(CAPTION_STYLES)}, got {caption_style!r}")
+        art = d.get("art_style")
+        art_prompt = None
+        if art is not None:
+            presets = _load(ROOT / "styles" / "art.yaml")
+            if art not in presets:
+                raise ValueError(f"{path}: art_style must be one of {', '.join(presets)}, got {art!r}")
+            art_prompt = " ".join(str(presets[art]).split())
         caps = {**DAILY_CAPS, **(d.get("daily_caps") or {})}
         bad = [k for k, v in caps.items() if k not in PLATFORMS or not isinstance(v, int) or v < 0]
         if bad:
@@ -191,8 +227,10 @@ class ChannelPolicy:
             min_quality=float(d.get("min_quality", 80)),
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
             require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
-            presenter_render=d.get("presenter_render"), host_style=d.get("host_style"),
-            cutaway_style=d.get("cutaway_style"), text_gate=bool(d.get("text_gate", True)),
+            presenter_render=d.get("presenter_render"), host_style=d.get("host_style") or art_prompt,
+            cutaway_style=d.get("cutaway_style") or art_prompt, text_gate=bool(d.get("text_gate", True)),
+            voice=d.get("voice"), caption_style=caption_style, niche=d.get("niche"), art_style=art,
+            kind=d.get("kind"),
             hero_video=d.get("hero_video"),
             hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "001",
+    "topic": "The Great Molasses Flood of 1919, when a wave of molasses swept through Boston's North End",
+    "kind": "faceless",
+    "status": "running",
+    "episode": 1,
+    "added": "2026-11-30T19:55:06",
+    "note": ""
+  },
+  {
+    "id": "002",
+    "topic": "The Kentucky Meat Shower of 1876, when chunks of raw meat fell from a clear sky",
+    "kind": "faceless",
+    "status": "queued",
+    "episode": null,
+    "added": "2026-11-30T19:55:07",
+    "note": ""
+  },
+  {
+    "id": "003",
+    "topic": "The Great Moon Hoax of 1835, when a New York newspaper convinced readers that bat-winged people lived on the Moon",
+    "kind": "faceless",
+    "status": "queued",
+    "episode": null,
+    "added": "2026-11-30T19:55:07",
+    "note": ""
+  }
+]

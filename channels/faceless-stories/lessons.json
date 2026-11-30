@@ -1,0 +1,46 @@
+[
+  {
+    "episode": "EP01",
+    "stage": "B7E",
+    "date": "2026-11-30",
+    "worst": [
+      {
+        "where": "shot 0",
+        "problem": "The hook misses its own line. The rope of syrup falls from out of frame in front of the tank (not from a seam), runs past the front of the tin can and carries on below it to the bottom of the frame for the whole 0:00-0:03.6 clip, so the child never catches anything under 'Children catch molasses dripping from a giant brown tank'.",
+        "fix": "Regenerate clip 0.0 so the stream leaves a visible weeping seam on the tank wall and ends inside the can: put 'the stream ends inside the can, the can filling, a slow drip from a seam on the tank wall' in the prompt and 'liquid passing through the can, stream below the can' in the negative. Reject any take where syrup shows below the can."
+      },
+      {
+        "where": "shot 4",
+        "problem": "The tank changes shape and setting from shot to shot: tapered cone in shot 0, tall narrow silo in shots 1 and 10, wide squat drum in shot 2, slender tower with a railing on an island pier in open harbour water in shot 4, latticed silo in shot 6. Because it is the story's one constant subject, the viewer sees five different tanks.",
+        "fix": "Fix the tank as a reference before stills: one canonical description ('squat riveted brown steel drum, wider than it is tall, flat conical roof, on a street-side lot beside the elevated trestle') and an IP-Adapter reference from still 1.0. Re-render stills 0.1, 3.0 and 4.0 with it, and change shot 4's prompt from 'on the waterfront on a round stone base' to 'on a lot between the tenements and the trestle, harbour only far behind'."
+      },
+      {
+        "where": "shot 15",
+        "problem": "Under 'Rescuers struggle to wade in and reach them', Enzo kneels in a thin, reflective, rippling brown puddle that reads as muddy water. Shot 13 likewise shows a shallow glossy layer the cart rolls on, not sunk to its axles. The 'thickens like glue, trapping' idea only lands in the shot 14 crate insert.",
+        "fix": "Re-render stills 9.0 and 10.0 with 'knee-deep, opaque, matte, heaped in sticky folds, the cart sunk to its axles, Enzo sunk to the thighs, nothing reflecting', and keep 'ripples, reflections, puddle, water' in the negative. Reject any take with ripples around the figure."
+      }
+    ]
+  },
+  {
+    "episode": "EP01",
+    "stage": "B9Q",
+    "date": "2026-11-30",
+    "worst": [
+      {
+        "where": "shot 0",
+        "problem": "The animated hook contradicts its own line. The syrup rope falls from out of frame instead of from a weeping seam on the tank, and it passes in front of the tin can and continues to the bottom of the frame for the whole 0:00-0:03.6 clip, so the child catches nothing under 'Children catch molasses dripping from a giant brown tank'.",
+        "fix": "Regenerate clip 0.0 with 'a slow drip leaving a visible weeping seam on the tank wall, the stream ending inside the can, the can filling' in the prompt and 'stream below the can, liquid passing through the can' in the negative. Reject any take where syrup shows below the can's rim before LOCK 2."
+      },
+      {
+        "where": "shot 4",
+        "problem": "The tank is a different structure in nearly every shot: a cone in shot 0, a narrow silo in shots 1 and 10, a squat drum in shot 2, a slender tower on an island pier in harbour water in shot 4, a latticed silo in shot 6. The viewer sees five tanks where the story has one.",
+        "fix": "Register the tank at A4 like a character, with one canonical description ('squat riveted brown steel drum, wider than it is tall, flat conical roof, on a street-side lot beside the elevated trestle') and a reference image from still 1.0. Put it in every tank shot's prompt, and change shot 4 from 'on the waterfront on a round stone base' to 'on a lot between the tenements and the trestle, harbour only far behind'."
+      },
+      {
+        "where": "shot 15",
+        "problem": "The payoff beat 'cools and thickens like glue, trapping survivors' / 'Rescuers struggle to wade in' shows Enzo kneeling in a thin, reflective, rippling puddle that reads as muddy water. Shot 13 also shows a thin glossy layer with the cart sitting on top, so the story's central, counter-intuitive idea never shows on screen except in the 1.5 s crate insert.",
+        "fix": "Re-render stills 9.0 and 10.0 with 'knee-deep, opaque, matte, heaped in sticky folds, the cart sunk to its axles, Enzo sunk to the thighs, nothing reflecting', with 'ripples, reflections, puddle, water' in the negative. Hold shot 14 (the crate) to at least 2.5 s, taking the time from shot 13."
+      }
+    ]
+  }
+]

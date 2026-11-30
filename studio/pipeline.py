@@ -144,6 +144,8 @@ def b4s_storyboard(ctx: Context) -> Path:
     if cast and ctx.fmt.providers.get("lipsync"):     # a host format: the host opens and closes
         for i in {0, len(shots) - 1}:
             shots[i].update(motion="presenter", framing="medium", character_ids=[cast[0]])
+    if ctx.fmt.opening_motion:      # the format's hook shot, e.g. an animated first still
+        shots[0]["motion"] = ctx.fmt.opening_motion
     src = ctx.read_json("sources.json")[0]["id"]
     if len(shots) > 2:      # one chart and one change of place, so the walk covers both paths
         shots[2].update(motion="chart", chart={"kind": "bar", "source_ids": [src], "source_label": f"Source: {src}",
@@ -262,10 +264,13 @@ def b7_animatic_review(ctx: Context) -> Path:
 
 
 def b9_master_qc(ctx: Context) -> Path:
-    spec = PlatformSpec.load("youtube-long")
+    spec = PlatformSpec.load(ctx.fmt.master)
     real = bool(ctx.providers.get("_real"))
     # Mock pictures are not 1080p; geometry is only meaningful for a real render.
-    findings = check_master(ctx.path("master.mp4"), ["youtube-long"], ctx.read_json("music.json", None),
+    # A vertical master is posted as itself, so its music must be cleared wherever the channel posts.
+    posts_to = ["youtube-long"] if spec.name == "youtube-long" else [p for p in ctx.policy.platforms
+                                                                      if p != "youtube-long"]
+    findings = check_master(ctx.path("master.mp4"), posts_to, ctx.read_json("music.json", None),
                             spec=spec if real else None)
     presenter = ctx.providers.get("presenter")     # Task 6: every weight a presenter clip can use
     findings += check_licences({**{k: v for k, v in ctx.fmt.providers.items()

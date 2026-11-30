@@ -1,0 +1,17 @@
+# A faceless-shorts series (ROADMAP F2, docs/video-quality/14-FACELESS.md). Everything a
+# FacelessReels-style wizard asks is chosen once here; the autopilot then makes and posts on
+# its timer within the daily caps. With an empty backlog, a tick asks studio-producer for new
+# topics in the niche. STUDIO_PROVIDERS=local renders and drops files; live posts.
+lock_policy: auto
+kind: faceless                       # every backlog item is a `faceless` short
+niche: Strange true stories from history that most people have never heard
+voice: am_adam                       # Kokoro; `studio audition` to hear others
+art_style: realism                   # a preset in styles/art.yaml
+caption_style: bold-stroke           # bold-stroke | red-highlight | sleek
+platforms: [youtube_shorts, instagram_reels, facebook_reels, tiktok]
+visibility: private
+veto_hours: 12                       # a passed master waits this long before it posts
+daily_caps: {youtube_shorts: 2, instagram_reels: 1, facebook_reels: 1, tiktok: 2}
+min_gap_minutes: 240
+# A faceless short has no presenter, so there is no face to hold to a reference.
+require_identity_check: false

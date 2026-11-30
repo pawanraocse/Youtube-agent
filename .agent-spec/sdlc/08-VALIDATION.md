@@ -1,3 +1,80 @@
+# Validation — story-to-video-creator, re-run after faceless shorts — 2026-11-30
+
+This re-runs gate 8 on the tree as of 2026-11-30. Since the 2026-11-16 record below, that tree
+gained the autonomous channels (validated in `08-VALIDATION-AUTONOMY.md`), the presenter
+renderers (`docs/video-quality/`, Tasks 1–9.10), and the faceless-shorts format and series
+(ROADMAP F1 and F2, built this session). The 2026-11-16 verdicts below still stand except where
+this section changes them.
+
+## Verdict
+**SHIP to the operator, for this session's scope.** No requirement in scope is FAIL. The whole tree is green after a one-line fix to the prop-references work's `c["role"]` lookup (`studio/core/briefs.py:382`, now `c.get("role")`): `484 passed, 2 skipped in 963.76s (0:16:03)`. One roadmap criterion is not met, and it is recorded under open risks
+rather than hidden: faceless F1's "no human step" needed three operator decisions on its first
+real episode.
+
+## Test evidence
+| Run | Command | Result |
+|---|---|---|
+| Whole default suite, this tree | `.venv/bin/python -m pytest -q -p no:cacheprovider -p no:warnings -rs` | `1 failed, 483 passed, 2 skipped in 941.07s (0:15:41)`. The failure is `test_storyboard_ingest_refuses_a_style_that_recasts_a_signed_face`: `KeyError: 'role'` at `studio/core/briefs.py:382`, in the `props=` line the concurrent prop-references session added to this tree while it was still in progress. No test of this session's work fails. The 2 skips are the opt-in `STUDIO_SLOW` Wan tests |
+| Whole default suite, after the `briefs.py:382` fix | same command | `484 passed, 2 skipped in 963.76s (0:16:03)` |
+| Faceless tests | `.venv/bin/python -m pytest -q tests/test_faceless.py` | 12 passed, including the slow mock walk to B11 |
+
+Before this session's fixes the default suite had 4 failures. 3 were `tests/test_text_gate.py`
+fakes with no `fmt`, which this session introduced and then fixed by passing the master into
+`_stills`. 1 was `test_the_a14b_weights_are_listed_but_unverified`: a stale expectation from
+before the operator verified both A14B licences in `f56ceae`. It is now
+`test_the_a14b_weights_are_listed_and_verified`.
+
+## Traceability: changes since 2026-11-16
+| Requirement | Verdict | Evidence |
+|---|---|---|
+| REQ-028 (word-level captions, ≥56 px, ≤2 lines, safe area) | PASS, extended | `test_word_cues_are_one_uppercase_word_held_to_the_next_unless_a_pause_ends_it` (one-word cues pass `check_captions` on the vertical spec), `test_the_phrase_style_line_is_unchanged_and_word_styles_set_their_own`, `test_an_unknown_caption_style_is_refused`. Live: EP01's 152 cues at 90 px, y 0.5 |
+| REQ-029 (master meets numeric targets) | PASS, extended to a 9:16 master | `check_master` now also fails a vertical master over `max_seconds`. Live: EP01 is 1080x1920, 30 fps, 52.1 s, −14.4 LUFS, −1.5 dBTP (QC review). `test_a_mock_faceless_walk_posts_the_vertical_master_whole` |
+| REQ-038 (verticals) | PASS for the faceless format | Its master is the vertical and B10 lists it whole: `test_a_mock_faceless_walk_posts_the_vertical_master_whole`. Long-form verticals are unchanged (autonomy record) |
+| REQ-024 (hero budget) | PASS, extended | `test_the_storyboard_must_open_on_the_hook_motion` (opening motion plus the budget of 1) |
+| REQ-016 (voices in config) | PASS, extended | `test_a_series_channel_sets_voice_art_and_captions_once` (channel `voice` overrides the format's narrator) |
+| REQ-035 (music cleared where it posts) | PASS | B9 now checks a vertical master's clearance against the channel's vertical platforms, not `youtube-long` (`studio/pipeline.py` b9) |
+| NFR-006 (per-format GPU hours) | NOT-TESTED, now measured for faceless | EP01: B5+B6 took 10 min 57 s; a four-still revision took 2 min 21 s. The format still declares the unmeasured 0.25 h |
+
+## Roadmap items built this session (not gate-0 requirements)
+| Item | Verdict | Evidence |
+|---|---|---|
+| F1 faceless format | Built; pass criteria partly met | Mock: `tests/test_faceless.py`. Real: faceless-stories-EP01 reached LOCK 3 on the gates' decision (QC 86, compliance passed on 4 platforms). Renders in minutes, and no lettering survived the text gate. **Not met:** "no human step" (see open risks) |
+| F2 series and autopilot | Built and exercised | `test_an_empty_series_backlog_asks_the_producer_for_topics`, `test_a_channel_without_a_niche_gets_no_refill`, `test_a_series_channel_rejects_an_unknown_preset`. Live: refill → 3 producer topics → EP01 through every agent stage |
+
+## Mechanical trace
+`agent-spec-gate.py trace` lists REQ-010, 026, 030, 047, 048 and 050 as DROPPED. They are not
+dropped: PRD §5 homes each in a milestone row, written as ranges and short numbers (`REQ-008–011`,
+`026, 030`, `048`, `047`, `050`) that the trace's literal match misses. They stay DEFERRED,
+decided in the PRD.
+
+## Design conformance
+- `graphify-cli.py services` reports one service, matching HLD §2's single deployable.
+- The format stays the only place the stage list and the shape of a video are decided. The
+  faceless master size, caption style and opening motion are format fields (`studio/core/config.py`
+  `Format`), and a channel's series choices are `ChannelPolicy` fields applied through
+  `ChannelPolicy.apply`. No pipeline code branches on the format's name.
+- Providers are still chosen by config: `providers.build` sizes the camera and the hero from the
+  master's `PlatformSpec`, and the pipeline cannot tell a portrait render from a landscape one.
+
+## Open risks
+- **F1 "no human step" is not met.** On EP01 the operator decided A1_COMMISSION, attested the
+  invented character's portrait, and opened LOCK2 after three B7E rounds (70 → 85 → 100, held
+  only by the per-dimension floor). The causes:
+  - Shorts RPM puts every faceless topic under the `general` floor of $5 per GPU hour (about $3.4).
+  - A new character always needs a person to attest it.
+  - Recurring props have no reference image, so the tank drifted between shots. A separate
+    session is adding prop references (task "Add prop references for faceless continuity").
+    Until it lands, a story with a strong prop will keep needing LOCK2 from a person.
+- **EP01 is not yet posted.** It sits in the channel's 12-hour veto window until
+  2026-12-01 09:29. With `STUDIO_PROVIDERS=local` a later tick drops the files; posting for real
+  needs `live` and the platform tokens.
+- **Procedural music is not cleared for LinkedIn** (`providers/music.py` `ALL_PLATFORMS`). A
+  faceless channel that adds `linkedin` would fail B9 on clearance. The template channel does
+  not post there.
+- The 2026-11-16 NOT-TESTED items (REQ-009, 013, 014, 039, NFR-004, 006, 013) are unchanged.
+
+---
+
 # Validation — real-media studio (M1.5 + Phases 1–4) — 2026-11-16
 
 ## Verdict

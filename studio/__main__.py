@@ -99,6 +99,7 @@ MAKE_KINDS = {
     "film": ("ai-film", "mythology"),                    # a short film idea with characters
     "data": ("data-explainer", "geography-economics"),   # a data or economics topic
     "talk": ("presenter", "general"),                    # an AI host explains any topic to camera
+    "faceless": ("faceless", "general"),                 # a one-minute vertical story over AI stills
 }
 
 
@@ -520,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("idea", help='e.g. "Ramayana" or "gst-buddy invoice matching"')
     mk.add_argument("--kind", required=True, choices=sorted(MAKE_KINDS),
                     help="epic: myth/history/book; product: our product; film: short film; data: economics; "
-                         "talk: an AI host on any topic")
+                         "talk: an AI host on any topic; faceless: a one-minute vertical story short")
     mk.add_argument("--channel", help="slug kept for the whole series; default from the idea")
     mk.add_argument("--episode", type=int, default=1)
     mk.add_argument("--season", type=int, default=1)

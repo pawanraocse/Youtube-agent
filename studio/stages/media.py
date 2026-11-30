@@ -17,7 +17,7 @@ from studio.core.cas import hash_inputs, sha256_file
 from studio.core.config import ROOT as ROOT_DIR
 from studio.core.config import PlatformSpec
 from studio.core.context import Context
-from studio.core.likeness import (PLATE_PROMPT, plate_path, portrait_path, portrait_prompt, record_style,
+from studio.core.likeness import (PLATE_PROMPT, plate_path, portrait_path, record_style, reference_prompt,
                                    signed_names)
 from studio.core.likeness import status as likeness_status
 from studio.providers import MUSIC_LIBRARY
@@ -27,7 +27,7 @@ from studio.render.assemble import (concat_with_silence, concat_with_transitions
                                     mux, probe)
 from studio.render.captions import caption_band_top
 from studio.render.sfx import layer, sfx_track
-from studio.render.shotplan import DRAWN_IN_CODE, compose, plan_shots
+from studio.render.shotplan import DRAWN_IN_CODE, compose, on_screen, plan_shots
 from studio.render.verticals import cut_vertical
 
 
@@ -111,12 +111,14 @@ def _paced(ctx: Context, tts, spoken: str, voice: str, lang: str, wav: Path) -> 
     return _take(ctx, tts, spoken, voice, lang, speed), speed
 
 
-def _still_style(host_style: str | None, cutaway_style: str | None, board: dict, shot: dict) -> str:
+def _still_style(host_style: str | None, cutaway_style: str | None, board: dict, shot: dict,
+                 cast: dict[str, dict] | None = None) -> str:
     """A still with a character on screen takes the channel's `host_style`, and every other still its
     `cutaway_style`; either one unset falls back to the episode's style. EP02's painted episode style
     made the host read as AI, and then the painted cutaways beside a photographed host did the same
-    (operator and B7E, 2026-11-28)."""
-    own = host_style if shot.get("character_ids") else cutaway_style
+    (operator and B7E, 2026-11-28). A recurring prop is not a character: a shot of it alone is a cutaway."""
+    people = on_screen(shot, cast) if cast is not None else shot.get("character_ids")
+    own = host_style if people else cutaway_style
     return own or board.get("style", "")
 
 
@@ -177,7 +179,8 @@ def _retaken(ctx: Context, tts, align, spoken: str, text: str, voice: str, lang:
 def _ensure_references(ctx: Context, style: str, cast: list[dict]) -> dict[str, Path]:
     """One reference portrait per character, generated once and reused by every shot
     that character appears in. This is the face lock: shots are conditioned on the
-    portrait, not re-imagined from prose (TODO H2)."""
+    portrait, not re-imagined from prose (TODO H2). A recurring prop gets the same lock
+    from an object reference drawn from its canon (EP01's tank: five shapes in five shots)."""
     image = ctx.providers["image"]
     refs = {}
     for c in cast:
@@ -187,7 +190,7 @@ def _ensure_references(ctx: Context, style: str, cast: list[dict]) -> dict[str, 
             # wording or the prompt changed) is drawn from the signed one, so the face carries over.
             signed = [out.parent / n for n in sorted(signed_names(out.parent, c.get("version", 1)))
                       if (out.parent / n).exists()]
-            image.generate(portrait_prompt(style, c), out, width=1024, height=1024,
+            image.generate(reference_prompt(style, c), out, width=1024, height=1024,
                            reference=signed[:1] or None)
             record_style(out, style)
         refs[c["id"]] = out
@@ -203,6 +206,14 @@ def _plates(image, refs: dict[str, Path]) -> dict[str, Path]:
             image.generate(PLATE_PROMPT, plate, width=1280, height=720, reference=[ref])
         plates[cid] = plate
     return plates
+
+
+def _conditioning(image, every: dict[str, Path], cast: dict[str, dict]) -> tuple[dict[str, Path], dict[str, Path]]:
+    """(faces, what stills are conditioned on). A prop has no face: no sign-off, no lip-sync, no
+    identity score, and its reference is already on a plain ground, so shots are conditioned on
+    it directly rather than on a plate."""
+    faces = {cid: ref for cid, ref in every.items() if cast[cid]["role"] != "prop"}
+    return faces, {**_plates(image, faces), **{cid: ref for cid, ref in every.items() if cid not in faces}}
 
 
 def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
@@ -290,7 +301,7 @@ def _gate_record(gated: list[dict], kind: str, shots: list[int], tried: list[dic
 
 
 def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: dict[str, Path], image,
-            gate, gated: list[dict], redraw: dict | None = None) -> dict[str, Path]:
+            gate, gated: list[dict], redraw: dict | None = None, master: str = "youtube-long") -> dict[str, Path]:
     """One still per storyboard entry, content-addressed by prompt and references. With a `gate`,
     a cutaway still (no presenter on screen) is scored for lettering and drawn again from another
     seed while text remains (`checks/text_gate.best_take`). Take 0 keeps the original key and seed,
@@ -298,6 +309,9 @@ def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: di
     `redraw`, when given, receives each gated still's (path_for, make, kept take), so B6 can draw
     it again when its camera move enlarges lettering the full still hid."""
     stills: dict[str, Path] = {}
+    frame = PlatformSpec.load(master)
+    # A landscape still keeps its original key; any other frame size is part of the key.
+    size = [] if (frame.width, frame.height) == (1920, 1080) else [f"{frame.width}x{frame.height}"]
     for s in shots:
         key = s["still_key"]
         if key in stills or s["motion"] in DRAWN_IN_CODE:   # drawn, not imagined
@@ -305,15 +319,15 @@ def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: di
         if s["motion"] == "asset":
             stills[key] = ROOT_DIR / s["asset"]
             continue
-        prompt = compose(_still_style(ctx.policy.host_style, ctx.policy.cutaway_style, board, s), s, cast)
+        prompt = compose(_still_style(ctx.policy.host_style, ctx.policy.cutaway_style, board, s, cast), s, cast)
         ref = [plates[c] for c in s["character_ids"] if c in plates]
 
         def path_for(take: int, prompt=prompt, ref=ref) -> Path:     # bound now: redraw calls it later
-            sha = hash_inputs(prompt, *[str(r) for r in ref], *([take] if take else []))[:16]
+            sha = hash_inputs(prompt, *[str(r) for r in ref], *size, *([take] if take else []))[:16]
             return ctx.path("stills", f"{sha}.png")
 
         def make(take: int, out: Path, prompt=prompt, ref=ref, motion_prompt=s["prompt"]) -> None:
-            image.generate(prompt, out, width=1920, height=1080, reference=ref or None,
+            image.generate(prompt, out, width=frame.width, height=frame.height, reference=ref or None,
                            **({"take": take} if take else {}))
             out.with_suffix(".motion.txt").write_text(motion_prompt, encoding="utf-8")
 
@@ -373,23 +387,23 @@ def b6_shots(ctx: Context) -> Path:
     ctx.write_json("shots.json", shots)
 
     image, video = ctx.providers["image"], ctx.providers["video"]
-    refs = _ensure_references(ctx, board.get("style", ""), [c for c in cast_list
-                              if any(c["id"] in s["character_ids"] for s in shots)]) if ctx.providers.get("_real") else {}
+    every = _ensure_references(ctx, board.get("style", ""), [c for c in cast_list
+                               if any(c["id"] in s["character_ids"] for s in shots)]) if ctx.providers.get("_real") else {}
+    refs, plates = _conditioning(image, every, cast)
     ctx.write_json("likeness.json", likeness_status(refs))     # read by compliance at B9C
-    plates = _plates(image, refs)
 
     # Pass 1: stills (GPU image model resident). One per storyboard entry.
     gate, hero_gate = _text_gate(ctx), _text_gate(ctx, generated=True)
     gated: list[dict] = []
     redraw: dict[str, tuple] = {}
-    stills = _stills(ctx, shots, board, cast, plates, image, gate, gated, redraw)
+    stills = _stills(ctx, shots, board, cast, plates, image, gate, gated, redraw, master=ctx.fmt.master)
 
     # Pass 2: motion. Camera moves are CPU subprocesses and run in parallel; hero
     # clips take the GPU lock inside their provider and so run one at a time.
     # A presenter shot's base clip is an ordinary camera move; its mouth is re-drawn after.
     motion = {s["idx"]: f"{ {'asset': 'flat', 'presenter': 'kenburns'}.get(s['motion'], s['motion'])}:{s['camera']}"
               for s in shots}
-    plat = PlatformSpec.load("youtube-long")
+    plat = PlatformSpec.load(ctx.fmt.master)
     renderer = f"{ctx.fmt.providers.get('video', '')}/{getattr(video, 'VERSION', '')}" if ctx.providers.get("_real") else "mock"
 
     def frame_ms(s: dict) -> int:
@@ -481,7 +495,7 @@ def b8_post(ctx: Context) -> Path:
     the disclosure record. `master_clean.mp4` keeps the uncaptioned picture for the
     verticals, which carry captions in their own geometry."""
     from studio.render.captions import burn_captions
-    spec = PlatformSpec.load("youtube-long")
+    spec = PlatformSpec.load(ctx.fmt.master)
     vo = ctx.path("vo_en.wav")
     duration_ms = int(float(probe(vo)["format"]["duration"]) * 1000)
     board = ctx.read_json("storyboard.json", {})
@@ -501,7 +515,8 @@ def b8_post(ctx: Context) -> Path:
                       room_tone_db=-60.0 if ctx.providers.get("_real") else None, ambience=amb)
     mux(ctx.path("picture.mp4"), mixed, ctx.path("master_clean.mp4"))
     captioned, cues = burn_captions(ctx.path("picture.mp4"), ctx.read_json("alignment.json"),
-                                    ctx.path("picture_captioned.mp4"), spec=spec)
+                                    ctx.path("picture_captioned.mp4"), spec=spec,
+                                    style=ctx.fmt.caption_style)
     ctx.write_json("captions.json", cues)
     _write_disclosure(ctx)
     return mux(captioned, mixed, ctx.path("master.mp4"))
@@ -532,6 +547,13 @@ def b10_multiply(ctx: Context) -> Path:
     from the uncaptioned master and captioned in vertical geometry."""
     from studio.render.captions import burn_captions
     spec = PlatformSpec.load("vertical")
+    if ctx.fmt.master == spec.name:
+        # A vertical master is already the short: it posts whole, captions and all, to every
+        # vertical platform, under the lead title rather than a cut's first line.
+        title = ctx.read_json("packaging.json", {}).get("titles", [""])[0]
+        hook = _hook(title or ctx.read_json("vo_timeline.json")[0]["text"])
+        return ctx.write_json("verticals.json", [{"file": str(ctx.path("master.mp4")), "beat_id": "master",
+                                                  "hooks": {t: hook for t in spec.targets}}])
     beats = {b["id"]: b for b in ctx.read_json("beats.json")}
     timeline = ctx.read_json("vo_timeline.json")
     words = ctx.read_json("alignment.json", [])

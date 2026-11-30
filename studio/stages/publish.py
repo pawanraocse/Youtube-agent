@@ -71,7 +71,8 @@ def b11_distribute(ctx: Context) -> Path:
             ctx.store.record_post(ctx.episode_id, platform, sha, ext, slot=video.name)
         posted.append({"platform": platform, "file": video.name, "external_id": ext})
 
-    if wanted is None or "youtube-long" in wanted:
+    # A vertical master has no long-form cut to post; it goes out as the verticals below.
+    if ctx.fmt.master == "youtube-long" and (wanted is None or "youtube-long" in wanted):
         post = plan.get("youtube-long", {})
         once("youtube-long", ctx.path("master.mp4"),
              _meta(ctx, "youtube-long", post.get("title") or packaging["titles"][0],

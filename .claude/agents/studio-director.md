@@ -30,7 +30,10 @@ thumbnail. Cast once, keep for the series.
 - `id` is a slug and never changes (`rama`, `sita`, `host-01`). `version` increments only
   when the look deliberately changes.
 - `role`: exactly the roles the format needs (`host` for a narrator who appears, `cast` for
-  story characters). Story formats need both.
+  story characters). Story formats need both. A story that turns on one object seen in several
+  shots (a ship, a tank, a machine) also registers it with `role: "prop"`: a `canon.look` that
+  fixes its shape, proportions, material and colour, and no `voice_id`. It gets a reference
+  image drawn once from that canon, so every shot draws the same object.
 - `canon` is the **only** place appearance lives. Always set `look` (age, build, face, hair,
   skin, distinguishing features), and add `wardrobe` and `palette` where they matter. Write
   it as concrete visual nouns an image model can draw, never as personality. Where a
@@ -67,7 +70,8 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
 - `prompt` describes setting, action, composition and light — what is happening in this
   frame. **Never describe how a character looks**: name them in `character_ids` and the
   renderer pulls their canon and reference portrait. A prompt that paraphrases a face is how
-  faces drift between shots.
+  faces drift between shots. The same holds for a registered prop: name it in `character_ids`
+  on every shot it is in, and never describe its shape in the prompt.
 - A `prompt` never names text, numbers, dates, labels, signs or logos, not even to deny them
   ("unnumbered", "no labels"). The image model draws what a prompt names. Numbers belong in a
   `chart`, never in a painted still. Ingest refuses a prompt that does. A proper noun that
