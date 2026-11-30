@@ -80,6 +80,21 @@
 ### Load next session
 `studio/providers/gpu.py`, `studio/providers/__init__.py`, `studio/providers/presenter.py`, `studio/checks/text_gate.py`
 
+## 2026-11-30 (later) — A14B integrated as an opt-in provider; EP02 publish plan refreshed
+
+### Done
+- `abc963a`: Wan2.2-I2V-A14B is an opt-in video provider. A channel opts in with `hero_video: wan-2.2-i2v-a14b` in channel.yaml, and optionally `hero_shot_budget: N` (the presenter format allows 0 `aivideo` shots by default). autotest and every format default are unchanged. Shots longer than the frame cap fall back to Ken Burns with a logged reason. Generated clips get a denser text check: a frame every 0.5 s plus 0.98, with text needed in 2 sampled frames (1 frame flagged a roof stain on shot 63). Fast suite: 453 passed, 2 skipped.
+- Real run through the studio code on EP02 shot 63 (output in the scratchpad only): encode 15 s, high 75 s, low 77 s, plus 430 s of guard cooldowns; peak VRAM 6262 MiB, minimum MemAvailable 10246 MiB, cgroup peak 14351 MiB.
+- `8ce9746`: EP02's B10P publish plan was rewritten for the final master. LinkedIn uses packaging title 4 instead of the 59% title, and captions now match the final script. `recorded: False` on B10P ingest is by design (records_step=False, studio/core/briefs.py:196).
+
+### Open
+- **The OCR detector cannot see the hull lettering A14B drew on shot 0**, at any sample time or zoom; it returns only whole-frame boxes there. For generated clips, the B7E editor review is still the only check that catches this kind of lettering. A stronger detector (or a vision-model check) is the next step if A14B is used on a channel.
+- Three licenses.yaml rows need a human to read the source and set `verified_on`: pp-ocrv6-det-small (the wheel's MODEL_LICENSES.md says Baidu/PaddleOCR weights under Apache-2.0), the A14B Q4_K_M experts and the Lightning LoRA. Until the A14B rows are verified, B9 fails any master made with them.
+- `studio licence-audit` reads only the format, so it does not see a channel's `hero_video` opt-in.
+- A shot that falls back to Ken Burns still goes through hero retakes, which can re-render the same move up to three times (CPU only).
+- Running in other sessions: the stale-stage fix after a B4S re-ingest, and the WanI2V umT5 out-of-memory fix. Both touch code near this work (`studio/providers/gpu.py`), so expect merge conflicts.
+- Nothing is pushed. A real upload of EP02 needs the operator, with the `youtube` or `live` providers.
+
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261121-193351.md`. Nothing is deleted.
 - **2026-11-20 (closing the agent-doable gaps)** — The operator asked for every gap the agent could close to be fixed. Done: DEBT-002 (no raw SQL outside `studio
