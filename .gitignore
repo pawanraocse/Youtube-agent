@@ -9,8 +9,8 @@ music/*.wav
 *.egg-info/
 .pytest_cache/
 
-# agent-spec generated state
-.agent-spec/graph/knowledge-graph.json
+# agent-spec harness state (local only)
+.agent-spec/
 data/models/
 data/reference/
 data/youtube/
