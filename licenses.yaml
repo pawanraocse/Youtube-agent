@@ -111,6 +111,14 @@ allowed:
                       checkpoint: "lightx2v/Wan2.2-Lightning@18bccf88 Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1 high_noise_model and low_noise_model, saved as wan22-i2v-a14b-lightning-seko-v1-{high,low}.safetensors (1226977424 bytes each)",
                       note: "4-step distillation LoRA for the A14B experts."}
 
+  # Added 2026-12-03 for architect proposals P-001 and P-002 (E51, E52). The agent read each card on
+  # that date; a human must read it and set verified_on before either is used on a real master.
+  zonos3-mini:       {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-12-03,
+                      card: "https://huggingface.co/Zyphra/ZONOS3-Mini",
+                      note: "Card: 'Model weights are released under Apache 2.0.' Code repo github.com/Zyphra/ZONOS3-Mini; its model package declares MIT. Bake-off only (E51)."}
+  ace-step-1.5:      {licence: MIT,               commercial: true,  verified_on: null, card_read: 2026-12-03,
+                      card: "https://huggingface.co/ACE-Music/Ace-Step1.5",
+                      note: "Card: 'License: [MIT]' and 'You can strictly use the generated music for commercial purposes.' Training data described as licensed, royalty-free and synthetic; not independently checked. Bake-off only (E52)."}
 forbidden:
   flux2-klein-9b: {reason: "FLUX Non-Commercial License (only the 4B klein is Apache-2.0)"}
   qwen-image-2.1: {reason: "Qwen Research License — non-commercial"}

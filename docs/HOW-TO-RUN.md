@@ -76,6 +76,7 @@ edit it. Each field is one wizard step:
 | `voice` | a Kokoro voice (`am_adam`, `am_onyx`, `af_heart` and others); `studio audition` plays several |
 | `art_style` | `realism`, `polaroid`, `toy-bricks`, `animated-3d`, `anime`, `watercolour`, `oil-painting`, `comic` (`styles/art.yaml`) |
 | `caption_style` | `bold-stroke`, `red-highlight`, `sleek` |
+| `music` | `procedural` (the format default), `library`, or `ace-step-1.5`: a bed generated for each episode (E52). ACE-Step needs its `licenses.yaml` row verified before a real master opens, and falls back to procedural when it cannot run |
 | `platforms` | any of `youtube_shorts`, `instagram_reels`, `facebook_reels`, `tiktok` |
 | `daily_caps`, `min_gap_minutes`, `veto_hours` | how often it posts, and how long a finished video waits for your veto |
 | `lock_policy` | `auto` makes and posts without you, within the caps |

@@ -951,3 +951,100 @@ every floor passes on its own (delivered clip; gestures p95 ≥ 25 on the no-cam
 | Cuts (final-v7 → final-v8) | Identity across: 0.854 / 0.873 / 0.845 unchanged; **into shot 5 (medium → wide, 13.667 s) 0.846 → 0.851; out of shot 5 (wide → close, 16.3 s) 0.890 → 0.870**; both over 0.70. Scene scores 0.365 / 0.247 / 0.327 / 0.267 / 0.375 → 0.365 / 0.247 / 0.327 / 0.267 / **0.377**. As in final-v7, three cuts miss 0.33 (close → wide 0.247, wide → medium 0.327, medium → wide 0.267; every framing is a crop of one 832x480 render). Highest scene score away from a cut 0.023 |
 | Output | `data/reference/t910/a/` (clip, lips, `nocam.mp4`), `t910/scores/e50-a{,-nocam}.json`, `t910/ranking.{md,json}`; `data/reference/final-v8/` (`master.mp4`, `clips/`, `presenter.json`, `keys.txt`, `shot5-proof.json`, `tables.md`, `scores/t910-v21t5*`, `logs/cut-{0..4}.json`, `cut-scenes.json`, `final-v8-master.framemd5`); `data/reference/compare-v21-take5.mp4` (final-v7 left, final-v8 right, 1920x540, final-v8's audio), `compare-v21-take5-contact.png` |
 | Comparison | **Objective met on attempt 3; variant b was not needed.** Adding a head turn to the prompt lifts shot 5's delivered yaw from 15.9–18.1° (three seeds of the old prompt) to 20.33°, at the same seed as v2.1's take 0, so the prompt was the missing piece (**[MEDIUM]**: one take, and the margin is 0.33°). Pitch (14.2°) and gestures (42.8) also rise. The costs: identity mean 0.820 → 0.807 and flicker 0.472 → 0.499 on the shot, cut 5's identity across 0.890 → 0.870, and whole-master SyncNet 0.879 → 0.839, all within their floors. The prompted chop was not followed. **final-v8 is built but not adopted**: the operator decides whether `final-v8/master.mp4` replaces `final-v7/master.mp4` as the v2.1 baseline. final-v4 and final-v7 are unchanged |
+
+## Architect proposals P-001 and P-002 (2026-12-03): Hindi TTS and music bake-offs
+
+The operator approved both proposals from the first upgrade watch (`docs/architect/watch-2026-12-03.md`,
+`docs/architect/PROPOSALS.md`). Each model lives in its own checkout and venv under `data/models/<name>/`, with a
+`licenses.yaml` row whose `verified_on` is null. Each GPU step runs under `scripts/run_capped.sh`, one at a time.
+Nothing in `studio/`, any format, or any channel changes. A winner becomes a proposal for a provider, never a switch.
+
+## E51: Hindi voice, ZONOS3-Mini against Kokoro's Hindi voices (P-001)
+
+Objective, written before the run. Kokoro-82M's open question is "does it ship usable Hindi voices?". It ships four:
+`hf_alpha`, `hf_beta`, `hm_omega` and `hm_psi`. ZONOS3-Mini (Zyphra, 0.9B total, about 100M active) ships two Hindi
+default voices, `Ananya_hi_F_1` and `Arjun_hi_M_1`. Both read the same 12 Hindi lines
+(`data/models/zonos3-mini/e51/lines_hi.json`; numbers spelled out, with conjuncts, loanwords, a question and names).
+
+| Field | Value |
+|---|---|
+| ZONOS3 | `github.com/Zyphra/ZONOS3-Mini@a50e141`, plain-PyTorch reference (`python -m zonos3.reference`), release LM `hf://Zyphra/ZONOS3-Mini/lm/zonos3_mini`, `language: hi`, speaker embedding of each default voice, seed 42, f32 |
+| Kokoro | the studio's `kokoro-v1.0.onnx` through `kokoro_onnx`, `lang: hi`, speed 1.0, CPU |
+| ASR | faster-whisper small (the studio's aligner, CPU int8, `language=hi`) and whisper-large-v3 (already on disk for LongCat) as a stronger listener, since small's own Hindi error would dominate |
+| Metrics | per line: WER and CER against the written text after removing punctuation (`।`, `?`, `,`); seconds of audio, wall seconds, peak VRAM |
+| Floor | the studio's own: WER ≤ 0.15 per line under the stronger listener. A voice passes if every line does |
+| Decision | by the operator's ear on `e51/compare/`, with the numbers beside it. The machine score does not choose |
+| Stop rule | an install that needs a CUDA op without sm_120 support stops E51 and is reported, not worked around |
+
+## E52: instrumental music beds, ACE-Step 1.5 against the procedural bed (P-002)
+
+Objective, written before the run. Music today is `procedural`. ACE-Step 1.5 (turbo DiT, 8 steps) on an 8 GB card is
+"Tier 3": the 0.6B LM on the `pt` backend, CPU + DiT offload, INT8 (`docs/en/GPU_COMPATIBILITY.md` in its repo).
+Six instrumental beds of 45 s, one for each mood the formats use under narration.
+
+| Field | Value |
+|---|---|
+| ACE-Step | `github.com/ace-step/ACE-Step-1.5@ca1e85f`, `acestep-v15-turbo`, LM `acestep-5Hz-lm-0.6B` (pt), `instrumental=True`, seed 42 |
+| Metrics | integrated loudness (LUFS) and true peak from ffmpeg `ebur128`; vocal bleed: words whisper-large-v3 hears in the bed; loop seam: level jump between the last and first 50 ms; wall seconds and peak VRAM |
+| Floor | no words heard; true peak ≤ −1 dBTP after the studio's normalisation; the operator prefers it by ear over the procedural bed |
+| Decision | by the operator's ear on `data/models/ace-step-1.5/e52/compare/` |
+
+### E51 result (2026-12-03): Kokoro's Hindi voices are usable; ZONOS3-Mini is no clearer and about 20 times slower
+
+| Field | Value |
+|---|---|
+| Deviation from the plan | whisper-large-v3 was not on disk (LongCat holds only its encoder). `Systran/faster-whisper-large-v3` (MIT, 2.9 GB) was downloaded to `data/models/faster-whisper-large-v3/` as the scoring listener |
+| ZONOS3 run | `run_capped.sh` (60 s cooldown): 574 s wall, load 124.9 s, 441 s for 125 s of audio (3.54 x realtime, f32 reference path), peak VRAM 4,338 MiB, 37.69 W, 66 °C, cgroup peak 12,271 MiB. The Kokoro baseline and the large-v3 scoring ran on the CPU at the same time, so system RAM peaked at 15,428 MiB (min MemAvailable 4,574 MiB) |
+| Kokoro run | CPU, 47 s for 273 s of audio (0.17 x realtime) |
+| Listener artefact | Whisper writes the spelled-out numbers as digits ("1919", "4.5", "14"), which costs every voice the same on H02, H05 and H07. The fair table drops those three lines |
+
+WER and CER heard by large-v3, on the 9 lines without numbers (`e51/scores-large-nonumbers.json`):
+
+| Voice | WER mean | WER max | CER mean | Lines over 0.15 |
+|---|---|---|---|---|
+| kokoro hf_alpha | 0.085 | 0.200 | 0.054 | 2 / 9 |
+| kokoro hf_beta | 0.064 | 0.200 | 0.050 | 1 / 9 |
+| kokoro hm_omega | 0.074 | 0.133 | 0.035 | **0 / 9** |
+| kokoro hm_psi | 0.082 | 0.200 | 0.037 | 1 / 9 |
+| zonos3 Ananya_hi_F_1 | 0.121 | 0.200 | 0.044 | 3 / 9 |
+| zonos3 Arjun_hi_M_1 | 0.093 | 0.200 | 0.053 | 2 / 9 |
+
+On all 12 lines (`scores-large-*.json`), WER means are 0.107–0.134 for Kokoro and 0.136–0.152 for ZONOS3. The studio's
+small listener scores every voice 0.30–0.42 (`scores-small.json`), so it is too weak to judge Hindi and must not gate a
+Hindi dub. **Verdict on the numbers:** Kokoro already answers its own open question (four usable Hindi voices, hm_omega
+the clearest), and ZONOS3-Mini does not beat it on intelligibility. ZONOS3 could still win on naturalness or voice
+cloning, which only the operator's ear can judge: `data/models/zonos3-mini/e51/compare/<engine>-<voice>.wav`.
+
+### E52 result (2026-12-03): ACE-Step 1.5 makes clean instrumental beds in seconds, but they do not loop
+
+| Field | Value |
+|---|---|
+| Run | `run_capped.sh` (120 s cooldown): 362 s wall, of which load 291.9 s (first-run download of 9.4 GB into `src/checkpoints/`); 8.0–15.8 s per 45 s bed; peak VRAM 3,339 MiB (guard 3,620 MiB), 63 °C, cgroup peak 12,993 MiB, min MemAvailable 11,605 MiB |
+| Deviation | the 0.6B LM was not downloaded by `initialize_service` ("5Hz LM model not found"), so every bed is DiT-only with no LM planning |
+| Power | six samples read 149.65–156.71 W at **0 % GPU use and 52–54 °C**, all during the model load (16:39:42–16:41:05). Power that high at no load with no heat matches the bad readings seen in E44, not real draw. It is recorded here and not explained away; the guard did not stop the run |
+
+| Bed | ACE LUFS | ACE true peak | ACE seam dB | Procedural LUFS | Procedural seam dB | Words heard (both) |
+|---|---|---|---|---|---|---|
+| calm | −21.0 | −1.0 | −36.0 | −28.3 | 3.2 | 0 |
+| devotional | −14.8 | −1.0 | −22.4 | −29.2 | 4.1 | 0 |
+| epic | −15.7 | −1.0 | −24.7 | −29.0 | 1.9 | 0 |
+| tense | −17.6 | −1.0 | −11.2 | −28.9 | 2.1 | 0 |
+| upbeat | −19.4 | −0.9 | −25.2 | −28.3 | −1.3 | 0 |
+
+No vocal bleed in any bed. Each ACE bed ends in its own fade (seam −11 to −36 dB), so unlike the procedural loop it
+cannot be stretched. Adopting it means asking ACE-Step for the episode's exact length (it takes 10–600 s) rather than
+looping. **The decision is the operator's ear:** `data/models/ace-step-1.5/e52/compare/<mood>-procedural-then-ace.wav`
+(procedural first, then ACE, both normalised to −16 LUFS).
+
+### P-001 and P-002 decisions (2026-12-03)
+
+The operator took the recommendation on both. **P-001:** Hindi stays on Kokoro, `hm_omega` first, and ZONOS3-Mini goes to
+`ruled_out` in `ops/model-watch.yaml`. **P-002:** ACE-Step 1.5 is adopted as a channel opt-in, `music: ace-step-1.5` in
+`channel.yaml`; every format keeps `procedural`. `AceStepMusic` (`studio/providers/music.py`) runs
+`scripts/ace_music_run.py` in ACE-Step's venv under `run_capped.sh` with E52's settings. It asks for the episode's length
+(10–600 s), trims to it and fades, and falls back to the procedural bed, saying why in `music.json`, when it has no venv,
+the run fails, or the episode is over 600 s. Tests: `tests/test_music_acestep.py` (12 tests). Fast suite 495 passed,
+2 skipped. One real bed through the provider: devotional, 37.4 s requested and delivered, 48 kHz stereo, 46 s wall
+including a 10 s cooldown, 3,440 MiB VRAM, 14.8 W, 56 °C. The first attempt fell back to procedural because
+relative paths broke under the guard's working directory; that was fixed and tested
+(`test_paths_handed_to_the_guard_are_absolute`). No channel is opted in yet, and the licence row still has `verified_on: null`.

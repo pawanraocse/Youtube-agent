@@ -8,6 +8,7 @@ niche: Strange true stories from history that most people have never heard
 voice: am_adam                       # Kokoro; `studio audition` to hear others
 art_style: realism                   # a preset in styles/art.yaml
 caption_style: bold-stroke           # bold-stroke | red-highlight | sleek
+music: ace-step-1.5                  # operator 2026-12-03: a generated bed per episode (P-002, E52); LOCK 3 holds until its licence is verified
 platforms: [youtube_shorts, instagram_reels, facebook_reels, tiktok]
 visibility: private
 veto_hours: 0                        # operator 2026-11-30: no hold before posting (was 12)

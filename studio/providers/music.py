@@ -1,11 +1,13 @@
 """Music providers (REQ-049, REQ-027, LLD §2.7).
 
-Two sources, both zero-cost and both clear on every platform by construction:
+Three sources, all zero-cost:
 
 - `ProceduralMusic` synthesises an ambient pad with FFmpeg. It is the studio's own
   work, so there is no third-party owner and no clearance question on any platform.
-  It is a bed, not a score: it exists so no episode ships in silence while a
-  commercially verified music model (ACE-Step 1.5, D-6) is not yet installed.
+  It is a bed, not a score, and the format default.
+- `AceStepMusic` generates a bed per episode with ACE-Step 1.5 (MIT, D-6), adopted as a
+  channel opt-in after E52. Its `licenses.yaml` row must carry a human `verified_on`
+  before a real master opens, and it falls back to `ProceduralMusic` when it cannot run.
 - `LibraryMusic` picks a track a human has added to `music/manifest.json` with its
   licence and per-platform clearance. It returns None when nothing matches, and the
   master then carries narration only.
@@ -81,6 +83,77 @@ class ProceduralMusic:
         return {"file": str(out), "id": f"procedural-{mood}-{sha}",
                 "source": "procedural ffmpeg synthesis (studio/providers/music.py)",
                 "licence": "own work", "credit": None, "cleared_for": list(ALL_PLATFORMS)}
+
+
+#: D-6 / E52: what ACE-Step is asked for in each mood. Every caption ends with the bed clause, so a
+#: track stays under a voice; `instrumental` is also set, and E52 heard no words in any mood.
+ACE_BED = "instrumental background music bed for documentary narration, no vocals, steady, unobtrusive, mixes under a voice"
+ACE_MOODS = {
+    "devotional": "gentle Indian devotional ambient, tanpura drone, soft bansuri flute, warm pads",
+    "epic": "cinematic orchestral, slow building strings and low brass, soft taiko, heroic but restrained",
+    "tense": "dark suspense underscore, low pulsing synth, ticking percussion, minor key",
+    "calm": "calm ambient, soft piano and warm pads, slow tempo",
+    "upbeat": "light upbeat acoustic, plucked guitar, claps, positive",
+}
+ACE_MIN_S, ACE_MAX_S = 10, 600
+ACE_DIR = Path(__file__).resolve().parents[2] / "data" / "models" / "ace-step-1.5"
+ACE_GUARD = {"memory_max": "14G", "swap_max": "1G", "kill_below_mib": 2500}
+
+
+class AceStepMusic:
+    """A bed generated for this episode by ACE-Step 1.5 (MIT; turbo DiT, 8 steps, INT8, CPU offload),
+    in its own venv under `run_capped.sh` (`scripts/ace_music_run.py`). A channel opts in with
+    `music: ace-step-1.5`; `check_licences` keeps a real master shut until `verified_on` is set.
+
+    Unlike the procedural loop, an ACE bed ends in its own fade (E52), so it is asked for at the
+    episode's length (10-600 s) and trimmed, never looped. Anything it cannot make (no venv, a
+    failed run, over 600 s) falls back to the procedural bed, and the manifest says why."""
+
+    NAME = "ace-step-1.5"
+
+    def __init__(self, venv: Path = ACE_DIR / "venv"):
+        self.venv = Path(venv)
+
+    def _run(self, request: dict, out: Path) -> dict:
+        from studio.providers.presenter import guarded
+        out = Path(out).resolve()  # the guard runs from ACE-Step's src/, so every path must be absolute
+        req = out.with_suffix(".request.json")
+        req.write_text(json.dumps(request))
+        script = Path(__file__).resolve().parents[2] / "scripts" / "ace_music_run.py"
+        return guarded([str(self.venv / "bin" / "python"), str(script), str(req), str(out)],
+                       cwd=ACE_DIR / "src", log_dir=out.parent / "logs", name="ace-music",
+                       guard=ACE_GUARD, cooldown_s=10)
+
+    def score(self, mood: str, duration_ms: int, out: Path, *, track: str | None = None,
+              key: str = "") -> dict | None:
+        seconds = max(duration_ms / 1000, 1.0)
+        mood = mood if mood in ACE_MOODS else "calm"
+        seed = int(hashlib.sha256(f"{self.NAME}|{key}|{mood}".encode()).hexdigest()[:8], 16) or 1
+        request = {"caption": f"{ACE_MOODS[mood]}, {ACE_BED}", "instrumental": True, "seed": seed,
+                   "seconds": min(max(int(seconds + 0.999), ACE_MIN_S), ACE_MAX_S)}
+        out.parent.mkdir(parents=True, exist_ok=True)
+        raw = out.with_suffix(".ace.wav")
+        try:
+            if seconds > ACE_MAX_S:
+                raise RuntimeError(f"{seconds:.0f} s is over ACE-Step's {ACE_MAX_S} s")
+            if not (self.venv / "bin" / "python").exists():
+                raise RuntimeError(f"no ACE-Step venv at {self.venv}")
+            peaks = self._run(request, raw)
+        except Exception as exc:  # the episode still gets a bed; the manifest records why
+            bed = ProceduralMusic().score(mood, duration_ms, out)
+            return {**bed, "fallback": {"from": self.NAME, "reason": f"{type(exc).__name__}: {exc}"}}
+        fade = min(4.0, seconds / 4)
+        subprocess.run(FFMPEG + ["-i", str(raw), "-af",
+                                 f"atrim=0:{seconds:.3f},afade=t=in:d={fade:.2f},"
+                                 f"afade=t=out:st={seconds - fade:.3f}:d={fade:.2f}",
+                                 "-ar", "48000", "-ac", "2", "-t", f"{seconds:.3f}", str(out)],
+                       check=True, capture_output=True)
+        raw.unlink(missing_ok=True)
+        sha = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()[:10]
+        return {"file": str(out), "id": f"{self.NAME}-{mood}-{sha}",
+                "source": "generated locally by ACE-Step 1.5 turbo (MIT), studio/providers/music.py",
+                "licence": "MIT", "credit": None, "cleared_for": list(ALL_PLATFORMS),
+                "request": request, "peaks": peaks}
 
 
 #: A-2. Licences a library track may carry. An allow-list, so an unknown licence is refused
