@@ -65,9 +65,9 @@ decided in the PRD.
   - Recurring props have no reference image, so the tank drifted between shots. A separate
     session is adding prop references (task "Add prop references for faceless continuity").
     Until it lands, a story with a strong prop will keep needing LOCK2 from a person.
-- **EP01 is not yet posted.** It sits in the channel's 12-hour veto window until
-  2026-12-01 09:29. With `STUDIO_PROVIDERS=local` a later tick drops the files; posting for real
-  needs `live` and the platform tokens.
+- **EP01 is published only as a local drop.** On 2026-12-03, after the operator set
+  `veto_hours: 0`, B11 dropped the master for youtube_shorts, instagram_reels, facebook_reels
+  and tiktok (`posted.json`). A real upload needs `STUDIO_PROVIDERS=live` and the platform tokens.
 - **Procedural music is not cleared for LinkedIn** (`providers/music.py` `ALL_PLATFORMS`). A
   faceless channel that adds `linkedin` would fail B9 on clearance. The template channel does
   not post there.

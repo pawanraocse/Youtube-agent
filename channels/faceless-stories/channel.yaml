@@ -10,7 +10,7 @@ art_style: realism                   # a preset in styles/art.yaml
 caption_style: bold-stroke           # bold-stroke | red-highlight | sleek
 platforms: [youtube_shorts, instagram_reels, facebook_reels, tiktok]
 visibility: private
-veto_hours: 12                       # a passed master waits this long before it posts
+veto_hours: 0                        # operator 2026-11-30: no hold before posting (was 12)
 daily_caps: {youtube_shorts: 2, instagram_reels: 1, facebook_reels: 1, tiktok: 2}
 min_gap_minutes: 240
 # A faceless short has no presenter, so there is no face to hold to a reference.
