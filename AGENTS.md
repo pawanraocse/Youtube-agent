@@ -171,3 +171,6 @@ Full rules: `.agent-spec/rules/AUTONOMY-LIMITS.md`
 ---
 
 *Version: 1.0.0 | Ratified: 2026-05-09 | Framework: agent-spec*
+
+---
+<!-- agent-spec: see .cursor/rules/agent-spec.mdc and .agent-spec/ -->

@@ -1,10 +1,10 @@
 ---
-description: algosec-agent-spec code-work protocol — graph-first search, implement gates, subagents, tool discipline. Apply before any tool call that searches across files, edits source or runs tests.
+description: agent-spec code-work protocol — graph-first search, implement gates, subagents, tool discipline. Apply before any tool call that searches across files, edits source or runs tests.
 alwaysApply: false
 version: 2.1.0
 ---
 
-# CURSOR-WORKFLOW.md — algosec-agent-spec (code-work protocol)
+# CURSOR-WORKFLOW.md — agent-spec (code-work protocol)
 
 > Installed as `.cursor/rules/agent-spec-workflow.mdc` (Agent Requested, not always-on).
 > `CURSOR.md` sends a task here once it is **Code work**: it searches across files, edits
