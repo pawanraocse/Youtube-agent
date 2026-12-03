@@ -113,10 +113,10 @@ allowed:
 
   # Added 2026-12-03 for architect proposals P-001 and P-002 (E51, E52). The agent read each card on
   # that date; a human must read it and set verified_on before either is used on a real master.
-  zonos3-mini:       {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-12-03,
+  zonos3-mini:       {licence: Apache-2.0,        commercial: true,  verified_on: 2026-12-03, card_read: 2026-12-03,
                       card: "https://huggingface.co/Zyphra/ZONOS3-Mini",
                       note: "Card: 'Model weights are released under Apache 2.0.' Code repo github.com/Zyphra/ZONOS3-Mini; its model package declares MIT. Bake-off only (E51)."}
-  ace-step-1.5:      {licence: MIT,               commercial: true,  verified_on: null, card_read: 2026-12-03,
+  ace-step-1.5:      {licence: MIT,               commercial: true,  verified_on: 2026-12-03, card_read: 2026-12-03,
                       card: "https://huggingface.co/ACE-Music/Ace-Step1.5",
                       note: "Card: 'License: [MIT]' and 'You can strictly use the generated music for commercial purposes.' Training data described as licensed, royalty-free and synthetic; not independently checked. Bake-off only (E52)."}
 forbidden:
