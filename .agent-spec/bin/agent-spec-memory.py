@@ -6,6 +6,8 @@ that needs one fact. This is the other half — one fact per file, typed, dated,
 and small enough that the whole set can be put in front of a session without reading it.
 
   add     record one fact
+  promote record the bullets of the newest snapshot section as facts (no shell quoting)
+  handoff insert a section written to .agent-spec/HANDOFF.md into the snapshot, promote, rotate
   list    what is remembered
   search  find a fact by keyword
   show    one fact in full
@@ -26,6 +28,7 @@ import argparse
 import hashlib
 import json
 import glob
+import math
 import os
 import re
 import subprocess
@@ -282,9 +285,10 @@ def lint_v2(facts):
             findings.append(("BAD-FIELD", fid, "-", "version '%s' is not an integer" % ver))
         if valid_date(exp) and exp < today:
             findings.append(("EXPIRED", fid, "-", "expired %s" % exp))
-        target = f.get("supersedes")
-        if target and target not in ids:
-            findings.append(("MISSING-SUPERSEDES", fid, target, "supersedes target not found"))
+        targets = [f.get("supersedes")] + [m for m in re.split(r"[,\s]+", f.get("merges") or "") if m]
+        for target in targets:
+            if target and target not in ids:
+                findings.append(("MISSING-SUPERSEDES", fid, target, "supersedes target not found"))
     by_id = {f.get("id"): f.get("supersedes") for f in facts}
     reported = set()
     for start in by_id:
@@ -412,18 +416,26 @@ def cmd_add(args):
         return 2
 
     existing = load_facts()
+    # --supersedes takes one id or several (a consolidation): full ids, or the unique
+    # trailing hash `list`/INDEX.md show. Every named fact is kept on disk as superseded.
+    olds = []
+    for want in [w for w in re.split(r"[,\s]+", args.supersedes or "") if w]:
+        found = [f for f in existing if f.get("id") == want] or \
+                [f for f in existing if f.get("id", "").endswith("-" + want)]
+        if len(found) != 1:
+            print("--supersedes: %s fact with id '%s'" % ("no" if not found else "more than one", want),
+                  file=sys.stderr)
+            return 2
+        if found[0] not in olds:
+            olds.append(found[0])
+    replaced = {f.get("id") for f in olds}
+
     for f in existing:
         # An edit (--supersedes) may keep the text and change only the subject or type.
-        if f["body"].strip().lower() == text.lower() and f.get("id") != args.supersedes:
+        if f["body"].strip().lower() == text.lower() and f.get("id") not in replaced:
             print("Already recorded as %s — not duplicated." % f.get("id"))
             return 0
-
-    old = None
-    if args.supersedes:
-        old = next((f for f in existing if f.get("id") == args.supersedes), None)
-        if old is None:
-            print("--supersedes: no fact with id '%s'" % args.supersedes, file=sys.stderr)
-            return 2
+    old = olds[0] if olds else None
 
     os.makedirs(FACTS, exist_ok=True)
     fid = fact_id(args.subject, text)
@@ -443,22 +455,25 @@ def cmd_add(args):
     if old is not None:
         old_version = int(old["version"]) if re.match(r"\d+$", old.get("version", "")) else 1
         extra += "version: %d\nsupersedes: %s\n" % (old_version + 1, old["id"])
+        if len(olds) > 1:
+            extra += "merges: %s\n" % ", ".join(f["id"] for f in olds[1:])
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("---\nid: %s\ntype: %s\nsubject: %s\ncreated: %s\nsource: %s\n%s---\n%s\n"
                  % (fid, args.type, args.subject, datetime.now().strftime("%Y-%m-%d"),
                     args.source or "conversation", extra, text))
-    if old is not None:
-        set_status(old["path"], "superseded")
+    for f in olds:
+        set_status(f["path"], "superseded")
     print("remembered: %s" % fid)
     write_index()
     related = [x for x in lint_facts(load_facts()) if fid in (x[1], x[2])]
     if related:
         print("! this fact overlaps an existing one — review:")
         _print_findings(related)
-    if len(existing) + 1 > FACT_CAP:
-        print("! %d facts, cap is %d. Prune or forget some: the digest shows only what fits its "
-              "byte cap, ranked by the files in play, then constraints, then age."
-              % (len(existing) + 1, FACT_CAP))
+    active = sum(1 for f in load_facts() if is_active(f))  # superseded facts stay on disk, uncounted
+    if active > FACT_CAP:
+        print("! %d active facts, cap is %d. Consolidate (add --supersedes id1,id2,...) or forget "
+              "some: the digest shows only what fits its byte cap, ranked by the files in play, "
+              "then constraints, then age." % (active, FACT_CAP))
     return 0
 
 
@@ -471,17 +486,59 @@ def cmd_list(args):
         print("  [%-10s] %-12s %s%s" % (f.get("type", "?"), f.get("created", "?"),
                                        f.get("subject", ""), _status_tag(f)))
         print("      %s" % f["body"].split("\n")[0][:110])
-    if len(facts) > FACT_CAP:
-        print("\n! over the cap of %d — prune." % FACT_CAP)
+    active = sum(1 for f in load_facts() if is_active(f))
+    if active > FACT_CAP:
+        print("\n! %d active facts, over the cap of %d — consolidate or prune." % (active, FACT_CAP))
     return 0
 
 
+def _stem(word):
+    """Fold plural and tense so 'costs', 'costed' and 'cost' meet on one key."""
+    for suf in ("ings", "ing", "ies", "ed", "es", "s"):
+        if word.endswith(suf) and len(word) - len(suf) >= 3:
+            word = word[: -len(suf)] + ("y" if suf == "ies" else "")
+            break
+    if word.endswith("e") and len(word) >= 4:
+        word = word[:-1]
+    return word
+
+
+def search_facts(query, facts):
+    """Rank facts for a free-text query.
+
+    An exact substring match of the whole query leads. Otherwise each query term the fact
+    carries scores its inverse document frequency, doubled when it is in the subject, so
+    'why does the harness cost more' finds a fact about bench billing without the user
+    knowing its exact wording. Active facts always rank above retired ones.
+    """
+    needle = query.lower().strip()
+    terms = {_stem(w) for w in _words(query)}
+    docs = []
+    for f in facts:
+        subj = {_stem(w) for w in _words(f.get("subject", ""))}
+        body = {_stem(w) for w in _words(f.get("body", ""))}
+        docs.append((f, subj, body))
+    n = max(1, len(docs))
+    df = {t: sum(1 for _, su, bo in docs if t in su or t in bo) for t in terms}
+    scored = []
+    for f, subj, body in docs:
+        text = (f.get("subject", "") + "\n" + f.get("body", "")).lower()
+        score = 100.0 if needle and needle in text else 0.0
+        for t in terms:
+            if df[t] and (t in subj or t in body):
+                score += math.log(1 + n / df[t]) * (2 if t in subj else 1)
+        if score > 0:
+            scored.append((score, is_active(f), f))
+    # Active facts first: a superseded fact is kept for its history, and its replacement
+    # restates it, so at any score the live wording is the one to read.
+    scored.sort(key=lambda x: (x[1], x[0]), reverse=True)
+    return [f for _, _, f in scored]
+
+
 def cmd_search(args):
-    needle = args.keyword.lower()
-    hits = [f for f in load_facts()
-            if needle in f["body"].lower() or needle in f.get("subject", "").lower()]
+    hits = search_facts(args.keyword, load_facts())
     print("=== '%s' — %d facts ===" % (args.keyword, len(hits)))
-    for f in hits[:20]:
+    for f in hits[: args.limit]:
         print("  %s  [%s]  %s%s" % (f.get("id"), f.get("type"), f.get("subject"), _status_tag(f)))
         print("      %s" % f["body"].replace("\n", " ")[:200])
     if not hits:
@@ -723,6 +780,141 @@ def _summary_line(body):
     return ""
 
 
+def snapshot_bullets(text):
+    """(heading, items) for the newest snapshot section: its top-level bullets, wrapped lines
+    joined, bold markers stripped. Sections append before the archive index, so the newest is
+    the last one `_split_snapshot` returns."""
+    sections = _sections(text)
+    if not sections:
+        return "", []
+    heading, body = sections[-1]
+    items = []
+    for line in body.split("\n"):
+        bullet = re.match(r"^(?:[-*]|\d+\.)\s+(.*)$", line)
+        if bullet:
+            items.append(bullet.group(1).strip())
+        elif items and items[-1] is not None and line.startswith((" ", "\t")) and line.strip():
+            items[-1] += " " + line.strip()  # a wrapped bullet continues on an indented line
+        elif line.strip():
+            items.append(None)  # prose or a heading ends the previous item
+    return _heading_name(heading), [i.replace("**", "").strip() for i in items if i]
+
+
+def cmd_promote(args):
+    """Record snapshot bullets as facts, read from the file rather than passed on a command line.
+
+    A model that writes `add ... "uses `serve.py`"` gets the backticks run as command
+    substitution: in a real shell the fact is silently mangled (and `serve.py` executed), and a
+    permission-gated agent has the call refused. Taking the text from the file it already wrote
+    also means each fact is written once, not twice, which is most of a handoff's output cost.
+    """
+    if not os.path.exists(SNAPSHOT):
+        print("no SESSION-SNAPSHOT.md — write the section first", file=sys.stderr)
+        return 2
+    heading, items = snapshot_bullets(open(SNAPSHOT, encoding="utf-8").read())
+    if not items:
+        print("the newest snapshot section has no bullets to promote", file=sys.stderr)
+        return 2
+    return _promote_items(heading, items, args.pick, args.all, args.type)
+
+
+def _promote_items(heading, items, pick, every, ftype):
+    if pick:
+        try:
+            picks = sorted({int(n) for n in re.split(r"[,\s]+", pick) if n})
+        except ValueError:
+            print("--pick takes bullet numbers, e.g. 1,3", file=sys.stderr)
+            return 2
+        bad = [n for n in picks if not 1 <= n <= len(items)]
+        if bad:
+            print("--pick: no bullet %s (the section has %d)" % (bad[0], len(items)), file=sys.stderr)
+            return 2
+    elif every:
+        picks = list(range(1, len(items) + 1))
+    else:
+        print("newest section: %s" % heading)
+        for n, item in enumerate(items, 1):
+            print("%3d. %s" % (n, item[:160]))
+        print("record with: promote --all | --pick 1,3  [--type %s]" % "|".join(TYPES))
+        return 0
+    # One summary line, not add's per-fact chatter: an agent reads every line a tool prints, and
+    # five copies of the cap warning cost more output explaining them than the facts did.
+    import contextlib
+    import io
+    worst, added, dupes, failed = 0, [], 0, []
+    for n in picks:
+        text = items[n - 1]
+        lead = re.match(r"^([^.:;—]{3,60}?)(?:[.:;]| — )\s", text)
+        subject = lead.group(1) if lead else " ".join(text.split()[:6])
+        one = argparse.Namespace(type=ftype, subject=subject, text=[text],
+                                 source="SESSION-SNAPSHOT %s" % heading, confidence=None, expires=None,
+                                 provenance=None, addresses=None, supersedes=None)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cmd_add(one)
+        worst = max(worst, code)
+        m = re.search(r"^remembered: (\S+)", out.getvalue(), re.M)
+        if m:
+            added.append(m.group(1))
+        elif "not duplicated" in out.getvalue():
+            dupes += 1
+        else:
+            failed.append("bullet %d: %s" % (n, (err.getvalue() or out.getvalue()).strip().splitlines()[0]))
+    print("remembered %d fact(s)%s%s" % (len(added), ": " + ", ".join(added) if added else "",
+                                         "; %d already recorded" % dupes if dupes else ""))
+    for line in failed:
+        print("! " + line, file=sys.stderr)
+    active = sum(1 for f in load_facts() if is_active(f))
+    if added and active > FACT_CAP:
+        print("! %d active facts, cap is %d: consolidate later with add --supersedes" % (active, FACT_CAP))
+    return worst
+
+
+HANDOFF = os.path.join(SPEC, "HANDOFF.md")
+
+
+def cmd_handoff(args):
+    """Put a new section into SESSION-SNAPSHOT.md without the agent reading or editing it.
+
+    Appending by hand means reading a large file to place the section above the archive index
+    and editing it with a long anchor: measured at 8 tool calls and about 3x the output of
+    writing a fresh file. Here the agent Writes only its new section to HANDOFF.md, and one call
+    with no quoted text inserts it, records the facts and rotates.
+    """
+    src = args.file or HANDOFF
+    if not os.path.isfile(src):
+        print("no %s — Write the section there first" % os.path.relpath(src, ROOT), file=sys.stderr)
+        return 2
+    section = open(src, encoding="utf-8").read().strip()
+    if len(section) < 20:
+        print("%s is empty" % os.path.relpath(src, ROOT), file=sys.stderr)
+        return 2
+    if not re.match(r"^## \d{4}-\d{2}-\d{2}", section):  # rotate and the digest find dated headings
+        section = "## %s — handoff\n\n%s" % (datetime.now().strftime("%Y-%m-%d"),
+                                               re.sub(r"^#+ .*\n+", "", section, count=1)
+                                               if section.startswith("#") else section)
+    text = open(SNAPSHOT, encoding="utf-8").read() if os.path.exists(SNAPSHOT) else ""
+    at = re.search(r"(?m)^" + re.escape(INDEX_HEADING) + r"\s*$", text)
+    if at:
+        text = text[:at.start()].rstrip("\n") + "\n\n" + section + "\n\n" + text[at.start():]
+    else:
+        text = (text.rstrip("\n") + "\n\n" if text.strip() else "") + section + "\n"
+    os.makedirs(SPEC, exist_ok=True)
+    with open(SNAPSHOT, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    if os.path.abspath(src) == os.path.abspath(HANDOFF):
+        os.remove(src)  # a one-shot input; its content now lives in the snapshot
+    print("snapshot: section added to %s" % os.path.relpath(SNAPSHOT, ROOT))
+    code = 0
+    if args.promote and args.promote != "none":
+        heading, items = snapshot_bullets(text)
+        if items:
+            every = args.promote == "all"
+            code = _promote_items(heading, items, None if every else args.promote, every, args.type)
+    cmd_rotate(argparse.Namespace(force=False))
+    return code
+
+
 def cmd_snapshots(args):
     """Every snapshot section, live and archived, so the record can be reviewed
     without opening a 29 KB file to find out what is in it.
@@ -815,9 +1007,23 @@ def main():
     p.add_argument("--addresses", default=None,
                    help="comma-separated review finding categories this fact should prevent (optional)")
     p.add_argument("--supersedes", default=None,
-                   help="id of the fact this replaces; it is marked superseded, version bumps")
+                   help="id(s) this replaces, comma-separated to consolidate; each is kept as superseded, version bumps")
     p.add_argument("text", nargs="+")
     p.set_defaults(func=cmd_add)
+
+    p = sub.add_parser("promote", help="record the newest snapshot section's bullets as facts; "
+                       "no arguments lists them, so no fact text goes through shell quoting")
+    p.add_argument("--pick", default=None, help="bullet numbers, comma-separated")
+    p.add_argument("--all", action="store_true", help="every bullet of the newest section")
+    p.add_argument("--type", default="reference", choices=TYPES)
+    p.set_defaults(func=cmd_promote)
+
+    p = sub.add_parser("handoff", help="insert .agent-spec/HANDOFF.md into SESSION-SNAPSHOT.md above the "
+                       "archive index, promote its bullets, rotate; the snapshot is never read by the agent")
+    p.add_argument("file", nargs="?", default=None, help="section file (default .agent-spec/HANDOFF.md)")
+    p.add_argument("--promote", default="none", help="all | none | bullet numbers like 1,3")
+    p.add_argument("--type", default="reference", choices=TYPES)
+    p.set_defaults(func=cmd_handoff)
 
     p = sub.add_parser("propose", help="queue a fact for approval in the dashboard (PI-009)")
     p.add_argument("--type", required=True, choices=TYPES)
@@ -833,8 +1039,9 @@ def main():
     p.add_argument("--limit", type=int, default=40)
     p.set_defaults(func=cmd_list)
 
-    p = sub.add_parser("search")
+    p = sub.add_parser("search", help="rank facts for a keyword or a free-text question")
     p.add_argument("keyword")
+    p.add_argument("--limit", type=int, default=8)
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("show")

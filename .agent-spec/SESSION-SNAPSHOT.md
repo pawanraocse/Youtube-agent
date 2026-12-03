@@ -1,32 +1,69 @@
-## 2026-11-30 (late) — stale-stage and WanI2V out-of-memory fixes merged
-
-Both fixes from the parallel sessions are merged into this branch with no conflicts. The A14B provider and the WanI2V change both survive in `studio/providers/gpu.py`.
-
-- Stale stages after a re-ingest (branch claude/sleepy-newton-8fdc2f, commit df4b984). Re-ingesting a changed B4S storyboard let `make` go straight to B9 on the old picture, because a step's identity hashes no artefact, so B5 to B8 and LOCK 2 still read as done. `cmd_ingest` now supersedes every later stage of the format and its locks after recording a step, as `redo --from` does, and reports `superseded_steps`. A new test also pins that a B7E review whose `target_sha` names another picture does not satisfy LOCK 2. Open: any re-ingest, even of an unchanged artefact, now resets later locks; telling them apart needs an artefact hash on the step row (a schema change). The defective run's step history was lost to the operator's redo.
-- WanI2V.prepare out of VRAM (branch claude/xenodochial-elion-fe43b3, commit 6bc3443). Reloading the saved NF4 umT5 put its unquantised 1.96 GiB bf16 embedding table on the card last, past the 7.40 GiB cap. The saved-copy loader now keeps the table on the CPU and `prepare` feeds the encoder `inputs_embeds`. Verified by a mocked test and by a real encode of a new prompt in that session: 11 s, peak 3996 MiB allocated and 4086 MiB reserved (was about 5.9 GiB), with the negative prompt's embed identical to its cached copy. Open: the quantise-on-load path (no saved copy, a fresh box) still runs out of VRAM the same way; the `WanI2V` docstring still quotes the old 5.86 GiB peak; in a worktree `gpu.NF4_DIR` points at the worktree's absent `data/`.
-- In both worktrees the fast suite had the same two failures in tests/test_presenter_start_stills.py, only because the git-ignored `channels/**/*.png` stills are not in a worktree.
-
-## 2026-11-30 (close) — merge follow-ups closed; everything left is the operator's
+## 2026-11-30 — presenter work merged to main by the operator; licences verified
 
 ### Done
-- `7e62373`: `cmd_ingest` now resets later stages and locks only when the ingested artefact differs from the file the ledger recorded for that stage; an identical re-ingest keeps B5–B8 and LOCK2/LOCK3.
-- `9b73c1d`: WanI2V builds its NF4 umT5 encoder with the same device map as the reload (embedding table on the CPU, shared constant `WanI2V.ENCODER_DEVICES`), and the docstring now gives the measured encode peak of 3996 MiB allocated / 4086 MiB reserved, 11 s. The build path is unit-tested only; no real build was run.
-- Fast suite on feat/presenter-video-quality: 458 passed, 2 skipped, 5 deselected. Nothing is pushed.
-- Opting a channel into Wan2.2-I2V-A14B: `hero_video: wan-2.2-i2v-a14b` in channel.yaml, optionally `hero_shot_budget: N`; about 69 frames at 832x480 is this box's ceiling, and longer shots fall back to Ken Burns.
+- The operator merged feat/presenter-video-quality (50 commits) into main on the CLI and pushed it (merge commit 6414532).
+- Restored the stashed work-in-progress onto a new branch, feat/presenter-v3, cut from main.
+- Committed the presenter renderers v1.1, v2, v3, v3.1 and v3.2 with their tests and the video-quality docs as 0e9a09f; `pytest tests/test_presenter*.py` gave 59 passed in 9.13s.
+- Committed the operator's licence verification (verified_on: 2026-11-30 on pp-ocrv6-det-small, wan-2.2-i2v-a14b and wan22-i2v-a14b-lightning-seko-v1) as f56ceae.
+- The operator merged feat/presenter-v3 into main and pushed it (merge commit 2ea2f1b); origin/main and feat/presenter-v3 are level.
 
 ### Corrections
-- I first described EP02's cutaways as Wan 5B clips; the channel's video provider is `kenburns`, so every EP02 cutaway is a Ken Burns move.
-- I first treated the OCR gate's miss on A14B shot 0 as a gap; by eye the hull marking is an illegible smudge about 12 px tall, under the B7E rule that illegible marks of 20 px or less cost nothing.
+- The first stash popped (labelled "On main: wip-before-merge") held only regenerated graph caches; the real work was the stash labelled "On presenter-video-quality: wip-before-merge", which was then popped as well. Both are dropped now.
+- The first pop failed because the SessionStart hook had rebuilt the five .agent-spec/graph files after the checkout; `git restore .agent-spec/graph/` cleared them, and they are generated, so nothing was lost.
 
 ### Open
-- Three licenses.yaml rows need a human to read the source and set `verified_on`: pp-ocrv6-det-small, the A14B Q4_K_M experts and the Lightning LoRA. B9 fails any master made with A14B until its two rows are set.
-- feat/presenter-video-quality is 41+ commits ahead of main and unpushed, waiting on the operator's approval. The operator cleared the session goal without deciding.
-- The real EP02 upload needs the operator with the `youtube` or `live` providers; the B10P publish plan (`8ce9746`) is current for the final master.
-- Declined: a fallback so git worktrees find the main checkout's `data/`. About 20 places build `ROOT / "data"` directly and a fallback would point worktree runs at the live `studio.db`.
-- The main working tree still holds about 150 uncommitted changes from before this session (tests/test_presenter*.py, three untracked test_presenter_v3* files, renderers/*.yaml, AGENTS.md, .cursor/); none were touched.
+- Gate 8 VALIDATION for story-to-video-creator is the only pipeline gate left: run /agent-spec-validation against 07-TEST-REPORT.md to write 08-VALIDATION.md.
+- The harness changes under .agent-spec/bin, .agent-spec/memory and .cursor/ are still uncommitted; the operator has to decide whether to commit them as one harness-update commit or discard them.
+- AGENTS.md (one agent-spec pointer comment) and the channels/autotest EP02 render outputs are also uncommitted and left for the operator.
+- Two older stashes remain untouched: "WIP on main: 5ed9469" and "WIP on word-highlight-captions: 193a2eb".
 
 ### Load next session
-`licenses.yaml`, `studio/providers/gpu.py`, `studio/checks/text_gate.py`, `studio/__main__.py`
+`.agent-spec/sdlc/07-TEST-REPORT.md`, `licenses.yaml`, `renderers/presenter-v3.2.yaml`
+
+## 2026-12-03 — faceless shorts shipped end to end: EP01 published as a local drop
+
+### Done
+- Faceless shorts (ROADMAP F1 and F2) are committed in `4f728fb` on feat/presenter-v3:
+  - a `faceless` format with a 9:16 master, one-word caption styles and one Wan hook clip;
+  - series channels (`niche`, `kind`, `voice`, `art_style`, `caption_style`, backlog refill);
+  - prop references (cast role `prop`).
+- faceless-stories-EP01 (1919 Molasses Flood) ran every stage A1–B11, committed in `bb6fbae`.
+  It was published to 4 vertical platforms as a local folder drop
+  (`channels/faceless-stories/episodes/EP01/drop/`), and backlog item 001 is done.
+- `docs/HOW-TO-RUN.md` answers the UI question: there is no interactive UI. The surfaces are the
+  Claude Code skills (`/studio-autopilot`, `/studio-make`), the `studio` CLI and the read-only
+  `data/reports/<channel>.html`.
+- Gate 8 was re-run (top section of `.agent-spec/sdlc/08-VALIDATION.md`) and recorded:
+  pipeline complete, full suite 484 passed, 2 skipped.
+- The operator made these decisions on EP01: A1_COMMISSION, Enzo's likeness attestation, LOCK2
+  after three B7E rounds (70 → 85 → 100), and `veto_hours: 0` for faceless-stories.
+
+### Corrections
+- A `_stills` change read `ctx.fmt` and broke 3 text-gate tests whose fakes carry no `fmt`. The
+  master is now passed in as an argument.
+- `test_the_a14b_weights_are_listed_but_unverified` was stale after the licence verification in
+  `f56ceae`. It is now `..._listed_and_verified`.
+- The prop-references session left `c["role"]` at `studio/core/briefs.py:382`, which crashed on
+  cast entries with no role. It is now `c.get("role")`.
+- A `git stash push` with an untracked pathspec failed silently, and the follow-up `stash pop`
+  tried an unrelated old stash and aborted. Nothing was lost, but never chain stash push and pop
+  without checking the push.
+
+### Open
+- Faceless topics score about $3.4 per GPU hour against `general`'s $5 floor, so every new topic
+  stops for an A1_COMMISSION. The operator should decide on a shorts pack floor, or on a
+  measured `gpu_budget_hours` (B5+B6 took 10 min 57 s, against the 0.25 h declared).
+- Real uploads need `STUDIO_PROVIDERS=live` plus the platform tokens. faceless-stories now has
+  no veto hold.
+- Prop references are built but not yet exercised on a real episode. The next faceless episode
+  should register its main prop at A4.
+- Procedural music's `ALL_PLATFORMS` lacks linkedin, so a faceless channel posting there fails
+  B9 clearance.
+- The harness changes under `.agent-spec/bin`, `.cursor/` and the deleted dashboard assets are
+  still uncommitted. The operator decides.
+
+### Load next session
+`docs/HOW-TO-RUN.md`, `formats/faceless.yaml`, `channels/faceless-stories/channel.yaml`, `.agent-spec/sdlc/08-VALIDATION.md`
 
 ## Archived sections
 > Moved to `.agent-spec/memory/snapshots/snapshots-through-20261121-193351.md`. Nothing is deleted.
@@ -66,3 +103,8 @@ Both fixes from the parallel sessions are merged into this branch with no confli
 - **2026-11-29 (evening) — EP02 through LOCK 3; B6 text gate built** — 2c37ed7: shot-plan clause snaps stay near the even split, a storyboard shot can ask for a new take, and EP02 B
 - **2026-11-30 (morning) — Wan2.2-I2V-A14B spike: adopt for motion cutaways, with a stricter text check** — Rendered EP02 shots 0 (ship under way), 34 (engine room) and 63 (container aerial) three ways: the current Ken
 - **2026-11-30 (later) — A14B integrated as an opt-in provider; EP02 publish plan refreshed** — `abc963a`: Wan2.2-I2V-A14B is an opt-in video provider. A channel opts in with `hero_video: wan-2.2-i2v-a14b` 
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261130-194601.md`. Nothing is deleted.
+- **2026-11-30 (late) — stale-stage and WanI2V out-of-memory fixes merged** — Both fixes from the parallel sessions are merged into this branch with no conflicts. The A14B provider and the
+> Moved to `.agent-spec/memory/snapshots/snapshots-through-20261203-083247.md`. Nothing is deleted.
+- **2026-11-30 (evening) — faceless shorts built (F1, F2), first real episode, gate 8 re-run** — Built the faceless-shorts side product from `docs/video-quality/14-FACELESS.md` (ROADMAP F1
+- **2026-11-30 (close) — merge follow-ups closed; everything left is the operator's** — `7e62373`: `cmd_ingest` now resets later stages and locks only when the ingested artefact differs from the fil
