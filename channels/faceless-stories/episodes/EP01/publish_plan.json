@@ -1,0 +1,39 @@
+{
+  "posts": {
+    "youtube_shorts": {
+      "title": "They Painted the Leak Brown. Then It Burst.",
+      "caption": "Boston, 1919: a leaking molasses tank, a fresh coat of paint, and a wave that killed 21.",
+      "hashtags": [
+        "#History",
+        "#Boston"
+      ]
+    },
+    "instagram_reels": {
+      "title": null,
+      "caption": "The tank leaked from day one. The company's fix was brown paint.\nOn January 15, 1919, it burst and sent more than two million gallons of molasses through Boston's North End. 21 people died, and the case is why engineers sign and seal their plans.",
+      "hashtags": [
+        "#MolassesFlood",
+        "#BostonHistory",
+        "#1919",
+        "#HistoryFacts"
+      ]
+    },
+    "facebook_reels": {
+      "title": null,
+      "caption": "Neighbours complained about the stains on Boston's molasses tank, so it got painted brown instead of repaired. Then it burst and killed 21 people.",
+      "hashtags": [
+        "#BostonHistory"
+      ]
+    },
+    "tiktok": {
+      "title": null,
+      "caption": "They painted over the leak instead of fixing it. Then 2 million gallons of molasses hit Boston.",
+      "hashtags": [
+        "#history",
+        "#boston",
+        "#molassesflood",
+        "#storytime"
+      ]
+    }
+  }
+}

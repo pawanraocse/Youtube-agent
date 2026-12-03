@@ -1,0 +1,19 @@
+[
+  {
+    "id": "enzo",
+    "name": "Enzo, the dockworker",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "an invented, fictional Boston harbour dockworker of 1919, not based on any real person; a man of about forty, stocky and broad-shouldered with thick forearms and a slight forward stoop from years of hauling cargo; square weathered face, wind-reddened olive skin, deep-set dark brown eyes under heavy black brows, a broad slightly crooked nose, a thick black walrus moustache flecked with grey, a few days of dark stubble on the jaw, a small pale scar across the left side of the chin; short dark hair greying at the temples, mostly hidden under his cap; large calloused hands with cracked knuckles",
+      "wardrobe": "a grey-brown herringbone wool flat cap worn low; a faded rust-red knitted wool scarf wound twice around the neck, the one bright colour on him; a heavy dark navy wool work jacket, worn shiny at the elbows, plain dark buttons; an oatmeal collarless flannel shirt beneath; brown canvas work trousers held by braces; scuffed dark brown leather work boots; a steel cargo hook hanging from a leather loop at the belt; plain cloth everywhere, nothing printed or stitched on it",
+      "palette": "dark navy, rust red, oatmeal, grey-brown, worn leather brown, olive skin",
+      "era": "North End waterfront, Boston, January 1919: period-accurate working clothes, no modern fabrics, zips or accessories",
+      "manner": "quiet, watchful and weary; stands square with his hands in his jacket pockets or resting on the cargo hook; looks up at things rather than talking; when afraid he turns and runs, never poses or smiles at the camera",
+      "silhouette": "a compact, heavy, slightly stooped figure topped by the flat cap, with the rust-red scarf reading as a single warm spot against dark wool and a grey harbour"
+    },
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_adam"
+  }
+]

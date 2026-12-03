@@ -1,12 +1,12 @@
 {
-  "title": "Ships slowed down on purpose",
-  "description": "Why are the world's biggest ships sailing slower on purpose?\n\n#ships #shipping #supplychain #learnontiktok\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
-  "caption": "Why are the world's biggest ships sailing slower on purpose?\n\n#ships #shipping #supplychain #learnontiktok\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
+  "title": "Why container ships are sailing slower",
+  "description": "Almost every container route slowed this year. One sped up.\nFuel prices almost doubled, and a third of a knot became worth saving. The catch is that a slower loop needs more ships.\n\n#ContainerShips #Shipping #SupplyChain #SlowSteaming\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
+  "caption": "Almost every container route slowed this year. One sped up.\nFuel prices almost doubled, and a third of a knot became worth saving. The catch is that a slower loop needs more ships.\n\n#ContainerShips #Shipping #SupplyChain #SlowSteaming\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
   "hashtags": [
-    "#ships",
-    "#shipping",
-    "#supplychain",
-    "#learnontiktok"
+    "#ContainerShips",
+    "#Shipping",
+    "#SupplyChain",
+    "#SlowSteaming"
   ],
   "privacy": "unlisted",
   "synthetic": true,

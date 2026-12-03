@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b1_cold_open",
+    "kind": "cold_open",
+    "summary": "Open on the image, not a dateline: children in Boston, 1919, catch molasses dripping from a giant brown tank (s2). Then an explicit question the viewer cannot answer: how does that syrup kill twenty-one people (s2)? No greeting, no channel name. Storyboard: no child is ever shown in harm or in the wave.",
+    "target_seconds": 8.0,
+    "clippable": false
+  },
+  {
+    "id": "b2_promise",
+    "kind": "promise",
+    "summary": "The promise as a sequence, not a cause, and true to the opening image: a leak in plain sight, then a deadly wave (s2). Do not call the leak hidden here, since the viewer has just seen the drips; the paint hid the stains. Do not say the leak caused the burst; s2 says there is no surefire reason the tank failed. Do not reveal the paint here; b3 does.",
+    "target_seconds": 4.0,
+    "clippable": false
+  },
+  {
+    "id": "b3_painted_over",
+    "kind": "escalation",
+    "summary": "The cover-up, standalone; the first line names Boston and the molasses tank. The tank leaks from the start and is never filled to capacity to test it (s3). The man in charge, treasurer Arthur Jell, has no engineering experience (s4; named in narration only, never depicted). After residents complain, the company paints it to hide the stains instead of fixing it (s3; s2 and s4 say brown).",
+    "target_seconds": 14.0,
+    "clippable": true
+  },
+  {
+    "id": "b4_burst",
+    "kind": "escalation",
+    "summary": "The burst, standalone. The cause is contested: attribute it: one engineer (Ronald Mayville, s2) says the tank was under-designed; never 'no one will ever know' or any unattributed certainty about the cause; an engineering analysis found the steel half as thick as it should be (s3) if a line is needed. No weather cause, no warm-day claim, and s1 is never cited for the date or the tank. 15 January 1919 (s2), more than two million gallons (s2), a brown wave taller than a house (s2 gives 30 ft; heights are contested, so no figure), at about 35 mph (s2; reconstructed, so always 'about'). Enzo turns and runs.",
+    "target_seconds": 16.0,
+    "clippable": true
+  },
+  {
+    "id": "b5_cold_payoff",
+    "kind": "payoff",
+    "summary": "Answers the cold open's 'how?': as the molasses spreads it cools and thickens, trapping survivors (s2, NPR's own words; cite s2, not s3). Rescuers struggle to wade through it to reach them (s3). This pays off title 4. Do not say the cold 'does the killing' or attribute a causal verdict to researchers. Land on what is new, 150 more injured (s2), not a second 'twenty-one'. No graphic detail. The first line names the molasses so the clip stands alone.",
+    "target_seconds": 11.0,
+    "clippable": true
+  },
+  {
+    "id": "b6_loop",
+    "kind": "loop",
+    "summary": "Consequence and open question: author Stephen Puleo says the lawsuit that followed is why engineers must sign and seal their plans (s2, attributed to Puleo alone, never 'historians'; no 'Massachusetts law', no dollar figure; s4 can support 'afterwards, Boston's building department required stamped, signed plans' if Boston must be named). Close on an actual open question about the next warning someone chose to paint over, not a request to subscribe.",
+    "target_seconds": 10.0,
+    "clippable": true
+  }
+]

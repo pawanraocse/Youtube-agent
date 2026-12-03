@@ -1,0 +1,24 @@
+{
+  "gate": "LOCK1_SCRIPT",
+  "iteration": 3,
+  "dimensions": {
+    "factual_fidelity": 90.0,
+    "hook_strength": 88.0,
+    "pacing": 86.0,
+    "sensitivity": 93.0
+  },
+  "total": 89.1,
+  "passed": true,
+  "notes": [
+    "pacing, overall length: the script is 152 words plus 6.95 s of pauses, about 67.8 s. That is inside length_minutes (45 to 75 s) but still about 3 s over the format's own 55 to 65 s target. No stretch is dead; the longest chunk is chunk 8 at about 9.4 s, and it is the climax. The two cheapest cuts: (a) chunk 3, 'This Boston molasses tank leaks from day one, and no one tests it full.' becomes 'This Boston molasses tank leaks from day one and is never tested full.' (b) chunk 8 carries three figures in one 21-word sentence (volume, height, speed). Split it after 'house' and drop the 1000 ms pause to 700 ms, so each figure lands, or cut 'surge out' to 'pour out'. Together these bring the script to about 65 s.",
+    "factual_fidelity, upstream and unchanged for three iterations: s2's `supports` field still does not record the two NPR sentences that chunks 6 and 9 rely on: Mayville saying the tank 'was under-designed', and 'As it spilled out, it cooled and thickened, trapping survivors'. factcheck.json quotes both from NPR, so the script is correct. But anyone auditing citations against `supports` will read chunks 6 and 9 as unsupported. This is the same deduction at the same score as the last iteration. More script rewriting cannot reach it. Fix it in research: add both sentences to s2.supports, and add 'rescuers struggled to reach victims ... wading through the molasses' to s3.supports for chunk 10.",
+    "factual_fidelity, upstream conflict that is still unresolved: research.md says to write the cooling mechanism as 'researchers say' or 'researchers believe' (Sharp et al. 2016, model-based inference). The b5 beat forbids attributing it to researchers. The script follows the beat, and NPR states the claim as fact, so I am not deducting. Research and beats must agree on one rule before episode two reuses this payoff.",
+    "hook_strength, packaging versus script: chunk 2 now reads 'A leak in plain sight, then a deadly wave.' That fixes the contradiction with chunk 0. But packaging.json's promise still reads 'A hidden leak, then a deadly wave.' The deterministic promise check compares the two, and the packaging line repeats the error the script just removed. Change packaging.promise to match chunk 2. The thumbnail text 'HIDDEN, NOT FIXED' can stay, because the stains were hidden.",
+    "hook_strength, chunks 0-1: the hook works. It opens on the strongest image and asks a question the viewer cannot answer, in about 9 s with no greeting. One fix is still open from the last pass: chunk 1 begins with 'So'. That is filler in the most valuable second of the video, and it repeats in chunk 13 ('So what warning...'), so both questions start with the same word. Drop it from chunk 1: 'How does that syrup kill twenty-one people?' Keep the 'So' in chunk 13 if the writer wants the bookend.",
+    "pacing, chunk 6 order: 'One engineer says the tank is built too weak.' comes before 'it bursts'. It is attributed now, which fixes last iteration's unsupported 'no one will ever be sure'. But it gives the cause before the event and slows the run-up to the climax by about 4 s. Consider moving it after chunk 8 (burst, wave, then 'One engineer says the tank was built too weak'). If it stays where it is, it is acceptable.",
+    "factual_fidelity, minor: chunk 5 cites s3 for 'paints it brown'. s3 says the tank was painted 'to match the stains' (brownish-red); s2 and s4 say 'brown' outright. Re-cite chunk 5 to s2 for an exact match. Chunk 12 says 'Author Stephen Puleo', while s2.supports says 'historian'. Both are accurate, and 'author' does not overclaim. 'Like glue' in chunk 9 is the writer's simile and is harmless.",
+    "sensitivity: compliant. Arthur Jell is dead, is named only in narration, and 'no engineer' is s4's characterisation. The contested cause is now attributed to one engineer. Puleo's causal claim is attributed to him alone. The deaths are told without graphic detail. Carry-over for the storyboard, not the script: chunk 0 shows children and chunk 1 says 'kill'. As the b1 beat requires, no child may appear in or near the wave.",
+    "What separates 89 from 95: the facts are now attributed correctly and the hook is sound. The remaining gap is about 3 s of overrun, a 'So' at second 5, a cause line placed before the climax, and an upstream research record that does not reflect what the script correctly cites. The first three are script edits worth roughly 3 to 4 points. The last is a research fix that will keep fidelity capped near 90 however many times the script is rewritten."
+  ],
+  "script_sha": "de169595220fc0d3"
+}

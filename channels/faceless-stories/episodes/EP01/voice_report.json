@@ -1,0 +1,34 @@
+{
+  "voices": [
+    "am_adam"
+  ],
+  "wer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "revoiced": [],
+  "advisory": [
+    "duration: chunk 1 speaks at 199 wpm, band is 120-185",
+    "duration: chunk 2 speaks at 199 wpm, band is 120-185",
+    "duration: chunk 3 speaks at 198 wpm, band is 120-185",
+    "duration: chunk 4 speaks at 199 wpm, band is 120-185",
+    "duration: chunk 5 speaks at 194 wpm, band is 120-185",
+    "duration: chunk 6 speaks at 208 wpm, band is 120-185",
+    "duration: chunk 8 speaks at 196 wpm, band is 120-185",
+    "duration: chunk 10 speaks at 205 wpm, band is 120-185",
+    "duration: chunk 11 speaks at 207 wpm, band is 120-185",
+    "duration: chunk 13 speaks at 192 wpm, band is 120-185"
+  ]
+}

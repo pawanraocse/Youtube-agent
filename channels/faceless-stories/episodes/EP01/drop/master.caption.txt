@@ -1,0 +1,14 @@
+{
+  "title": "They Painted the Leak Brown. Then the Tank Burst.",
+  "description": "They painted over the leak instead of fixing it. Then 2 million gallons of molasses hit Boston.\n\n#history #boston #molassesflood #storytime\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, wan-2.2-5b-ti2v, kokoro-82m).",
+  "caption": "They painted over the leak instead of fixing it. Then 2 million gallons of molasses hit Boston.\n\n#history #boston #molassesflood #storytime\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, wan-2.2-5b-ti2v, kokoro-82m).",
+  "hashtags": [
+    "#history",
+    "#boston",
+    "#molassesflood",
+    "#storytime"
+  ],
+  "privacy": "private",
+  "synthetic": true,
+  "hook": "They Painted the Leak Brown. Then the Tank Burst."
+}

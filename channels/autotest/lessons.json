@@ -1,45 +1,45 @@
 [
   {
     "episode": "EP02",
-    "stage": "B9Q",
-    "date": "2026-11-28",
+    "stage": "B7E",
+    "date": "2026-11-29",
     "worst": [
       {
-        "where": "shot 80",
-        "problem": "The closing host (cut in at 299.03 s, out at 300.83 s, 1.8 s) reads about ten years older than the same woman in shots 2, 7, 26 and 51. Her face is narrower and more lined, with heavier under-eye shadow. Hair, glasses, forehead freckles, white collar, teal sweater and watch all match, so she is plausibly the same person, but she has aged. identity.json has similarity null for every host shot, so nothing measured catches this.",
-        "fix": "Re-render shot 80 with shot 51's frame at 191.0 s as the identity reference and run it to about 302.4 s so it covers all of 'So when fuel gets cheap again, will the throttle open,'. Cut shot 81's dial to 1.5 s with the '?' drawn by 0.6 s. Until a face-embedding model is wired (DEBT-005), compare every presenter still with shot 2's before rendering."
+        "where": "shot 81",
+        "problem": "The dark matte halo beside the host's hair is still there in medium host shots 3, 8, 27 and 81 (left of the hair, about x340-380, y380-440 in 81). Against the blurred map-room background it gives the composite away.",
+        "fix": "Dilate the person matte by about 12 px and feather it by 8 px before blurring the background, or fill from a clean plate. Re-render only host clips 3, 8, 27 and 81."
       },
       {
-        "where": "chunk 44",
-        "problem": "The title's 'who pays' gets a thin answer on the shipper side. Carriers paying for the ninth ship is shown well (shots 53-61, 59% shrinking to 10-25%). Cargo owners, the other payer the promise names, get one hedged line ('might also pay more for what it calls goods in progress') over a stock carton shot (63), with no figure and no card.",
-        "fix": "For the next episode, give each payer the title names its own number and its own drawn card. Here that would be the ledger page in 'pays' mode ticking 'cargo owners' with the extra week in transit shown as inventory tied up at sea, not a stock shot. If research has no figure, write that plainly in one line rather than hedging."
+        "where": "shot 65",
+        "problem": "Under 'And the one route that sped up?' the white plumes rising off the deck and beside the bridge read as smoke or fire, not as bow spray.",
+        "fix": "Re-render shot 65 with 'spray only at the bow and along the waterline, clear air above deck'."
       },
       {
-        "where": "shot 27",
-        "problem": "Shots 27 and 28 play the same speed/fuel curve forward and then backward for 12.3 s (100.3-112.6 s), right after the 3.2 s shot 26 host. Counting the pendulum cards in shots 24-25, the 25 s from 88 s to 112.6 s has only one non-card shot. This is the slowest stretch of the episode, inside the payoff beat.",
-        "fix": "Hold shot 27 only through 'roughly 30 percent more fuel' (about 3.5 s). Put the engine-room or throttle still (shot 9's lever) under 'Run that backwards' for 2.5 s, then bring back the backward curve for its last 3 s. No card page should run more than 6 s back to back with the same page."
+        "where": "shot 17",
+        "problem": "Variety stays thin: fuel hoses back to back in 17 and 18, grey deck machines in 41 and 80, and five lone-ship aerials (0, 15, 24, 37, 65). The new shot 63 is a terminal aerial, not a sixth lone-ship one.",
+        "fix": "Swap shot 17 for a bunker-barge gauge with no numerals, and swap 80 for a crew-side insert. Next storyboard: one shot per prop and at most three lone-ship aerials."
       }
     ]
   },
   {
     "episode": "EP02",
-    "stage": "B7E",
-    "date": "2026-11-28",
+    "stage": "B9Q",
+    "date": "2026-11-29",
     "worst": [
       {
-        "where": "shot 27",
-        "problem": "New regression from the re-render. The wide host clip (86.9-89.3 s, under 'So what is one knot actually worth?') has a hallucinated two-line lower third burned into the picture: white 'MAHRE ROS VHANS' over yellow 'IGKS1RIEGT.JIY'. It sits across her waist for about 2 s of the 2.4 s shot, and it shows in the 20-frame contact sheet (frame 7). Of all the gibberish in this cut, this is the most visible, because it looks like a broken name caption.",
-        "fix": "Re-render shot 27 from its approved still. Add 'caption, subtitles, lower third, name tag, text, letters' to the clip negative and keep the seed apart from this take. Then gate every presenter clip by OCR on 4 frames (10/40/70/95%) and reject any clip where glyphs are found. If two re-renders still carry text, cut shot 27 as the approved still with a slow push_in for 2.4 s, or crop the bottom 30% off the clip to a medium framing."
+        "where": "shot 8",
+        "problem": "A dark matte halo sits left of the host's hair at shoulder height in all four medium host shots: 3 (0:08.2-0:09.4), 8 (0:22.4-0:24.0), 27 (1:27.4) and 81 (4:25.0-4:26.8). Against the blurred map-room background it shows she is a composite.",
+        "fix": "Dilate the person matte by 12 px and feather it by 8 px before blurring the background, or fill from a clean plate. Re-render only host clips 3, 8, 27 and 81 and rebuild the master."
       },
       {
-        "where": "shot 77",
-        "problem": "Not fixed. The re-prompted shipyard shot (252.9-254.8 s, 'Slower loops need more ships') now shows new dark-teal hulls at a quay, which matches the prompt better, but the nearest bow still carries a pseudo ship name in white block glyphs (roughly 'BIL INMIRIGBE', about x1290-1540, y380-420 at 1080p), readable as fake letters at full size. The 'brand-new' ships are also loaded with containers, so they do not read as fresh off the yard.",
-        "fix": "Do not re-prompt a third time. Inpaint the bow band of still 77 (about x1250-1600, y360-440) to plain hull teal, leaving the rest of the frame untouched, and re-run the Ken Burns. Or replace shot 77 with a second crop of the clean dry-dock still from shot 74 (pan_left on the hull flank) and give it 2.4 s by taking 0.5 s from shot 78. Add an OCR-reject gate to the still stage so hull lettering cannot reach the cut again."
+        "where": "shot 65",
+        "problem": "At 3:30.9-3:33.5, under 'And the one route that sped up?', white plumes rise off the deck and beside the bridge. They read as smoke or a fire on board, not as bow spray.",
+        "fix": "Re-render shot 65 with 'spray only at the bow and along the waterline, clear air above the deck and funnel, no smoke'. Next storyboard: put the lively-sea look in the water, not above the hull."
       },
       {
-        "where": "shot 44",
-        "problem": "Pacing and variety break down together in 138.9-169.1 s. Shot 44 (the Middle East strait tanker) is a 0.66 s flash cut, the shortest shot in the cut. Around it, five of the eight shots are the same composition, a distant ship on calm water seen from a shore or height: shots 42, 44, 46, 48 and 50. Across the episode about 20 of the 38 photo cutaways repeat that composition (0, 5, 11, 15, 21, 22, 24, 30, 37, 41, 42, 46, 48, 50, 65, 68, 71, 78, 80, 82), which is why variety stays at 7.",
-        "fix": "Retime shots 44/45 to 2.0 s / 2.4 s (take the 1.3 s from shot 45). Replace shot 48 ('fleet's cut at 2.3 percent') with a close insert: a ship's engine telegraph or a gauge needle easing back, with no legible text. Replace shot 50 ('that third of a knot was worth taking') with the bunker-barge hose detail reframed tighter, or a close of a fuel meter dial. For the next storyboard, cap 'far-off ship on calm sea' at one shot per 30 s and require a close or insert between any two wide ship shots."
+        "where": "chunk 47",
+        "problem": "The read is rushed. 34 of 58 chunks run over the 120-185 wpm band, peaking at 208 wpm on chunk 47 (3:39.3-3:43.6) and 204-206 wpm on number-dense lines 4, 15, 21, 34 and 39, so figures go past faster than a viewer can take them in.",
+        "fix": "Lower the voice speed factor by about 10% so the worst chunk lands near 185 wpm (the master grows about 15-20 s and stays inside the 4-8 min format). Add 200 ms to pause_ms after chunks that carry a figure (3, 23, 25, 27, 34, 46, 53)."
       }
     ]
   }

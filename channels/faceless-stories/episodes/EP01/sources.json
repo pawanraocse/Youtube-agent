@@ -1,0 +1,38 @@
+[
+  {
+    "id": "s1",
+    "tier": "statistical_agency",
+    "title": "Climatological Data, New England Section, Vol. XXXI No. 1, January 1919 (U.S. Weather Bureau)",
+    "url": "https://archive.org/details/climatologicalda3138unit",
+    "publisher": "U.S. Department of Agriculture, Weather Bureau (New England Section, Boston)",
+    "year": 1919,
+    "supports": "January 1919 was a mild month in New England (Massachusetts mean 30.1 F, 4.8 F above normal) and the coldest day of the month was the 12th, three days before the flood, so the 15th was a sharp warm-up after a cold snap, not an ordinary January day."
+  },
+  {
+    "id": "s2",
+    "tier": "reputable_press",
+    "title": "A Deadly Tsunami Of Molasses In Boston's North End (Julia Press, NPR, 15 Jan 2019)",
+    "url": "https://www.npr.org/2019/01/15/685154620/a-deadly-tsunami-of-molasses-in-bostons-north-end",
+    "publisher": "NPR",
+    "year": 2019,
+    "supports": "On 15 January 1919 the tank burst, releasing 2.3 million gallons that moved at 35 mph down Commercial Street and killed 21 and injured 150; the tank leaked from day one, children collected molasses in pails, and the company painted it brown to disguise the leaks rather than repair them; 119 plaintiffs sued, and historian Stephen Puleo says engineers signing and sealing plans traces to the case."
+  },
+  {
+    "id": "s3",
+    "tier": "academic",
+    "title": "January 15, 1919: Physics and the Boston Molasses Flood (APS News, This Month in Physics History, reporting Sharp, Kennedy and Rubinstein, APS DFD 2016 abstract L27.00008, and Mayville 2014)",
+    "url": "https://www.aps.org/apsnews/2017/01/this-month-in-physics-history",
+    "publisher": "American Physical Society",
+    "year": 2017,
+    "supports": "The tank was never filled to capacity to test for leaks, leaked from the start, and was painted to match the stains after residents complained; a 2014 engineering analysis found its steel was half as thick as it should have been; the molasses killed 21 and injured 150; at very cold temperatures molasses viscosity rises sharply, which is the basis of the cold-thickening explanation of the rescue difficulty."
+  },
+  {
+    "id": "s4",
+    "tier": "reputable_press",
+    "title": "Great Boston Molasses Flood of 1919 killed 21 after 2 million gallons burst (NBC News, Jan 2019)",
+    "url": "https://www.nbcnews.com/news/us-news/great-boston-molasses-flood-1919-killed-21-after-2-million-n958326",
+    "publisher": "NBC News",
+    "year": 2019,
+    "supports": "Treasurer Arthur Jell, with no engineering experience, tested the tank with only six inches of water and had it painted brown in 1918 to hide leaks; the wave was about 25 feet high and 35 mph; afterwards the Boston Building Department required engineers' and architects' calculations to be filed with plans and drawings to be stamped and signed."
+  }
+]

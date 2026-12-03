@@ -1,0 +1,762 @@
+[
+  {
+    "word": "Children",
+    "start": 0.0,
+    "end": 0.3
+  },
+  {
+    "word": "catch",
+    "start": 0.3,
+    "end": 0.66
+  },
+  {
+    "word": "molasses",
+    "start": 0.66,
+    "end": 1.24
+  },
+  {
+    "word": "dripping",
+    "start": 1.24,
+    "end": 1.6
+  },
+  {
+    "word": "from",
+    "start": 1.6,
+    "end": 1.88
+  },
+  {
+    "word": "a",
+    "start": 1.88,
+    "end": 2.0
+  },
+  {
+    "word": "giant",
+    "start": 2.0,
+    "end": 2.28
+  },
+  {
+    "word": "brown",
+    "start": 2.28,
+    "end": 2.58
+  },
+  {
+    "word": "tank",
+    "start": 2.58,
+    "end": 3.0
+  },
+  {
+    "word": "in",
+    "start": 3.0,
+    "end": 3.1
+  },
+  {
+    "word": "Boston,",
+    "start": 3.1,
+    "end": 3.44
+  },
+  {
+    "word": "1919.",
+    "start": 3.88,
+    "end": 4.2
+  },
+  {
+    "word": "So",
+    "start": 5.05,
+    "end": 5.19
+  },
+  {
+    "word": "how",
+    "start": 5.19,
+    "end": 5.35
+  },
+  {
+    "word": "does",
+    "start": 5.35,
+    "end": 5.49
+  },
+  {
+    "word": "that",
+    "start": 5.49,
+    "end": 5.69
+  },
+  {
+    "word": "syrup",
+    "start": 5.69,
+    "end": 5.99
+  },
+  {
+    "word": "kill",
+    "start": 5.99,
+    "end": 6.31
+  },
+  {
+    "word": "twenty-one",
+    "start": 6.31,
+    "end": 6.77
+  },
+  {
+    "word": "people?",
+    "start": 6.77,
+    "end": 7.23
+  },
+  {
+    "word": "A",
+    "start": 7.86,
+    "end": 8.02
+  },
+  {
+    "word": "leak",
+    "start": 8.02,
+    "end": 8.2
+  },
+  {
+    "word": "in",
+    "start": 8.2,
+    "end": 8.34
+  },
+  {
+    "word": "plain",
+    "start": 8.34,
+    "end": 8.56
+  },
+  {
+    "word": "sight,",
+    "start": 8.56,
+    "end": 8.9
+  },
+  {
+    "word": "then",
+    "start": 8.9,
+    "end": 9.36
+  },
+  {
+    "word": "a",
+    "start": 9.36,
+    "end": 9.48
+  },
+  {
+    "word": "deadly",
+    "start": 9.48,
+    "end": 9.82
+  },
+  {
+    "word": "wave.",
+    "start": 9.82,
+    "end": 10.2
+  },
+  {
+    "word": "This",
+    "start": 10.969,
+    "end": 11.129
+  },
+  {
+    "word": "Boston",
+    "start": 11.129,
+    "end": 11.489
+  },
+  {
+    "word": "molasses",
+    "start": 11.489,
+    "end": 12.009
+  },
+  {
+    "word": "tank",
+    "start": 12.009,
+    "end": 12.369
+  },
+  {
+    "word": "leaks",
+    "start": 12.369,
+    "end": 12.629
+  },
+  {
+    "word": "from",
+    "start": 12.629,
+    "end": 12.849
+  },
+  {
+    "word": "day",
+    "start": 12.849,
+    "end": 13.049
+  },
+  {
+    "word": "one,",
+    "start": 13.049,
+    "end": 13.349
+  },
+  {
+    "word": "and",
+    "start": 13.689,
+    "end": 13.829
+  },
+  {
+    "word": "no",
+    "start": 13.829,
+    "end": 14.009
+  },
+  {
+    "word": "one",
+    "start": 14.009,
+    "end": 14.249
+  },
+  {
+    "word": "tests",
+    "start": 14.249,
+    "end": 14.589
+  },
+  {
+    "word": "it",
+    "start": 14.589,
+    "end": 14.729
+  },
+  {
+    "word": "full.",
+    "start": 14.729,
+    "end": 14.989
+  },
+  {
+    "word": "The",
+    "start": 15.464,
+    "end": 15.564
+  },
+  {
+    "word": "man",
+    "start": 15.564,
+    "end": 15.744
+  },
+  {
+    "word": "in",
+    "start": 15.744,
+    "end": 15.864
+  },
+  {
+    "word": "charge,",
+    "start": 15.864,
+    "end": 16.184
+  },
+  {
+    "word": "Arthur",
+    "start": 16.384,
+    "end": 16.524
+  },
+  {
+    "word": "Jell,",
+    "start": 16.524,
+    "end": 16.944
+  },
+  {
+    "word": "is",
+    "start": 17.204,
+    "end": 17.324
+  },
+  {
+    "word": "no",
+    "start": 17.324,
+    "end": 17.504
+  },
+  {
+    "word": "engineer.",
+    "start": 17.504,
+    "end": 17.864
+  },
+  {
+    "word": "When",
+    "start": 18.423,
+    "end": 18.543
+  },
+  {
+    "word": "neighbours",
+    "start": 18.543,
+    "end": 18.843
+  },
+  {
+    "word": "complain,",
+    "start": 18.843,
+    "end": 19.323
+  },
+  {
+    "word": "the",
+    "start": 19.323,
+    "end": 19.883
+  },
+  {
+    "word": "company",
+    "start": 19.883,
+    "end": 20.183
+  },
+  {
+    "word": "paints",
+    "start": 20.183,
+    "end": 20.523
+  },
+  {
+    "word": "it",
+    "start": 20.523,
+    "end": 20.643
+  },
+  {
+    "word": "brown",
+    "start": 20.643,
+    "end": 20.903
+  },
+  {
+    "word": "to",
+    "start": 20.903,
+    "end": 21.143
+  },
+  {
+    "word": "hide",
+    "start": 21.143,
+    "end": 21.363
+  },
+  {
+    "word": "the",
+    "start": 21.363,
+    "end": 21.523
+  },
+  {
+    "word": "stains.",
+    "start": 21.523,
+    "end": 21.743
+  },
+  {
+    "word": "One",
+    "start": 22.535,
+    "end": 22.775
+  },
+  {
+    "word": "engineer",
+    "start": 22.775,
+    "end": 23.095
+  },
+  {
+    "word": "says",
+    "start": 23.095,
+    "end": 23.475
+  },
+  {
+    "word": "the",
+    "start": 23.475,
+    "end": 23.695
+  },
+  {
+    "word": "tank",
+    "start": 23.695,
+    "end": 24.015
+  },
+  {
+    "word": "is",
+    "start": 24.015,
+    "end": 24.155
+  },
+  {
+    "word": "built",
+    "start": 24.155,
+    "end": 24.355
+  },
+  {
+    "word": "too",
+    "start": 24.355,
+    "end": 24.655
+  },
+  {
+    "word": "weak.",
+    "start": 24.655,
+    "end": 24.895
+  },
+  {
+    "word": "On",
+    "start": 25.387,
+    "end": 25.487
+  },
+  {
+    "word": "January",
+    "start": 25.487,
+    "end": 25.787
+  },
+  {
+    "word": "fifteenth,",
+    "start": 25.787,
+    "end": 26.407
+  },
+  {
+    "word": "it",
+    "start": 26.447,
+    "end": 26.547
+  },
+  {
+    "word": "bursts.",
+    "start": 26.547,
+    "end": 26.787
+  },
+  {
+    "word": "More",
+    "start": 27.365,
+    "end": 27.505
+  },
+  {
+    "word": "than",
+    "start": 27.505,
+    "end": 27.685
+  },
+  {
+    "word": "two",
+    "start": 27.685,
+    "end": 27.905
+  },
+  {
+    "word": "million",
+    "start": 27.905,
+    "end": 28.225
+  },
+  {
+    "word": "gallons",
+    "start": 28.225,
+    "end": 28.625
+  },
+  {
+    "word": "surge",
+    "start": 28.625,
+    "end": 29.045
+  },
+  {
+    "word": "out",
+    "start": 29.045,
+    "end": 29.345
+  },
+  {
+    "word": "in",
+    "start": 29.345,
+    "end": 29.465
+  },
+  {
+    "word": "a",
+    "start": 29.465,
+    "end": 29.565
+  },
+  {
+    "word": "brown",
+    "start": 29.565,
+    "end": 29.805
+  },
+  {
+    "word": "wave",
+    "start": 29.805,
+    "end": 30.125
+  },
+  {
+    "word": "taller",
+    "start": 30.125,
+    "end": 30.585
+  },
+  {
+    "word": "than",
+    "start": 30.585,
+    "end": 30.805
+  },
+  {
+    "word": "a",
+    "start": 30.805,
+    "end": 30.925
+  },
+  {
+    "word": "house,",
+    "start": 30.925,
+    "end": 31.245
+  },
+  {
+    "word": "at",
+    "start": 31.585,
+    "end": 31.845
+  },
+  {
+    "word": "about",
+    "start": 31.845,
+    "end": 32.045
+  },
+  {
+    "word": "thirty-five",
+    "start": 32.045,
+    "end": 32.445
+  },
+  {
+    "word": "miles",
+    "start": 32.445,
+    "end": 32.745
+  },
+  {
+    "word": "an",
+    "start": 32.745,
+    "end": 33.125
+  },
+  {
+    "word": "hour.",
+    "start": 33.125,
+    "end": 33.625
+  },
+  {
+    "word": "As",
+    "start": 34.207,
+    "end": 34.327
+  },
+  {
+    "word": "it",
+    "start": 34.327,
+    "end": 34.407
+  },
+  {
+    "word": "spreads,",
+    "start": 34.407,
+    "end": 34.667
+  },
+  {
+    "word": "the",
+    "start": 34.867,
+    "end": 34.927
+  },
+  {
+    "word": "molasses",
+    "start": 34.927,
+    "end": 35.267
+  },
+  {
+    "word": "cools",
+    "start": 35.267,
+    "end": 35.647
+  },
+  {
+    "word": "and",
+    "start": 35.647,
+    "end": 35.887
+  },
+  {
+    "word": "thickens",
+    "start": 35.887,
+    "end": 36.267
+  },
+  {
+    "word": "like",
+    "start": 36.267,
+    "end": 36.427
+  },
+  {
+    "word": "glue,",
+    "start": 36.427,
+    "end": 36.767
+  },
+  {
+    "word": "trapping",
+    "start": 37.127,
+    "end": 37.487
+  },
+  {
+    "word": "survivors.",
+    "start": 37.487,
+    "end": 37.787
+  },
+  {
+    "word": "Rescuers",
+    "start": 38.467,
+    "end": 39.047
+  },
+  {
+    "word": "struggle",
+    "start": 39.047,
+    "end": 39.327
+  },
+  {
+    "word": "to",
+    "start": 39.327,
+    "end": 39.607
+  },
+  {
+    "word": "wade",
+    "start": 39.607,
+    "end": 39.927
+  },
+  {
+    "word": "in",
+    "start": 39.927,
+    "end": 40.047
+  },
+  {
+    "word": "and",
+    "start": 40.047,
+    "end": 40.167
+  },
+  {
+    "word": "reach",
+    "start": 40.167,
+    "end": 40.387
+  },
+  {
+    "word": "them.",
+    "start": 40.387,
+    "end": 40.667
+  },
+  {
+    "word": "A",
+    "start": 41.063,
+    "end": 41.203
+  },
+  {
+    "word": "hundred",
+    "start": 41.203,
+    "end": 41.503
+  },
+  {
+    "word": "and",
+    "start": 41.503,
+    "end": 41.703
+  },
+  {
+    "word": "fifty",
+    "start": 41.703,
+    "end": 41.963
+  },
+  {
+    "word": "more",
+    "start": 41.963,
+    "end": 42.363
+  },
+  {
+    "word": "are",
+    "start": 42.363,
+    "end": 42.563
+  },
+  {
+    "word": "hurt.",
+    "start": 42.563,
+    "end": 42.823
+  },
+  {
+    "word": "Author",
+    "start": 43.489,
+    "end": 43.669
+  },
+  {
+    "word": "Stephen",
+    "start": 43.669,
+    "end": 43.949
+  },
+  {
+    "word": "Puleo",
+    "start": 43.949,
+    "end": 44.509
+  },
+  {
+    "word": "says",
+    "start": 44.509,
+    "end": 44.709
+  },
+  {
+    "word": "the",
+    "start": 44.709,
+    "end": 44.909
+  },
+  {
+    "word": "lawsuit",
+    "start": 44.909,
+    "end": 45.249
+  },
+  {
+    "word": "that",
+    "start": 45.249,
+    "end": 45.429
+  },
+  {
+    "word": "follows",
+    "start": 45.429,
+    "end": 45.769
+  },
+  {
+    "word": "is",
+    "start": 45.769,
+    "end": 46.389
+  },
+  {
+    "word": "why",
+    "start": 46.389,
+    "end": 46.569
+  },
+  {
+    "word": "engineers",
+    "start": 46.569,
+    "end": 46.969
+  },
+  {
+    "word": "must",
+    "start": 46.969,
+    "end": 47.369
+  },
+  {
+    "word": "sign",
+    "start": 47.369,
+    "end": 47.769
+  },
+  {
+    "word": "and",
+    "start": 47.769,
+    "end": 47.949
+  },
+  {
+    "word": "seal",
+    "start": 47.949,
+    "end": 48.169
+  },
+  {
+    "word": "their",
+    "start": 48.169,
+    "end": 48.449
+  },
+  {
+    "word": "plans.",
+    "start": 48.449,
+    "end": 48.729
+  },
+  {
+    "word": "So",
+    "start": 49.264,
+    "end": 49.444
+  },
+  {
+    "word": "what",
+    "start": 49.444,
+    "end": 49.624
+  },
+  {
+    "word": "warning",
+    "start": 49.624,
+    "end": 49.984
+  },
+  {
+    "word": "is",
+    "start": 49.984,
+    "end": 50.284
+  },
+  {
+    "word": "someone",
+    "start": 50.284,
+    "end": 50.604
+  },
+  {
+    "word": "painting",
+    "start": 50.604,
+    "end": 51.044
+  },
+  {
+    "word": "over",
+    "start": 51.044,
+    "end": 51.324
+  },
+  {
+    "word": "right",
+    "start": 51.324,
+    "end": 51.604
+  },
+  {
+    "word": "now?",
+    "start": 51.604,
+    "end": 51.864
+  }
+]

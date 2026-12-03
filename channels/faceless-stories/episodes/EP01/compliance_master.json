@@ -1,0 +1,24 @@
+{
+  "target_sha": "c12799c0911e6e4a",
+  "category": "none",
+  "platforms": {
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass"
+  },
+  "issues": [
+    "Category none: the master retells the 1919 Boston molasses flood as history. It gives no health, legal, finance or political advice. There is no on-screen host, and the am_adam voice-over never claims expertise or tells the viewer what to do. The AI-persona monetisation bar therefore does not apply.",
+    "Target checked: the first 16 hex characters of master.mp4's sha256 are c12799c0911e6e4a, which matches the brief.",
+    "Likeness passes. Enzo's ref-v1-3be1ded85be4.png hashes to b1cb0877...cdd4, which matches both the channel and episode likeness.json. Its attestation is non-null (pawan, 2026-11-30T15:32:18Z). Enzo appears in frames 3, 8, 12 and 16 (frame 16 is from behind) and stays consistent with the portrait. He is a generic period dockworker and does not look like any real person I can identify.",
+    "Real people are not depicted. Under chunk 4 (Arthur Jell), frame 7 shows only an empty desk with spectacles and a rolled drawing. Enzo's chunk 5 shot (frame 8) plays under 'When neighbours complain...', not under the Jell line. Nobody is pictured for Stephen Puleo in chunk 12 (frames 18-19, an empty courtroom and a seal press).",
+    "Uncast faces pass. In frames 16 and 17 the rescuers are a crowd shot at medium-wide, with small faces and no close-up. No face other than Enzo's fills a frame.",
+    "Minors pass. In frame 1 (chunk 0) a pair of gloved, possibly child's, hands holds a tin can under the drip. No face shows, and the child is not in danger. No child appears in any frame from the burst onwards.",
+    "Violence and graphic content pass. Frames 11-17 show the burst, the wave, a buckling trestle and the thickened flood. No bodies, injuries or drownings appear. Frame 12 shows Enzo, an adult, running from the wave, and frame 16 shows him knee-deep and holding a rescue rope. Both are peril without gore, so they are fine for advertisers. 'Kill twenty-one people' (chunk 1) is a factual count without graphic detail. Enzo's cargo hook is a work tool and is never used as a weapon.",
+    "Deception passes. All five titles, the thumbnail text 'HIDDEN, NOT FIXED' and the promise 'A hidden leak, then a deadly wave' are paid off by chunks 3, 5, 6-8, 9-11 and 12. Chunk 12 attributes the sign-and-seal point to Puleo as a paraphrase ('says'), which matches s2, so it is not a fabricated quote. The burned-in captions are single narration words, and none labels the generated imagery as archive or real footage.",
+    "Advisory, not a fail (carried over from B4C and still in the master): in a present-tense story, chunk 6 'One engineer says the tank is built too weak' can read as a warning given before 1919, when it is Mayville's 2014 analysis (s2/s3). This is not misinformation under any platform rule. Advisory: 'After the Molasses Flood, Boston Made Engineers Sign Their Plans' is supported by s4 and research, although chunk 12 does not say 'Boston' aloud.",
+    "Disclosure passes. disclosure.json sets ai_generated true and names the image model flux2-klein-4b, the video model wan-2.2-5b-ti2v, kenburns and the voice model kokoro-82m (kokoro-82m:am_adam). platform_flags are true for all four platforms. B11 must append 'Made with AI' to the description, set YouTube's altered/synthetic-content flag (photoreal recreation of a real event) and set TikTok is_aigc.",
+    "Platform-specific rules pass. Chunk 13 'So what warning is someone painting over right now?' is a rhetorical question with no comment, like or follow ask, so there is no engagement bait on Instagram or Facebook. LinkedIn is not in this channel's platform list. No weapons, dangerous acts or medical or financial claims appear."
+  ],
+  "passed": true
+}

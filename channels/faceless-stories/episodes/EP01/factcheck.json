@@ -1,0 +1,104 @@
+{
+  "script_sha": "de169595220fc0d3",
+  "claims": [
+    {
+      "chunk": 0,
+      "claim": "Children catch molasses leaking from a giant brown tank in Boston",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR (fetched this run): \"And it leaked from Day 1. It was very customary for children of the North End to go and collect molasses with pails.\"; \"it painted the tank brown to disguise the leaks\"; \"the 50-foot-tall steel tank\"."
+    },
+    {
+      "chunk": 1,
+      "claim": "The flood kills twenty-one people",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"This 'Great Molasses Flood' killed 21 people, injured 150\"."
+    },
+    {
+      "chunk": 2,
+      "claim": "A leak in plain sight, then a deadly wave",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"it painted the tank brown to disguise the leaks rather than repair them\"; \"When the tank burst, it unleashed a 30-foot-high wave\"."
+    },
+    {
+      "chunk": 3,
+      "claim": "Tank leaks from day one and is never tested full",
+      "source_id": "s3",
+      "verdict": "supported",
+      "note": "APS: \"it was never filled to capacity to test for leakage, prior to being used to store molasses. Not surprisingly, the tank leaked from the start\"."
+    },
+    {
+      "chunk": 4,
+      "claim": "Arthur Jell, the man in charge, is no engineer",
+      "source_id": "s4",
+      "verdict": "supported",
+      "note": "NBC: Puleo said Jell, the project manager, had \"no technical experience, no architectural experience, no engineering experience.\""
+    },
+    {
+      "chunk": 5,
+      "claim": "After neighbours complain, the company paints the tank brown to hide the stains",
+      "source_id": "s3",
+      "verdict": "supported",
+      "note": "APS: \"showing brownish-red stains in stark contrast to the original blue paint job ... When a few local residents finally complained, the company painted the tank to match the stains, in order to camouflage the leaks.\""
+    },
+    {
+      "chunk": 6,
+      "claim": "One engineer says the tank is built too weak",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR, Ronald Mayville, an engineer: \"one thing is very clear: it was under-designed. Whoever did the design failed to provide the adequate thickness of the steel.\""
+    },
+    {
+      "chunk": 7,
+      "claim": "The tank bursts on January 15",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"On Jan. 15, 1919, a tank of molasses burst\"."
+    },
+    {
+      "chunk": 8,
+      "claim": "More than two million gallons, wave taller than a house, about 35 mph",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"a 30-foot-high wave of 2.3 million gallons of molasses that moved 35 mph down Commercial Street.\" Rounding to 'more than two million' and 'taller than a house' is honest."
+    },
+    {
+      "chunk": 9,
+      "claim": "Molasses cools and thickens as it spreads, trapping survivors",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"As it spilled out, it cooled and thickened, trapping survivors in the mess.\" 'Like glue' is a simile."
+    },
+    {
+      "chunk": 10,
+      "claim": "Rescuers struggle to wade in and reach victims",
+      "source_id": "s3",
+      "verdict": "supported",
+      "note": "APS: \"the rescuers struggled to reach victims in time because of the difficulty of wading through the molasses.\""
+    },
+    {
+      "chunk": 11,
+      "claim": "150 more are injured",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: \"killed 21 people, injured 150\"."
+    },
+    {
+      "chunk": 12,
+      "claim": "Author Puleo says the lawsuit is why engineers must sign and seal plans",
+      "source_id": "s2",
+      "verdict": "supported",
+      "note": "NPR: Puleo, \"author of Dark Tide\"; \"119 plaintiffs filed a civil lawsuit\"; \"that engineers need to sign and seal their plans ... all of that comes about as a result of the great Boston molasses flood case,\" explains Puleo."
+    },
+    {
+      "chunk": 13,
+      "claim": "What warning is someone painting over right now?",
+      "source_id": null,
+      "verdict": "opinion",
+      "note": "Rhetorical end hook; no fact at stake."
+    }
+  ],
+  "passed": true
+}

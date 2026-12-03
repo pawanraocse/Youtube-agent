@@ -1,0 +1,100 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 0,
+    "end_ms": 4800,
+    "text": "Children catch molasses dripping from a giant brown tank in Boston, 1919.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 5050,
+    "end_ms": 7460,
+    "text": "So how does that syrup kill twenty-one people?",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 7860,
+    "end_ms": 10569,
+    "text": "A leak in plain sight, then a deadly wave.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "start_ms": 10969,
+    "end_ms": 15214,
+    "text": "This Boston molasses tank leaks from day one, and no one tests it full.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "start_ms": 15464,
+    "end_ms": 18173,
+    "text": "The man in charge, Arthur Jell, is no engineer.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "start_ms": 18423,
+    "end_ms": 22135,
+    "text": "When neighbours complain, the company paints it brown to hide the stains.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "start_ms": 22535,
+    "end_ms": 25137,
+    "text": "One engineer says the tank is built too weak.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "start_ms": 25387,
+    "end_ms": 27115,
+    "text": "On January fifteenth, it bursts.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "start_ms": 27365,
+    "end_ms": 33807,
+    "text": "More than two million gallons surge out in a brown wave taller than a house, at about thirty-five miles an hour.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "start_ms": 34207,
+    "end_ms": 38217,
+    "text": "As it spreads, the molasses cools and thickens like glue, trapping survivors.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "start_ms": 38467,
+    "end_ms": 40813,
+    "text": "Rescuers struggle to wade in and reach them.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "start_ms": 41063,
+    "end_ms": 43089,
+    "text": "A hundred and fifty more are hurt.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 43489,
+    "end_ms": 49014,
+    "text": "Author Stephen Puleo says the lawsuit that follows is why engineers must sign and seal their plans.",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "start_ms": 49264,
+    "end_ms": 52080,
+    "text": "So what warning is someone painting over right now?",
+    "speaker": null
+  }
+]

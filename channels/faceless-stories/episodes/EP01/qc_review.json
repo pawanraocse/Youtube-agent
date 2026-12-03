@@ -1,0 +1,37 @@
+{
+  "target_sha": "c12799c0911e6e4a",
+  "score": 86.0,
+  "dimensions": {
+    "promise": 9,
+    "host": 9,
+    "artefacts": 8,
+    "voice": 9
+  },
+  "worst": [
+    {
+      "where": "shot 0",
+      "problem": "The animated hook contradicts its own line. The syrup rope falls from out of frame instead of from a weeping seam on the tank, and it passes in front of the tin can and continues to the bottom of the frame for the whole 0:00-0:03.6 clip, so the child catches nothing under 'Children catch molasses dripping from a giant brown tank'.",
+      "fix": "Regenerate clip 0.0 with 'a slow drip leaving a visible weeping seam on the tank wall, the stream ending inside the can, the can filling' in the prompt and 'stream below the can, liquid passing through the can' in the negative. Reject any take where syrup shows below the can's rim before LOCK 2."
+    },
+    {
+      "where": "shot 4",
+      "problem": "The tank is a different structure in nearly every shot: a cone in shot 0, a narrow silo in shots 1 and 10, a squat drum in shot 2, a slender tower on an island pier in harbour water in shot 4, a latticed silo in shot 6. The viewer sees five tanks where the story has one.",
+      "fix": "Register the tank at A4 like a character, with one canonical description ('squat riveted brown steel drum, wider than it is tall, flat conical roof, on a street-side lot beside the elevated trestle') and a reference image from still 1.0. Put it in every tank shot's prompt, and change shot 4 from 'on the waterfront on a round stone base' to 'on a lot between the tenements and the trestle, harbour only far behind'."
+    },
+    {
+      "where": "shot 15",
+      "problem": "The payoff beat 'cools and thickens like glue, trapping survivors' / 'Rescuers struggle to wade in' shows Enzo kneeling in a thin, reflective, rippling puddle that reads as muddy water. Shot 13 also shows a thin glossy layer with the cart sitting on top, so the story's central, counter-intuitive idea never shows on screen except in the 1.5 s crate insert.",
+      "fix": "Re-render stills 9.0 and 10.0 with 'knee-deep, opaque, matte, heaped in sticky folds, the cart sunk to its axles, Enzo sunk to the thighs, nothing reflecting', with 'ripples, reflections, puddle, water' in the negative. Hold shot 14 (the crate) to at least 2.5 s, taking the time from shot 13."
+    }
+  ],
+  "issues": [
+    "shot 0 (0:00-0:03.6): in the animated hook the syrup falls from out of frame in front of the tank, not from a seam, and the stream runs past the front of the tin can and carries on below it, so the can catches nothing under 'Children catch molasses dripping'. The first second of the short is physically wrong (-4)",
+    "shot 0, 1, 2, 4, 6, 10: the tank changes shape and setting between shots (tapered cone, tall narrow silo, wide squat drum, slender tower on a stone pier in open harbour water, latticed silo). The story's one constant subject does not hold (-4)",
+    "shot 13 and shot 15 (0:34-0:41): under 'thickens like glue, trapping survivors' and 'Rescuers struggle to wade in', the street shows a thin glossy layer with the cart on top of it, and Enzo kneels in a shallow rippling puddle that reads as muddy water. Only the shot 14 crate insert shows thick syrup (-2)",
+    "chunk 6 (208 wpm) and chunk 11 (207 wpm) are faster than the faceless format's band scaled to tts_speed 1.1 (about 203 wpm). The other advisory chunks (192-205 wpm) are inside the scaled band and fit the format's chosen speed. WER is 0.0 on all 14 chunks. Runtime is 52.1 s, inside the format's 45-75 s but under the script's 55-65 s target (-2)",
+    "shot 3 (0:07.9-0:11.0): under 'A leak in plain sight', the molasses streak renders as a smooth golden rod with bulges and reads more like a brass pipe than a drip (-1)",
+    "shot 2 vs shots 7 and 11: Enzo's beard is fuller and whiter in shot 2. The cap, moustache, scarf, coat and trousers match, so it reads as the same man with minor drift (-1)",
+    "Checked with no deduction: all burned-in caption words match the script word for word with no misspellings. The centred one-word captions sit at chest height on Enzo in shots 2, 7 and 11 and never cover his face. blackdetect/freezedetect found no black or frozen frames. There are no watermarks. Loudness is -14.4 LUFS integrated with a -1.5 dBTP peak. The title promise ('They Painted the Leak Brown. Then the Tank Burst.' / 'A hidden leak, then a deadly wave.') is paid off by chunks 3-9 and shots 5-12. This is a faceless format with no presenter or lip-sync model, so no mouth or jaw checks apply. lipsync.json and identity.json are absent by design (require_identity_check: false)"
+  ],
+  "passed": true
+}

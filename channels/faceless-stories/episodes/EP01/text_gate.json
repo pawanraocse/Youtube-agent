@@ -1,0 +1,130 @@
+[
+  {
+    "kind": "clip",
+    "shots": [
+      3
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "722169944281ded4.mp4",
+        "boxes": 1,
+        "area": 0.01686
+      },
+      {
+        "take": 1,
+        "file": "9d1e6d4e8d524fdc.mp4",
+        "boxes": 3,
+        "area": 0.01744
+      },
+      {
+        "take": 2,
+        "file": "b553e8ca6cae1c62.mp4",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "b553e8ca6cae1c62.mp4",
+    "clean": true
+  },
+  {
+    "kind": "clip",
+    "shots": [
+      6
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "58e82d2b9f5b14ae.mp4",
+        "boxes": 2,
+        "area": 0.01372
+      },
+      {
+        "take": 1,
+        "file": "b8da9264f75c3cc5.mp4",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "b8da9264f75c3cc5.mp4",
+    "clean": true
+  },
+  {
+    "kind": "clip",
+    "shots": [
+      7
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "6cf326fda1eadd82.mp4",
+        "boxes": 1,
+        "area": 0.01386
+      },
+      {
+        "take": 1,
+        "file": "e56057d5431f29b2.mp4",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "e56057d5431f29b2.mp4",
+    "clean": true
+  },
+  {
+    "kind": "still",
+    "shots": [
+      2
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "d504b21e3b0a26c5.png",
+        "boxes": 1,
+        "area": 0.02084
+      },
+      {
+        "take": 1,
+        "file": "938b95fc8611361a.png",
+        "boxes": 1,
+        "area": 0.01378
+      },
+      {
+        "take": 2,
+        "file": "d8b82b80908de6e6.png",
+        "boxes": 1,
+        "area": 0.02632
+      },
+      {
+        "take": 3,
+        "file": "5739bf105d0621d8.png",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "5739bf105d0621d8.png",
+    "clean": true
+  },
+  {
+    "kind": "still",
+    "shots": [
+      12
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "4702a5e8e863c69b.png",
+        "boxes": 1,
+        "area": 0.01823
+      },
+      {
+        "take": 1,
+        "file": "1fc897bc9faa2965.png",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "1fc897bc9faa2965.png",
+    "clean": true
+  }
+]

@@ -1,12 +1,10 @@
 {
-  "title": "Ships slowed down on purpose",
-  "description": "Why are the world's biggest ships sailing slower on purpose?\n\n#ships #shipping #supplychain #learnontiktok\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
-  "caption": "Why are the world's biggest ships sailing slower on purpose?\n\n#ships #shipping #supplychain #learnontiktok\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
+  "title": "Why Ships Slow Down Every Time Fuel Gets Expensive",
+  "description": "Container ships have done this before: slowed in the 1970s, in 2008, and again this year as fuel nearly doubled. Alphaliner puts the 2026 fleet cut at 2.3 percent, a little over a third of a knot.\nThe saving has a cost. Slower loops need more ships to keep weekly port calls, and industry estimates cited by Wartsila put the overall carrier saving at 10 to 25 percent, well below the headline fuel figure.\nThe open question is whether the fleet speeds up when fuel gets cheap, or stays slow because of the ships already on order.\n\n#Shipping #SupplyChain\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
+  "caption": "Container ships have done this before: slowed in the 1970s, in 2008, and again this year as fuel nearly doubled. Alphaliner puts the 2026 fleet cut at 2.3 percent, a little over a third of a knot.\nThe saving has a cost. Slower loops need more ships to keep weekly port calls, and industry estimates cited by Wartsila put the overall carrier saving at 10 to 25 percent, well below the headline fuel figure.\nThe open question is whether the fleet speeds up when fuel gets cheap, or stays slow because of the ships already on order.\n\n#Shipping #SupplyChain\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, kokoro-82m, longcat-video-avatar-1.6).",
   "hashtags": [
-    "#ships",
-    "#shipping",
-    "#supplychain",
-    "#learnontiktok"
+    "#Shipping",
+    "#SupplyChain"
   ],
   "privacy": "unlisted",
   "synthetic": true,

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "episode": "autotest-EP02",
+  "awaiting": "B7E",
+  "agent": "studio-editor",
+  "state": "B6",
+  "next": "studio brief --episode autotest-EP02 --stage B7E --json"
+}

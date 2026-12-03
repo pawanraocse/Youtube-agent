@@ -1,0 +1,20 @@
+{
+  "target_sha": "de169595220fc0d3",
+  "category": "none",
+  "platforms": {
+    "youtube_shorts": "pass",
+    "instagram_reels": "pass",
+    "facebook_reels": "pass",
+    "tiktok": "pass"
+  },
+  "issues": [
+    "Category none: the script retells a 1919 industrial disaster as history. It gives no health, legal, finance or political advice. The faceless format has no AI host, so nobody claims expertise or tells the viewer what to do.",
+    "Changed since the last review: chunk 6 (b4_burst) drops the unsupported 'no one will ever be sure why it fails' and now reads 'One engineer says the tank is built too weak.' The content matches s2 (Mayville: 'under-designed'). Advisory, not a fail: Mayville is a present-day engineer, and in a present-tense story this line sits just before 'On January fifteenth, it bursts', so a viewer could take it as a warning given before the disaster. This is not a fabricated quote and no platform misinformation rule covers it. Consider 'Engineers later find the tank was built too weak' to make the timing clear.",
+    "Deception check passed: all five titles, the thumbnail text 'HIDDEN, NOT FIXED' and the promise are paid off by chunks 3, 5, 6-8, 10 and 12. The '2.3 Million' title matches s2/s4, even though the script rounds it to 'more than two million'. Chunk 12 attributes the sign-and-seal claim to Stephen Puleo, which matches s2. It is a fair paraphrase, not an invented quote.",
+    "Advisory for B9C (likeness): chunk 4 names Arthur Jell and chunk 12 names Stephen Puleo, a living author. Neither may be depicted in any frame. Enzo (cast.json) is invented, but he still needs a likeness.json entry with a non-null attestation before the master can pass, and no likeness.json exists yet. The 'never real_person_likeness' pack rule applies too.",
+    "Advisory for B9C (minors, violence): chunk 0 shows children at the tank and chunk 1 says 'kill twenty-one people'. Two of the dead were 10-year-olds (research.md). No frame may show children in peril, or any bodies, injuries or people drowning in the wave. This keeps the video advertiser-friendly and inside every platform's minors and graphic-content rules.",
+    "Advisory for B9C (deception, disclosure): all tank and wave imagery is generated. It must not be captioned or described as archive photographs or real footage. disclosure.json must name the models. TikTok needs is_aigc set at B11.",
+    "Checked: chunk 13 ('So what warning is someone painting over right now?') is a rhetorical question with no 'comment', 'like' or 'follow' ask, so it is not engagement bait on Instagram or Facebook. No weapons or dangerous acts appear: Enzo's cargo hook is a work tool and the script never uses it."
+  ],
+  "passed": true
+}

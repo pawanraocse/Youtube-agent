@@ -1,0 +1,114 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "text": "Children catch molasses dripping from a giant brown tank in Boston, 1919.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "text": "So how does that syrup kill twenty-one people?",
+    "pause_ms": 650,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b2_promise",
+    "text": "A leak in plain sight, then a deadly wave.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "text": "This Boston molasses tank leaks from day one, and no one tests it full.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s3",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "text": "The man in charge, Arthur Jell, is no engineer.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s4",
+    "speaker": null
+  },
+  {
+    "beat_id": "b3_painted_over",
+    "text": "When neighbours complain, the company paints it brown to hide the stains.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s3",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "text": "One engineer says the tank is built too weak.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "text": "On January fifteenth, it bursts.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b4_burst",
+    "text": "More than two million gallons surge out in a brown wave taller than a house, at about thirty-five miles an hour.",
+    "pause_ms": 1000,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "text": "As it spreads, the molasses cools and thickens like glue, trapping survivors.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "text": "Rescuers struggle to wade in and reach them.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s3",
+    "speaker": null
+  },
+  {
+    "beat_id": "b5_cold_payoff",
+    "text": "A hundred and fifty more are hurt.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "text": "Author Stephen Puleo says the lawsuit that follows is why engineers must sign and seal their plans.",
+    "pause_ms": 600,
+    "needs_citation": true,
+    "source_id": "s2",
+    "speaker": null
+  },
+  {
+    "beat_id": "b6_loop",
+    "text": "So what warning is someone painting over right now?",
+    "pause_ms": 600,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": null
+  }
+]
