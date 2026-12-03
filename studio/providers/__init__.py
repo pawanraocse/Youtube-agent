@@ -186,6 +186,6 @@ def _align(name: str):
 
 
 def _music(name: str):
-    from studio.providers.music import LibraryMusic, MockMusic, ProceduralMusic
+    from studio.providers.music import AceStepMusic, LibraryMusic, MockMusic, ProceduralMusic
     return {"procedural": ProceduralMusic, "library": lambda: LibraryMusic(MUSIC_LIBRARY),
-            "none": MockMusic}[name]()
+            "ace-step-1.5": AceStepMusic, "none": MockMusic}[name]()

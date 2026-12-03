@@ -1,0 +1,10 @@
+# A user unit: install with
+#   cp ops/systemd/studio-architect-watch.* ~/.config/systemd/user/ && systemctl --user enable --now studio-architect-watch.timer
+[Unit]
+Description=Studio architect: weekly model and runner upgrade watch
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/personal/content-creation-ai
+ExecStart=%h/personal/content-creation-ai/scripts/architect-watch.sh
+TimeoutStartSec=1h

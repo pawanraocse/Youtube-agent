@@ -123,6 +123,9 @@ class PlatformSpec:
 #: Where a channel can publish. `youtube-long` takes the master; the rest take verticals.
 PLATFORMS = ("youtube-long", "youtube_shorts", "instagram_reels", "facebook_reels", "tiktok", "linkedin")
 
+#: Music providers a channel may name in place of its format's (`music:` in channel.yaml).
+CHANNEL_MUSIC = ("procedural", "library", "ace-step-1.5")
+
 #: Posts per platform in any 24 hours on an `auto` channel, unless `channel.yaml` sets
 #: `daily_caps`. Kept low on purpose: a new account that posts in bursts reads as spam.
 DAILY_CAPS = {"youtube-long": 1, "youtube_shorts": 3, "instagram_reels": 2, "facebook_reels": 2,
@@ -175,6 +178,9 @@ class ChannelPolicy:
     art_style: str | None = None
     #: The `studio make` kind a backlog item gets when none is given (`faceless` for a series).
     kind: str | None = None
+    #: Music provider in place of the format's (`ace-step-1.5`: a bed generated per episode, P-002 / E52).
+    #: None keeps the format's. Its licence row still has to be verified before a real master opens.
+    music: str | None = None
 
     @property
     def auto(self) -> bool:
@@ -183,10 +189,11 @@ class ChannelPolicy:
     def apply(self, fmt: "Format") -> "Format":
         """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
         if (self.hero_video is None and self.hero_shot_budget is None and self.voice is None
-                and self.caption_style is None):
+                and self.caption_style is None and self.music is None):
             return fmt
         return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {}),
-                                       **({"narrator_voice": self.voice} if self.voice else {})},
+                                       **({"narrator_voice": self.voice} if self.voice else {}),
+                                       **({"music": self.music} if self.music else {})},
                        hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget,
                        caption_style=self.caption_style or fmt.caption_style)
 
@@ -215,6 +222,9 @@ class ChannelPolicy:
             if art not in presets:
                 raise ValueError(f"{path}: art_style must be one of {', '.join(presets)}, got {art!r}")
             art_prompt = " ".join(str(presets[art]).split())
+        music = d.get("music")
+        if music is not None and music not in CHANNEL_MUSIC:
+            raise ValueError(f"{path}: music must be one of {', '.join(CHANNEL_MUSIC)}, got {music!r}")
         caps = {**DAILY_CAPS, **(d.get("daily_caps") or {})}
         bad = [k for k, v in caps.items() if k not in PLATFORMS or not isinstance(v, int) or v < 0]
         if bad:
@@ -230,7 +240,7 @@ class ChannelPolicy:
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style") or art_prompt,
             cutaway_style=d.get("cutaway_style") or art_prompt, text_gate=bool(d.get("text_gate", True)),
             voice=d.get("voice"), caption_style=caption_style, niche=d.get("niche"), art_style=art,
-            kind=d.get("kind"),
+            kind=d.get("kind"), music=music,
             hero_video=d.get("hero_video"),
             hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 
