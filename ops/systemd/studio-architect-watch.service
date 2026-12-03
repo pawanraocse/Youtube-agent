@@ -6,5 +6,7 @@ Description=Studio architect: weekly model and runner upgrade watch
 [Service]
 Type=oneshot
 WorkingDirectory=%h/personal/content-creation-ai
+# claude lives in ~/.local/bin and the sweep needs the studio venv; neither is on the user manager's PATH.
+Environment=PATH=%h/personal/content-creation-ai/.venv/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=%h/personal/content-creation-ai/scripts/architect-watch.sh
 TimeoutStartSec=1h

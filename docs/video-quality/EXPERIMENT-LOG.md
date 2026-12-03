@@ -964,7 +964,7 @@ Nothing in `studio/`, any format, or any channel changes. A winner becomes a pro
 Objective, written before the run. Kokoro-82M's open question is "does it ship usable Hindi voices?". It ships four:
 `hf_alpha`, `hf_beta`, `hm_omega` and `hm_psi`. ZONOS3-Mini (Zyphra, 0.9B total, about 100M active) ships two Hindi
 default voices, `Ananya_hi_F_1` and `Arjun_hi_M_1`. Both read the same 12 Hindi lines
-(`data/models/zonos3-mini/e51/lines_hi.json`; numbers spelled out, with conjuncts, loanwords, a question and names).
+(`data/models/bakeoff/e51/lines_hi.json`; numbers spelled out, with conjuncts, loanwords, a question and names).
 
 | Field | Value |
 |---|---|
@@ -1013,7 +1013,7 @@ On all 12 lines (`scores-large-*.json`), WER means are 0.107–0.134 for Kokoro 
 small listener scores every voice 0.30–0.42 (`scores-small.json`), so it is too weak to judge Hindi and must not gate a
 Hindi dub. **Verdict on the numbers:** Kokoro already answers its own open question (four usable Hindi voices, hm_omega
 the clearest), and ZONOS3-Mini does not beat it on intelligibility. ZONOS3 could still win on naturalness or voice
-cloning, which only the operator's ear can judge: `data/models/zonos3-mini/e51/compare/<engine>-<voice>.wav`.
+cloning, which only the operator's ear can judge: `data/models/bakeoff/e51/compare/<engine>-<voice>.wav`.
 
 ### E52 result (2026-12-03): ACE-Step 1.5 makes clean instrumental beds in seconds, but they do not loop
 
