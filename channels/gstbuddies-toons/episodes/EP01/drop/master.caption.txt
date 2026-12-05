@@ -1,0 +1,9 @@
+{
+  "title": "Mahesh Said 'I'll Pay Later.' His Tax Credit Heard.",
+  "description": "Mahesh Said 'I'll Pay Later.' His Tax Credit Heard.\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, wan-2.2-5b-ti2v, kokoro-82m).",
+  "caption": "Mahesh Said 'I'll Pay Later.' His Tax Credit Heard.\n\nMade with AI: picture and voice are generated (flux2-klein-4b, kenburns, wan-2.2-5b-ti2v, kokoro-82m).",
+  "hashtags": [],
+  "privacy": "unlisted",
+  "synthetic": true,
+  "hook": "Mahesh Said 'I'll Pay Later.' His Tax Credit Heard."
+}

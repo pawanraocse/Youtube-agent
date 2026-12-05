@@ -1,0 +1,50 @@
+{
+  "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+  ],
+  "wer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.053,
+    0.067,
+    0.0,
+    0.25,
+    0.0,
+    0.0
+  ],
+  "revoiced": [
+    {
+      "chunk": 18,
+      "wer": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  ],
+  "advisory": [
+    "duration: chunk 1 speaks at 198 wpm, band is 120-185",
+    "duration: chunk 3 speaks at 198 wpm, band is 120-185",
+    "duration: chunk 4 speaks at 193 wpm, band is 120-185",
+    "duration: chunk 10 speaks at 191 wpm, band is 120-185",
+    "duration: chunk 11 speaks at 103 wpm, band is 120-185",
+    "duration: chunk 12 speaks at 201 wpm, band is 120-185",
+    "duration: chunk 14 speaks at 201 wpm, band is 120-185",
+    "duration: chunk 20 speaks at 194 wpm, band is 120-185"
+  ]
+}

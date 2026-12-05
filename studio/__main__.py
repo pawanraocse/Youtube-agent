@@ -166,7 +166,10 @@ def _resolve(episode: str) -> tuple[Store, dict, Format, Pack, Path]:
     _, _, tail = ec["series_id"].rpartition("-s")
     season = int(tail) if tail.isdigit() else 1
     root = episode_paths(ec["channel_id"], season, ec["number"])[2]
-    return store, ec, Format.load(ec["format"]), Pack.load(ec["pack"]), root
+    # The channel's opt-ins, as `run` applies them: a brief and its checks must judge the
+    # episode by the format it renders with (a raised hero budget, a chosen voice).
+    fmt = ChannelPolicy.load(ROOT / "channels" / ec["channel_id"]).apply(Format.load(ec["format"]))
+    return store, ec, fmt, Pack.load(ec["pack"]), root
 
 
 def _spec(stage_value: str):

@@ -1,0 +1,682 @@
+[
+  {
+    "word": "Six",
+    "start": 0.0,
+    "end": 0.2
+  },
+  {
+    "word": "months",
+    "start": 0.2,
+    "end": 0.44
+  },
+  {
+    "word": "unpaid,",
+    "start": 0.44,
+    "end": 0.92
+  },
+  {
+    "word": "and",
+    "start": 1.14,
+    "end": 1.19
+  },
+  {
+    "word": "it",
+    "start": 1.19,
+    "end": 1.28
+  },
+  {
+    "word": "costs",
+    "start": 1.28,
+    "end": 1.5
+  },
+  {
+    "word": "me",
+    "start": 1.5,
+    "end": 1.68
+  },
+  {
+    "word": "nothing!",
+    "start": 1.68,
+    "end": 1.92
+  },
+  {
+    "word": "It's",
+    "start": 2.703,
+    "end": 2.863
+  },
+  {
+    "word": "costing",
+    "start": 2.863,
+    "end": 3.203
+  },
+  {
+    "word": "you",
+    "start": 3.203,
+    "end": 3.383
+  },
+  {
+    "word": "tax!",
+    "start": 3.383,
+    "end": 3.763
+  },
+  {
+    "word": "Your",
+    "start": 4.319,
+    "end": 4.459
+  },
+  {
+    "word": "tax",
+    "start": 4.459,
+    "end": 4.819
+  },
+  {
+    "word": "credit,",
+    "start": 4.819,
+    "end": 5.119
+  },
+  {
+    "word": "Mahesh-ji.",
+    "start": 5.239,
+    "end": 5.759
+  },
+  {
+    "word": "Unpaid",
+    "start": 6.318,
+    "end": 6.698
+  },
+  {
+    "word": "past",
+    "start": 6.698,
+    "end": 7.058
+  },
+  {
+    "word": "a",
+    "start": 7.058,
+    "end": 7.218
+  },
+  {
+    "word": "hundred",
+    "start": 7.218,
+    "end": 7.478
+  },
+  {
+    "word": "and",
+    "start": 7.478,
+    "end": 7.698
+  },
+  {
+    "word": "eighty",
+    "start": 7.698,
+    "end": 7.938
+  },
+  {
+    "word": "days",
+    "start": 7.938,
+    "end": 8.338
+  },
+  {
+    "word": "from",
+    "start": 8.338,
+    "end": 8.538
+  },
+  {
+    "word": "the",
+    "start": 8.538,
+    "end": 8.678
+  },
+  {
+    "word": "invoice.",
+    "start": 8.678,
+    "end": 8.938
+  },
+  {
+    "word": "A",
+    "start": 9.618,
+    "end": 9.758
+  },
+  {
+    "word": "hundred",
+    "start": 9.758,
+    "end": 10.018
+  },
+  {
+    "word": "and",
+    "start": 10.018,
+    "end": 10.178
+  },
+  {
+    "word": "eighty",
+    "start": 10.178,
+    "end": 10.318
+  },
+  {
+    "word": "days?",
+    "start": 10.318,
+    "end": 10.658
+  },
+  {
+    "word": "That's",
+    "start": 10.938,
+    "end": 11.158
+  },
+  {
+    "word": "last",
+    "start": 11.158,
+    "end": 11.358
+  },
+  {
+    "word": "Holi!",
+    "start": 11.358,
+    "end": 11.738
+  },
+  {
+    "word": "That",
+    "start": 12.449,
+    "end": 12.629
+  },
+  {
+    "word": "credit",
+    "start": 12.629,
+    "end": 12.889
+  },
+  {
+    "word": "goes",
+    "start": 12.889,
+    "end": 13.169
+  },
+  {
+    "word": "back,",
+    "start": 13.169,
+    "end": 13.489
+  },
+  {
+    "word": "with",
+    "start": 13.629,
+    "end": 13.729
+  },
+  {
+    "word": "interest.",
+    "start": 13.729,
+    "end": 13.969
+  },
+  {
+    "word": "The",
+    "start": 14.79,
+    "end": 14.89
+  },
+  {
+    "word": "portal",
+    "start": 14.89,
+    "end": 15.13
+  },
+  {
+    "word": "never",
+    "start": 15.13,
+    "end": 15.45
+  },
+  {
+    "word": "warned",
+    "start": 15.45,
+    "end": 15.79
+  },
+  {
+    "word": "me!",
+    "start": 15.79,
+    "end": 15.97
+  },
+  {
+    "word": "The",
+    "start": 16.576,
+    "end": 16.716
+  },
+  {
+    "word": "portal",
+    "start": 16.716,
+    "end": 17.016
+  },
+  {
+    "word": "never",
+    "start": 17.016,
+    "end": 17.336
+  },
+  {
+    "word": "sees",
+    "start": 17.336,
+    "end": 17.776
+  },
+  {
+    "word": "when",
+    "start": 17.776,
+    "end": 18.096
+  },
+  {
+    "word": "you",
+    "start": 18.096,
+    "end": 18.256
+  },
+  {
+    "word": "pay",
+    "start": 18.256,
+    "end": 18.456
+  },
+  {
+    "word": "a",
+    "start": 18.456,
+    "end": 18.576
+  },
+  {
+    "word": "supplier.",
+    "start": 18.576,
+    "end": 18.896
+  },
+  {
+    "word": "Your",
+    "start": 19.556,
+    "end": 19.716
+  },
+  {
+    "word": "Tally",
+    "start": 19.716,
+    "end": 20.056
+  },
+  {
+    "word": "or",
+    "start": 20.056,
+    "end": 20.316
+  },
+  {
+    "word": "Busy",
+    "start": 20.316,
+    "end": 20.616
+  },
+  {
+    "word": "ledger",
+    "start": 20.616,
+    "end": 20.956
+  },
+  {
+    "word": "does.",
+    "start": 20.956,
+    "end": 21.156
+  },
+  {
+    "word": "This",
+    "start": 21.704,
+    "end": 21.864
+  },
+  {
+    "word": "dusty",
+    "start": 21.864,
+    "end": 22.184
+  },
+  {
+    "word": "old",
+    "start": 22.184,
+    "end": 22.364
+  },
+  {
+    "word": "book",
+    "start": 22.364,
+    "end": 22.564
+  },
+  {
+    "word": "knew?",
+    "start": 22.564,
+    "end": 22.784
+  },
+  {
+    "word": "Wait,",
+    "start": 23.618,
+    "end": 23.758
+  },
+  {
+    "word": "I",
+    "start": 23.878,
+    "end": 23.928
+  },
+  {
+    "word": "pay",
+    "start": 23.928,
+    "end": 24.098
+  },
+  {
+    "word": "everybody",
+    "start": 24.098,
+    "end": 24.378
+  },
+  {
+    "word": "later!",
+    "start": 24.378,
+    "end": 24.778
+  },
+  {
+    "word": "I'll",
+    "start": 25.404,
+    "end": 25.564
+  },
+  {
+    "word": "be",
+    "start": 25.564,
+    "end": 25.644
+  },
+  {
+    "word": "reading",
+    "start": 25.644,
+    "end": 25.904
+  },
+  {
+    "word": "this",
+    "start": 25.904,
+    "end": 26.144
+  },
+  {
+    "word": "till",
+    "start": 26.144,
+    "end": 26.304
+  },
+  {
+    "word": "Diwali!",
+    "start": 26.304,
+    "end": 26.684
+  },
+  {
+    "word": "I'm",
+    "start": 27.617,
+    "end": 27.777
+  },
+  {
+    "word": "Ginni,",
+    "start": 27.777,
+    "end": 28.117
+  },
+  {
+    "word": "from",
+    "start": 28.417,
+    "end": 28.477
+  },
+  {
+    "word": "GSTBuddies!",
+    "start": 28.477,
+    "end": 29.357
+  },
+  {
+    "word": "Upload",
+    "start": 29.787,
+    "end": 30.147
+  },
+  {
+    "word": "your",
+    "start": 30.147,
+    "end": 30.227
+  },
+  {
+    "word": "Tally",
+    "start": 30.227,
+    "end": 30.587
+  },
+  {
+    "word": "or",
+    "start": 30.587,
+    "end": 30.827
+  },
+  {
+    "word": "Busy",
+    "start": 30.827,
+    "end": 31.127
+  },
+  {
+    "word": "export,",
+    "start": 31.127,
+    "end": 31.447
+  },
+  {
+    "word": "I'll",
+    "start": 31.927,
+    "end": 32.067
+  },
+  {
+    "word": "read",
+    "start": 32.067,
+    "end": 32.247
+  },
+  {
+    "word": "it.",
+    "start": 32.247,
+    "end": 32.427
+  },
+  {
+    "word": "Found",
+    "start": 32.831,
+    "end": 33.031
+  },
+  {
+    "word": "them:",
+    "start": 33.031,
+    "end": 33.251
+  },
+  {
+    "word": "bills",
+    "start": 33.591,
+    "end": 33.831
+  },
+  {
+    "word": "past",
+    "start": 33.831,
+    "end": 34.171
+  },
+  {
+    "word": "a",
+    "start": 34.171,
+    "end": 34.351
+  },
+  {
+    "word": "hundred",
+    "start": 34.351,
+    "end": 34.591
+  },
+  {
+    "word": "and",
+    "start": 34.591,
+    "end": 34.791
+  },
+  {
+    "word": "eighty",
+    "start": 34.791,
+    "end": 34.931
+  },
+  {
+    "word": "days.",
+    "start": 34.931,
+    "end": 35.291
+  },
+  {
+    "word": "Here's",
+    "start": 35.79,
+    "end": 36.03
+  },
+  {
+    "word": "the",
+    "start": 36.03,
+    "end": 36.13
+  },
+  {
+    "word": "credit",
+    "start": 36.13,
+    "end": 36.29
+  },
+  {
+    "word": "to",
+    "start": 36.29,
+    "end": 36.51
+  },
+  {
+    "word": "reverse,",
+    "start": 36.51,
+    "end": 36.85
+  },
+  {
+    "word": "and",
+    "start": 37.33,
+    "end": 37.47
+  },
+  {
+    "word": "the",
+    "start": 37.47,
+    "end": 37.57
+  },
+  {
+    "word": "interest,",
+    "start": 37.57,
+    "end": 37.91
+  },
+  {
+    "word": "roughly.",
+    "start": 38.13,
+    "end": 38.29
+  },
+  {
+    "word": "Roughly.",
+    "start": 38.877,
+    "end": 39.297
+  },
+  {
+    "word": "I'll",
+    "start": 39.397,
+    "end": 39.497
+  },
+  {
+    "word": "check",
+    "start": 39.497,
+    "end": 39.697
+  },
+  {
+    "word": "before",
+    "start": 39.697,
+    "end": 39.957
+  },
+  {
+    "word": "filing.",
+    "start": 39.957,
+    "end": 40.317
+  },
+  {
+    "word": "Pay",
+    "start": 40.919,
+    "end": 41.179
+  },
+  {
+    "word": "him,",
+    "start": 41.179,
+    "end": 41.519
+  },
+  {
+    "word": "and",
+    "start": 41.759,
+    "end": 41.839
+  },
+  {
+    "word": "you",
+    "start": 41.839,
+    "end": 41.979
+  },
+  {
+    "word": "can",
+    "start": 41.979,
+    "end": 42.139
+  },
+  {
+    "word": "claim",
+    "start": 42.139,
+    "end": 42.399
+  },
+  {
+    "word": "the",
+    "start": 42.399,
+    "end": 42.599
+  },
+  {
+    "word": "credit",
+    "start": 42.599,
+    "end": 42.859
+  },
+  {
+    "word": "again.",
+    "start": 42.859,
+    "end": 43.239
+  },
+  {
+    "word": "Paid!",
+    "start": 43.985,
+    "end": 44.225
+  },
+  {
+    "word": "Credit,",
+    "start": 44.285,
+    "end": 44.445
+  },
+  {
+    "word": "come",
+    "start": 44.565,
+    "end": 44.645
+  },
+  {
+    "word": "home!",
+    "start": 44.645,
+    "end": 44.845
+  },
+  {
+    "word": "One",
+    "start": 45.493,
+    "end": 45.693
+  },
+  {
+    "word": "small",
+    "start": 45.693,
+    "end": 45.973
+  },
+  {
+    "word": "question.",
+    "start": 45.973,
+    "end": 46.353
+  },
+  {
+    "word": "Is",
+    "start": 47.065,
+    "end": 47.245
+  },
+  {
+    "word": "that",
+    "start": 47.245,
+    "end": 47.465
+  },
+  {
+    "word": "bill",
+    "start": 47.465,
+    "end": 47.725
+  },
+  {
+    "word": "even",
+    "start": 47.725,
+    "end": 48.085
+  },
+  {
+    "word": "showing",
+    "start": 48.085,
+    "end": 48.425
+  },
+  {
+    "word": "on",
+    "start": 48.425,
+    "end": 48.685
+  },
+  {
+    "word": "your",
+    "start": 48.685,
+    "end": 48.845
+  },
+  {
+    "word": "2B?",
+    "start": 48.845,
+    "end": 49.285
+  }
+]

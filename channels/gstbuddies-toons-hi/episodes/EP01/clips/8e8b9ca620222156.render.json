@@ -1,0 +1,101 @@
+{
+ "renderer": "wan-2.2-i2v-a14b",
+ "version": "wan-a14b-q4km-lightning4-1+rife-30fps-1",
+ "seed": 2166906111,
+ "take": 0,
+ "duration_ms": 2100,
+ "fallback": null,
+ "render": {
+  "frames": 33,
+  "native_fps": 16,
+  "native_size": [
+   480,
+   832
+  ],
+  "wall_s": 653.9,
+  "peaks": {
+   "encode": {
+    "name": "a14b-encode",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 14.0,
+    "peak_vram_mib": 6778.0,
+    "peak_power_w": 21.2,
+    "peak_gpu_temp_c": 50.0,
+    "mean_busy_util_pct": 10.0,
+    "min_memavailable_mib": 17065.0,
+    "peak_sys_ram_used_mib": 2937.0,
+    "cgroup_peak_mib": 6505.0,
+    "cgroup_peak_anon_mib": 1127.0,
+    "cgroup_peak_swap_mib": 0.0,
+    "peak_disk_read_mb_s": 1037.0,
+    "mean_disk_read_mb_s": 379.0,
+    "samples_over_300": 5.0
+   },
+   "high": {
+    "name": "a14b-high",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 101.0,
+    "peak_vram_mib": 5690.0,
+    "peak_power_w": 58.04,
+    "peak_gpu_temp_c": 69.0,
+    "mean_busy_util_pct": 59.0,
+    "min_memavailable_mib": 10426.0,
+    "peak_sys_ram_used_mib": 9576.0,
+    "cgroup_peak_mib": 14478.0,
+    "cgroup_peak_anon_mib": 7851.0,
+    "cgroup_peak_swap_mib": 51.0,
+    "peak_disk_read_mb_s": 436.0,
+    "mean_disk_read_mb_s": 97.0,
+    "samples_over_300": 10.0
+   },
+   "low": {
+    "name": "a14b-low",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 94.0,
+    "peak_vram_mib": 5696.0,
+    "peak_power_w": 93.98,
+    "peak_gpu_temp_c": 68.0,
+    "mean_busy_util_pct": 76.0,
+    "min_memavailable_mib": 10500.0,
+    "peak_sys_ram_used_mib": 9502.0,
+    "cgroup_peak_mib": 15125.0,
+    "cgroup_peak_anon_mib": 7872.0,
+    "cgroup_peak_swap_mib": 0.0,
+    "peak_disk_read_mb_s": 544.0,
+    "mean_disk_read_mb_s": 108.0,
+    "samples_over_300": 10.0
+   }
+  },
+  "conditioning": "data/cache/wan-a14b/cond/b97cca5577110271"
+ },
+ "retime": {
+  "frames_in": 33,
+  "frames_out": 62,
+  "interpolated": 56,
+  "src_fps": 16.0,
+  "fps": 30.0,
+  "seconds": 1.8,
+  "peak_vram_mib_torch": 402,
+  "peaks": {
+   "name": "rife",
+   "exit": 0.0,
+   "killed": 0.0,
+   "wall_s": 4.0,
+   "peak_vram_mib": "",
+   "peak_power_w": 8.26,
+   "peak_gpu_temp_c": 60.0,
+   "mean_busy_util_pct": 0.0,
+   "min_memavailable_mib": 16950.0,
+   "peak_sys_ram_used_mib": 3052.0,
+   "cgroup_peak_mib": 0.0,
+   "cgroup_peak_anon_mib": 0.0,
+   "cgroup_peak_swap_mib": 0.0,
+   "peak_disk_read_mb_s": 0.0,
+   "mean_disk_read_mb_s": 0.0,
+   "samples_over_300": 0.0
+  }
+ }
+}

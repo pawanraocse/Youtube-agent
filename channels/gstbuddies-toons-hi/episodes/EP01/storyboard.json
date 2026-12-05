@@ -1,0 +1,358 @@
+{
+  "treatment": {
+    "structure": "problem_solution",
+    "opening": "picture",
+    "ending": "open_question",
+    "host_share": "mostly_cutaway",
+    "cutaway": "object",
+    "rhythm": "punchy"
+  },
+  "style": "A frame from a warm family 3D animated feature, soft global illumination, expressive stylised characters with large eyes, rich saturated colour, warm saffron and cream afternoon light inside a cluttered Indian hardware shop, gentle shallow depth of field, no text or lettering anywhere",
+  "negative": "text, watermark, logo, lettering, numbers, screen, monitor, phone, user interface, banknotes, extra fingers, deformed hands, blurry, child, toddler",
+  "music_mood": "upbeat",
+  "music": null,
+  "sfx": true,
+  "ambience": "interior",
+  "shots": [
+    {
+      "chunk": 0,
+      "prompt": "Behind a worn wooden shop counter stacked with brass taps and coiled rope, Mahesh stands with a crumpled plain paper slip in one hand, a thick red cloth-bound ledger book on the counter in front of him, and Ginni peeking up from behind the ledger with its magnifying glass raised; only Mahesh and Ginni, no other people. Mahesh talks breezily, waves the slip in one slow carefree flourish and tucks it under the ledger, while Ginni's big eyes slowly widen. Tall vertical frame, Mahesh centred, open space above and below, warm afternoon sunbeams through the shop door",
+      "character_ids": [
+        "mahesh",
+        "ginni"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 1,
+      "prompt": "Ginni alone just behind the edge of the thick red cloth-bound ledger on the wooden counter, magnifying glass in its mitten, paint tins on shelves softly blurred behind, no other people. Ginni pops up over the ledger and thrusts the magnifying glass forward as it cries out, eyes going enormous with alarm, a small burst of teal sparkle around it. Tall vertical frame, Ginni centred with room above and below, comic shock pose",
+      "character_ids": [
+        "ginni"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 2,
+      "prompt": "Meera in the open doorway of the shop, a closed folder tucked under her arm, bright afternoon light from the empty street behind her, hanging steel buckets and rope coils framing the doorway; only Meera, no other people. Meera takes two unhurried steps into the shop, speaking as she lifts her free hand in a calm greeting, one eyebrow arching in amusement. Tall vertical frame, Meera centred full figure, open space above and below",
+      "character_ids": [
+        "meera"
+      ],
+      "framing": "wide",
+      "camera": "drift",
+      "motion": "aivideo",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 3,
+      "prompt": "Meera standing at the wooden counter beside the closed thick red cloth-bound ledger, warm sunlight slanting across the counter and dust motes hanging in the air, no other people. Meera speaks with a patient half-smile, lays one finger on the ledger's cover and taps it slowly twice, glancing up knowingly. Tall vertical frame, Meera centred, room above and below",
+      "character_ids": [
+        "meera"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 4,
+      "prompt": "Mahesh alone in the shop, his face framed by drifting clouds of pink, green and yellow festival colour powder, bright smudges of colour on his cheeks, no other people. As he speaks his jaw drops and he leans slowly back in comic astonishment, eyes popping, while the coloured powder swirls gently around him. Tall vertical frame, Mahesh's face centred with room above and below, vivid saturated colour",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "close",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 5,
+      "prompt": "Mahesh alone leaning over the wooden counter beside the open thick red ledger, a slowly turning ceiling fan above, no other people. A little flock of glowing golden orbs lifts slowly out of the ledger and floats upward, and Mahesh stretches one arm up after them, grabbing at the air and missing, his face falling. Tall vertical frame, Mahesh centred low with the orbs rising into the open space above, comic slapstick energy",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 6,
+      "prompt": "Mahesh alone behind his counter in the cluttered hardware shop: shelves of paint tins, stacked pipes, coiled ropes and hanging buckets all around, no other people. Mahesh shouts in loud indignation and throws both hands up in the air, shaking them at the ceiling. Tall vertical frame, Mahesh centred, open space above and below",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "wide",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 7,
+      "prompt": "Meera alone in soft window light, the shop shelves melting into bokeh behind her, no other people. Meera speaks calmly, gently shaking her head as she raises one open palm in a slow reassuring gesture, a warm patient look on her face. Tall vertical frame, Meera centred with room above and below",
+      "character_ids": [
+        "meera"
+      ],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 8,
+      "prompt": "Detail on the wooden counter: the thick red cloth-bound ledger lit by a single shaft of afternoon sunlight like a spotlight, Meera's hand resting lightly on its cover, no other people. Meera's hand slowly slides across the cover and taps the ledger once, and the dust in the sunbeam swirls up and glitters. Tall vertical frame, the ledger centred with deep shadow above and below",
+      "character_ids": [
+        "meera"
+      ],
+      "framing": "insert",
+      "camera": "tilt_down",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 9,
+      "prompt": "Mahesh alone at the counter, his face close to the thick red cloth-bound ledger, no other people. Mahesh slowly leans in nose to cover, narrowing his eyes in deep suspicion, then one bushy eyebrow shoots up as he mutters to the book, a little dust puffing off its cover. Tall vertical frame, his face and the ledger centred, room above and below, comic side-eye",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 10,
+      "prompt": "Mahesh alone in front of shelves crammed floor to ceiling with goods from countless suppliers: paint tins, pipes, ropes, buckets, tool boxes, no other people. As the realisation lands Mahesh slowly raises both hands to his cheeks, eyes widening in horror, and turns his head to stare at the towering shelves. Tall vertical frame, Mahesh centred, shelves towering into the space above",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 11,
+      "prompt": "Night in the empty shop during the festival of lights: Mahesh alone, slumped and half buried under a pile of open thick red ledgers, glasses askew, rows of little clay oil lamps glowing along the counter and warm string lights in the doorway, no other people. Mahesh groans as he speaks, wearily lifts one open ledger off his chest and lets it flop back down, the lamp flames flickering. Tall vertical frame, Mahesh centred in the pile, lamp glow below and darkness above",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "wide",
+      "camera": "tilt_down",
+      "motion": "aivideo",
+      "transition": "dip_black",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": "night",
+      "take": 0
+    },
+    {
+      "chunk": 12,
+      "prompt": "Ginni alone behind a stack of red ledgers on the counter, the warm shop softly blurred behind, no other people. Ginni rises slowly up from behind the stack in a soft burst of teal sparkle, waving one mitten hello and bobbing in the air as it introduces itself, beaming with confidence. Tall vertical frame, Ginni centred with open space above and below, a cheerful hero entrance",
+      "character_ids": [
+        "ginni"
+      ],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "transition": "dissolve",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 13,
+      "prompt": "Ginni alone hovering over the open thick red ledger on the counter, magnifying glass in its mitten, no other people. As Ginni speaks it tilts its whole body to peer through the magnifying glass, and the pages riffle up by themselves in a gentle swirl of teal light that flows like a ribbon into the lens. Tall vertical frame, Ginni centred above the ledger, magical glow, room above and below",
+      "character_ids": [
+        "ginni"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 14,
+      "prompt": "Ginni alone, floating just above the shop counter, holding a small bundle of crumpled plain paper slips glowing teal in its own two stubby mittens, the warm empty shop softly blurred behind, no other people. Like a magician revealing a trick, Ginni lifts the slips high and spreads them into a fan, bobbing up in triumph with sparkling eyes as it speaks. Tall vertical frame, Ginni centred in front, open space above and below",
+      "character_ids": [
+        "ginni"
+      ],
+      "framing": "medium",
+      "camera": "pull_out",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 15,
+      "prompt": "Ginni alone against the warm blurred shop, a large golden orb balanced on one stubby mitten and a smaller teal orb on the other, no other people. As it speaks Ginni wobbles like a careful juggler, tilting its whole body slowly side to side to keep the orbs level. Tall vertical frame, Ginni centred, room above and below",
+      "character_ids": [
+        "ginni"
+      ],
+      "framing": "close",
+      "camera": "drift",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 16,
+      "prompt": "Meera standing in the shop with her navy folder held open in one hand, Ginni floating at her shoulder holding up a golden orb and a teal orb; only Meera and Ginni, no other people. Meera leans in and peers over the top of her glasses at the orbs, one eyebrow raised, then gives a small firm nod as she speaks, while Ginni bobs hopefully. Tall vertical frame, Meera centred with Ginni at her shoulder, room above and below",
+      "character_ids": [
+        "meera",
+        "ginni"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 17,
+      "prompt": "Meera and Mahesh just inside the bright open shop doorway, sunlight pouring in from the empty street; only Meera and Mahesh, no other people. Meera speaks and points toward the street with an open hand, and Mahesh, a folded plain paper slip clutched in his fist, nods eagerly and hurries past her toward the door. Tall vertical frame, the doorway centred, both figures in it, open space above and below",
+      "character_ids": [
+        "meera",
+        "mahesh"
+      ],
+      "framing": "wide",
+      "camera": "pan_left",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 18,
+      "prompt": "Mahesh alone in the bright open shop doorway, warm sunlight from the empty street behind him, no other people. Mahesh flings his arms wide in joy and calls out as a flock of glowing golden orbs swoops slowly back down toward him like homing birds, marigold petals tumbling through the air. Tall vertical frame, Mahesh centred, orbs filling the space above",
+      "character_ids": [
+        "mahesh"
+      ],
+      "framing": "medium",
+      "camera": "tilt_up",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 19,
+      "prompt": "Meera alone leaning on the wooden counter, warm light catching the rim of her glasses, no other people. With a sly gentle smile Meera slowly raises a single finger as she speaks, tilting her head, calm and amused. Tall vertical frame, Meera centred with room above and below",
+      "character_ids": [
+        "meera"
+      ],
+      "framing": "close",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    },
+    {
+      "chunk": 20,
+      "prompt": "Mahesh and Ginni side by side in the shop, Mahesh grinning with his arms half raised, a single golden orb hanging in the air above his head; only Mahesh and Ginni, no other people. Mahesh's grin slowly fades into worry as he lowers his arms, while Ginni beside him slowly turns its whole body to look up at him with wide, worried eyes. Tall vertical frame, both centred, the orb hanging in the open space above, a held comic beat",
+      "character_ids": [
+        "mahesh",
+        "ginni"
+      ],
+      "framing": "medium",
+      "camera": "push_in",
+      "motion": "aivideo",
+      "transition": "cut",
+      "asset": null,
+      "chart": null,
+      "drawn": null,
+      "ambience": null,
+      "take": 0
+    }
+  ]
+}

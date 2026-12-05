@@ -1,0 +1,19 @@
+# GSTBuddies (https://gstbuddies.com/, repo /home/pawan/personal/gst-buddy) cartoon marketing shorts in Hindi, operator 2026-12-03.
+# Not gstbuddy.com, an unrelated site. Separate from channels/gstbuddy, whose look is photographic and audience CAs.
+lock_policy: manual
+kind: faceless                       # vertical ~1-minute short; run with --pack product
+art_style: animated-3d               # cartoon cast, preset in styles/art.yaml
+caption_style: bold-stroke
+platforms: [youtube_shorts, instagram_reels]
+visibility: unlisted
+# Cartoon characters, not a real person's face, so no identity reference check.
+require_identity_check: false
+monetised: false                     # paid for by the product, not ad revenue
+# Closing card drawn in code after the story, with the product pack's disclaimer under it.
+end_card: {title: GSTBuddies, url: gstbuddies.com, seconds: 3}
+# Every shot animated (Wan 2.2), not stills with a camera move: operator 2026-12-04, Hindi pilot
+# first. About 5 GPU-minutes per shot, so ~1.8 h of B6 for a 21-shot episode.
+hero_shot_budget: 21
+# TI2V-5B made 49 frames slowed to fill each shot and read as stills (operator 2026-12-05);
+# A14B gives real motion, 69 frames at 16 fps, so no shot here needs slowing.
+hero_video: wan-2.2-i2v-a14b

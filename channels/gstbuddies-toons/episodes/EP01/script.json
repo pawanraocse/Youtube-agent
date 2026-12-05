@@ -1,0 +1,170 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "text": "Six months unpaid, and it costs me nothing!",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "text": "It's costing you tax!",
+    "pause_ms": 1000,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b2_promise",
+    "text": "Your tax credit, Mahesh-ji.",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b2_promise",
+    "text": "Unpaid past a hundred and eighty days from the invoice.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s10",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b2_promise",
+    "text": "A hundred and eighty days? That's last Holi!",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b2_promise",
+    "text": "That credit goes back, with interest.",
+    "pause_ms": 700,
+    "needs_citation": true,
+    "source_id": "s11",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "text": "The portal never warned me!",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "text": "The portal never sees when you pay a supplier.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s9",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "text": "Your Tally or Busy ledger does.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s9",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "text": "This dusty old book knew?",
+    "pause_ms": 700,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b4_escalation_how_many",
+    "text": "Wait, I pay everybody later!",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b4_escalation_how_many",
+    "text": "I'll be reading this till Diwali!",
+    "pause_ms": 800,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "I'm Ginni, from GSTBuddies!",
+    "pause_ms": 300,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "Upload your Tally or Busy export, I'll read it.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s3",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "Found them: bills past a hundred and eighty days.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s1",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "Here's the credit to reverse, and the interest, roughly.",
+    "pause_ms": 350,
+    "needs_citation": true,
+    "source_id": "s4",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "Roughly. I'll check before filing.",
+    "pause_ms": 300,
+    "needs_citation": true,
+    "source_id": "s4",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "text": "Pay him, and you can claim the credit again.",
+    "pause_ms": 700,
+    "needs_citation": true,
+    "source_id": "s10",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "text": "Paid! Credit, come home!",
+    "pause_ms": 500,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "text": "One small question.",
+    "pause_ms": 1000,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "text": "Is that bill even showing on your 2B?",
+    "pause_ms": 1500,
+    "needs_citation": false,
+    "source_id": null,
+    "speaker": "meera"
+  }
+]

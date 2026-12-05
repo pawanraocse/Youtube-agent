@@ -1,0 +1,2178 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.2,
+    "lines": [
+      "SIX"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "SIX",
+        "start": 0.0
+      }
+    ]
+  },
+  {
+    "start": 0.2,
+    "end": 0.44,
+    "lines": [
+      "MONTHS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "MONTHS",
+        "start": 0.2
+      }
+    ]
+  },
+  {
+    "start": 0.44,
+    "end": 1.14,
+    "lines": [
+      "UNPAID"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "UNPAID",
+        "start": 0.44
+      }
+    ]
+  },
+  {
+    "start": 1.14,
+    "end": 1.19,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 1.14
+      }
+    ]
+  },
+  {
+    "start": 1.19,
+    "end": 1.28,
+    "lines": [
+      "IT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "IT",
+        "start": 1.19
+      }
+    ]
+  },
+  {
+    "start": 1.28,
+    "end": 1.5,
+    "lines": [
+      "COSTS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "COSTS",
+        "start": 1.28
+      }
+    ]
+  },
+  {
+    "start": 1.5,
+    "end": 1.68,
+    "lines": [
+      "ME"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ME",
+        "start": 1.5
+      }
+    ]
+  },
+  {
+    "start": 1.68,
+    "end": 1.92,
+    "lines": [
+      "NOTHING!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "NOTHING!",
+        "start": 1.68
+      }
+    ]
+  },
+  {
+    "start": 2.703,
+    "end": 2.863,
+    "lines": [
+      "IT'S"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "IT'S",
+        "start": 2.703
+      }
+    ]
+  },
+  {
+    "start": 2.863,
+    "end": 3.203,
+    "lines": [
+      "COSTING"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "COSTING",
+        "start": 2.863
+      }
+    ]
+  },
+  {
+    "start": 3.203,
+    "end": 3.383,
+    "lines": [
+      "YOU"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOU",
+        "start": 3.203
+      }
+    ]
+  },
+  {
+    "start": 3.383,
+    "end": 4.319,
+    "lines": [
+      "TAX!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TAX!",
+        "start": 3.383
+      }
+    ]
+  },
+  {
+    "start": 4.319,
+    "end": 4.459,
+    "lines": [
+      "YOUR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOUR",
+        "start": 4.319
+      }
+    ]
+  },
+  {
+    "start": 4.459,
+    "end": 4.819,
+    "lines": [
+      "TAX"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TAX",
+        "start": 4.459
+      }
+    ]
+  },
+  {
+    "start": 4.819,
+    "end": 5.239,
+    "lines": [
+      "CREDIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CREDIT",
+        "start": 4.819
+      }
+    ]
+  },
+  {
+    "start": 5.239,
+    "end": 6.318,
+    "lines": [
+      "MAHESH-JI"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "MAHESH-JI",
+        "start": 5.239
+      }
+    ]
+  },
+  {
+    "start": 6.318,
+    "end": 6.698,
+    "lines": [
+      "UNPAID"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "UNPAID",
+        "start": 6.318
+      }
+    ]
+  },
+  {
+    "start": 6.698,
+    "end": 7.058,
+    "lines": [
+      "PAST"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAST",
+        "start": 6.698
+      }
+    ]
+  },
+  {
+    "start": 7.058,
+    "end": 7.218,
+    "lines": [
+      "A"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "A",
+        "start": 7.058
+      }
+    ]
+  },
+  {
+    "start": 7.218,
+    "end": 7.478,
+    "lines": [
+      "HUNDRED"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HUNDRED",
+        "start": 7.218
+      }
+    ]
+  },
+  {
+    "start": 7.478,
+    "end": 7.698,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 7.478
+      }
+    ]
+  },
+  {
+    "start": 7.698,
+    "end": 7.938,
+    "lines": [
+      "EIGHTY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EIGHTY",
+        "start": 7.698
+      }
+    ]
+  },
+  {
+    "start": 7.938,
+    "end": 8.338,
+    "lines": [
+      "DAYS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DAYS",
+        "start": 7.938
+      }
+    ]
+  },
+  {
+    "start": 8.338,
+    "end": 8.538,
+    "lines": [
+      "FROM"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "FROM",
+        "start": 8.338
+      }
+    ]
+  },
+  {
+    "start": 8.538,
+    "end": 8.678,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 8.538
+      }
+    ]
+  },
+  {
+    "start": 8.678,
+    "end": 8.938,
+    "lines": [
+      "INVOICE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "INVOICE",
+        "start": 8.678
+      }
+    ]
+  },
+  {
+    "start": 9.618,
+    "end": 9.758,
+    "lines": [
+      "A"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "A",
+        "start": 9.618
+      }
+    ]
+  },
+  {
+    "start": 9.758,
+    "end": 10.018,
+    "lines": [
+      "HUNDRED"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HUNDRED",
+        "start": 9.758
+      }
+    ]
+  },
+  {
+    "start": 10.018,
+    "end": 10.178,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 10.018
+      }
+    ]
+  },
+  {
+    "start": 10.178,
+    "end": 10.318,
+    "lines": [
+      "EIGHTY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EIGHTY",
+        "start": 10.178
+      }
+    ]
+  },
+  {
+    "start": 10.318,
+    "end": 10.938,
+    "lines": [
+      "DAYS?"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DAYS?",
+        "start": 10.318
+      }
+    ]
+  },
+  {
+    "start": 10.938,
+    "end": 11.158,
+    "lines": [
+      "THAT'S"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THAT'S",
+        "start": 10.938
+      }
+    ]
+  },
+  {
+    "start": 11.158,
+    "end": 11.358,
+    "lines": [
+      "LAST"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "LAST",
+        "start": 11.158
+      }
+    ]
+  },
+  {
+    "start": 11.358,
+    "end": 11.738,
+    "lines": [
+      "HOLI!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HOLI!",
+        "start": 11.358
+      }
+    ]
+  },
+  {
+    "start": 12.449,
+    "end": 12.629,
+    "lines": [
+      "THAT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THAT",
+        "start": 12.449
+      }
+    ]
+  },
+  {
+    "start": 12.629,
+    "end": 12.889,
+    "lines": [
+      "CREDIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CREDIT",
+        "start": 12.629
+      }
+    ]
+  },
+  {
+    "start": 12.889,
+    "end": 13.169,
+    "lines": [
+      "GOES"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "GOES",
+        "start": 12.889
+      }
+    ]
+  },
+  {
+    "start": 13.169,
+    "end": 13.629,
+    "lines": [
+      "BACK"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BACK",
+        "start": 13.169
+      }
+    ]
+  },
+  {
+    "start": 13.629,
+    "end": 13.729,
+    "lines": [
+      "WITH"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "WITH",
+        "start": 13.629
+      }
+    ]
+  },
+  {
+    "start": 13.729,
+    "end": 13.969,
+    "lines": [
+      "INTEREST"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "INTEREST",
+        "start": 13.729
+      }
+    ]
+  },
+  {
+    "start": 14.79,
+    "end": 14.89,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 14.79
+      }
+    ]
+  },
+  {
+    "start": 14.89,
+    "end": 15.13,
+    "lines": [
+      "PORTAL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PORTAL",
+        "start": 14.89
+      }
+    ]
+  },
+  {
+    "start": 15.13,
+    "end": 15.45,
+    "lines": [
+      "NEVER"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "NEVER",
+        "start": 15.13
+      }
+    ]
+  },
+  {
+    "start": 15.45,
+    "end": 15.79,
+    "lines": [
+      "WARNED"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "WARNED",
+        "start": 15.45
+      }
+    ]
+  },
+  {
+    "start": 15.79,
+    "end": 15.97,
+    "lines": [
+      "ME!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ME!",
+        "start": 15.79
+      }
+    ]
+  },
+  {
+    "start": 16.576,
+    "end": 16.716,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 16.576
+      }
+    ]
+  },
+  {
+    "start": 16.716,
+    "end": 17.016,
+    "lines": [
+      "PORTAL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PORTAL",
+        "start": 16.716
+      }
+    ]
+  },
+  {
+    "start": 17.016,
+    "end": 17.336,
+    "lines": [
+      "NEVER"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "NEVER",
+        "start": 17.016
+      }
+    ]
+  },
+  {
+    "start": 17.336,
+    "end": 17.776,
+    "lines": [
+      "SEES"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "SEES",
+        "start": 17.336
+      }
+    ]
+  },
+  {
+    "start": 17.776,
+    "end": 18.096,
+    "lines": [
+      "WHEN"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "WHEN",
+        "start": 17.776
+      }
+    ]
+  },
+  {
+    "start": 18.096,
+    "end": 18.256,
+    "lines": [
+      "YOU"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOU",
+        "start": 18.096
+      }
+    ]
+  },
+  {
+    "start": 18.256,
+    "end": 18.456,
+    "lines": [
+      "PAY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAY",
+        "start": 18.256
+      }
+    ]
+  },
+  {
+    "start": 18.456,
+    "end": 18.576,
+    "lines": [
+      "A"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "A",
+        "start": 18.456
+      }
+    ]
+  },
+  {
+    "start": 18.576,
+    "end": 18.896,
+    "lines": [
+      "SUPPLIER"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "SUPPLIER",
+        "start": 18.576
+      }
+    ]
+  },
+  {
+    "start": 19.556,
+    "end": 19.716,
+    "lines": [
+      "YOUR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOUR",
+        "start": 19.556
+      }
+    ]
+  },
+  {
+    "start": 19.716,
+    "end": 20.056,
+    "lines": [
+      "TALLY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TALLY",
+        "start": 19.716
+      }
+    ]
+  },
+  {
+    "start": 20.056,
+    "end": 20.316,
+    "lines": [
+      "OR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "OR",
+        "start": 20.056
+      }
+    ]
+  },
+  {
+    "start": 20.316,
+    "end": 20.616,
+    "lines": [
+      "BUSY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BUSY",
+        "start": 20.316
+      }
+    ]
+  },
+  {
+    "start": 20.616,
+    "end": 20.956,
+    "lines": [
+      "LEDGER"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "LEDGER",
+        "start": 20.616
+      }
+    ]
+  },
+  {
+    "start": 20.956,
+    "end": 21.704,
+    "lines": [
+      "DOES"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DOES",
+        "start": 20.956
+      }
+    ]
+  },
+  {
+    "start": 21.704,
+    "end": 21.864,
+    "lines": [
+      "THIS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THIS",
+        "start": 21.704
+      }
+    ]
+  },
+  {
+    "start": 21.864,
+    "end": 22.184,
+    "lines": [
+      "DUSTY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DUSTY",
+        "start": 21.864
+      }
+    ]
+  },
+  {
+    "start": 22.184,
+    "end": 22.364,
+    "lines": [
+      "OLD"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "OLD",
+        "start": 22.184
+      }
+    ]
+  },
+  {
+    "start": 22.364,
+    "end": 22.564,
+    "lines": [
+      "BOOK"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BOOK",
+        "start": 22.364
+      }
+    ]
+  },
+  {
+    "start": 22.564,
+    "end": 22.784,
+    "lines": [
+      "KNEW?"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "KNEW?",
+        "start": 22.564
+      }
+    ]
+  },
+  {
+    "start": 23.618,
+    "end": 23.878,
+    "lines": [
+      "WAIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "WAIT",
+        "start": 23.618
+      }
+    ]
+  },
+  {
+    "start": 23.878,
+    "end": 23.928,
+    "lines": [
+      "I"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "I",
+        "start": 23.878
+      }
+    ]
+  },
+  {
+    "start": 23.928,
+    "end": 24.098,
+    "lines": [
+      "PAY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAY",
+        "start": 23.928
+      }
+    ]
+  },
+  {
+    "start": 24.098,
+    "end": 24.378,
+    "lines": [
+      "EVERYBODY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EVERYBODY",
+        "start": 24.098
+      }
+    ]
+  },
+  {
+    "start": 24.378,
+    "end": 24.778,
+    "lines": [
+      "LATER!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "LATER!",
+        "start": 24.378
+      }
+    ]
+  },
+  {
+    "start": 25.404,
+    "end": 25.564,
+    "lines": [
+      "I'LL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "I'LL",
+        "start": 25.404
+      }
+    ]
+  },
+  {
+    "start": 25.564,
+    "end": 25.644,
+    "lines": [
+      "BE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BE",
+        "start": 25.564
+      }
+    ]
+  },
+  {
+    "start": 25.644,
+    "end": 25.904,
+    "lines": [
+      "READING"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "READING",
+        "start": 25.644
+      }
+    ]
+  },
+  {
+    "start": 25.904,
+    "end": 26.144,
+    "lines": [
+      "THIS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THIS",
+        "start": 25.904
+      }
+    ]
+  },
+  {
+    "start": 26.144,
+    "end": 26.304,
+    "lines": [
+      "TILL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TILL",
+        "start": 26.144
+      }
+    ]
+  },
+  {
+    "start": 26.304,
+    "end": 26.684,
+    "lines": [
+      "DIWALI!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DIWALI!",
+        "start": 26.304
+      }
+    ]
+  },
+  {
+    "start": 27.617,
+    "end": 27.777,
+    "lines": [
+      "I'M"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "I'M",
+        "start": 27.617
+      }
+    ]
+  },
+  {
+    "start": 27.777,
+    "end": 28.417,
+    "lines": [
+      "GINNI"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "GINNI",
+        "start": 27.777
+      }
+    ]
+  },
+  {
+    "start": 28.417,
+    "end": 28.477,
+    "lines": [
+      "FROM"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "FROM",
+        "start": 28.417
+      }
+    ]
+  },
+  {
+    "start": 28.477,
+    "end": 29.787,
+    "lines": [
+      "GSTBUDDIES!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "GSTBUDDIES!",
+        "start": 28.477
+      }
+    ]
+  },
+  {
+    "start": 29.787,
+    "end": 30.147,
+    "lines": [
+      "UPLOAD"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "UPLOAD",
+        "start": 29.787
+      }
+    ]
+  },
+  {
+    "start": 30.147,
+    "end": 30.227,
+    "lines": [
+      "YOUR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOUR",
+        "start": 30.147
+      }
+    ]
+  },
+  {
+    "start": 30.227,
+    "end": 30.587,
+    "lines": [
+      "TALLY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TALLY",
+        "start": 30.227
+      }
+    ]
+  },
+  {
+    "start": 30.587,
+    "end": 30.827,
+    "lines": [
+      "OR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "OR",
+        "start": 30.587
+      }
+    ]
+  },
+  {
+    "start": 30.827,
+    "end": 31.127,
+    "lines": [
+      "BUSY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BUSY",
+        "start": 30.827
+      }
+    ]
+  },
+  {
+    "start": 31.127,
+    "end": 31.927,
+    "lines": [
+      "EXPORT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EXPORT",
+        "start": 31.127
+      }
+    ]
+  },
+  {
+    "start": 31.927,
+    "end": 32.067,
+    "lines": [
+      "I'LL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "I'LL",
+        "start": 31.927
+      }
+    ]
+  },
+  {
+    "start": 32.067,
+    "end": 32.247,
+    "lines": [
+      "READ"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "READ",
+        "start": 32.067
+      }
+    ]
+  },
+  {
+    "start": 32.247,
+    "end": 32.831,
+    "lines": [
+      "IT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "IT",
+        "start": 32.247
+      }
+    ]
+  },
+  {
+    "start": 32.831,
+    "end": 33.031,
+    "lines": [
+      "FOUND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "FOUND",
+        "start": 32.831
+      }
+    ]
+  },
+  {
+    "start": 33.031,
+    "end": 33.591,
+    "lines": [
+      "THEM"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THEM",
+        "start": 33.031
+      }
+    ]
+  },
+  {
+    "start": 33.591,
+    "end": 33.831,
+    "lines": [
+      "BILLS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BILLS",
+        "start": 33.591
+      }
+    ]
+  },
+  {
+    "start": 33.831,
+    "end": 34.171,
+    "lines": [
+      "PAST"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAST",
+        "start": 33.831
+      }
+    ]
+  },
+  {
+    "start": 34.171,
+    "end": 34.351,
+    "lines": [
+      "A"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "A",
+        "start": 34.171
+      }
+    ]
+  },
+  {
+    "start": 34.351,
+    "end": 34.591,
+    "lines": [
+      "HUNDRED"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HUNDRED",
+        "start": 34.351
+      }
+    ]
+  },
+  {
+    "start": 34.591,
+    "end": 34.791,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 34.591
+      }
+    ]
+  },
+  {
+    "start": 34.791,
+    "end": 34.931,
+    "lines": [
+      "EIGHTY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EIGHTY",
+        "start": 34.791
+      }
+    ]
+  },
+  {
+    "start": 34.931,
+    "end": 35.79,
+    "lines": [
+      "DAYS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "DAYS",
+        "start": 34.931
+      }
+    ]
+  },
+  {
+    "start": 35.79,
+    "end": 36.03,
+    "lines": [
+      "HERE'S"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HERE'S",
+        "start": 35.79
+      }
+    ]
+  },
+  {
+    "start": 36.03,
+    "end": 36.13,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 36.03
+      }
+    ]
+  },
+  {
+    "start": 36.13,
+    "end": 36.29,
+    "lines": [
+      "CREDIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CREDIT",
+        "start": 36.13
+      }
+    ]
+  },
+  {
+    "start": 36.29,
+    "end": 36.51,
+    "lines": [
+      "TO"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "TO",
+        "start": 36.29
+      }
+    ]
+  },
+  {
+    "start": 36.51,
+    "end": 37.33,
+    "lines": [
+      "REVERSE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "REVERSE",
+        "start": 36.51
+      }
+    ]
+  },
+  {
+    "start": 37.33,
+    "end": 37.47,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 37.33
+      }
+    ]
+  },
+  {
+    "start": 37.47,
+    "end": 37.57,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 37.47
+      }
+    ]
+  },
+  {
+    "start": 37.57,
+    "end": 38.13,
+    "lines": [
+      "INTEREST"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "INTEREST",
+        "start": 37.57
+      }
+    ]
+  },
+  {
+    "start": 38.13,
+    "end": 38.877,
+    "lines": [
+      "ROUGHLY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ROUGHLY",
+        "start": 38.13
+      }
+    ]
+  },
+  {
+    "start": 38.877,
+    "end": 39.397,
+    "lines": [
+      "ROUGHLY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ROUGHLY",
+        "start": 38.877
+      }
+    ]
+  },
+  {
+    "start": 39.397,
+    "end": 39.497,
+    "lines": [
+      "I'LL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "I'LL",
+        "start": 39.397
+      }
+    ]
+  },
+  {
+    "start": 39.497,
+    "end": 39.697,
+    "lines": [
+      "CHECK"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CHECK",
+        "start": 39.497
+      }
+    ]
+  },
+  {
+    "start": 39.697,
+    "end": 39.957,
+    "lines": [
+      "BEFORE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BEFORE",
+        "start": 39.697
+      }
+    ]
+  },
+  {
+    "start": 39.957,
+    "end": 40.317,
+    "lines": [
+      "FILING"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "FILING",
+        "start": 39.957
+      }
+    ]
+  },
+  {
+    "start": 40.919,
+    "end": 41.179,
+    "lines": [
+      "PAY"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAY",
+        "start": 40.919
+      }
+    ]
+  },
+  {
+    "start": 41.179,
+    "end": 41.759,
+    "lines": [
+      "HIM"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HIM",
+        "start": 41.179
+      }
+    ]
+  },
+  {
+    "start": 41.759,
+    "end": 41.839,
+    "lines": [
+      "AND"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AND",
+        "start": 41.759
+      }
+    ]
+  },
+  {
+    "start": 41.839,
+    "end": 41.979,
+    "lines": [
+      "YOU"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOU",
+        "start": 41.839
+      }
+    ]
+  },
+  {
+    "start": 41.979,
+    "end": 42.139,
+    "lines": [
+      "CAN"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CAN",
+        "start": 41.979
+      }
+    ]
+  },
+  {
+    "start": 42.139,
+    "end": 42.399,
+    "lines": [
+      "CLAIM"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CLAIM",
+        "start": 42.139
+      }
+    ]
+  },
+  {
+    "start": 42.399,
+    "end": 42.599,
+    "lines": [
+      "THE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THE",
+        "start": 42.399
+      }
+    ]
+  },
+  {
+    "start": 42.599,
+    "end": 42.859,
+    "lines": [
+      "CREDIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CREDIT",
+        "start": 42.599
+      }
+    ]
+  },
+  {
+    "start": 42.859,
+    "end": 43.239,
+    "lines": [
+      "AGAIN"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "AGAIN",
+        "start": 42.859
+      }
+    ]
+  },
+  {
+    "start": 43.985,
+    "end": 44.285,
+    "lines": [
+      "PAID!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "PAID!",
+        "start": 43.985
+      }
+    ]
+  },
+  {
+    "start": 44.285,
+    "end": 44.565,
+    "lines": [
+      "CREDIT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "CREDIT",
+        "start": 44.285
+      }
+    ]
+  },
+  {
+    "start": 44.565,
+    "end": 44.645,
+    "lines": [
+      "COME"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "COME",
+        "start": 44.565
+      }
+    ]
+  },
+  {
+    "start": 44.645,
+    "end": 44.845,
+    "lines": [
+      "HOME!"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "HOME!",
+        "start": 44.645
+      }
+    ]
+  },
+  {
+    "start": 45.493,
+    "end": 45.693,
+    "lines": [
+      "ONE"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ONE",
+        "start": 45.493
+      }
+    ]
+  },
+  {
+    "start": 45.693,
+    "end": 45.973,
+    "lines": [
+      "SMALL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "SMALL",
+        "start": 45.693
+      }
+    ]
+  },
+  {
+    "start": 45.973,
+    "end": 46.353,
+    "lines": [
+      "QUESTION"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "QUESTION",
+        "start": 45.973
+      }
+    ]
+  },
+  {
+    "start": 47.065,
+    "end": 47.245,
+    "lines": [
+      "IS"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "IS",
+        "start": 47.065
+      }
+    ]
+  },
+  {
+    "start": 47.245,
+    "end": 47.465,
+    "lines": [
+      "THAT"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "THAT",
+        "start": 47.245
+      }
+    ]
+  },
+  {
+    "start": 47.465,
+    "end": 47.725,
+    "lines": [
+      "BILL"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "BILL",
+        "start": 47.465
+      }
+    ]
+  },
+  {
+    "start": 47.725,
+    "end": 48.085,
+    "lines": [
+      "EVEN"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "EVEN",
+        "start": 47.725
+      }
+    ]
+  },
+  {
+    "start": 48.085,
+    "end": 48.425,
+    "lines": [
+      "SHOWING"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "SHOWING",
+        "start": 48.085
+      }
+    ]
+  },
+  {
+    "start": 48.425,
+    "end": 48.685,
+    "lines": [
+      "ON"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "ON",
+        "start": 48.425
+      }
+    ]
+  },
+  {
+    "start": 48.685,
+    "end": 48.845,
+    "lines": [
+      "YOUR"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "YOUR",
+        "start": 48.685
+      }
+    ]
+  },
+  {
+    "start": 48.845,
+    "end": 49.285,
+    "lines": [
+      "2B?"
+    ],
+    "size_px": 90,
+    "y_frac": 0.5,
+    "style": "bold-stroke",
+    "words": [
+      {
+        "word": "2B?",
+        "start": 48.845
+      }
+    ]
+  }
+]

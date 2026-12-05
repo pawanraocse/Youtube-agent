@@ -1,0 +1,149 @@
+[
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 0,
+    "end_ms": 2453,
+    "text": "Six months unpaid, and it costs me nothing!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b1_cold_open",
+    "start_ms": 2703,
+    "end_ms": 3919,
+    "text": "It's costing you tax!",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 4319,
+    "end_ms": 6068,
+    "text": "Your tax credit, Mahesh-ji.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 6318,
+    "end_ms": 9368,
+    "text": "Unpaid past a hundred and eighty days from the invoice.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 9618,
+    "end_ms": 12199,
+    "text": "A hundred and eighty days? That's last Holi!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b2_promise",
+    "start_ms": 12449,
+    "end_ms": 14390,
+    "text": "That credit goes back, with interest.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "start_ms": 14790,
+    "end_ms": 16326,
+    "text": "The portal never warned me!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "start_ms": 16576,
+    "end_ms": 19306,
+    "text": "The portal never sees when you pay a supplier.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "start_ms": 19556,
+    "end_ms": 21454,
+    "text": "Your Tally or Busy ledger does.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b3_escalation_portal_blind",
+    "start_ms": 21704,
+    "end_ms": 23218,
+    "text": "This dusty old book knew?",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b4_escalation_how_many",
+    "start_ms": 23618,
+    "end_ms": 25154,
+    "text": "Wait, I pay everybody later!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b4_escalation_how_many",
+    "start_ms": 25404,
+    "end_ms": 27217,
+    "text": "I'll be reading this till Diwali!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 27617,
+    "end_ms": 29537,
+    "text": "I'm Ginni, from GSTBuddies!",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 29787,
+    "end_ms": 32581,
+    "text": "Upload your Tally or Busy export, I'll read it.",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 32831,
+    "end_ms": 35540,
+    "text": "Found them: bills past a hundred and eighty days.",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 35790,
+    "end_ms": 38627,
+    "text": "Here's the credit to reverse, and the interest, roughly.",
+    "speaker": "ginni"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 38877,
+    "end_ms": 40669,
+    "text": "Roughly. I'll check before filing.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b5_payoff_ginni_reads_ledger",
+    "start_ms": 40919,
+    "end_ms": 43585,
+    "text": "Pay him, and you can claim the credit again.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "start_ms": 43985,
+    "end_ms": 45243,
+    "text": "Paid! Credit, come home!",
+    "speaker": "mahesh"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "start_ms": 45493,
+    "end_ms": 46815,
+    "text": "One small question.",
+    "speaker": "meera"
+  },
+  {
+    "beat_id": "b6_loop_2b",
+    "start_ms": 47065,
+    "end_ms": 49561,
+    "text": "Is that bill even showing on your 2B?",
+    "speaker": "meera"
+  }
+]

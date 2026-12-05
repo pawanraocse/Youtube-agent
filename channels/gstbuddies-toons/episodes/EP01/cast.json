@@ -1,0 +1,47 @@
+[
+  {
+    "id": "mahesh",
+    "name": "Mahesh",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian hardware-shop owner, man in his early 50s, short and stocky with a round belly and rounded shoulders, round friendly face with full cheeks, large expressive dark-brown eyes under bushy greying eyebrows, thick black handlebar moustache with grey flecks, receding black hair combed back with grey at the temples, warm medium-brown skin, a slightly frazzled look with one loose curl falling on his forehead, round tortoiseshell reading glasses pushed up on his head, a pencil tucked behind his right ear",
+      "wardrobe": "plain cream cotton kurta with sleeves rolled to the elbow, maroon sleeveless quilted Nehru-style vest over it, dark brown trousers, brown leather sandals, a plain steel wristwatch on the left wrist; no badges, patterns with letters, or printing anywhere",
+      "palette": "warm saffron, cream and maroon, brown leather; never bright teal or sky blue, which belong to the helper",
+      "manner": "lovable and a little flustered, big readable expressions: wide-eyed worry, scratching his head, a broad relieved grin"
+    },
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "am_puck"
+  },
+  {
+    "id": "meera",
+    "name": "Meera",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "fictional Indian chartered accountant, woman in her late 30s, tall and slim with an upright posture, oval face with a gentle pointed chin, large calm dark eyes with a knowing half-smile, thin rectangular black-framed glasses, glossy black hair in a neat low bun with a single silver hairpin, warm light-brown skin, small gold stud earrings, a slim gold bangle on the right wrist",
+      "wardrobe": "tailored deep navy-blue blazer over a plain ivory cotton kurta, slim charcoal trousers, flat black shoes; carries a plain dark-navy closed folder with no markings; no badges, logos or printing anywhere",
+      "palette": "deep navy, ivory and charcoal with small gold accents; tall narrow silhouette that contrasts with Mahesh's short round one",
+      "manner": "calm, sharp and warm: unhurried gestures, an arched eyebrow when she spots a problem, a reassuring smile"
+    },
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "bf_emma"
+  },
+  {
+    "id": "ginni",
+    "name": "Ginni",
+    "role": "cast",
+    "version": 1,
+    "canon": {
+      "look": "an original small friendly cartoon helper creature, not a human and not based on any existing character: a smooth rounded pebble-shaped body about the height of a teapot, soft matte vinyl finish with a vertical colour gradient from bright teal at the top to sky blue in the middle to deep indigo at the base, two very large glossy black eyes with white catch-lights set wide on the front of the body, soft pink cheek blush, a small curved smiling mouth, two short stubby rounded arms with mitten hands, no legs: it floats a hand's width above surfaces with a faint soft teal glow beneath it, one short curved antenna on top ending in a small glowing teal bead, holds a small round brass-rimmed magnifying glass when it inspects things",
+      "wardrobe": "none; the body is completely plain and smooth, with no buttons, screens, panels, seams, markings, letters, numbers or logos anywhere on it",
+      "palette": "bright teal blending to clear sky blue and deep blue-indigo, white eye highlights, soft pink cheeks, brass on the magnifying glass; the only bright teal-and-sky-blue thing in any frame",
+      "manner": "cheerful, curious and quick: bobs in the air when happy, tilts its whole body to peer through its magnifying glass, eyes widen when it finds something"
+    },
+    "lora_path": null,
+    "trigger_token": null,
+    "voice_id": "af_bella"
+  }
+]

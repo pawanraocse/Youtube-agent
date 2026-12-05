@@ -1,0 +1,14 @@
+{
+  "file": "/home/pawan/personal/content-creation-ai/channels/gstbuddies-toons/episodes/EP01/music_bed.wav",
+  "id": "procedural-upbeat-cde7e642bc",
+  "source": "procedural ffmpeg synthesis (studio/providers/music.py)",
+  "licence": "own work",
+  "credit": null,
+  "cleared_for": [
+    "youtube-long",
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ]
+}

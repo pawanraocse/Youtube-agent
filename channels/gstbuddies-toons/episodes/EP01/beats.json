@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b1_cold_open",
+    "kind": "cold_open",
+    "summary": "Animated hook. Mahesh at his hardware-shop counter waves off a supplier's bill with a breezy 'I'll pay him later!' and tucks it under the ledger. Ginni pops up from behind the ledger, magnifying glass raised, eyes going wide. Hook line, inside 8 seconds: he hasn't paid this bill in six months, and now it's costing him tax. Unanswered question: how can a bill he hasn't paid cost him tax?",
+    "target_seconds": 6.0,
+    "clippable": false
+  },
+  {
+    "id": "b2_promise",
+    "kind": "promise",
+    "summary": "Meera walks in with her folder and an arched eyebrow, and states the rule in plain words: if a supplier isn't paid within 180 days of his invoice, the input tax credit taken on it goes back, with interest (s10, s11). Mahesh gulps. The narration turns the promise into one sentence: here is how to catch unpaid bills before they take your credit.",
+    "target_seconds": 8.0,
+    "clippable": true
+  },
+  {
+    "id": "b3_escalation_portal_blind",
+    "kind": "escalation",
+    "summary": "Mahesh protests that the portal never warned him. The counter-intuitive fact, said early and plainly: the portal doesn't see when you pay a supplier, but your own Tally or Busy party ledger does (s9, s5). Comic beat: Mahesh glares at the heavy ledger he has been ignoring, and it holds the whole answer.",
+    "target_seconds": 11.0,
+    "clippable": true
+  },
+  {
+    "id": "b4_escalation_how_many",
+    "kind": "escalation",
+    "summary": "The stakes go up. Mahesh realises it's not one bill: he has a lot of suppliers, and he 'pays later' to most of them. He flips through page after page, glasses sliding off, the loose curl bouncing, while Meera waits patiently. Which of these bills crossed the line? No figures, just his growing panic and a ledger that seems to get thicker.",
+    "target_seconds": 10.0,
+    "clippable": false
+  },
+  {
+    "id": "b5_payoff_ginni_reads_ledger",
+    "kind": "payoff",
+    "summary": "Answers the cold open. Ginni, who is GSTBuddies, floats over the ledger and inspects it through its magnifying glass. GSTBuddies reads the ledger export and lists the bills past 180 days, with the estimated credit to reverse and the estimated interest (s1, s3, s4). Meera, calm: every figure is an estimate, and she will check it (s4, s8). Mahesh pays the supplier on the spot, because paying him lets the credit be claimed again (s10, s11, s2). Relief, a broad grin, Ginni bobbing. No screen or interface is shown; the product appears as Ginni and the ledger.",
+    "target_seconds": 15.0,
+    "clippable": true
+  },
+  {
+    "id": "b6_loop_2b",
+    "kind": "loop",
+    "summary": "Mahesh celebrates: paid, and the credit can come back. Meera smiles and asks one small question, 'Is that bill even showing on your 2B?' Mahesh freezes mid-grin and Ginni slowly turns to look at him. End card: GSTBuddies, gstbuddies.com, and the disclaimer 'Illustrative story. Not tax or legal advice.' The open question leads into EP02, The Credit That Isn't on 2B.",
+    "target_seconds": 8.0,
+    "clippable": false
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "character_id": "ginni",
+    "ref": "/home/pawan/personal/content-creation-ai/channels/gstbuddies-toons/characters/ginni/ref-v1-065809f093f2.png",
+    "sha256": "be85c184acc3266f371bf7d50ba622e38c1ffec96a3f51eb024c7144a34cd96b",
+    "attested": null
+  },
+  {
+    "character_id": "mahesh",
+    "ref": "/home/pawan/personal/content-creation-ai/channels/gstbuddies-toons/characters/mahesh/ref-v1-961cecb80158.png",
+    "sha256": "22c55149c8238b2d2256ae39e26edc9ebec4e1763db281d5a90460ba628c91fe",
+    "attested": null
+  },
+  {
+    "character_id": "meera",
+    "ref": "/home/pawan/personal/content-creation-ai/channels/gstbuddies-toons/characters/meera/ref-v1-92c51e523f35.png",
+    "sha256": "a348cbd9410ecd55378c1d374c759326c6f3f015176adc8199f32bbb7a7a676e",
+    "attested": null
+  }
+]

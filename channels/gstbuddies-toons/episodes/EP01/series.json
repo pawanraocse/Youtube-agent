@@ -1,0 +1,45 @@
+{
+  "topic": "GSTBuddies toons, Season 1: five standalone one-minute cartoon shorts, each told from the shop owner's side of the counter, each turning on ONE input-tax-credit or GST-3B trap that a GSTBuddies check in the repo actually runs (Rule 37 ledger audit, GSTR-2B vs 3B ITC matching, Section 16(4) time-bar guard, GSTR-3B late fee and Section 50 interest, RCM paid in cash under s.49(4)). Recurring roles: the shop owner (protagonist, adult, at his counter and ledger), his CA (calm, the voice of 'check before filing'), and a friendly helper character who stands for GSTBuddies reading his files. No prices, no rupee figures, no guaranteed outcomes; every finding is an estimate for the CA to confirm.",
+  "episodes": [
+    {
+      "season": 1,
+      "number": 1,
+      "title": "The Bill He's Paying Later",
+      "promise": "Unpaid supplier bills quietly take back your credit.",
+      "arc_position": "establishes: introduces the owner, his CA and the helper, and the season's idea that input tax credit comes with conditions the portal cannot see. Rule 37: a supplier bill unpaid past 180 days means the credit is paid back with interest; the helper finds it in his own Tally or Busy party ledger; paying the supplier lets him claim it again.",
+      "cliffhanger": "He pays the supplier and grins: the credit can come back. His CA smiles and asks one small question: 'Is that bill even showing on your 2B?'"
+    },
+    {
+      "season": 1,
+      "number": 2,
+      "title": "The Credit That Isn't on 2B",
+      "promise": "Claim only the credit your 2B shows.",
+      "arc_position": "complicates: paying the supplier was his half; the supplier has a half too. GSTR-2B vs 3B ITC matching: credit claimed in GSTR-3B beyond what GSTR-2B supports is an excess to reverse, and the helper lays the two side by side, head by head.",
+      "cliffhanger": "One supplier promises to upload the missing bill 'soon'. The owner relaxes, until the helper wonders aloud how soon is too soon for an old bill."
+    },
+    {
+      "season": 1,
+      "number": 3,
+      "title": "The Bill That Came Too Late",
+      "promise": "Old bills' credit has a closing date.",
+      "arc_position": "escalates: last time a missing bill could still be fixed; this time the clock decides. Section 16(4): credit for a financial year cannot be taken after the 30 November cut-off that follows it, and the helper flags old-year bills that turned up after that date, for the CA to verify the actual claim date.",
+      "cliffhanger": "Proud of watching every date, the owner leans back. The helper glances at the calendar: his own GSTR-3B is due, and he is off at a family wedding."
+    },
+    {
+      "season": 1,
+      "number": 4,
+      "title": "The Return Filed After the Wedding",
+      "promise": "Every late day of 3B adds up.",
+      "arc_position": "reverses: for three episodes the slip was a supplier's or the calendar's; now it is his own. GSTR-3B late fee and Section 50 interest: a fee for each day late and interest on the tax paid late, which the helper works out from the actual filing date in the return.",
+      "cliffhanger": "Filed and settled, he goes to pay the transporter's tax with his credit, as always. The helper raises a hand: 'Not that one.'"
+    },
+    {
+      "season": 1,
+      "number": 5,
+      "title": "The Tax His Credit Can't Pay",
+      "promise": "Reverse-charge tax must be paid in cash.",
+      "arc_position": "pays off: the owner who knew nothing in episode one now spots the trap himself and runs the check before his CA asks. RCM paid in cash: reverse-charge tax he declares in GSTR-3B has to be paid from the cash ledger, not set off with credit, and the helper shows where the declared and the cash-paid amounts part ways.",
+      "cliffhanger": "Business is booming and the shop is growing. His CA mentions that, past a certain size, one more rule asks for part of his tax in cash, which opens the next season."
+    }
+  ]
+}

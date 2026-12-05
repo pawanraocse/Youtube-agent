@@ -1,0 +1,50 @@
+{
+  "voices": [
+    "af_bella",
+    "am_puck",
+    "bf_emma"
+  ],
+  "wer": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "revoiced": [],
+  "advisory": [
+    "duration: chunk 0 speaks at 196 wpm, band is 120-185",
+    "duration: chunk 1 speaks at 197 wpm, band is 120-185",
+    "duration: chunk 3 speaks at 197 wpm, band is 120-185",
+    "duration: chunk 4 speaks at 186 wpm, band is 120-185",
+    "duration: chunk 5 speaks at 185 wpm, band is 120-185",
+    "duration: chunk 6 speaks at 195 wpm, band is 120-185",
+    "duration: chunk 7 speaks at 198 wpm, band is 120-185",
+    "duration: chunk 8 speaks at 190 wpm, band is 120-185",
+    "duration: chunk 9 speaks at 198 wpm, band is 120-185",
+    "duration: chunk 10 speaks at 195 wpm, band is 120-185",
+    "duration: chunk 11 speaks at 199 wpm, band is 120-185",
+    "duration: chunk 13 speaks at 193 wpm, band is 120-185",
+    "duration: chunk 14 speaks at 199 wpm, band is 120-185",
+    "duration: chunk 15 speaks at 190 wpm, band is 120-185",
+    "duration: chunk 17 speaks at 203 wpm, band is 120-185",
+    "duration: chunk 18 speaks at 191 wpm, band is 120-185",
+    "duration: chunk 20 speaks at 192 wpm, band is 120-185"
+  ]
+}

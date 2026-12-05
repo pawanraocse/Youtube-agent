@@ -14,7 +14,9 @@ the card or the 17 GB cgroup together:
 2. high: the high-noise expert runs steps 0-2 of 4 (Lightning LoRA) and saves its latent;
 3. low: the low-noise expert runs steps 2-4 from that latent and decodes the frames.
 
-832x480 at 16 fps, conformed to the master like the 5B's clips (`gpu.conform`). 69 frames was the
+832x480 at 16 fps, retimed to the master's 30 fps by RIFE 4.25 (as the presenter post chain does)
+and then conformed like the 5B's clips (`gpu.conform`): FFmpeg's fps=30 alone showed nearly every
+frame twice, and the cut juddered (operator 2026-12-05). 69 frames was the
 measured ceiling on this machine (cgroup peak 16313 MiB of 17 GB on shot 0), so a shot that would
 need more than 69 frames even slowed to MAX_STRETCH gets a Ken Burns move instead, and its record
 says why.
@@ -33,7 +35,8 @@ from studio.core.cas import hash_inputs
 from studio.core.config import FFMPEG, ROOT
 from studio.providers.gpu import _GPU, _RESIDENT, MAX_STRETCH, WanI2V, _evict, _seed, conform
 from studio.providers.kenburns import KenBurns, camera_of
-from studio.providers.presenter import COMFY_NODES, COMFY_RUN, FOLLOW_ON_COOLDOWN_S, RendererUnavailable, guarded
+from studio.providers.presenter import (COMFY_NODES, COMFY_RUN, FOLLOW_ON_COOLDOWN_S, RendererUnavailable, Retimer,
+                                       guarded)
 
 COMFY = "data/models/comfyui"
 CACHE = ROOT / "data" / "cache" / "wan-a14b"
@@ -41,12 +44,17 @@ CACHE = ROOT / "data" / "cache" / "wan-a14b"
 #: before a clip's first step, a shorter one between the two experts.
 GUARD = {"memory_max": "17G", "swap_max": "1G", "kill_below_mib": 2500, "cooldown_s": 300,
          "between_s": 120}
+#: RIFE 4.25 as the presenter post chain runs it (renderers/presenter-v1.yaml, post.rife).
+RIFE = {"python": "data/models/musetalk/.venv/bin/python", "root": "data/models/rife",
+        "script": "scripts/rife_run.py", "cooldown_s": 10}
+MASTER_FPS = 30
 
 
 class WanA14B:
     """Image-to-video: the gated still is the first frame and only motion is generated."""
 
-    VERSION = "wan-a14b-q4km-lightning4-1"     # bump when the graphs or settings change the pictures
+    RAW_VERSION = "wan-a14b-q4km-lightning4-1"  # bump when the graphs or settings change the 16 fps render
+    VERSION = f"{RAW_VERSION}+rife-30fps-1"      # and this when the retime or conform changes the clip
     NEGATIVE = WanI2V.NEGATIVE
     PYTHON = f"{COMFY}/.venv/bin/python"
     CHECKOUT = f"{COMFY}/ComfyUI"
@@ -59,17 +67,18 @@ class WanA14B:
     def __init__(self, *, width: int = 832, height: int = 480, fps: int = 16, steps: int = 4, split: int = 2,
                  shift: float = 5.0, max_frames: int = 69, vram_fraction: float = 0.93,
                  out_width: int = 1920, out_height: int = 1080, guard: dict | None = None,
-                 cache: Path = CACHE, run=guarded, fallback=None) -> None:
+                 cache: Path = CACHE, run=guarded, fallback=None, retime=None) -> None:
         self.width, self.height, self.fps, self.steps, self.split, self.shift = width, height, fps, steps, split, shift
         self.max_frames, self.vram_fraction = max_frames, vram_fraction
         self.out_width, self.out_height = out_width, out_height
         self.guard, self.cache, self.run = guard or GUARD, Path(cache), run
         self.fallback = fallback if fallback is not None else KenBurns(out_width, out_height)
+        self.retime = retime if retime is not None else Retimer(RIFE, self.guard, run)
 
     def licences(self) -> dict[str, str]:
         """The provider name covers the two experts; the rest of what a clip loads is listed here."""
         return {"hero_video.lora": "wan22-i2v-a14b-lightning-seko-v1", "hero_video.text_encoder": "wan-umt5-xxl-fp8",
-                "hero_video.vae": "wan-2.1-vae"}
+                "hero_video.vae": "wan-2.1-vae", "hero_video.retime": "rife-4.25"}
 
     def weights(self) -> list[str]:
         dl = f"{COMFY}/dl"
@@ -159,14 +168,19 @@ class WanA14B:
             if gone:
                 raise RendererUnavailable("hero renderer wan-2.2-i2v-a14b is not installed: missing "
                                           + "; ".join(gone))
-            work = self.cache / "work" / out.stem
+            # Keyed by what the 16 fps render depends on, not by the clip: a change to the retime
+            # or conform makes a new clip key but reuses hours of renders. The seed carries the
+            # still, the prompt and the take.
+            work = self.cache / "work" / hash_inputs(self.RAW_VERSION, seed, frames, self.width, self.height)[:16]
+            smooth = work / f"{MASTER_FPS}fps.mp4"
             with _GPU:          # one model on the card: none of this process's, and one clip at a time
                 if _RESIDENT:
                     _evict("")
                 raw, rec["render"] = self._render(still, prompt, work, frames=frames, seed=seed)
+                rec["retime"] = self.retime(raw, smooth, MASTER_FPS)
             out.parent.mkdir(parents=True, exist_ok=True)
-            conform(raw, out, frames=frames, fps=self.fps, duration_ms=duration_ms,
-                    width=self.out_width, height=self.out_height)
+            conform(smooth, out, frames=round(frames / self.fps * MASTER_FPS), fps=MASTER_FPS,
+                    duration_ms=duration_ms, width=self.out_width, height=self.out_height)
         tmp = out.with_suffix(".render.tmp")
         tmp.write_text(json.dumps(rec, indent=1))
         tmp.replace(out.with_suffix(".render.json"))

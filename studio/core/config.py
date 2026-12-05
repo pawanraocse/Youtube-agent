@@ -181,6 +181,9 @@ class ChannelPolicy:
     #: Music provider in place of the format's (`ace-step-1.5`: a bed generated per episode, P-002 / E52).
     #: None keeps the format's. Its licence row still has to be verified before a real master opens.
     music: str | None = None
+    #: A product channel's closing card, `{title, url, seconds}`, drawn in code after the story
+    #: with the pack's disclaimer under it. None ends the master on the last shot, as before.
+    end_card: dict | None = None
 
     @property
     def auto(self) -> bool:
@@ -225,6 +228,14 @@ class ChannelPolicy:
         music = d.get("music")
         if music is not None and music not in CHANNEL_MUSIC:
             raise ValueError(f"{path}: music must be one of {', '.join(CHANNEL_MUSIC)}, got {music!r}")
+        end_card = d.get("end_card")
+        if end_card is not None:
+            extra = set(end_card) - {"title", "url", "seconds"}
+            seconds = float(end_card.get("seconds", 3.0))
+            if extra or not end_card.get("title") or not 1.5 <= seconds <= 6.0:
+                raise ValueError(f"{path}: end_card needs a title, may have url and seconds (1.5 to 6), "
+                                 f"got {end_card!r}")
+            end_card = {"title": str(end_card["title"]), "url": end_card.get("url"), "seconds": seconds}
         caps = {**DAILY_CAPS, **(d.get("daily_caps") or {})}
         bad = [k for k, v in caps.items() if k not in PLATFORMS or not isinstance(v, int) or v < 0]
         if bad:
@@ -240,7 +251,7 @@ class ChannelPolicy:
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style") or art_prompt,
             cutaway_style=d.get("cutaway_style") or art_prompt, text_gate=bool(d.get("text_gate", True)),
             voice=d.get("voice"), caption_style=caption_style, niche=d.get("niche"), art_style=art,
-            kind=d.get("kind"), music=music,
+            kind=d.get("kind"), music=music, end_card=end_card,
             hero_video=d.get("hero_video"),
             hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 

@@ -1,0 +1,18 @@
+{
+  "ai_generated": true,
+  "models": [
+    "flux2-klein-4b",
+    "kenburns",
+    "wan-2.2-5b-ti2v",
+    "kokoro-82m"
+  ],
+  "voices": [
+    "kokoro-82m:af_bella",
+    "kokoro-82m:am_puck",
+    "kokoro-82m:bf_emma"
+  ],
+  "platform_flags": {
+    "youtube_shorts": true,
+    "instagram_reels": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "gate": "B4",
+  "iteration": 2,
+  "dimensions": {
+    "source_fidelity": 90.0,
+    "hook_strength": 84.0,
+    "stakes_and_arc": 83.0,
+    "character_voice": 84.0,
+    "pacing": 85.0,
+    "sensitivity": 88.0
+  },
+  "total": 85.7,
+  "passed": true,
+  "notes": [
+    "PASSES at 85.7; nothing blocks it. All six iteration-1 notes were addressed. The pain point is now in the first two lines. Ginni now says 'Upload your Tally or Busy export' and introduces herself as 'Ginni, from GSTBuddies', so mascot and product are separate. The fragment that sounded like a question is gone. The Holi reaction breaks up Meera's run. The triple 'estimate' became the 'roughly / Roughly.' callback. The portal and reclaim lines are now precise. Leaving out the 18% was the right call, because it is not in research.md section 6 (safe claims), so I have not scored it as a gap.",
+    "HOW TO GO FROM 86 TOWARD 95, part 1: b5 payoff density (lines 13-18; pacing and character_voice). b5 is now 46 words plus 2.25 s of pauses, about 20.6 s against its 15 s target. Lines 13-16 are four Ginni lines in a row. Nothing in it is dead, but this is where the fact rate is highest and the comedy drops out. Cut line 15 ('Found them: bills past a hundred and eighty days.'), because line 16 already implies it. Or give Mahesh one reaction beat after line 15, e.g. a gulp: 'All of them?'.",
+    "Part 2: b1/b2 redundancy (line 3; hook_strength). Line 2 'It's costing you tax!' followed by line 3 'Your tax credit, Mahesh-ji.' spends about 2 s repeating the hook right after the 1000 ms pause. Cut line 3, or turn it into Mahesh's question, 'How? I haven't paid anything!'. That way he voices the viewer's open question and Meera's rule answers it.",
+    "Part 3: line 4 ('Unpaid past a hundred and eighty days from the invoice.') is a verbless fragment. TTS (bf_emma) will read it as a trailing clause. Make it a full sentence that keeps s10, e.g. 'Unpaid six months past the invoice, the credit goes back.', and fold line 6 into it.",
+    "Runtime is 136 words / 2.5 plus 10.95 s of pauses, about 65 s. That is at the top of the format's 55-65 s band and inside its 0.75-1.25 min limit. Do not add any more words. Any word added at b5 has to be cut somewhere else.",
+    "Brand and compliance check is clean. 'GSTBuddies' is spelled correctly (line 13; end card gstbuddies.com in b6), and there is no 'GST Buddy' and no gstbuddy.com. No rupee figure, price, UI or guarantee appears. Every figure is hedged as 'roughly' and checked by the CA. The pack disclaimer is carried only on the b6 end card, so the render and compliance step must confirm it appears on screen. Packaging (outside the rubric): none of the titles names GSTBuddies yet.",
+    "Is it fun? Yes. Mahesh carries it ('last Holi', 'dusty old book', 'till Diwali', 'Credit, come home!'), and the 2B kicker is an honest cliffhanger into EP02. Does the viewer know what GSTBuddies does? Yes: you upload your Tally or Busy export, and it finds bills past 180 days with a rough reversal and interest for your CA to check."
+  ],
+  "script_sha": "9368afdd3ee8bc07"
+}

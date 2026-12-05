@@ -1,0 +1,74 @@
+{
+ "renderer": "wan-2.2-i2v-a14b",
+ "version": "wan-a14b-q4km-lightning4-1",
+ "seed": 530493643,
+ "take": 0,
+ "duration_ms": 3233,
+ "fallback": null,
+ "render": {
+  "frames": 53,
+  "native_fps": 16,
+  "native_size": [
+   480,
+   832
+  ],
+  "wall_s": 793.3,
+  "peaks": {
+   "encode": {
+    "name": "a14b-encode",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 14.0,
+    "peak_vram_mib": 6778.0,
+    "peak_power_w": 30.93,
+    "peak_gpu_temp_c": 54.0,
+    "mean_busy_util_pct": 29.0,
+    "min_memavailable_mib": 16916.0,
+    "peak_sys_ram_used_mib": 3086.0,
+    "cgroup_peak_mib": 5890.0,
+    "cgroup_peak_anon_mib": 1127.0,
+    "cgroup_peak_swap_mib": 0.0,
+    "peak_disk_read_mb_s": 923.0,
+    "mean_disk_read_mb_s": 332.0,
+    "samples_over_300": 5.0
+   },
+   "high": {
+    "name": "a14b-high",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 145.0,
+    "peak_vram_mib": 5268.0,
+    "peak_power_w": 63.63,
+    "peak_gpu_temp_c": 71.0,
+    "mean_busy_util_pct": 69.0,
+    "min_memavailable_mib": 8668.0,
+    "peak_sys_ram_used_mib": 11334.0,
+    "cgroup_peak_mib": 15470.0,
+    "cgroup_peak_anon_mib": 9377.0,
+    "cgroup_peak_swap_mib": 26.0,
+    "peak_disk_read_mb_s": 373.0,
+    "mean_disk_read_mb_s": 69.0,
+    "samples_over_300": 5.0
+   },
+   "low": {
+    "name": "a14b-low",
+    "exit": 0.0,
+    "killed": 0.0,
+    "wall_s": 177.0,
+    "peak_vram_mib": 5280.0,
+    "peak_power_w": 55.79,
+    "peak_gpu_temp_c": 72.0,
+    "mean_busy_util_pct": 70.0,
+    "min_memavailable_mib": 8769.0,
+    "peak_sys_ram_used_mib": 11233.0,
+    "cgroup_peak_mib": 15906.0,
+    "cgroup_peak_anon_mib": 9400.0,
+    "cgroup_peak_swap_mib": 0.0,
+    "peak_disk_read_mb_s": 425.0,
+    "mean_disk_read_mb_s": 59.0,
+    "samples_over_300": 10.0
+   }
+  },
+  "conditioning": "data/cache/wan-a14b/cond/55e710e1cdd3d810"
+ }
+}

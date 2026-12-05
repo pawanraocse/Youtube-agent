@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "clip",
+    "shots": [
+      6
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "028577cff19a9beb.mp4",
+        "boxes": 2,
+        "area": 0.00393
+      },
+      {
+        "take": 1,
+        "file": "9b0a52eebde7559b.mp4",
+        "boxes": 3,
+        "area": 0.00811
+      },
+      {
+        "take": 2,
+        "file": "03f8873a703a5e9e.mp4",
+        "boxes": 1,
+        "area": 0.00277
+      },
+      {
+        "take": 3,
+        "file": "5768de521c97200b.mp4",
+        "boxes": 3,
+        "area": 0.00415
+      }
+    ],
+    "kept": "03f8873a703a5e9e.mp4",
+    "clean": false
+  },
+  {
+    "kind": "clip",
+    "shots": [
+      14
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "b9d91fc99aba84a9.mp4",
+        "boxes": 1,
+        "area": 0.00376
+      },
+      {
+        "take": 1,
+        "file": "def7d71f68ca9646.mp4",
+        "boxes": 1,
+        "area": 0.00379
+      },
+      {
+        "take": 2,
+        "file": "2062290eba99c0ed.mp4",
+        "boxes": 1,
+        "area": 0.00418
+      },
+      {
+        "take": 3,
+        "file": "2369ffc1e6eb0fb2.mp4",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "2369ffc1e6eb0fb2.mp4",
+    "clean": true
+  },
+  {
+    "kind": "clip",
+    "shots": [
+      20
+    ],
+    "tried": [
+      {
+        "take": 0,
+        "file": "134ff2143bf69e98.mp4",
+        "boxes": 1,
+        "area": 0.00417
+      },
+      {
+        "take": 1,
+        "file": "9e2c76351266e451.mp4",
+        "boxes": 0,
+        "area": 0.0
+      }
+    ],
+    "kept": "9e2c76351266e451.mp4",
+    "clean": true
+  }
+]

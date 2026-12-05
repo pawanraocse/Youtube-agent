@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s1",
+    "tier": "product_source",
+    "title": "Rule37InterestCalculationService.java (domain/rule37)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/domain/rule37/Rule37InterestCalculationService.java",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The engine FIFO-matches payments to purchases per supplier and flags an invoice as breached when it is unpaid, or paid, more than 180 days after the invoice date (DAYS_THRESHOLD=180; AT_RISK above 150); ITC = value x rate/(100+rate); interest = ITC x 18% x days/365, counted from the GSTR-3B due date of the invoice's tax period (a proxy for availment) to the as-on date for an unpaid bill, not from the invoice date."
+  },
+  {
+    "id": "s2",
+    "tier": "product_source",
+    "title": "Rule37AuditRule.java (engine/rules)",
+    "url": "file:///home/pawan/personal/gst-buddy/backend-service/src/main/java/com/learning/backendservice/engine/rules/Rule37AuditRule.java",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "Each breached ledger row becomes a finding whose recommended action reads 'Reverse ITC of Rs X in GSTR-3B Table 4(B)(2)... Pay interest... Reclaim ITC in Table 4(A)(5) upon payment to supplier', so the product states that the credit can be taken back after payment."
+  },
+  {
+    "id": "s3",
+    "tier": "product_source",
+    "title": "Ledger upload screen (document-upload.component.html)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/rule37/document-upload/document-upload.component.html",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The Ledger Audit screen takes Tally and Busy ledger exports (Excel) and warns 'What you upload sets what can be tested... Leaving a creditor out does not make their bills safe - it makes them invisible.'"
+  },
+  {
+    "id": "s4",
+    "tier": "product_source",
+    "title": "Compliance results view (compliance-view.component.html)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/rule37/compliance-view/compliance-view.component.html",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The results screen shows Est. ITC Reversal and Est. Interest and states 'All amounts are estimates based on your ledger data at 18% GST. Verify with your Tax Consultant before filing.'"
+  },
+  {
+    "id": "s5",
+    "tier": "product_source",
+    "title": "Landing page component (landing.component.ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/landing/landing.component.ts",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The public landing page lists Rule 37 (180-day ITC reversal) as a check that runs on the party ledger exported from Tally or Busy ('payment dates exist nowhere in a GST return'), says 'No portal login required' and 'drag & drop', and gates the free-credit line on a live allowance fetched from the plans API (static fallback 20), with 'no credit card required'."
+  },
+  {
+    "id": "s6",
+    "tier": "product_source",
+    "title": "Rule 37 explainer page (rule-37-itc-reversal.component.ts)",
+    "url": "file:///home/pawan/personal/gst-buddy/frontend/src/app/features/content/rule-37/rule-37-itc-reversal.component.ts",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The site's worked example (Rs 1,00,000 invoice, Rs 18,000 GST, 200 days unpaid, interest about Rs 1,775) is marketing copy: Rs 1,775 equals 18,000 x 18% x 200/365, i.e. it counts interest from the invoice date, which the engine in s1 does not; the page also says '8 free credits', which disagrees with the 50 shown on the landing page. Not to be quoted."
+  },
+  {
+    "id": "s7",
+    "tier": "product_source",
+    "title": "Flyway migration integration test (auth-service)",
+    "url": "file:///home/pawan/personal/gst-buddy/auth-service/src/test/java/com/learning/authservice/migration/FlywayMigrationIntegrationTest.java",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The free monthly plan ('trial') is seeded at 50 credits per month (asserted 'trial should grant 50/month'; the runtime allowance moved to 50 on 2026-07-27), which agrees with the live site's '50 free credits every month'."
+  },
+  {
+    "id": "s8",
+    "tier": "product_docs",
+    "title": "docs/IMPLEMENTED_ALGORITHMS.md (canonical status index)",
+    "url": "file:///home/pawan/personal/gst-buddy/docs/IMPLEMENTED_ALGORITHMS.md",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "Section 7.1 lists Rule 37 (180-day ITC reversal) as 'Fixed 2026-05-25', and the document states the system cannot be represented as having 'no scope of error', so the script must not claim complete GST coverage or error-free output."
+  },
+  {
+    "id": "s9",
+    "tier": "product_docs",
+    "title": "docs/marketing/daily-broadcast-bank.md, Day 2 (RULE_37_ITC_REVERSAL)",
+    "url": "file:///home/pawan/personal/gst-buddy/docs/marketing/daily-broadcast-bank.md",
+    "publisher": "GSTBuddies repository (operator-owned), HEAD e5e0aad, 2026-11-06",
+    "year": 2026,
+    "supports": "The product's own marketing copy says no GST return contains payment dates, so the check runs on the party ledger exported from Tally or Busy and lists every invoice past 180 days with the reversal and interest. The file is untracked in the repo (not committed); its wording 'interest running from the date you availed it' is approximate, since the engine uses a GSTR-3B due-date proxy (s1)."
+  },
+  {
+    "id": "s10",
+    "tier": "official_regulation",
+    "title": "Notification No. 19/2022-Central Tax, 28 September 2022 (substituted Rule 37)",
+    "url": "https://cbic-gst.gov.in/pdf/central-tax/NN-19-2022-eng.pdf",
+    "publisher": "CBIC, Ministry of Finance, Government of India",
+    "year": 2022,
+    "supports": "From 1 October 2022, Rule 37(1) requires a registered person who has availed ITC (other than on reverse-charge supplies) but has not paid the supplier within the section 16(2) second-proviso limit to pay an amount equal to that ITC with interest under section 50, in GSTR-3B for the tax period immediately following the 180 days from the invoice date; Rule 37(2) entitles him to re-avail the ITC on subsequent payment."
+  },
+  {
+    "id": "s11",
+    "tier": "official_regulation",
+    "title": "Central Goods and Services Tax Act, 2017 (updated to 30 September 2020) - section 16(2) second proviso and section 50(1)",
+    "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-30092020.pdf",
+    "publisher": "CBIC, Ministry of Finance, Government of India",
+    "year": 2020,
+    "supports": "Section 16(2) second proviso: if the recipient fails to pay the supplier the value plus tax within 180 days from the date of issue of the invoice (other than reverse-charge supplies), the ITC availed is added to his output tax liability with interest, and the third proviso lets him avail the credit again on payment; section 50(1) sets interest at a rate not exceeding 18 percent as notified. Consolidated text as of 30 Sep 2020; later amendments not reflected."
+  },
+  {
+    "id": "s12",
+    "tier": "official_regulation",
+    "title": "Notification No. 13/2017-Central Tax, 28 June 2017 (rate of interest under sections 50, 54, 56)",
+    "url": "https://gstcouncil.gov.in/sites/default/files/2024-04/notfctn-13-central-tax-english.pdf",
+    "publisher": "GST Council Secretariat (hosting the CBEC notification)",
+    "year": 2017,
+    "supports": "As notified effective 1 July 2017, the rate of interest under section 50(1) is 18 percent per annum; later amendments to this notification have not been checked."
+  },
+  {
+    "id": "s13",
+    "tier": "popular",
+    "title": "Taxscan: Gujarat HC to examine validity of GST s.16(2) provisos mandating ITC reversal for non-payment within 180 days",
+    "url": "https://www.taxscan.in/top-stories/gujarat-hc-to-examine-validity-of-gst-s-162-provisos-mandating-itc-reversal-for-non-payment-within-180-days-1437551",
+    "publisher": "Taxscan",
+    "year": 2025,
+    "supports": "In an order reported on 18 November 2025 the Gujarat High Court issued notice on Priya Blue Industries' petition challenging the constitutional validity of the second and third provisos to section 16(2); no final ruling is reported, so the rule remains in force and the script must not predict an outcome."
+  }
+]

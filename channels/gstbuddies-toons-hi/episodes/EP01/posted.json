@@ -1,0 +1,32 @@
+[
+  {
+    "platform": "youtube_shorts",
+    "file": "master.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/gstbuddies-toons-hi/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "facebook_reels",
+    "file": "master.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/gstbuddies-toons-hi/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "instagram_reels",
+    "file": "master.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/gstbuddies-toons-hi/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "tiktok",
+    "file": "master.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/gstbuddies-toons-hi/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
+  },
+  {
+    "platform": "linkedin",
+    "file": "master.mp4",
+    "external_id": "mock:///home/pawan/personal/content-creation-ai/channels/gstbuddies-toons-hi/episodes/EP01/drop/master.mp4",
+    "earlier_cut": true
+  }
+]

@@ -104,12 +104,20 @@ WORD_STYLES = {
 CAPTION_STYLES = ("phrase", *WORD_STYLES)
 WORD_Y = 0.5            # a one-word cue's baseline: the middle of the frame, where the eye already is
 _TRIM = "\"'“”‘’,.;:—–-…()"
+# A Devanagari letter body is about two thirds the height of a Latin capital at the same size,
+# so a Hindi caption at the English size read as a smaller one. 1.4 brings the body to 0.82 of a
+# capital while the vowel signs above and below keep the whole word near the English height.
+DEVANAGARI_SCALE = 1.4
+
+
+def _script_scale(words: list[dict]) -> float:
+    return DEVANAGARI_SCALE if any("ऀ" <= ch <= "ॿ" for w in words for ch in str(w["word"])) else 1.0
 
 
 def build_word_cues(words: list[dict], spec: PlatformSpec, style: str) -> list[dict]:
     """One cue per spoken word, held until the next word starts unless a pause ends it,
     so the screen never blinks empty mid-sentence."""
-    size = math.ceil(caption_font_px(spec.width) * WORD_STYLES[style]["scale"])
+    size = math.ceil(caption_font_px(spec.width) * WORD_STYLES[style]["scale"] * _script_scale(words))
     words = [w for w in words if str(w["word"]).strip(_TRIM + " ")]
     cues = []
     for i, w in enumerate(words):
@@ -125,7 +133,7 @@ def build_word_cues(words: list[dict], spec: PlatformSpec, style: str) -> list[d
 
 def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = None) -> list[dict]:
     """Group aligned words into cues of at most two lines inside the safe area."""
-    size = font_px or caption_font_px(spec.width)
+    size = font_px or math.ceil(caption_font_px(spec.width) * _script_scale(words))
     safe = spec.caption_safe_area
     usable = spec.width * (1 - safe.get("left", 0.05) - safe.get("right", 0.05))
     max_chars = max(8, int(usable / (GLYPH_WIDTH * size)))
@@ -222,10 +230,11 @@ def burn_captions(video: Path, words: list[dict], out: Path, *, spec: PlatformSp
     ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font, style=style)
     out.parent.mkdir(parents=True, exist_ok=True)
     # The filter argument is a path inside a filtergraph: colons and quotes must be
-    # escaped, or a path with either silently loses its captions.
+    # escaped, or a path with either silently loses its captions. Complex shaping (HarfBuzz)
+    # places Devanagari vowel signs correctly; the default shaper drew "क्रेडिट" as "क्रेडटि".
     arg = str(ass.resolve()).replace("\\", "\\\\").replace(":", r"\:").replace("'", r"\'")
     proc = subprocess.run(
-        FFMPEG + ["-i", str(video), "-vf", f"subtitles='{arg}'",
+        FFMPEG + ["-i", str(video), "-vf", f"ass='{arg}':shaping=complex",
                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                   "-pix_fmt", "yuv420p", "-c:a", "copy", str(out)],
         capture_output=True, text=True,
