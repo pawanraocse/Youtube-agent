@@ -498,12 +498,18 @@ def b8_post(ctx: Context) -> Path:
     spec = PlatformSpec.load(ctx.fmt.master)
     vo = ctx.path("vo_en.wav")
     duration_ms = int(float(probe(vo)["format"]["duration"]) * 1000)
+    # A channel's end card follows the story: the voice is held silent under it and the
+    # music runs on to the end, so the mix and the picture stay the same length.
+    card = ctx.policy.end_card
+    card_ms = round(card["seconds"] * 1000) if card else 0
+    if card:
+        vo = concat_with_silence([(vo, card_ms)], ctx.path("vo_card.wav"))
     board = ctx.read_json("storyboard.json", {})
     # A-3: a track the storyboard pins (the operator's choice at LOCK 2) comes from the
     # library whatever the format's default; otherwise the format's provider picks by mood.
     pinned = board.get("music")
     music = LibraryMusic(MUSIC_LIBRARY) if pinned else ctx.providers["music"]
-    track = music.score(board.get("music_mood", "calm"), duration_ms, ctx.path("music_bed.wav"),
+    track = music.score(board.get("music_mood", "calm"), duration_ms + card_ms, ctx.path("music_bed.wav"),
                         track=pinned, key=ctx.episode_id)
     ctx.write_json("music.json", track)
     shots = ctx.read_json("shots.json")
@@ -518,6 +524,13 @@ def b8_post(ctx: Context) -> Path:
                                     ctx.path("picture_captioned.mp4"), spec=spec,
                                     style=ctx.fmt.caption_style)
     ctx.write_json("captions.json", cues)
+    if card:
+        from studio.render.endcard import render_end_card
+        note = " ".join(ctx.pack.sensitivity.get("disclaimers", [])) or None
+        tail = render_end_card(ctx.path("picture.mp4"), ctx.path("end_card.mp4"), title=card["title"],
+                               url=card["url"], note=note, seconds=card["seconds"])
+        captioned = concat_with_transitions([captioned, tail], ["cut", "dip_black"],
+                                            ctx.path("picture_card.mp4"))
     _write_disclosure(ctx)
     return mux(captioned, mixed, ctx.path("master.mp4"))
 

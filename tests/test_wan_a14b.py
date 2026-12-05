@@ -50,8 +50,23 @@ def _still(tmp_path: Path) -> Path:
     return still
 
 
+class FakeRife:
+    """Stands in for RIFE: blends neighbouring frames (FFmpeg's `framerate`), so no frame repeats."""
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, src, dst, fps):
+        self.calls.append((Path(src), Path(dst), fps))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"framerate=fps={fps}",
+                        "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", str(dst)],
+                       check=True, capture_output=True)
+        return {"frames_in": 0, "frames_out": 0}
+
+
 def _provider(tmp_path, run, **kw):
     camera = kw.pop("fallback", None)
+    kw.setdefault("retime", FakeRife())
     p = WanA14B(cache=tmp_path / "cache", run=run, fallback=camera, **kw)
     p.missing = lambda: []
     return p
@@ -97,6 +112,35 @@ def test_the_encode_is_cached_by_prompt(tmp_path):
     assert run.calls[3]["cooldown"] == 300     # the first step of the second clip waits the full cooldown
 
 
+def _repeats(path: Path) -> int:
+    """Frames identical to the one before, as a 16 fps clip shown at 30 fps has every other one."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=96:54", "-f", "rawvideo",
+                          "-pix_fmt", "gray", "-"], check=True, capture_output=True).stdout
+    frames = [raw[i:i + 96 * 54] for i in range(0, len(raw), 96 * 54)]
+    return sum(sum(abs(a - b) for a, b in zip(x, y)) / len(x) < 0.3 for x, y in zip(frames, frames[1:]))
+
+
+def test_a_16_fps_clip_is_retimed_to_30_not_shown_with_repeated_frames(tmp_path):
+    # A14B renders 16 fps; FFmpeg's fps=30 showed nearly every frame twice and the cut juddered
+    # (operator 2026-12-05). RIFE draws the frames in between, before the clip is conformed.
+    rife = FakeRife()
+    out = _provider(tmp_path, FakeComfy(), retime=rife).animate(
+        _still(tmp_path), tmp_path / "clips" / "c.mp4", duration_ms=2000, motion="aivideo:push_in")
+    assert [(src.name, fps) for src, _, fps in rife.calls] == [("frames.mp4", 30)]
+    assert _repeats(out) <= 2       # the tail hold after the last frame, at most
+    assert "retime" in json.loads(out.with_suffix(".render.json").read_text())
+
+
+def test_the_raw_render_is_reused_when_only_the_clip_key_changes(tmp_path):
+    # Four hours of 16 fps renders must survive a change to the post step, which changes the clip key.
+    run = FakeComfy()
+    p, still = _provider(tmp_path, run), _still(tmp_path)
+    p.animate(still, tmp_path / "old-key.mp4", duration_ms=1500, motion="aivideo:push_in")
+    p.animate(still, tmp_path / "new-key.mp4", duration_ms=1500, motion="aivideo:push_in")
+    assert [c["name"] for c in run.calls] == ["a14b-encode", "a14b-high", "a14b-low"]
+    assert (tmp_path / "new-key.mp4").exists()
+
+
 def test_a_retake_draws_another_seed_and_take_0_keeps_the_original(tmp_path):
     from studio.providers.gpu import _seed
     run = FakeComfy()
@@ -140,7 +184,8 @@ def test_the_provider_is_registered_as_a_hero_and_keys_its_clips_apart():
     from studio.providers.gpu import HybridVideo, WanI2V
     a14b = _video("kenburns", "wan-2.2-i2v-a14b")
     assert isinstance(a14b.hero, WanA14B) and a14b.VERSION == f"{HybridVideo.VERSION}+{WanA14B.VERSION}"
-    assert set(a14b.licences().values()) == {"wan22-i2v-a14b-lightning-seko-v1", "wan-umt5-xxl-fp8", "wan-2.1-vae"}
+    assert set(a14b.licences().values()) == {"wan22-i2v-a14b-lightning-seko-v1", "wan-umt5-xxl-fp8", "wan-2.1-vae",
+                                             "rife-4.25"}
     five = _video("kenburns", "wan-2.2-5b-ti2v")
     assert isinstance(five.hero, WanI2V) and five.VERSION == HybridVideo.VERSION and five.licences() == {}
     assert _video("kenburns", None).hero is None
@@ -157,6 +202,25 @@ def test_a_channel_opts_in_and_the_format_default_stays(tmp_path):
     assert opted.providers["hero_video"] == "wan-2.2-i2v-a14b" and opted.hero_shot_budget == 3
     assert opted.providers["video"] == fmt.providers["video"] == "kenburns"
     assert "hero_video" not in fmt.providers and fmt.hero_shot_budget == 0
+
+
+def test_brief_and_ingest_judge_an_episode_by_its_channel_opt_ins(tmp_path, monkeypatch):
+    """`run` renders with the channel's format; ingest used the bare one, so a storyboard the
+    channel had budgeted for (21 animated shots) was refused against the format's budget of 1."""
+    from studio import __main__ as cli
+    from studio.core.state import Store
+    monkeypatch.setattr(cli, "DB", tmp_path / "studio.db")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    (tmp_path / "channels" / "fe").mkdir(parents=True)
+    (tmp_path / "channels" / "fe" / "channel.yaml").write_text("hero_shot_budget: 21\n")
+    store = Store(tmp_path / "studio.db")
+    store.upsert_channel(id="fe", name="fe", pack="product", format="faceless", status="live")
+    store.upsert_series(id="fe-s1", channel_id="fe", topic="t")
+    store.create_episode("fe-EP01", "fe-s1", 1, "t")
+    store.close()
+    store, _, fmt, _, _ = cli._resolve("fe-EP01")
+    store.close()
+    assert fmt.name == "faceless" and fmt.hero_shot_budget == 21
 
 
 def test_the_a14b_weights_are_listed_and_verified():
