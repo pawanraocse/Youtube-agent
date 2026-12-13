@@ -192,7 +192,11 @@ def guarded(argv: list[str], *, cwd: Path, log_dir: Path, name: str, guard: dict
     """Run one heavy subprocess under the guard; return its measured peaks. A non-zero exit,
     or a kill by the watchdog, raises with the log's tail."""
     env = {**os.environ, "COOLDOWN": str(cooldown_s), "KILL_MIB": str(guard["kill_below_mib"]),
-           "MEM_MAX": str(guard["memory_max"]), "SWAP_MAX": str(guard["swap_max"]), "UNIT_PREFIX": "studio"}
+           "MEM_MAX": str(guard["memory_max"]), "SWAP_MAX": str(guard["swap_max"]), "UNIT_PREFIX": "studio",
+           # Optional: end the cooldown once the card is this cool, the cooldown still the cap
+           # (scripts/gpu_cooldown.sh). A guard without it sleeps the whole cooldown, as before.
+           **({"COOL_TO_C": str(guard["cool_to_c"]), "COOLDOWN_MIN": str(guard.get("cooldown_min_s", 30))}
+              if guard.get("cool_to_c") is not None else {})}
     log_dir.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run(["bash", str(GUARD), str(log_dir), name, *argv], cwd=cwd, env=env,
@@ -319,6 +323,30 @@ class Retimer:
         return {**json.loads(report), "peaks": peaks}
 
 
+class Upscaler:
+    """A Real-ESRGAN SRVGGNetCompact model at 4x, then the lanczos fit to the master size
+    (scripts/sr_run.py), under the guard. E56: on the cartoon cast it measured 6.7x lanczos's
+    sharpness on a LongCat clip, 8.7x on an A14B clip, with no visible flicker added."""
+
+    def __init__(self, cfg: dict, guard: dict, run=guarded) -> None:
+        self.cfg, self.guard, self.run = cfg, guard, run
+        self.licence = cfg["licence"]
+
+    def __call__(self, src: Path, dst: Path, width: int, height: int) -> dict:
+        weights = Path(self.cfg["weights"])
+        for p in (self.cfg["python"], self.cfg["script"], weights, weights.parent / "srvgg_arch.py"):
+            if not (ROOT / p).exists():
+                raise RuntimeError(f"the {self.licence} upscale needs {p}, which is missing")
+        peaks = self.run([str(ROOT / self.cfg["python"]), "-I", "-B", str(ROOT / self.cfg["script"]),
+                          "--weights", str(ROOT / weights), "--num-conv", str(self.cfg["num_conv"]),
+                          "--video", str(src), "--out", str(dst), "--width", str(width), "--height", str(height),
+                          "--crf", "10"],   # an intermediate: the conform encodes the clip
+                         cwd=ROOT, log_dir=dst.parent, name="sr", guard=self.guard,
+                         cooldown_s=self.cfg["cooldown_s"])
+        report = (dst.parent / "sr.log").read_text().strip().splitlines()[-1]
+        return {"with": self.licence, **json.loads(report), "peaks": peaks}
+
+
 class FaceLocator:
     """The face box in a raw clip's first frame (scripts/face_box.py, YuNet on the CPU, in the scorer's
     venv, which has OpenCV), under the guard, for the post camera's framing (presenter-v2)."""
@@ -349,7 +377,7 @@ class Presenter:
     """The `presenter` provider: one finished, measured master clip per presenter shot."""
 
     def __init__(self, cfg: PresenterRender, *, camera=None, lips=None, renderers: dict | None = None,
-                 scorer=None, retime=None, locate=None) -> None:
+                 scorer=None, retime=None, locate=None, upscale=None) -> None:
         self.cfg, self.camera, self.lips = cfg, camera, lips
         self.renderers = renderers if renderers is not None else {
             n: ComfyRenderer(n, r, cfg.guard) for n, r in cfg.renderers.items()}
@@ -358,6 +386,8 @@ class Presenter:
             Retimer(cfg.post["rife"], cfg.guard) if cfg.post.get("interpolate") == "rife" else None)
         self.locate = locate if locate is not None else (
             FaceLocator(cfg.post["camera"]["locate"], cfg.guard) if cfg.post.get("camera") else None)
+        self.sharpen = upscale if upscale is not None else (
+            Upscaler(cfg.post["sr"], cfg.guard) if cfg.post.get("sr") else None)
         self.VERSION = f"{cfg.name}-{cfg.sha[:12]}"
 
     def licences(self) -> dict[str, str]:
@@ -366,6 +396,8 @@ class Presenter:
                for i, lic in enumerate(r.get("licences", []))}
         if self.cfg.post.get("interpolate") == "rife":
             out["presenter.post.rife"] = self.cfg.post["rife"]["licence"]
+        if self.cfg.post.get("sr"):
+            out["presenter.post.sr"] = self.cfg.post["sr"]["licence"]
         return out
 
     def render(self, *, still: Path, audio: Path, out: Path, duration_ms: int, framing: str, camera: str,
@@ -410,7 +442,7 @@ class Presenter:
                                seed=seed, duration_ms=duration_ms, width=self.cfg.post["width"],
                                height=self.cfg.post["height"])
         rec["post"] = finish(raw, out, fps=r["fps"], delay_ms=r["lipsync_delay_ms"], duration_ms=duration_ms,
-                             post=self.cfg.post, retime=self.retime, work=work, camera=plan)
+                             post=self.cfg.post, retime=self.retime, work=work, camera=plan, upscale=self.sharpen)
         if self.scorer:
             score = self.scorer(out, audio, reference, work)
             rec["lipsync"] = {"provider": "syncnet", **{k: score["lipsync"].get(k) for k in
@@ -436,6 +468,6 @@ class Presenter:
         subprocess.run(FFMPEG + ["-i", str(base), "-vf", f"fps={MUSETALK_FPS}", "-an", "-c:v", "libx264",
                                  "-crf", "16", "-pix_fmt", "yuv420p", str(at25)], check=True, capture_output=True)
         lips = self.lips.sync(at25, audio, work / "musetalk.mp4")
-        post = {**self.cfg.post, "denoise": None, "interpolate": None, "upscale": None}
+        post = {**self.cfg.post, "denoise": None, "interpolate": None, "upscale": None, "sr": None}
         return finish(work / "musetalk.mp4", out, fps=MUSETALK_FPS, delay_ms=0, duration_ms=duration_ms,
                       post=post), lips

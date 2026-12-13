@@ -1,0 +1,110 @@
+# Cartoon speaking shots, version 2 (E56, 2026-12-06): cartoon-v1 with a learned upscale.
+#
+# cartoon-v1 renders LongCat at 480x832 and stretches the RIFE-retimed clip to the 1080x1920 master with a
+# lanczos resize, so the master is a soft 2.25x blow-up. Here Real-ESRGAN general-x4v3 (SRVGGNetCompact, 4.9 MB,
+# BSD-3) draws each retimed frame at 4x and the lanczos fill-and-crop brings that down to the master. E56
+# measured it on Hindi EP01: sharpness 74.9 against lanczos's 11.1 on a LongCat clip (380.6 against 43.6 on an
+# A14B clip); flicker on still pixels within 0.02 luma levels of lanczos's; 12-19 s and 1,184 MiB of VRAM per
+# clip. By eye: clean outlines on eyes, teeth, hair and glasses, no halos, the background blur kept soft; face
+# shading slightly flatter, which suits the 3D cast but is why the photographic presenter keeps lanczos (E13).
+#
+# Everything else is cartoon-v1's, including seed_salt, so a shot draws the same LongCat clip, only sharper.
+# A channel's A14B clips get the same upscale with `hero_upscale: realesr-general-x4v3` in its channel.yaml.
+#
+# This file is the whole configuration. Its sha256 is in every clip's cache key and record, so any edit
+# re-renders; make a change that alters pictures in a new file (cartoon-v3.yaml).
+
+version: 1
+
+route:
+  establishing: longcat
+  wide: longcat
+  medium: longcat
+  close: longcat
+  insert: longcat
+default: longcat
+
+fallback: null
+
+seed_salt: cartoon-v1
+
+# Every subprocess runs under scripts/run_capped.sh, as presenter-v2.3's do. The cooldown ends once the
+# card is at 50 C or has stopped cooling (scripts/gpu_cooldown.sh), cooldown_s the cap. E55: LongCat's
+# cgroup peak was 17,408 MiB of which 1,707 MiB anonymous (the rest its weights in page cache), and
+# MemAvailable never went under 15,826 MiB.
+guard:
+  memory_max: 17G
+  swap_max: 1G
+  kill_below_mib: 2500
+  cooldown_s: 300
+  cool_to_c: 50
+  cooldown_min_s: 30
+
+score: null
+
+renderers:
+  longcat:
+    kind: longcat
+    model: longcat-video-avatar-1.6
+    licences: [longcat-video-avatar-1.6, longcat-whisper-large-v3, wan-umt5-xxl-fp8, wan-2.1-vae]
+    python: data/models/longcat/.venv/bin/python
+    comfyui: data/models/longcat/ComfyUI
+    commit: a0737b1d81c550931f8c9088889629727afe55f0   # f99de88 + ComfyUI PR #17831 (head e245f09), unmerged upstream
+    weights:
+      - data/models/longcat/dl/diffusion_models/longcat-avatar-1.6_int8_convrot.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/audio_encoders/whisper_large_v3_encoder_fp16.safetensors
+      - data/models/comfyui/dl/text_encoders/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+      - data/models/comfyui/dl/vae/split_files/vae/wan_2.1_vae.safetensors
+    unet: longcat-avatar-1.6_int8_convrot.safetensors
+    lora_dmd: longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+    lora_opsd: longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+    audio_encoder: whisper_large_v3_encoder_fp16.safetensors   # multilingual: Hindi lines too
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan_2.1_vae.safetensors
+    width: 480               # E55: vertical, the A14B clips' native size
+    height: 832
+    fps: 25
+    segment_frames: 93       # one segment is 3.72 s; a longer shot adds one 80-frame continuation (to 6.92 s)
+    overlap_frames: 13
+    steps: 8                 # 4 DMD-LoRA steps, then 4 OPSD-LoRA steps
+    split_step: 4
+    sampler: euler
+    scheduler: simple
+    cfg: 1.0
+    audio_cfg: 1.0
+    shift: 7.0
+    ref_frame_index: 10
+    lipsync_delay_ms: 80     # presenter-v2.3's measured 2-frame lead; E55's proxy peaked at -1 frame with it applied
+    prompt: >-
+      {shot}. Character acting: the character on screen speaks the line to the camera, its mouth opening and
+      closing in time with each syllable and shutting between words, eyes and brows reacting to the line, body
+      bouncing gently with the words. Only the characters already in the picture. 3D animated cartoon, vertical
+      frame, steady camera.
+    negative: >-
+      blurry, distorted, deformed mouth, human face, realistic person, extra limbs, text, subtitles, watermark,
+      static, frozen, still picture, worst quality, low quality, JPEG artefacts, many characters
+
+post:
+  denoise: null              # the cartoon renders clean; hqdn3d was for photographic grain
+  interpolate: rife
+  rife:
+    licence: rife-4.25
+    python: data/models/musetalk/.venv/bin/python
+    root: data/models/rife
+    script: scripts/rife_run.py
+    cooldown_s: 10
+  # In place of cartoon-v1's `upscale` filter: scripts/sr_run.py, after RIFE, under the guard (E56).
+  sr:
+    licence: realesr-general-x4v3
+    python: data/models/musetalk/.venv/bin/python
+    script: scripts/sr_run.py
+    weights: data/models/realesrgan/realesr-general-x4v3.pth
+    num_conv: 32             # general-x4v3; anime-v3 is 16 (E56 found it halfway between lanczos and this)
+    cooldown_s: 10
+  width: 1080
+  height: 1920
+  fps: 30
+  preset: veryfast           # presenter-v2.3's: the camera clips' encoder settings (kenburns.py)
+  crf: 18

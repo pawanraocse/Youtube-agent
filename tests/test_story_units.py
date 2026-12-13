@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from studio.checks import check_cast, check_storyboard
-from studio.core.config import Format
+from studio.core.config import ChannelPolicy, Format
 from studio.core.schemas import SeriesMap, Storyboard, StoryboardShot
 
 FMT = Format.load("character-narrative")
@@ -280,12 +280,29 @@ def test_the_long_form_description_lists_its_sources_and_keeps_the_ai_notice():
     src = [{"publisher": "Panama Canal Authority", "title": "Advisory A-04-2024", "year": 2024,
             "url": "https://pancanal.com/a.pdf"}, {"title": "no link"}]
     ctx = SimpleNamespace(read_json=lambda name, default=None: src if name == "sources.json" else default,
-                          policy=SimpleNamespace(visibility="public"))
+                          policy=ChannelPolicy(slug="c", visibility="public"))
     long = _meta(ctx, "youtube-long", "T", "Caption.", ["#Shipping"], "Made with AI.")["description"]
     assert "Sources:\n- Panama Canal Authority, Advisory A-04-2024 (2024): https://pancanal.com/a.pdf" in long
     assert "no link" not in long and long.endswith("Made with AI.")
     short = _meta(ctx, "tiktok", "T", "Caption.", [], "Made with AI.")["description"]
     assert "Sources:" not in short
+
+
+def test_the_long_form_description_never_lists_a_private_or_local_source():
+    from types import SimpleNamespace
+    from studio.stages.publish import _meta
+    src = [{"publisher": "CBIC", "title": "Notification 07/2023", "year": 2023, "tier": "official_regulation",
+            "url": "https://cbic-gst.gov.in/n.pdf"},
+           {"publisher": "Repo", "title": "Rule.java", "tier": "product_source", "url": "file:///home/x/Rule.java"},
+           {"publisher": "Repo", "title": "TODO.md", "tier": "product_docs", "url": "file:///home/x/TODO.md"},
+           {"publisher": "Product (operator's run)", "title": "Live run", "tier": "product_source",
+            "url": "https://product.example/"},
+           {"publisher": "Local", "title": "Capture", "tier": "popular", "url": "/home/x/capture.png"}]
+    ctx = SimpleNamespace(read_json=lambda name, default=None: src if name == "sources.json" else default,
+                          policy=ChannelPolicy(slug="c", visibility="unlisted"))
+    long = _meta(ctx, "youtube-long", "T", "Caption.", [], "Made with AI.")["description"]
+    assert "https://cbic-gst.gov.in/n.pdf" in long
+    assert "file://" not in long and "/home/" not in long and "TODO" not in long and "operator" not in long
 
 
 def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):
@@ -355,6 +372,21 @@ def test_pauses_are_capped_by_the_format():
               {"beat_id": "b1", "pause_ms": 800}, {"beat_id": "b2", "pause_ms": 1200}]
     assert _pauses(chunks, {"pause_cap_ms": 300, "beat_pause_cap_ms": 500}) == [300, 200, 500, 500]
     assert _pauses(chunks, {}) == [1000, 200, 800, 1200]                 # no caps: as written
+
+
+def test_a_channel_sets_its_own_pace_and_the_format_default_stays(tmp_path):
+    """P-004 (2026-12-05): cartoon dialogue sounded rushed at the faceless format's speed 1.1 and
+    250/400 ms pause caps, which were tuned for a narrator. A channel may set its own."""
+    from studio.core.config import ChannelPolicy
+    fmt = Format.load("faceless")
+    assert ChannelPolicy.load(tmp_path).apply(fmt) is fmt
+    (tmp_path / "channel.yaml").write_text("tts_speed: 1.0\npause_cap_ms: 700\nbeat_pause_cap_ms: 1000\n")
+    paced = ChannelPolicy.load(tmp_path).apply(fmt).providers
+    assert (paced["tts_speed"], paced["pause_cap_ms"], paced["beat_pause_cap_ms"]) == (1.0, 700, 1000)
+    assert fmt.providers["tts_speed"] == 1.1 and fmt.providers["pause_cap_ms"] == 250
+    (tmp_path / "channel.yaml").write_text("tts_speed: 2.5\n")
+    with pytest.raises(ValueError, match="tts_speed"):
+        ChannelPolicy.load(tmp_path)
 
 
 def test_a_line_heard_wrong_is_voiced_again_and_the_closest_take_kept(tmp_path):

@@ -11,9 +11,20 @@ from pathlib import Path
 from studio.core.config import FFMPEG
 from studio.render.assemble import _filter_path, probe
 
-#: Each line as (font size, top edge), both as fractions of the picture width and height.
-#: The disclaimer sits above the bottom fifth, which the platforms' own buttons cover.
-LAYOUT = {"title": (0.12, 0.38), "url": (0.065, 0.48), "note": (0.032, 0.74)}
+#: Font sizes as fractions of the picture's short side, so a 16:9 card is not set twice as
+#: large as a 9:16 one. The title's top edge is a fraction of the height; the address sits a
+#: fixed number of title heights below it, so the two never overlap at any aspect. The
+#: disclaimer sits above the bottom fifth, which the platforms' own buttons cover.
+SIZE = {"title": 0.12, "url": 0.065, "note": 0.032}
+TITLE_TOP, URL_GAP, NOTE_TOP = 0.38, 1.48, 0.74
+
+
+def layout(w: int, h: int) -> dict[str, tuple[int, int]]:
+    """Each line's (font size, top edge) in pixels for a w x h picture."""
+    short = min(w, h)
+    title = short * SIZE["title"]
+    tops = {"title": h * TITLE_TOP, "url": h * TITLE_TOP + title * URL_GAP, "note": h * NOTE_TOP}
+    return {k: (round(short * SIZE[k]), round(tops[k])) for k in SIZE}
 
 
 def _font() -> str:
@@ -38,17 +49,18 @@ def render_end_card(picture: Path, out: Path, *, title: str, url: str | None, no
              f":d={frames}:s={w}x{h}:fps={fps}"]
     font = _filter_path(Path(_font()))
     texts = []
+    lines = layout(w, h)
     for key, text in (("title", title), ("url", url), ("note", note)):
         if not text:
             continue
-        size, top = LAYOUT[key]
+        size, top = lines[key]
         # Read from a file with expansion off, so ':', quotes and '%' in the text are literal.
         path = out.with_suffix(f".{key}.txt")
         path.write_text(text, encoding="utf-8")
         texts.append(path)
         chain.append(f"drawtext=fontfile={font}:textfile={_filter_path(path)}:expansion=none"
-                     f":fontsize={round(w * size)}:fontcolor=white:borderw={max(2, round(w * size / 14))}"
-                     f":bordercolor=black@0.7:x=(w-text_w)/2:y={round(h * top)}")
+                     f":fontsize={size}:fontcolor=white:borderw={max(2, round(size / 14))}"
+                     f":bordercolor=black@0.7:x=(w-text_w)/2:y={top}")
     chain.append("format=yuv420p")
     try:
         subprocess.run(FFMPEG + ["-i", str(last), "-vf", ",".join(chain), "-frames:v", str(frames),

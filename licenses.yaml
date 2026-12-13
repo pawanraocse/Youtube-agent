@@ -84,6 +84,12 @@ allowed:
                       card: "https://github.com/hzwer/Practical-RIFE",
                       checkpoint: "Practical-RIFE 4.25 train_log zip from the README's Google Drive link (sha256 e63d481b7ae5d4a4); flownet.pkl sha256 6615790efd627772, 24,636,301 bytes; model/warplayer.py from the repo at bbfd2ea",
                       note: "Frame-rate conversion in the presenter post chain (scripts/rife_run.py). The README says the linked models are under the same MIT licence as the code. Training data is not named for 4.25; earlier RIFE versions trained on Vimeo-90K, whose terms the agent did not find."}
+  # Added 2026-12-06 for the cartoon upscale (E56; renderers/cartoon-v2.yaml post.sr, and a channel's
+  # hero_upscale). The agent read the repository LICENSE that day; a human must read it and set verified_on.
+  realesr-general-x4v3: {licence: BSD-3-Clause, commercial: true,  verified_on: 2026-12-06, card_read: 2026-12-06,
+                      card: "https://github.com/xinntao/Real-ESRGAN",
+                      checkpoint: "Real-ESRGAN release v0.2.5.0 realesr-general-x4v3.pth (4,885,111 bytes, sha256 8dc7edb9ac80ccdc); arch from basicsr srvgg_arch.py (sha256 7419a75e789ca092), kept beside it in data/models/realesrgan with the LICENSE",
+                      note: "SRVGGNetCompact x4 in the post chain (scripts/sr_run.py). The repository LICENSE is BSD 3-Clause, Copyright (c) 2021 Xintao Wang, and the release notes do not give the weights another licence. Training data is DIV2K, Flickr2K and OST plus Real-ESRGAN's synthetic degradations; the agent did not read those datasets' terms."}
   # Added 2026-11-23 for the detail-restoration test (video-quality Task 9.5, E43; the operator approved the
   # ~3.9 GB download). The agent read the card, the repackaging card and both LICENSE files that day; a human
   # must read them and set verified_on. No renderer config names it.

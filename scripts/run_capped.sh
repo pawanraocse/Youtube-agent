@@ -16,11 +16,8 @@ set -u
 LOG=$1; NAME=$2; shift 2
 KILL_MIB=${KILL_MIB:-2500}; IO_MBS=${IO_MBS:-300}; IO_SECS=${IO_SECS:-120}
 mkdir -p "$LOG"
-COOLDOWN=${COOLDOWN:-300}
-T0=$(nvidia-smi --query-gpu=temperature.gpu,power.draw --format=csv,noheader)
-sleep "$COOLDOWN"
-T1=$(nvidia-smi --query-gpu=temperature.gpu,power.draw --format=csv,noheader)
-echo "$(date -Is) cooldown ${COOLDOWN}s: before [$T0] after [$T1]" | tee "$LOG/$NAME.cooldown.txt"
+# The idle cooldown: COOLDOWN seconds, or with COOL_TO_C until the card is that cool (capped at COOLDOWN).
+bash "$(dirname "$0")/gpu_cooldown.sh" "$LOG/$NAME.cooldown.txt"
 MEM_MAX=${MEM_MAX:-17G}; SWAP_MAX=${SWAP_MAX:-1G}
 UNIT=${UNIT_PREFIX:-bakeoff}-$NAME-$$
 CG=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/$UNIT.scope

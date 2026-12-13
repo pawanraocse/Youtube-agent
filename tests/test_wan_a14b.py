@@ -255,3 +255,51 @@ def test_b6_gates_hero_clips_with_the_generated_rule(tmp_path):
     gen = _text_gate(ctx, generated=True)
     assert gen.func is text_gate.measure and gen.keywords == {"generated": True}
     assert _text_gate(ctx) is text_gate.measure
+
+
+class FakeUpscale:
+    """Stands in for Real-ESRGAN (presenter.Upscaler): a clip at the given size, made by FFmpeg."""
+
+    licence = "realesr-general-x4v3"
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, src, dst, width, height):
+        self.calls.append((Path(src).name, width, height))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"scale={width}:{height}",
+                        "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", str(dst)],
+                       check=True, capture_output=True)
+        return {"with": self.licence}
+
+
+def test_an_opted_in_upscale_runs_after_rife_and_keys_its_clips_apart(tmp_path):
+    # E56: the cartoon channel's A14B clips finished by Real-ESRGAN, not lanczos alone.
+    up, run = FakeUpscale(), FakeComfy()
+    size = {"width": 480, "height": 832, "out_width": 1080, "out_height": 1920}
+    p = _provider(tmp_path, run, upscale=up, **size)
+    out = p.animate(_still(tmp_path), tmp_path / "c.mp4", duration_ms=1500, motion="aivideo:push_in")
+    assert up.calls == [("30fps.mp4", 1080, 1920)]
+    assert json.loads(out.with_suffix(".render.json").read_text())["upscale"] == {"with": "realesr-general-x4v3"}
+    assert _probe(out)[:2] == ["1080", "1920"]
+    assert p.VERSION != WanA14B.VERSION and "realesr-general-x4v3" in p.VERSION
+    assert p.licences()["hero_video.upscale"] == "realesr-general-x4v3"
+    plain = _provider(tmp_path, run, **size)
+    assert plain.VERSION == WanA14B.VERSION and "hero_video.upscale" not in plain.licences()
+    # The 16 fps render is shared: turning the upscale on re-renders nothing.
+    plain.animate(_still(tmp_path), tmp_path / "d.mp4", duration_ms=1500, motion="aivideo:push_in")
+    assert [c["name"] for c in run.calls] == ["a14b-encode", "a14b-high", "a14b-low"]
+
+
+def test_a_channel_opts_in_to_the_hero_upscale(tmp_path):
+    from studio.providers import _video
+    from studio.providers.presenter import Upscaler
+    fmt = Format.load("presenter")
+    (tmp_path / "channel.yaml").write_text("hero_video: wan-2.2-i2v-a14b\nhero_upscale: realesr-general-x4v3\n")
+    assert ChannelPolicy.load(tmp_path).apply(fmt).providers["hero_upscale"] == "realesr-general-x4v3"
+    assert "hero_upscale" not in fmt.providers
+    hero = _video("kenburns", "wan-2.2-i2v-a14b", (1080, 1920), "realesr-general-x4v3").hero
+    assert isinstance(hero.upscale, Upscaler) and hero.upscale.licence == "realesr-general-x4v3"
+    assert _video("kenburns", "wan-2.2-i2v-a14b", (1080, 1920)).hero.upscale is None
+    with pytest.raises(SystemExit, match="not wired"):
+        _video("kenburns", "wan-2.2-i2v-a14b", (1080, 1920), "esrgan-9")

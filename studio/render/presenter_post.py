@@ -159,15 +159,43 @@ def _encode(src: Path, out: Path, vf: str, *, fps: float, frames: int | None, pr
     tmp.replace(out)
 
 
+#: A presenter clip the model wrote subtitles into (always a band along the bottom; the LongCat
+#: avatar does it under Hindi speech, and a new seed did not help in 0 of 6 takes, E01-hi) is cut
+#: from the top to REFRAME_MARGIN of the frame above the highest box, and scaled back up. Never
+#: when less than REFRAME_MIN_KEEP of the height would be left: that is no longer the same shot.
+REFRAME_MARGIN = 0.04
+REFRAME_MIN_KEEP = 0.72
+
+
+def reframe_above(src: Path, out: Path, *, text_top: int, fps: float = 30, preset: str = "medium",
+                  crf: int = 18) -> bool:
+    """`src` cropped, centred and from its top edge, to end above `text_top` (pixels), at its own
+    size. False, and nothing written, when that would keep less than REFRAME_MIN_KEEP."""
+    from studio.render.assemble import probe
+    v = next(s for s in probe(src)["streams"] if s.get("codec_type") == "video")
+    keep = text_top / v["height"] - REFRAME_MARGIN
+    if keep < REFRAME_MIN_KEEP:
+        return False
+    _encode(src, out, f"crop=iw*{keep:.4f}:ih*{keep:.4f}:(iw-ow)/2:0,scale={v['width']}:{v['height']}:flags=lanczos,"
+                      f"setsar=1", fps=fps, frames=None, preset=preset, crf=crf)
+    return True
+
+
 def finish(raw: Path, out: Path, *, fps: float, delay_ms: float, duration_ms: int, post: dict,
-           retime=None, work: Path | None = None, camera: dict | None = None) -> list[dict]:
+           retime=None, work: Path | None = None, camera: dict | None = None, upscale=None) -> list[dict]:
     """Run the chain on `raw` (a clip at the renderer's `fps`) into `out`; return the steps.
 
     With `interpolate: rife` the frame-rate step is a model, not a filter: steps 1-2 are encoded
     into `work`, `retime(src, dst, fps)` makes the 30 fps clip (and returns what it measured),
-    and steps 4-5 finish it. `camera` (a `camera_plan`) frames and moves step 4."""
+    and steps 4-5 finish it. `camera` (a `camera_plan`) frames and moves step 4. With `post.sr`
+    the upscale is a model too: `upscale(src, dst, width, height)` brings the 30 fps clip to the
+    master size in place of the `post.upscale` filter (cartoon-v2, E56)."""
     preset, crf = post.get("preset", "medium"), post.get("crf", 18)
+    if post.get("sr") and (upscale is None or work is None):
+        raise ValueError("post.sr needs an upscaler and a work folder")
     if post.get("interpolate") != "rife" or fps == post["fps"]:
+        if post.get("sr"):
+            raise ValueError("post.sr upscales the retimed clip: it needs post.interpolate: rife")
         vf, steps = post_filter(fps=fps, delay_ms=delay_ms, duration_ms=duration_ms, post=post, camera=camera)
         _encode(raw, out, vf, fps=post["fps"], frames=steps[-1]["frames"], preset=preset, crf=crf)
         return steps
@@ -177,6 +205,10 @@ def finish(raw: Path, out: Path, *, fps: float, delay_ms: float, duration_ms: in
     native, retimed = work / "native.mp4", work / "retimed.mp4"
     _encode(raw, native, ",".join(head) or "null", fps=fps, frames=None, preset="veryfast", crf=10)
     steps.append({"step": "interpolate", "from_fps": fps, "with": "rife", **retime(native, retimed, post["fps"])})
+    if post.get("sr"):
+        sharp = work / "upscaled.mp4"
+        steps.append({"step": "upscale", **upscale(retimed, sharp, post["width"], post["height"])})
+        retimed, post = sharp, {**post, "upscale": None}
     tail, tail_steps = _tail(duration_ms, post, camera)
     _encode(retimed, out, ",".join(tail), fps=post["fps"], frames=tail_steps[-1]["frames"], preset=preset, crf=crf)
     return steps + tail_steps

@@ -68,6 +68,10 @@ CREATE TABLE IF NOT EXISTS posts (
 """
 
 
+#: Leaves out the ids a local dry run records (MockPublish's `mock://<path>`).
+_REAL_ONLY = " AND external_id NOT LIKE 'mock:%'"
+
+
 @dataclass(frozen=True)
 class StepResult:
     """What a stage produced, and whether it had to do any work to produce it."""
@@ -306,12 +310,13 @@ class Store:
 
     # ---- reporting -------------------------------------------------------
 
-    def posted_id(self, episode_id: str, platform: str, asset_sha: str) -> str | None:
+    def posted_id(self, episode_id: str, platform: str, asset_sha: str, real: bool = False) -> str | None:
         """The idempotency key for publishing (REQ-046): a confirmed external id for
-        this exact file on this platform means the upload already happened."""
+        this exact file on this platform means the upload already happened. On a real
+        publish a local dry run's `mock:` id does not count: it never reached the platform."""
         row = self.conn.execute(
             "SELECT external_id FROM posts WHERE episode_id=? AND platform=? AND asset_sha=?"
-            " AND external_id IS NOT NULL", (episode_id, platform, asset_sha)).fetchone()
+            " AND external_id IS NOT NULL" + _REAL_ONLY * real, (episode_id, platform, asset_sha)).fetchone()
         return row[0] if row else None
 
     def next_post_slot(self, channel_id: str, platform: str, cap: int, gap_minutes: float) -> str | None:
@@ -341,12 +346,14 @@ class Store:
             " VALUES (?,?,?,?,?,?)", (episode_id, platform, asset_sha, _now(), external_id, slot))
         self.conn.commit()
 
-    def slot_post(self, episode_id: str, platform: str, slot: str) -> str | None:
+    def slot_post(self, episode_id: str, platform: str, slot: str, real: bool = False) -> str | None:
         """The external id already live in this slot, whatever cut it was: a re-cut master
-        has a new sha, and posting it again would put the same video on the channel twice."""
+        has a new sha, and posting it again would put the same video on the channel twice.
+        On a real publish a `mock:` id from a local dry run is not live anywhere."""
         row = self.conn.execute(
             "SELECT external_id FROM posts WHERE episode_id=? AND platform=? AND variant=?"
-            " AND external_id IS NOT NULL ORDER BY posted_at LIMIT 1", (episode_id, platform, slot)).fetchone()
+            " AND external_id IS NOT NULL" + _REAL_ONLY * real + " ORDER BY posted_at LIMIT 1",
+            (episode_id, platform, slot)).fetchone()
         return row[0] if row else None
 
     def upsert_character(self, c: dict) -> None:

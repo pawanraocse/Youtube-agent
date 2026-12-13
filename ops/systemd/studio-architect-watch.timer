@@ -1,8 +1,8 @@
 [Unit]
-Description=Run the studio upgrade watch every Monday
+Description=Run the studio upgrade watch every Monday and Thursday
 
 [Timer]
-OnCalendar=Mon *-*-* 09:00
+OnCalendar=Mon,Thu *-*-* 09:00
 Persistent=true
 RandomizedDelaySec=600
 

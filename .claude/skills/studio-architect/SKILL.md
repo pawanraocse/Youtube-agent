@@ -46,11 +46,11 @@ python -m studio --json doctor
 
 Plus the ROADMAP's rows not marked Done, `docs/architect/PROPOSALS.md`, and the date of the newest
 `docs/architect/watch-*.md`. Report: what is waiting on whom (lock, operator decision, agent),
-the one thing that would most move quality, and whether a watch is overdue (> 7 days).
+the one thing that would most move quality, and whether a watch is overdue (> 4 days: it runs Monday and Thursday).
 
 ### `watch [url]`
 
-1. Dispatch `studio-scout`. Brief: "Run the weekly watch" — or, with a URL, "Assess this lead
+1. Dispatch `studio-scout`. Brief: "Run the watch, labs and pending weights included" — or, with a URL, "Assess this lead
    only: <url>". Nothing else of your own.
 2. Read its `docs/architect/watch-<date>.md`. For each candidate, add a row to
    `docs/architect/PROPOSALS.md` (create it with the header below if missing):
@@ -72,7 +72,7 @@ Proposes what would make the next videos better, ranked by expected gain per GPU
    - the ROADMAP's open items and misses.
 2. If `data/metrics/latest.json` has posts for the channel, dispatch `studio-analyst` for it and read
    its `analysis.md` — audience evidence beats internal scores.
-3. Run `/studio-architect watch` first if the newest watch report is older than 7 days.
+3. Run `/studio-architect watch` first if the newest watch report is older than 4 days.
 4. Write `docs/architect/improve-<YYYY-MM-DD>.md`: at most seven proposals, each with
    - the problem, quoted from a review, a score or a comment (file path cited);
    - the fix: prompt, storyboard rule, post-processing, config, model swap or code change;

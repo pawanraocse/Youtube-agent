@@ -221,12 +221,14 @@ def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "D
 
 
 def burn_captions(video: Path, words: list[dict], out: Path, *, spec: PlatformSpec,
-                  font: str = "DejaVu Sans", style: str = "phrase") -> tuple[Path, list[dict]]:
+                  font: str = "DejaVu Sans", style: str = "phrase",
+                  font_px: int | None = None) -> tuple[Path, list[dict]]:
     """Burn word-timed captions into `video`. Returns the output and the cues burned,
-    so the caller can run `check_captions` on exactly what reached the frame."""
+    so the caller can run `check_captions` on exactly what reached the frame.
+    `font_px` overrides a phrase cue's size (a short reads on a phone: `render/shorts.py`)."""
     if style not in CAPTION_STYLES:
         raise ValueError(f"caption style {style!r} is unknown — choose from {', '.join(CAPTION_STYLES)}")
-    cues = build_cues(words, spec) if style == "phrase" else build_word_cues(words, spec, style)
+    cues = build_cues(words, spec, font_px=font_px) if style == "phrase" else build_word_cues(words, spec, style)
     ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font, style=style)
     out.parent.mkdir(parents=True, exist_ok=True)
     # The filter argument is a path inside a filtergraph: colons and quotes must be

@@ -70,6 +70,39 @@ def test_flux_still_and_reference_conditioned_still(tmp_path):
     assert w > h and abs(w / h - 16 / 9) < 0.02
 
 
+def test_flux_quantises_to_nf4_once_and_loads_the_saved_copy_after(monkeypatch):
+    """Quantising FLUX.2 on every load read the bf16 checkpoint through host RAM each time; one
+    load in English B6 took 1 h 26 min (2026-12-05). The transformer and text encoder now go
+    through `_nf4_once`, as Wan's do, and the pipeline is handed them already quantised."""
+    import diffusers
+    from studio.providers import gpu
+
+    made, piped = [], {}
+
+    def once(name, from_repo, from_saved):
+        made.append(name)
+        return f"<{name}>"
+
+    class Pipe:
+        vae = type("V", (), {"enable_tiling": lambda self: None})()
+        def to(self, device): return self
+        def set_progress_bar_config(self, **kw): pass
+
+    def from_pretrained(repo, **kw):
+        piped.update(kw, repo=repo)
+        return Pipe()
+
+    monkeypatch.setattr(gpu, "_nf4_once", once)
+    monkeypatch.setattr(gpu, "_evict", lambda keep: None)
+    monkeypatch.setattr(gpu, "_RESIDENT", {})
+    monkeypatch.setattr(diffusers.Flux2KleinPipeline, "from_pretrained", from_pretrained)
+    gpu.Flux2KleinImage()._pipe()
+    assert made == ["flux2-klein-transformer", "flux2-klein-text-encoder"]
+    assert piped["transformer"] == "<flux2-klein-transformer>"
+    assert piped["text_encoder"] == "<flux2-klein-text-encoder>"
+    assert "quantization_config" not in piped and piped["repo"] == gpu.Flux2KleinImage.REPO
+
+
 needs_wan = pytest.mark.skipif(
     not (_cuda() and (HUB / "models--Wan-AI--Wan2.2-TI2V-5B-Diffusers").exists()
          and __import__("os").environ.get("STUDIO_SLOW") == "1"),

@@ -8,6 +8,7 @@ lives in the format file rather than in code.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
@@ -146,11 +147,23 @@ class ChannelPolicy:
     veto_hours: float = 0.0
     monetised: bool = True
     platforms: tuple[str, ...] = ("youtube-long",)
+    #: True when channel.yaml names its platforms: then B11 posts there only, on a manual channel
+    #: too. A channel that names none keeps posting each vertical everywhere its hooks are written.
+    platforms_named: bool = False
     variety_window: int = 10
     min_quality: float = 80.0
     max_slideshow_risk: float = 0.6
     require_identity_check: bool = True
     visibility: str = "unlisted"
+    #: The language spoken in the videos (`hi`, `en`): YouTube's defaultLanguage and defaultAudioLanguage.
+    #: None sends neither, and YouTube guesses.
+    language: str | None = None
+    #: YouTube's categoryId for every upload ("27" Education, "28" Science & Technology).
+    category_id: str = "27"
+    #: "HH:MM": a public upload goes out private and YouTube publishes it at the next such time
+    #: in `timezone` (status.publishAt), when the channel's viewers are on. None publishes at once.
+    publish_time: str | None = None
+    timezone: str = "Asia/Kolkata"
     daily_caps: dict = field(default_factory=lambda: dict(DAILY_CAPS))
     min_gap_minutes: float = 120.0
     #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. None keeps
@@ -167,6 +180,9 @@ class ChannelPolicy:
     #: Opt-in hero renderer for `aivideo` shots, in place of the format's `providers.hero_video`
     #: (`wan-2.2-i2v-a14b`: photographic cutaways that need motion). None keeps the format's.
     hero_video: str | None = None
+    #: A Real-ESRGAN model the hero's clips are upscaled to the master by, in place of a lanczos resize
+    #: (`realesr-general-x4v3`, E56: the cartoon cast). Only wan-2.2-i2v-a14b takes one. None keeps lanczos.
+    hero_upscale: str | None = None
     #: `aivideo` shots an episode may have, in place of the format's `hero_shot_budget`. None keeps it.
     hero_shot_budget: int | None = None
     #: A series chosen once (faceless shorts, ROADMAP F2): the narrator's Kokoro voice and the caption
@@ -181,6 +197,11 @@ class ChannelPolicy:
     #: Music provider in place of the format's (`ace-step-1.5`: a bed generated per episode, P-002 / E52).
     #: None keeps the format's. Its licence row still has to be verified before a real master opens.
     music: str | None = None
+    #: Voice pace in place of the format's `tts_speed`, `pause_cap_ms` and `beat_pause_cap_ms` (P-004:
+    #: cartoon dialogue sounded rushed at the narrator's 1.1 and 250/400 ms). None keeps the format's.
+    tts_speed: float | None = None
+    pause_cap_ms: int | None = None
+    beat_pause_cap_ms: int | None = None
     #: A product channel's closing card, `{title, url, seconds}`, drawn in code after the story
     #: with the pack's disclaimer under it. None ends the master on the last shot, as before.
     end_card: dict | None = None
@@ -191,12 +212,15 @@ class ChannelPolicy:
 
     def apply(self, fmt: "Format") -> "Format":
         """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
-        if (self.hero_video is None and self.hero_shot_budget is None and self.voice is None
-                and self.caption_style is None and self.music is None):
+        pace = {k: v for k, v in (("tts_speed", self.tts_speed), ("pause_cap_ms", self.pause_cap_ms),
+                                  ("beat_pause_cap_ms", self.beat_pause_cap_ms)) if v is not None}
+        if (self.hero_video is None and self.hero_upscale is None and self.hero_shot_budget is None and self.voice is None
+                and self.caption_style is None and self.music is None and not pace):
             return fmt
         return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {}),
+                                       **({"hero_upscale": self.hero_upscale} if self.hero_upscale else {}),
                                        **({"narrator_voice": self.voice} if self.voice else {}),
-                                       **({"music": self.music} if self.music else {})},
+                                       **({"music": self.music} if self.music else {}), **pace},
                        hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget,
                        caption_style=self.caption_style or fmt.caption_style)
 
@@ -214,6 +238,24 @@ class ChannelPolicy:
         visibility = d.get("visibility", "unlisted")
         if visibility not in ("private", "unlisted", "public"):
             raise ValueError(f"{path}: visibility must be private, unlisted or public, got {visibility!r}")
+        language = d.get("language")
+        if language is not None and not re.fullmatch(r"[a-z]{2,3}(-[A-Z]{2})?", str(language)):
+            raise ValueError(f"{path}: language must be a BCP-47 code such as hi or en-IN, got {language!r}")
+        category_id = str(d.get("category_id", "27"))
+        if not category_id.isdigit():
+            raise ValueError(f"{path}: category_id must be YouTube's numeric category, got {category_id!r}")
+        publish_time = d.get("publish_time")
+        if publish_time is not None:
+            if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", str(publish_time)):
+                raise ValueError(f"{path}: publish_time must be HH:MM, got {publish_time!r}")
+            if visibility != "public":
+                raise ValueError(f"{path}: publish_time schedules a public video; set visibility: public")
+        tz = str(d.get("timezone", "Asia/Kolkata"))
+        try:
+            from zoneinfo import ZoneInfo
+            ZoneInfo(tz)
+        except Exception:
+            raise ValueError(f"{path}: timezone must be an IANA name such as Asia/Kolkata, got {tz!r}") from None
         caption_style = d.get("caption_style")
         from studio.render.captions import CAPTION_STYLES
         if caption_style is not None and caption_style not in CAPTION_STYLES:
@@ -228,6 +270,9 @@ class ChannelPolicy:
         music = d.get("music")
         if music is not None and music not in CHANNEL_MUSIC:
             raise ValueError(f"{path}: music must be one of {', '.join(CHANNEL_MUSIC)}, got {music!r}")
+        tts_speed = None if d.get("tts_speed") is None else float(d["tts_speed"])
+        if tts_speed is not None and not 0.7 <= tts_speed <= 1.3:
+            raise ValueError(f"{path}: tts_speed must be 0.7 to 1.3, got {tts_speed}")
         end_card = d.get("end_card")
         if end_card is not None:
             extra = set(end_card) - {"title", "url", "seconds"}
@@ -244,15 +289,19 @@ class ChannelPolicy:
             daily_caps=caps, min_gap_minutes=float(d.get("min_gap_minutes", 120)),
             slug=Path(channel_dir).name, lock_policy=policy,
             veto_hours=float(d.get("veto_hours", 0)), monetised=bool(d.get("monetised", True)),
-            platforms=platforms, variety_window=int(d.get("variety_window", 10)),
+            platforms=platforms, platforms_named="platforms" in d,
+            variety_window=int(d.get("variety_window", 10)),
             min_quality=float(d.get("min_quality", 80)),
             max_slideshow_risk=float(d.get("max_slideshow_risk", 0.6)),
             require_identity_check=bool(d.get("require_identity_check", True)), visibility=visibility,
+            language=language, category_id=category_id, publish_time=publish_time, timezone=tz,
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style") or art_prompt,
             cutaway_style=d.get("cutaway_style") or art_prompt, text_gate=bool(d.get("text_gate", True)),
             voice=d.get("voice"), caption_style=caption_style, niche=d.get("niche"), art_style=art,
-            kind=d.get("kind"), music=music, end_card=end_card,
-            hero_video=d.get("hero_video"),
+            kind=d.get("kind"), music=music, end_card=end_card, tts_speed=tts_speed,
+            pause_cap_ms=None if d.get("pause_cap_ms") is None else int(d["pause_cap_ms"]),
+            beat_pause_cap_ms=None if d.get("beat_pause_cap_ms") is None else int(d["beat_pause_cap_ms"]),
+            hero_video=d.get("hero_video"), hero_upscale=d.get("hero_upscale"),
             hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
 
     @staticmethod

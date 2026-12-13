@@ -139,9 +139,23 @@ def test_level_matching_brings_chunks_within_2_lu(tmp_path: Path):
         wavs.append(w)
     before = [_loudness(w)["input_i"] for w in wavs]
     assert abs(before[0] - before[1]) > 2
-    match_levels(wavs, target_lufs=-20)
-    after = [_loudness(w)["input_i"] for w in wavs]
+    after = [_loudness(w)["input_i"] for w in match_levels(wavs, target_lufs=-20)]
     assert abs(after[0] - after[1]) <= 2
+
+
+def test_level_matching_leaves_the_take_alone_and_repeats_exactly(tmp_path: Path):
+    """A levelled take measured -19 LUFS, outside the tolerance, so every B5 run gained the cached
+    take again in place and alimiter shifted it 5 ms. vo_en.wav changed, and with it every presenter
+    clip key: E02 re-rendered nine LongCat shots after a storyboard-only edit (2026-12-09)."""
+    import hashlib
+    w = tmp_path / "take.wav"
+    subprocess.run(FF + ["-f", "lavfi", "-i", "sine=f=200:d=3", "-af", "volume=-4dB",
+                         "-ar", "48000", "-ac", "1", str(w)], check=True, capture_output=True)
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    source = sha(w)
+    first = [sha(p) for p in match_levels([w], target_lufs=-20)]
+    second = [sha(p) for p in match_levels([w], target_lufs=-20)]
+    assert sha(w) == source and first == second and first != [source]
 
 
 def test_no_orphan_word_and_no_line_ends_on_a_weak_word():

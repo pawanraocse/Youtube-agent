@@ -471,6 +471,9 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
         page = (s.get("drawn") or {}).get("page")
         if s.get("motion") == "drawn" and page and root is not None and not (root / page).is_file():
             out.append(Finding("drawn", f"storyboard shot {i} page {page!r} does not exist"))
+        for name in (s.get("drawn") or {}).get("inputs") or []:
+            if s.get("motion") == "drawn" and page and root is not None and not ((root / page).parent / name).is_file():
+                out.append(Finding("drawn", f"storyboard shot {i} page {page!r} loads {name!r}, which does not exist"))
     named = {cid for s in shots for cid in s.get("character_ids", [])}
     for pid in sorted(props - named):
         out.append(Finding("prop", f"prop {pid!r} is registered but no storyboard shot names it in "

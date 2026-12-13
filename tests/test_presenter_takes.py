@@ -128,3 +128,57 @@ def test_takes_read_gestures_without_the_camera_and_face_size_only_on_close_shot
     assert close["face px @1080"]["value"] == 270.0 and not close["face px @1080"]["pass"]
     missing = {r["floor"]: r for r in pt.judge({**_score(), "mouth_detail": {"mean": None, "p10": None}})}
     assert not missing["mouth p10"]["pass"]
+
+
+
+def _gated(tmp_path, dirty_box=None):
+    """_present with a text gate that finds `dirty_box` ([x, y, w, h]) in every rendered clip and
+    nothing in a reframed one."""
+    from studio.stages.media import _present
+
+    class FakePresenter:
+        cfg = P.PresenterRender.load("presenter-v1")
+        VERSION, calls = "presenter-v1-test", []
+
+        def render(self, *, still, audio, out, duration_ms, framing, camera, seed, prompt, reference):
+            self.calls.append(seed)
+            rendered.add(out.name)
+            _numbered(out, frames=round(duration_ms * 30 / 1000), fps=30, size="64x64")
+            return {"renderer": "longcat", "seed": seed, "fallback": None,
+                    "lipsync": {"provider": "syncnet", "confidence": 0.9, "offset_ms": 0}}
+
+    rendered: set[str] = set()
+    ctx = _episode(tmp_path, {**_mocks(), "presenter": FakePresenter(), "identity": None})
+    still = tmp_path / "still.png"
+    still.write_bytes(b"still")
+    shot = {"idx": 1, "start_ms": 1500, "end_ms": 3000, "framing": "close", "camera": "drift", "motion": "presenter",
+            "prompt": "standing by the wall map", "character_ids": ["host-01"], "still_key": "k"}
+    gate = lambda clip: ({"boxes": [dirty_box], "area": 0.02} if dirty_box and clip.name in rendered
+                         else {"boxes": [], "area": 0.0})
+    gated: list[dict] = []
+    done = _present(ctx, [shot], {"k": still}, {}, lambda s: s["end_ms"] - s["start_ms"], gate, gated)
+    rec = json.loads((ctx.root / "presenter.json").read_text())[0]
+    ctx.store.close()
+    return FakePresenter.calls, rec, gated, done
+
+
+def test_a_presenter_clip_with_subtitles_is_reframed_above_them_without_another_render(tmp_path):
+    calls, rec, gated, done = _gated(tmp_path, dirty_box=[8, 50, 40, 8])     # a band near the bottom of 64 px
+    assert calls == [P.shot_seed("presenter-v1", "ch-EP01", 1500, 3000)]   # no retake: one GPU render
+    assert rec["reframed_from"] != rec["clip"] and done[0][1].name == rec["clip"] and done[0][1].exists()
+    assert [t["take"] for t in gated[0]["tried"]] == [0, "reframe"] and gated[0]["clean"]
+    assert gated[0]["kept"] == rec["clip"]
+    from studio.render.assemble import probe
+    v = next(s for s in probe(done[0][1])["streams"] if s["codec_type"] == "video")
+    assert (v["width"], v["height"]) == (64, 64)                            # cut, then back at full size
+
+
+def test_text_high_in_the_frame_is_not_reframed_and_stays_flagged(tmp_path):
+    calls, rec, gated, _ = _gated(tmp_path, dirty_box=[8, 10, 40, 8])
+    assert "reframed_from" not in rec and not gated[0]["clean"]
+
+
+def test_a_clean_presenter_clip_is_kept_with_its_seed_and_nothing_is_recorded(tmp_path):
+    calls, rec, gated, _ = _gated(tmp_path)
+    assert "take" not in rec and "reframed_from" not in rec and gated == []
+    assert calls == [P.shot_seed("presenter-v1", "ch-EP01", 1500, 3000)]

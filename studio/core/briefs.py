@@ -233,6 +233,9 @@ REVIEW_DIMENSIONS = {
 CRITIQUE_FLOOR = 8
 #: The stages that write the next prompts read what the last reviews found.
 READS_LESSONS = (Stage.B3_SCRIPT, Stage.B4S_STORYBOARD)
+#: Packaging reads only what real viewers taught (`studio learn`, stage PERF): a picture
+#: review's shot notes say nothing about a title or a thumbnail.
+READS_PERF_LESSONS = (Stage.B1_PACKAGE,)
 
 
 def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -> dict:
@@ -294,7 +297,9 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
         "platforms": list(ChannelPolicy.for_episode(root).platforms),
         "review_dimensions": list(REVIEW_DIMENSIONS.get(spec.stage, ())),
         "critique_floor": CRITIQUE_FLOOR if spec.stage in REVIEW_DIMENSIONS else None,
-        "lessons": lessons.recent(root) if spec.stage in READS_LESSONS else [],
+        "lessons": lessons.recent(root) if spec.stage in READS_LESSONS
+        else [e for e in lessons.recent(root, 50) if e["stage"] == "PERF"][-lessons.RECENT:]
+        if spec.stage in READS_PERF_LESSONS else [],
         # Task 10: the look rules in full, the example only by path (read it after the treatment).
         "style_rules": treatment.style_rules(root) if board else None,
         "demo": str(demo) if board and (demo := treatment.demo_path(root)) else None,

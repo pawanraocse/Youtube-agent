@@ -42,11 +42,19 @@ COMFY = "data/models/comfyui"
 CACHE = ROOT / "data" / "cache" / "wan-a14b"
 #: The spike's guard: 17 GB cgroup, 1 GB swap, kill below 2500 MiB available. An idle cooldown
 #: before a clip's first step, a shorter one between the two experts.
+#: Both waits end once the card is at cool_to_c (at least cooldown_min_s in), the old lengths kept as
+#: the cap: fixed, they were 420 s of every 688 s clip, and the card was at 49 C within 30 s of a
+#: step ending, with 45-50 C as the idle floor after the full 300 s (measured 2026-12-06).
 GUARD = {"memory_max": "17G", "swap_max": "1G", "kill_below_mib": 2500, "cooldown_s": 300,
-         "between_s": 120}
+         "between_s": 120, "cool_to_c": 50, "cooldown_min_s": 30}
 #: RIFE 4.25 as the presenter post chain runs it (renderers/presenter-v1.yaml, post.rife).
 RIFE = {"python": "data/models/musetalk/.venv/bin/python", "root": "data/models/rife",
         "script": "scripts/rife_run.py", "cooldown_s": 10}
+#: Real-ESRGAN upscales a channel may opt its A14B clips into (`hero_upscale`), as cartoon-v2's
+#: post chain runs them (E56).
+UPSCALERS = {"realesr-general-x4v3": {"licence": "realesr-general-x4v3", "python": "data/models/musetalk/.venv/bin/python",
+                                      "script": "scripts/sr_run.py", "num_conv": 32, "cooldown_s": 10,
+                                      "weights": "data/models/realesrgan/realesr-general-x4v3.pth"}}
 MASTER_FPS = 30
 
 
@@ -67,18 +75,24 @@ class WanA14B:
     def __init__(self, *, width: int = 832, height: int = 480, fps: int = 16, steps: int = 4, split: int = 2,
                  shift: float = 5.0, max_frames: int = 69, vram_fraction: float = 0.93,
                  out_width: int = 1920, out_height: int = 1080, guard: dict | None = None,
-                 cache: Path = CACHE, run=guarded, fallback=None, retime=None) -> None:
+                 cache: Path = CACHE, run=guarded, fallback=None, retime=None, upscale=None) -> None:
         self.width, self.height, self.fps, self.steps, self.split, self.shift = width, height, fps, steps, split, shift
         self.max_frames, self.vram_fraction = max_frames, vram_fraction
         self.out_width, self.out_height = out_width, out_height
         self.guard, self.cache, self.run = guard or GUARD, Path(cache), run
         self.fallback = fallback if fallback is not None else KenBurns(out_width, out_height)
         self.retime = retime if retime is not None else Retimer(RIFE, self.guard, run)
+        #: Optional: a model upscale to the master size after the retime (presenter.Upscaler). Its
+        #: clips are keyed apart; the 16 fps render is shared.
+        self.upscale = upscale
+        if upscale is not None:
+            self.VERSION = f"{WanA14B.VERSION}+{upscale.licence}-1"
 
     def licences(self) -> dict[str, str]:
         """The provider name covers the two experts; the rest of what a clip loads is listed here."""
         return {"hero_video.lora": "wan22-i2v-a14b-lightning-seko-v1", "hero_video.text_encoder": "wan-umt5-xxl-fp8",
-                "hero_video.vae": "wan-2.1-vae", "hero_video.retime": "rife-4.25"}
+                "hero_video.vae": "wan-2.1-vae", "hero_video.retime": "rife-4.25",
+                **({"hero_video.upscale": self.upscale.licence} if self.upscale is not None else {})}
 
     def weights(self) -> list[str]:
         dl = f"{COMFY}/dl"
@@ -178,6 +192,10 @@ class WanA14B:
                     _evict("")
                 raw, rec["render"] = self._render(still, prompt, work, frames=frames, seed=seed)
                 rec["retime"] = self.retime(raw, smooth, MASTER_FPS)
+                if self.upscale is not None:
+                    sharp = work / f"{MASTER_FPS}fps.{self.out_width}x{self.out_height}.sr.mp4"
+                    rec["upscale"] = self.upscale(smooth, sharp, self.out_width, self.out_height)
+                    smooth = sharp
             out.parent.mkdir(parents=True, exist_ok=True)
             conform(smooth, out, frames=round(frames / self.fps * MASTER_FPS), fps=MASTER_FPS,
                     duration_ms=duration_ms, width=self.out_width, height=self.out_height)

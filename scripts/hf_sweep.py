@@ -93,6 +93,23 @@ def row(m: dict, names: set[str], why: str) -> dict:
     }
 
 
+def lab_rows(labs: list[str], since: str, names: set[str], getter=None) -> tuple[list[dict], list[str]]:
+    """Every model each lab created on or after `since`, whatever its likes: a lab's release is
+    news on its first day, before trending can see it. Returns (rows, errors); one lab failing
+    never loses the rest."""
+    getter = getter or get
+    rows, errors = [], []
+    for lab in labs:
+        try:
+            for m in getter("models", [("author", lab), ("sort", "createdAt"), ("limit", "50")]
+                            + [("expand[]", e) for e in EXPAND]):
+                if (m.get("createdAt") or "") >= since:
+                    rows.append(row(m, names, f"lab:{lab}"))
+        except Exception as exc:
+            errors.append(f"lab {lab}: {exc}")
+    return rows, errors
+
+
 def main() -> int:
     watch = yaml.safe_load((ROOT / "ops/model-watch.yaml").read_text())
     cfg = watch["sweep"]
@@ -111,6 +128,10 @@ def main() -> int:
                     models.setdefault(m["id"], row(m, names, f"new<{cfg['new_days']}d"))
         except Exception as exc:  # one tag failing must not lose the rest
             errors.append(f"{tag}: {exc}")
+    found, lab_errors = lab_rows(cfg.get("labs", []), since, names)
+    for r in found:
+        models.setdefault(r["id"], r)
+    errors += lab_errors
     papers = []
     try:
         kws = [k.lower() for k in cfg["paper_keywords"]]

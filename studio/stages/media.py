@@ -53,9 +53,7 @@ def b5_voice(ctx: Context) -> Path:
         spoken = to_spoken(c["text"], lang=lang)
         # REQ-017: keyed by everything that changes the sound, so an unchanged chunk
         # is never synthesised again — after a script edit only the edited lines are.
-        key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""),
-                          getattr(tts, "speed", 1.0))[:16]
-        wav = ctx.path("vo", f"{key}.wav")
+        wav = _voice_path(ctx, tts, spoken, voice, lang, getattr(tts, "speed", 1.0))
         wav = wav if wav.exists() else tts.speak(spoken, wav, voice=voice, lang=lang)
         wav, speed = _paced(ctx, tts, spoken, voice, lang, wav)
         wav, words, wer, tried = _retaken(ctx, tts, align, spoken, c["text"], voice, lang, wav, speed)
@@ -63,7 +61,7 @@ def b5_voice(ctx: Context) -> Path:
             revoiced.append({"chunk": i, "wer": tried})
         wavs.append(wav)
         takes.append((words, wer))
-    match_levels(wavs, target_lufs=-20.0)
+    wavs = match_levels(wavs, target_lufs=-20.0)
     parts, cursor_ms, timeline = [], 0, []
     for c, wav, pause_ms in zip(chunks, wavs, _pauses(chunks, ctx.fmt.providers)):
         dur_ms = int(float(probe(wav)["format"]["duration"]) * 1000)
@@ -136,9 +134,15 @@ def _pauses(chunks: list[dict], providers: dict) -> list[int]:
     return out
 
 
+def _voice_path(ctx: Context, tts, spoken: str, voice: str, lang: str, speed: float) -> Path:
+    """A take's file, keyed by everything that changes its sound. A provider's `take_tag` adds
+    what it changed about speaking this one line, so only the lines it affects are voiced again."""
+    tag = tts.take_tag(spoken, voice) if hasattr(tts, "take_tag") else ()
+    return ctx.path("vo", f"{hash_inputs(spoken, voice, lang, ctx.fmt.providers.get('tts', ''), speed, *tag)[:16]}.wav")
+
+
 def _take(ctx: Context, tts, spoken: str, voice: str, lang: str, speed: float) -> Path:
-    key = hash_inputs(spoken, voice, lang, ctx.fmt.providers.get("tts", ""), speed)[:16]
-    out = ctx.path("vo", f"{key}.wav")
+    out = _voice_path(ctx, tts, spoken, voice, lang, speed)
     return out if out.exists() else tts.speak(spoken, out, voice=voice, lang=lang, speed=speed)
 
 
@@ -248,11 +252,14 @@ def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
 
 
 def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dict[str, Path],
-             frame_ms) -> list[tuple[int, Path]]:
+             frame_ms, gate=None, gated: list[dict] | None = None) -> list[tuple[int, Path]]:
     """Task 6: every presenter shot rendered by the talking-head model its framing routes to
     (the channel's `renderers/<name>.yaml`), one at a time, finished to the master's clip spec
     and scored. Writes the lipsync.json and identity.json LOCK 3 reads, and presenter.json: per
-    clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback."""
+    clip the renderer, config sha256, seed, wall time, memory peaks, post steps and any fallback.
+    With a text `gate`, a clip the model wrote subtitles into (it does, unasked, under Hindi
+    speech) is rendered again from the next seeds while text remains (`checks/text_gate.best_take`);
+    a clean clip is scored once and kept with its seed and key."""
     from studio.checks.quality import mark_unmeasurable
     from studio.providers.lipsync import cut_audio
     from studio.providers.presenter import shot_seed, start_still
@@ -264,15 +271,43 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
         still =start_still(getattr(pres, "cfg", None), s["framing"], refs.get(host)) or stills[s["still_key"]]
         audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
                           start_ms=s["start_ms"], end_ms=s["end_ms"])
-        take = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
-        seed = shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"], take)
+        base = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
+        still_id, audio_sha = (still.name if still.parent.name == "stills" else sha256_file(still)), sha256_file(audio)
+        seeds = lambda t: shot_seed(pres.cfg.seed_salt, ctx.episode_id, s["start_ms"], s["end_ms"], base + t)
         # Content-addressed like every clip, and keyed by the config's sha256 through VERSION.
-        key = hash_inputs(still.name if still.parent.name == "stills" else sha256_file(still), sha256_file(audio),
-                          frame_ms(s), s["framing"], s["camera"], s["prompt"], pres.VERSION, seed)[:16]
-        clip = ctx.path("clips", f"{key}.mp4")
-        rec = pres.render(still=still, audio=audio, out=clip, duration_ms=frame_ms(s), framing=s["framing"],
-                          camera=s["camera"], seed=seed, prompt=s["prompt"], reference=refs.get(host))
-        records.append({"idx": i, "clip": clip.name, **rec, **({"take": take} if take else {})})
+        path_for = lambda t: ctx.path("clips", hash_inputs(still_id, audio_sha, frame_ms(s), s["framing"], s["camera"],
+                                                          s["prompt"], pres.VERSION, seeds(t))[:16] + ".mp4")
+        made: dict[str, dict] = {}
+
+        def make(t: int, out: Path) -> None:
+            made[out.name] = pres.render(still=still, audio=audio, out=out, duration_ms=frame_ms(s),
+                                         framing=s["framing"], camera=s["camera"], seed=seeds(t), prompt=s["prompt"],
+                                         reference=refs.get(host))
+        shown = None                        # a reframed copy that replaces the rendered clip on screen
+        if gate is not None:
+            from studio.checks.text_gate import best_take
+            from studio.render.presenter_post import reframe_above
+            clip, tried = best_take(path_for, make, gate, retakes=PRESENTER_RETAKES)
+            take = base + next(t["take"] for t in tried if t["file"] == clip.name)
+            boxes = gate(clip)["boxes"]
+            low = [b for b in boxes if b[1] >= _height(clip) / 2]     # subtitles; a box higher up is not
+            if boxes and len(low) == len(boxes):
+                top = min(b[1] for b in low)
+                fixed = clip.with_name(f"{hash_inputs(clip.stem, 'reframe', top)[:16]}.mp4")
+                if fixed.exists() or reframe_above(clip, fixed, text_top=top):
+                    verdict = gate(fixed)
+                    tried.append({"take": "reframe", "file": fixed.name, "boxes": len(verdict["boxes"]),
+                                  "area": verdict["area"]})
+                    shown = None if verdict["boxes"] else fixed
+            _gate_record(gated if gated is not None else [], "presenter", [i], tried)
+        else:
+            clip, take = path_for(0), base
+        if clip.name not in made:          # a clip already on disk: its record is beside it
+            make(take - base, clip)
+        rec = made[clip.name]
+        records.append({"idx": i, "clip": (shown or clip).name, **rec, **({"take": take} if take else {}),
+                        **({"reframed_from": clip.name} if shown else {})})
+        clip = shown or clip
         sync_log.append({"idx": i, **rec["lipsync"]})
         id_log.append({"idx": i, "similarity": ident.similarity(clip, refs.get(host)) if ident else None})
         done.append((i, clip))
@@ -280,6 +315,16 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     ctx.write_json("lipsync.json", mark_unmeasurable(sync_log, shots))
     ctx.write_json("identity.json", id_log)
     return done
+
+
+#: Seeds tried after a presenter clip's first when it shows text. 0: each costs ~16 min of GPU and
+#: none of 6 came out clean (E01-hi); a reframe above the band (`presenter_post.reframe_above`) does.
+PRESENTER_RETAKES = 0
+
+
+def _height(clip: Path) -> int:
+    from studio.render.assemble import probe
+    return next(s for s in probe(clip)["streams"] if s.get("codec_type") == "video")["height"]
 
 
 def _text_gate(ctx: Context, generated: bool = False):
@@ -422,9 +467,12 @@ def b6_shots(ctx: Context) -> Path:
             return ctx.path("clips", f"{hash_inputs(ident, 'chart', chart_version, frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
         if s["motion"] == "drawn":
             # The page's bytes are in the key, so an edited page is drawn again.
+            # So are the bytes of every screen it loads, so a re-captured screen is drawn again.
             from studio.render.drawn import VERSION as drawn_version
+            from studio.render.drawn import inputs_digest
             page = ROOT_DIR / s["drawn"]["page"]
-            return ctx.path("clips", f"{hash_inputs(sha256_file(page), json.dumps(s['drawn'].get('params', {}), sort_keys=True), 'drawn', drawn_version, frame_ms(s), plat.width, plat.height)[:16]}.mp4")
+            loads = inputs_digest(page, s["drawn"].get("inputs") or [])
+            return ctx.path("clips", f"{hash_inputs(sha256_file(page), json.dumps(s['drawn'].get('params', {}), sort_keys=True), 'drawn', drawn_version, frame_ms(s), plat.width, plat.height, *loads)[:16]}.mp4")
         return clip_for(s, stills[s["still_key"]])
 
     def clip_for(s: dict, still: Path) -> Path:
@@ -475,9 +523,10 @@ def b6_shots(ctx: Context) -> Path:
         rendered = _gate_camera(rendered, camera_shots, motion, redraw, clip_for, gate, gated,
                                 lambda s, still, out: video.animate(still, out, duration_ms=frame_ms(s),
                                                                     motion=motion[s["idx"]]))
-        ctx.write_json("text_gate.json", sorted(gated, key=lambda r: (r["kind"], r["shots"])))
-    rendered = (sorted(rendered + _present(ctx, shots, stills, refs, frame_ms)) if presenter is not None
+    rendered = (sorted(rendered + _present(ctx, shots, stills, refs, frame_ms, gate, gated)) if presenter is not None
                 else _lipsync(ctx, shots, rendered, refs))
+    if gate is not None:
+        ctx.write_json("text_gate.json", sorted(gated, key=lambda r: (r["kind"], r["shots"])))
     # V-1: all-cut picture stays a stream copy; a dissolve or dip re-encodes, centred on its cut.
     # V-4: a channel's grade.cube grades every shot except charts and product screens,
     # whose colours carry data or must match the real product.

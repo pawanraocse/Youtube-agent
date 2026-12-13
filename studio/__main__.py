@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -314,6 +315,276 @@ def cmd_render_chart(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_short(a: argparse.Namespace) -> int:
+    """A 9:16 short cut from an episode's finished long cut, from the voice-over sentences the
+    operator names (`--chunks 0-4,14,15`). No GPU render: screens are drawn again in portrait,
+    every other shot is centre-cropped (studio/render/shorts.py)."""
+    from studio.render.shorts import make_short
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    store.close()
+    chunks = []
+    for part in a.chunks.split(","):
+        lo, _, hi = part.strip().partition("-")
+        chunks += list(range(int(lo), int(hi or lo) + 1))
+    crop_x = {int(i): float(x) for i, _, x in (p.strip().partition("=") for p in a.crop.split(","))} if a.crop else None
+    policy = ChannelPolicy.load(ROOT / "channels" / ec["channel_id"])
+    note = " ".join(pack.sensitivity.get("disclaimers", [])) or None
+    try:
+        made = make_short(root, chunks, root_dir=ROOT, end_card=policy.end_card, note=note,
+                          style=fmt.caption_style, crop_x=crop_x)
+    except (ValueError, FileNotFoundError) as exc:
+        _emit(a, {"ok": False, "error": str(exc)})
+        return 1
+    _emit(a, {"ok": True, "episode": a.episode, **made})
+    return 0
+
+
+def _publish_ctx(a: argparse.Namespace, real: bool):
+    """B11's context for one finished episode, with only the publishers it needs: building the
+    `youtube` provider set would load every render model for a step that renders nothing."""
+    from studio.providers.mock import MockPublish
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    policy = ChannelPolicy.load(ROOT / "channels" / ec["channel_id"])
+    providers = {"publish": MockPublish(root / "drop"), "publishers": {}, "_publish_real": real}
+    if real:
+        from studio.providers.youtube import YouTubePublish
+        yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json",
+                            ROOT / "data" / "youtube" / "token.json", privacy=policy.visibility)
+        providers.update(publish=yt, publishers={"youtube-long": yt, "youtube_shorts": yt})
+    return Context(episode_id=a.episode, topic=ec["topic"], root=root, store=store, cas=None, fmt=fmt,
+                   pack=pack, providers=providers, policy=policy, text_mode="agent")
+
+
+def cmd_publish(a: argparse.Namespace) -> int:
+    """B11 alone, for an episode whose every earlier step is done: `--dry-run` shows what each
+    upload would send and what stops it; `--real` uploads to YouTube. The operator's go-ahead
+    is theirs to give in the session (the studio-publish skill); this command never asks."""
+    from studio.core.cas import hash_inputs
+    from studio.pipeline import STAGES, step_hash
+    from studio.stages.publish import _preflight, advice, b11_distribute, publish_jobs, sent
+    from studio.render.assemble import probe
+    ctx = _publish_ctx(a, real=a.real)
+    store, fmt = ctx.store, ctx.fmt
+    try:
+        before = fmt.stages[:fmt.stages.index(Stage.B11_DISTRIBUTE)]
+        undone = [s.value for s in before if s in STAGES
+                  and not store.completed(a.episode, s, step_hash(ctx.topic, fmt.name, ctx.pack.name, s))]
+        auth = [str(p) for p in (ROOT / "data" / "youtube" / "client_secret.json",
+                                 ROOT / "data" / "youtube" / "token.json") if not p.exists()]
+        if not a.real:
+            blocked = None
+            try:
+                _preflight(ctx, True)
+            except GateBlocked as exc:
+                blocked = str(exc)
+            jobs, problems = publish_jobs(ctx, True)
+            posts = []
+            for platform, video, meta, _ in jobs:
+                info = probe(video)
+                v = next(x for x in info["streams"] if x.get("codec_type") == "video")
+                posts.append({"platform": platform, "file": str(video), "size": f"{v['width']}x{v['height']}",
+                              "seconds": round(float(info["format"]["duration"]), 1), **sent(meta)})
+            _emit(a, {"ok": not (blocked or problems or undone or auth), "episode": a.episode,
+                      "blocked": blocked, "problems": problems, "steps_not_done": undone,
+                      "missing_auth": auth, "advice": advice(ctx, jobs), "posts": posts})
+            return 0 if not (blocked or problems or undone or auth) else 2
+        if undone:
+            _emit(a, {"ok": False, "episode": a.episode, "blocked": f"steps not done: {', '.join(undone)}"})
+            return 2
+        ihash = hash_inputs(step_hash(ctx.topic, fmt.name, ctx.pack.name, Stage.B11_DISTRIBUTE), "publish-real")
+        try:
+            with store.step(a.episode, Stage.B11_DISTRIBUTE, ihash) as out:
+                out[0] = str(b11_distribute(ctx))
+        except GateBlocked as exc:
+            _emit(a, {"ok": False, "episode": a.episode, "blocked": str(exc),
+                      "posted": json.loads((ctx.root / "posted.json").read_text())
+                      if (ctx.root / "posted.json").exists() else []})
+            return 2
+        _emit(a, {"ok": True, "episode": a.episode, "posted": json.loads((ctx.root / "posted.json").read_text()),
+                  "next": f"studio youtube-check --episode {a.episode}"})
+        return 0
+    finally:
+        store.close()
+
+
+def cmd_thumbnail(a: argparse.Namespace) -> int:
+    """The episode's thumbnail.jpg (or the Short's, with --short) from a still and the packaging's
+    thumbnail_text. Drawn in headless Chrome; no GPU."""
+    from studio.render.thumbnail import render_thumbnail
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    store.close()
+    packaging = json.loads((root / "packaging.json").read_text())
+    text = a.text or packaging.get("thumbnail_text")
+    if not text:
+        _emit(a, {"ok": False, "error": "packaging.json has no thumbnail_text; pass --text"})
+        return 1
+    crop = tuple(int(x) for x in a.crop.split(",")) if a.crop else None
+    if crop is not None and len(crop) != 4:
+        raise SystemExit("--crop is x,y,w,h in the image's pixels")
+    name = f"thumbnail-{a.variant}.jpg" if a.variant else "thumbnail.jpg"
+    out = root / "short" / name if a.short else root / name
+    render_thumbnail(Path(a.image), out, text=text, kind="short" if a.short else "video", crop=crop)
+    _emit(a, {"ok": True, "episode": a.episode, "thumbnail": str(out), "text": text,
+              "bytes": out.stat().st_size})
+    return 0
+
+
+def cmd_youtube_check(a: argparse.Namespace) -> int:
+    """Read back every real YouTube post of an episode (videos.list, one quota unit), compare it
+    with what B11 sent, and set each custom thumbnail once its video has finished processing.
+    Writes youtube.json beside posted.json. Uploads no video."""
+    from studio.core.cas import sha256_file
+    from studio.providers.youtube import PublishError, YouTubePublish
+    from studio.stages.publish import readback_findings
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    store.close()
+    posted = json.loads((root / "posted.json").read_text()) if (root / "posted.json").exists() else []
+    posts = [p for p in posted if p["platform"] in ("youtube-long", "youtube_shorts")
+             and not str(p["external_id"]).startswith("mock:")]
+    if not posts:
+        _emit(a, {"ok": False, "episode": a.episode, "error": "no real YouTube post in posted.json"})
+        return 1
+    yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json", ROOT / "data" / "youtube" / "token.json")
+    record_path = root / "youtube.json"
+    record = json.loads(record_path.read_text()) if record_path.exists() else {}
+    playlists_path = ROOT / "channels" / ec["channel_id"] / "youtube_playlists.json"
+    playlists = json.loads(playlists_path.read_text()) if playlists_path.exists() else {}
+    held = yt.readback([p["external_id"] for p in posts])
+    ok = True
+    for p in posts:
+        vid, sent = p["external_id"], p.get("sent", {})
+        item = held.get(vid)
+        entry = record.setdefault(vid, {"platform": p["platform"], "file": p["file"]})
+        entry["url"] = (f"https://youtube.com/shorts/{vid}" if p["platform"] == "youtube_shorts"
+                        else f"https://youtu.be/{vid}")
+        entry["checked_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        if item is None:
+            entry["findings"] = ["YouTube returns no such video on this channel"]
+            ok = False
+            continue
+        sn, st = item.get("snippet", {}), item.get("status", {})
+        processing = item.get("processingDetails", {}).get("processingStatus")
+        entry["holds"] = {"title": sn.get("title"), "privacyStatus": st.get("privacyStatus"),
+                          "categoryId": sn.get("categoryId"), "tags": sn.get("tags", []),
+                          "defaultLanguage": sn.get("defaultLanguage"),
+                          "defaultAudioLanguage": sn.get("defaultAudioLanguage"),
+                          "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids"),
+                          "duration": item.get("contentDetails", {}).get("duration"),
+                          "uploadStatus": st.get("uploadStatus"), "processingStatus": processing,
+                          "containsSyntheticMedia": "declared at upload; videos.list does not return it"}
+        entry["findings"] = readback_findings(sent, item) if sent else ["no record of what was sent"]
+        thumb = sent.get("thumbnail")
+        if thumb and not a.no_thumbnail and Path(thumb).exists():
+            sha = sha256_file(Path(thumb))
+            if entry.get("thumbnail", {}).get("sha") == sha:
+                pass   # this exact image is already set; thumbnails.set costs 50 quota units
+            elif processing != "succeeded":
+                entry["thumbnail"] = {"pending": f"processing is {processing!r}; run youtube-check again"}
+            else:
+                try:
+                    yt.set_thumbnail(vid, Path(thumb))
+                    entry["thumbnail"] = {"file": thumb, "sha": sha, "set_at": entry["checked_at"]}
+                except PublishError as exc:
+                    entry["thumbnail"] = {"error": str(exc)}
+        _after_processing(yt, root, vid, sent, processing, entry, playlists)
+        ok = (ok and not entry["findings"]
+              and not any({"error", "pending"} & set(entry.get(k, {})) for k in ("thumbnail", "captions", "playlist")))
+    record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    if playlists:
+        playlists_path.write_text(json.dumps(playlists, indent=2, ensure_ascii=False), encoding="utf-8")
+    _emit(a, {"ok": ok, "episode": a.episode, "record": str(record_path), "videos": record})
+    return 0 if ok else 2
+
+
+def _after_processing(yt, root: Path, vid: str, sent: dict, processing: str | None, entry: dict,
+                      playlists: dict) -> None:
+    """The caption track and the playlist, each once, after the video has processed. Each step
+    records its own id in youtube.json, so a rerun repeats only what failed or waited."""
+    from studio.providers.youtube import PublishError
+    from studio.stages.growth import ass_to_srt
+    steps = []
+    if sent.get("captions") and Path(sent["captions"]).exists() and not entry.get("captions", {}).get("id"):
+        steps.append(("captions", lambda: {"id": yt.add_captions(
+            vid, ass_to_srt(Path(sent["captions"]).read_text(encoding="utf-8")), sent["language"], sent["language"])}))
+    if sent.get("playlist") and not entry.get("playlist", {}).get("item"):
+        def join() -> dict:
+            pid = yt.playlist(sent["playlist"], sent.get("privacy", "unlisted"), playlists)
+            playlists[sent["playlist"]] = pid
+            return {"title": sent["playlist"], "id": pid, "item": yt.add_to_playlist(pid, vid)}
+        steps.append(("playlist", join))
+    for key, do in steps:
+        if processing != "succeeded":
+            entry[key] = {"pending": f"processing is {processing!r}; run youtube-check again"}
+            continue
+        try:
+            entry[key] = do()
+        except PublishError as exc:
+            entry[key] = {"error": str(exc)}
+
+
+def cmd_performance(a: argparse.Namespace) -> int:
+    """What viewers did with an episode's YouTube posts: watch time, average percentage viewed,
+    subscribers, and the retention curve's hook hold and steepest drops, each with the words on
+    screen when viewers left. Facts only, in performance.json; the studio-analyst turns them
+    into lessons (`studio learn`). Click-through rate is not in the API: read it in Studio."""
+    from studio.providers.youtube import YouTubePublish
+    from studio.render.assemble import probe
+    from studio.stages.growth import ass_cues, retention_summary
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    posted = json.loads((root / "posted.json").read_text()) if (root / "posted.json").exists() else []
+    posts = [p for p in posted if p["platform"] in ("youtube-long", "youtube_shorts")
+             and not str(p["external_id"]).startswith("mock:")]
+    since = {}
+    for p in posts:
+        row = store.conn.execute("SELECT posted_at FROM posts WHERE external_id=?", (p["external_id"],)).fetchone()
+        since[p["external_id"]] = (row[0] if row and row[0] else time.strftime("%Y-%m-%d"))[:10]
+    store.close()
+    if not posts:
+        _emit(a, {"ok": False, "episode": a.episode, "error": "no real YouTube post in posted.json"})
+        return 1
+    yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json", ROOT / "data" / "youtube" / "token.json")
+    today = time.strftime("%Y-%m-%d")
+    totals = yt.analytics([p["external_id"] for p in posts], min(since.values()), today)
+    out = {}
+    for p in posts:
+        vid, short = p["external_id"], p["platform"] == "youtube_shorts"
+        video = root / ("short" if short else "") / p["file"]
+        ass = video.parent / "picture_captioned.ass"
+        cues = ass_cues(ass.read_text(encoding="utf-8")) if ass.exists() else []
+        seconds = float(probe(video)["format"]["duration"]) if video.exists() else 0.0
+        curve = yt.retention(vid, since[vid], today)
+        out[vid] = {"platform": p["platform"], "file": p["file"], "since": since[vid], "until": today,
+                    "totals": totals.get(vid, {}),
+                    "retention": retention_summary(curve, seconds, "short" if short else "long", cues)
+                    if seconds else {"error": f"{video} is missing"},
+                    "ctr": "not in the API; read Impressions click-through rate in YouTube Studio"}
+    path = root / "performance.json"
+    path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    _emit(a, {"ok": True, "episode": a.episode, "file": str(path), "videos": out})
+    return 0
+
+
+def cmd_learn(a: argparse.Namespace) -> int:
+    """Record what an episode's performance taught (from the studio-analyst) in the channel's
+    lessons file, which the next packaging, script and storyboard briefs carry."""
+    from pydantic import BaseModel, Field
+    from studio.core.schemas import ReviewProblem
+
+    class Learned(BaseModel):
+        worst: list[ReviewProblem] = Field(min_length=1, max_length=3)
+
+    store, ec, fmt, pack, root = _resolve(a.episode)
+    store.close()
+    try:
+        data = Learned.model_validate_json(Path(a.input).read_text(encoding="utf-8"))
+    except ValidationError as exc:
+        _emit(a, {"ok": False, "findings": [f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in exc.errors()]})
+        return 4
+    path = lessons.record(root, "PERF", [w.model_dump() for w in data.worst])
+    _emit(a, {"ok": True, "episode": a.episode, "lessons": str(path)})
+    return 0
+
+
 def cmd_status(a: argparse.Namespace) -> int:
     store = Store(DB)
     eps = store.list_episodes()
@@ -551,9 +822,47 @@ def main(argv: list[str] | None = None) -> int:
     rc.add_argument("--platform", default="youtube-long")
     rc.set_defaults(fn=cmd_render_chart)
 
+    sh = sub.add_parser("short", help="cut a 9:16 short from an episode's finished long cut")
+    sh.add_argument("--episode", required=True)
+    sh.add_argument("--chunks", required=True, help="voice-over sentences, e.g. 0-4,14,15 (see vo_timeline.json)")
+    sh.add_argument("--crop", help="move a cropped shot's window to its subject: shot idx=centre (0-1), e.g. 0=0.32,4=0.68")
+    sh.set_defaults(fn=cmd_short)
+
     ex = sub.add_parser("expand", help="create every season and episode from a pilot's series map")
     ex.add_argument("--episode", required=True, help="the pilot episode id whose A-lane is done")
     ex.set_defaults(fn=cmd_expand)
+
+    pb = sub.add_parser("publish", help="B11 alone for a finished episode: --dry-run shows every upload, "
+                                        "--real uploads (operator go-ahead only)")
+    pb.add_argument("--episode", required=True)
+    mode = pb.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dry-run", action="store_true", help="show what would be sent; upload nothing")
+    mode.add_argument("--real", action="store_true", help="upload to YouTube")
+    pb.set_defaults(fn=cmd_publish)
+
+    th = sub.add_parser("thumbnail", help="draw an episode's thumbnail.jpg from a still and its thumbnail_text")
+    th.add_argument("--episode", required=True)
+    th.add_argument("--image", required=True, help="a still: a character's ref portrait or a frame of the master")
+    th.add_argument("--crop", help="x,y,w,h of the image to use, in its pixels")
+    th.add_argument("--text", help="in place of packaging.json's thumbnail_text")
+    th.add_argument("--short", action="store_true", help="the Short's 9:16 thumbnail, at short/thumbnail.jpg")
+    th.add_argument("--variant", help="a letter (b, c): thumbnail-<v>.jpg, for YouTube Studio's Test & Compare")
+    th.set_defaults(fn=cmd_thumbnail)
+
+    yc = sub.add_parser("youtube-check", help="read back an episode's YouTube posts; then set thumbnails, "
+                                              "caption tracks and playlists")
+    yc.add_argument("--episode", required=True)
+    yc.add_argument("--no-thumbnail", action="store_true", help="read back only")
+    yc.set_defaults(fn=cmd_youtube_check)
+
+    pf = sub.add_parser("performance", help="watch time and retention drops of an episode's YouTube posts")
+    pf.add_argument("--episode", required=True)
+    pf.set_defaults(fn=cmd_performance)
+
+    le = sub.add_parser("learn", help="record what an episode's performance taught, for the next briefs")
+    le.add_argument("--episode", required=True)
+    le.add_argument("--input", required=True, help='{"worst": [{"where", "problem", "fix"}, ...]} (1-3)')
+    le.set_defaults(fn=cmd_learn)
 
     ya = sub.add_parser("youtube-auth", help="one-time OAuth consent for uploads (operator only)")
     ya.add_argument("--port", type=int, default=8765)

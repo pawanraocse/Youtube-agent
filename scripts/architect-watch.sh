@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Weekly upgrade watch: the studio-architect dispatches studio-scout, which writes
+# Upgrade watch (Mon and Thu): the studio-architect dispatches studio-scout, which writes
 # docs/architect/watch-<date>.md and proposals. Run by ops/systemd/studio-architect-watch.timer
 # or by hand. Read-only on the web; it never downloads weights or starts a GPU job.
 set -euo pipefail

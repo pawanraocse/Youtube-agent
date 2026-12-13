@@ -191,19 +191,27 @@ def match_levels(wavs: list[Path], *, target_lufs: float = -20.0, tolerance_lu: 
     """REQ-015: bring every narration chunk to one integrated level before concat.
 
     A TTS voice drifts a few LU between sentences, and two adjacent chunks more than
-    2 LU apart sound like two takes. Each chunk is measured and gained in place;
-    chunks already within `tolerance_lu` are left untouched.
+    2 LU apart sound like two takes. Each chunk is measured and gained into a sibling
+    `<name>.lvl.wav`, made once; chunks already within `tolerance_lu` are used as they are.
+    Returns the files to use, in order. The take itself is never rewritten: gained in place,
+    a take measured outside the tolerance again (-19 LUFS) and was gained and shifted 5 ms by
+    alimiter on every run, so the voice-over and every presenter clip key changed each time.
     """
     from studio.checks import _loudness
+    out = []
     for wav in wavs:
-        level = _loudness(wav)["input_i"]
-        if level == float("-inf") or abs(level - target_lufs) <= tolerance_lu:
-            continue
-        tmp = wav.with_suffix(".lvl.wav")
-        _run(FFMPEG + ["-i", str(wav), "-af", f"volume={target_lufs - level:.2f}dB,alimiter=limit=0.89",
-                       "-ar", "48000", "-ac", "1", str(tmp)])
-        tmp.replace(wav)
-    return wavs
+        lvl = wav.with_suffix(".lvl.wav")
+        if not lvl.exists():
+            level = _loudness(wav)["input_i"]
+            if level == float("-inf") or abs(level - target_lufs) <= tolerance_lu:
+                out.append(wav)
+                continue
+            tmp = wav.with_suffix(".lvl.tmp.wav")
+            _run(FFMPEG + ["-i", str(wav), "-af", f"volume={target_lufs - level:.2f}dB,alimiter=limit=0.89",
+                           "-ar", "48000", "-ac", "1", str(tmp)])
+            tmp.replace(lvl)
+        out.append(lvl)
+    return out
 
 
 def mux(video: Path, audio: Path, out: Path, *, nvenc: bool = False) -> Path:

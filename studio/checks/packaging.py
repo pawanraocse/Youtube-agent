@@ -19,7 +19,10 @@ FILLER = {"a", "an", "the", "of", "to", "in", "on", "and", "or", "for", "is", "a
 #: Openings that spend the first seconds on nothing (TODO B3). Matched in the first two chunks.
 BANNED_OPENINGS = ("before we get started", "before we begin", "welcome back", "welcome to",
                    "subscribe", "hit the bell", "smash that", "hey guys", "hi everyone",
-                   "hello everyone", "my name is", "in today's video", "in this video")
+                   "hello everyone", "my name is", "in today's video", "in this video",
+                   # Hindi: the same greetings, as written in Devanagari scripts.
+                   "नमस्ते दोस्तों", "नमस्कार दोस्तों", "हेलो दोस्तों", "हैलो दोस्तों", "स्वागत है",
+                   "आज के इस वीडियो में", "आज के वीडियो में", "इस वीडियो में", "चैनल को सब्सक्राइब")
 
 
 #: Hype words (TODO A4). A warning, never a block: "secret" can be literally true.

@@ -131,6 +131,13 @@ class _Chrome:
         self._log.close()
 
 
+def inputs_digest(page: Path, inputs: list[str]) -> list[str]:
+    """The bytes of each file the page loads, in order. Empty when the page loads none, so
+    the key of a page without inputs is what it was before inputs existed."""
+    from studio.core.cas import sha256_file
+    return [sha256_file(Path(page).parent / name) for name in inputs]
+
+
 def render_drawn(page: Path, out: Path, *, duration_ms: int, params: dict | None = None,
                  width: int = 1920, height: int = 1080) -> Path:
     """Capture `page`'s `render(t, params)` at 30 fps for `duration_ms` into an H.264 clip."""
@@ -173,4 +180,31 @@ def render_drawn(page: Path, out: Path, *, duration_ms: int, params: dict | None
     err = enc.stderr.read().decode(errors="replace").strip()
     if enc.wait() != 0:
         raise RuntimeError(f"ffmpeg failed encoding {out.name}: {err[-400:]}")
+    return out
+
+
+def render_still(page: Path, out: Path, *, params: dict | None = None,
+                 width: int = 1280, height: int = 720) -> Path:
+    """One PNG of `page`'s `render(0, params)`: a thumbnail or a poster, drawn the way a clip is."""
+    page = Path(page).resolve()
+    if not page.is_file():
+        raise RuntimeError(f"drawn still: page not found at {page}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    chrome = _Chrome(width, height)
+    try:
+        chrome.wait_for(None)
+        nav = chrome.send("Page.navigate", url=page.as_uri())
+        if nav.get("errorText"):
+            raise RuntimeError(f"drawn still: {page.name} did not load: {nav['errorText']}")
+        chrome.wait_for("Page.loadEventFired")
+        chrome.evaluate("document.fonts.ready.then(() => true)", f"{page.name} fonts")
+        if chrome.evaluate("typeof window.render", page.name) != "function":
+            raise RuntimeError(f"drawn still: {page.name} defines no window.render(t, params)")
+        chrome.evaluate(f"Promise.resolve(window.render(0, {json.dumps(params or {})})).then(() => true)",
+                        f"{page.name} render(t=0)")
+        shot = chrome.send("Page.captureScreenshot", format="png", fromSurface=True,
+                           captureBeyondViewport=False)
+        out.write_bytes(base64.b64decode(shot["data"]))
+    finally:
+        chrome.close()
     return out

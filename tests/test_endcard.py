@@ -9,7 +9,7 @@ import pytest
 from studio.checks import _freeze_spans
 from studio.core.config import FFMPEG, ChannelPolicy
 from studio.render.assemble import probe
-from studio.render.endcard import render_end_card
+from studio.render.endcard import layout, render_end_card
 
 
 def _duration(p):
@@ -75,3 +75,19 @@ def test_a_channel_with_an_end_card_ends_its_master_on_it(studio, tmp_path):
     assert (root / "end_card.mp4").exists()
     master, story = _duration(root / "master.mp4"), _duration(root / "picture.mp4")
     assert abs(master - (story + 2.0)) < 0.15, (master, story)
+
+
+@pytest.mark.parametrize("w,h", [(1080, 1920), (1920, 1080), (540, 960)])
+def test_the_address_starts_below_the_title_at_every_aspect(w, h):
+    lines = layout(w, h)
+    (title, title_top), (url, url_top), (_, note_top) = lines["title"], lines["url"], lines["note"]
+    assert url_top >= title_top + 1.3 * title          # a title's glyphs fit in ~1.2 of its size
+    assert note_top >= url_top + 1.3 * url
+    assert note_top + lines["note"][0] < h * 0.8       # above the platforms' buttons
+
+
+def test_a_portrait_card_keeps_its_layout():
+    # The toons channels' cards were approved at 1080x1920: same sizes, tops within a pixel.
+    lines = layout(1080, 1920)
+    assert [s for s, _ in lines.values()] == [130, 70, 35]
+    assert [abs(a - b) <= 1 for a, b in zip([t for _, t in lines.values()], [730, 922, 1421])] == [True] * 3

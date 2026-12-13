@@ -1048,3 +1048,122 @@ the run fails, or the episode is over 600 s. Tests: `tests/test_music_acestep.py
 including a 10 s cooldown, 3,440 MiB VRAM, 14.8 W, 56 °C. The first attempt fell back to procedural because
 relative paths broke under the guard's working directory; that was fixed and tested
 (`test_paths_handed_to_the_guard_are_absolute`). No channel is opted in yet, and the licence row still has `verified_on: null`.
+
+## E53: dialogue pace for the ExampleCo cartoon voices (P-004)
+
+**Why.** The operator found the pilot's voices "a bit robotic, not real human like" (2026-12-05). The faceless format
+speaks at `tts_speed: 1.1` with pauses capped at 250 ms inside a beat and 400 ms after it, values tuned for a narrator
+the operator found slow. At 1.1, REQ-020's pace band is 185 × 1.1 = 203.5 wpm, so lines at 191–201 wpm passed while
+`check_durations` flagged them against 185. **Inputs:** the first 10 lines of each EP01 script, in the cast's voices.
+**Variants (CPU only, Kokoro-82M):** A as rendered (1.1, 250/400 ms caps); B speed 1.0 with the authored pauses; C speed
+0.95 with the authored pauses; D and E (English) speed 1.0 with other voices (Meera `af_heart`, Mahesh `am_michael` or
+`am_fenrir`, Ginni `af_bella` or `af_nicole`); D (Hindi) speed 1.0 with Mahesh on `hm_omega`. **Output:**
+`data/models/bakeoff/p004/*.wav`. **Decision:** the operator's ear. **Code:** a channel may now set `tts_speed`,
+`pause_cap_ms` and `beat_pause_cap_ms` in `channel.yaml` (`ChannelPolicy.apply`; test
+`test_a_channel_sets_its_own_pace_and_the_format_default_stays`). No channel sets them until the operator picks.
+
+## E54: lip-sync on a cartoon dialogue shot, MuseTalk 1.5 video-to-video (P-003)
+
+**Why.** The faceless format has no lip-sync stage, so A14B mouths move independently of the dialogue. **Input:**
+Hindi EP01 shot 1 (Ginni alone, `close`, speaking "आपका टैक्स जा रहा है!"), cut from `picture.mp4` at 3.236–5.150 s,
+scaled to 720x1280 at 25 fps, with the same span of `vo_en.wav`. **Run:** `scripts/musetalk_run.py` under
+`run_capped.sh`, as the presenter uses it. **Measured:** SyncNet confidence and offset from the wrapper, peak VRAM,
+wall time; the operator's eye on whether the 3D cartoon mouth holds up. **Stop rule:** if MuseTalk finds no face or the
+mouth region visibly breaks the cartoon look, MuseTalk is ruled out for cartoons and the storyboard rule in
+`channels/ExampleCo-toons/STYLE.md` (no speaking close-ups, listeners with closed mouths) is the fix.
+
+### E54 result (2026-12-05): MuseTalk does not work on the ExampleCo cartoon cast; the storyboard rule is the fix
+
+Ginni is a non-human 3D character (a blob with an antenna and a large mouth), and MuseTalk's face detector and mouth model
+are built for human faces. **Run 1** (shot 1 from 3.236 s, 50 frames): no face in 3 frames, including the opening frames,
+so MuseTalk's own frame writer left a gap at index 0–4 and wrote no video (exit 1, 100 s wall, peak 7,206 MiB VRAM,
+MemAvailable never under 13,847 MiB). **Run 2** (from 3.476 s, 42 frames): exit 0 in 92 s, peak 3,858 MiB, but the
+output has 28 frames, the mouth region is a blurred smear over the cartoon mouth, and SyncNet could not score it ("no
+16-frame window with a face and audio in 3 frames"). Evidence: `data/models/bakeoff/p003/compare.png` (top row A14B,
+bottom row MuseTalk) and `side-by-side.mp4`. The A14B frames also show the second half of the problem: Ginni's mouth is
+held wide open through the whole shot, whatever the line says. **Verdict:** stop rule met; MuseTalk stays the
+presenter's fallback but is not used for cartoon shots. The fix for cartoons is the rule in
+`channels/ExampleCo-toons/STYLE.md`. Real cartoon lip-sync needs a model that generates the clip from the audio
+(speech-to-video) rather than repainting a human mouth; that is a new watch item, not tested here.
+
+### E53 result (2026-12-05): the operator chose variant B; the English pilot is re-voiced
+
+The operator picked **B, speed 1.0 with the script's own pauses**. Both ExampleCo `channel.yaml` files now set
+`tts_speed: 1.0`, `pause_cap_ms: 4000` and `beat_pause_cap_ms: 4000` (4000 ms is the schema's pause maximum, so nothing
+is cut). **English EP01** was re-run from B5 (`studio redo --from B5`, which reset LOCK 2 and LOCK 3). The voice went
+from 49.97 s to 59.48 s, the pace advisories from several lines at 191–201 wpm to one line (chunk 12) at 116 wpm, just
+under the 120 floor, and no line needed a re-voice. The new picture is 58.03 s and waits at LOCK 2. The approved cut
+is kept as `master.voice-v1.mp4` and `vo_en.voice-v1.wav`. B6 took about 2 h 10 min of wall time, and the log shows
+"Loading pipeline components ... 1:44:59": a weight load of about 1 h 45 min, not rendering. That is probably the same
+slowdown as the A14B clips' 700 s against 198–319 s, and it has not been investigated. **Hindi EP01** is not re-voiced.
+A dry run of its 21 lines at speed 1.0 with the authored pauses lengthens the episode from 59.2 s to 69.6 s and changes
+the frame count of 19 of the 21 A14B clips (none falls back to Ken Burns). At about 700 s per clip, that is about
+3.7 h of B6, and it waits on the operator.
+
+## E55: audio-driven cartoon lip-sync, Wan 2.2 S2V-14B against LongCat-Video-Avatar 1.6 (P-007)
+
+**Why.** E54 showed MuseTalk cannot repaint a cartoon mouth, and A14B mouths ignore the dialogue. S2V and LongCat
+generate the clip from the audio, so they have no human face detector to miss Ginni. S2V already runs on this card
+(E1/E2: Q4_K_M GGUF, 7,006 MiB VRAM, 16,762 MiB RAM, 41.0 min for 77 frames at 20 steps), so the 8 GB fit is
+measured, not open. The open questions are cartoon and Hindi. **Input:** Hindi EP01 shot 1 as now cut (Ginni alone,
+`close`, "आपका टैक्स जा रहा है!"), still `stills/2c9df1395899eadf.png` (the text gate's kept take), audio
+`vo_en.wav` 3.414–6.163 s (the shot's span; the line is 3.414–5.163 s). Vertical 480x832, the A14B clips' size.
+**Arms:** (a) S2V Q4_K_M as in `renderers/presenter-v2.3.yaml` (20 steps, cfg 6, uni_pc, shift 8, 16 fps, 45
+frames); (c) LongCat 1.6 as in the same file (8 steps, 25 fps, one 93-frame segment) as the control. Arm (b), S2V
+with the T2V lightx2v 4-step LoRA, runs only if (a) gives a usable cartoon mouth, since the LoRA only buys speed and
+ComfyUI's docs say it costs quality on S2V. Both use the renderer code the presenter uses (`ComfyRenderer`), each
+under `run_capped.sh`, one at a time, with a cartoon prompt and a negative without LongCat's anti-"style" words.
+Seed 20261206. **Measured:** wall time, peak VRAM and RAM from the guard, frames written, and the operator's eye on
+a side-by-side with the current A14B clip; SyncNet only if it finds a face (E54: it could not). **Stop rule:** OOM, a
+kill by the guard, over 90 min for the chunk, or a mouth that is frozen, smeared or human. If both arms fail, P-007
+is ruled out and the P-003 storyboard rule stays. Evidence goes to `data/models/bakeoff/p007/`.
+
+### E55 result (2026-12-06): both audio-driven models give Ginni a mouth that follows the line; A14B's does the opposite
+
+Both arms finished with no stop rule hit, on the same shot, still, audio and seed (20261206).
+
+| Arm | Wall | Peak VRAM | RAM (guard) | Mouth-vs-voice r (best lag) | Mouth area speaking / quiet | Mouth area range |
+|---|---|---|---|---|---|---|
+| A14B (the clip in the pilot) | (B6) | | | **−0.50** (+4 f) | 7.1% / 10.5% | 1.5–13.8% |
+| LongCat 1.6, 8 steps, 25 fps, 93 frames (69 used) | 891.7 s (render 808 s) | 6,862 MiB | cgroup peak 17,408 MiB, of which anon 1,707 MiB and swap 1,022 MiB; MemAvailable never under 15,826 MiB | **+0.62** (−1 f) | 1.6% / 1.0% | 0.7–2.4% |
+| S2V Q4_K_M, 20 steps, cfg 6, 16 fps, 45 frames | 1,817.3 s (render 1,666 s) | 6,129 MiB | cgroup peak 16,232 MiB, anon 12,781 MiB, swap 950 MiB; MemAvailable down to 4,479 MiB | **+0.62** (0 f) | 2.4% / 1.6% | 1.0–3.8% |
+
+**Measure.** `data/models/bakeoff/p007/sync_proxy.py`: per 30 fps frame, the share of dark-red mouth-interior pixels
+in a fixed box over Ginni's mouth (the mask is checked in `mask-check.png`), against the speech RMS of the same frame;
+Pearson r at the best lag of −4..+4 frames, with each model's `lipsync_delay_ms` applied. It is a proxy on one
+2.75 s shot (82 frames), not SyncNet, which cannot score a cartoon (E54). **Reading.** A14B's mouth is open widest
+when Ginni is silent: the pilot's mismatch, now measured. Both audio-driven models open the mouth on the syllables and
+close it between them, at near-zero lag, and keep the 3D cartoon look: no smear, no human mouth, same character
+(`compare.png`: rows A14B, LongCat, S2V). S2V articulates larger; LongCat's mouth is smaller and subtler. LongCat
+took half S2V's time for 1.35x the length, needs nothing new on disk, and uses Whisper's multilingual encoder rather
+than S2V's English wav2vec2. LongCat's 17,408 MiB cgroup peak is its weights in page cache (anon 1,707 MiB), not a
+memory risk; S2V's 12.8 GB of anonymous memory is the tighter one. **Arm (b) held:** the lightx2v LoRA only buys S2V
+speed, and LongCat already matches S2V's sync at half the time, so it runs only if the operator prefers S2V's look.
+**Next, the operator's call:** watch `side-by-side.mp4` (A14B, LongCat, S2V with the line). Adoption would be a code
+change (route a cartoon speaking shot to an audio-driven renderer in the faceless format), done through
+`/agent-spec-sdlc`, after which the P-003 "no speaking close-ups" rule could be relaxed.
+
+## E56: a learned upscaler for the cartoon channel, Real-ESRGAN against lanczos (2026-12-06)
+
+**Why.** A comparison with a hosted video service (AITuber) found that the visible gap is mostly model class and native
+resolution: they render 720p–1080p on hosted frontier models, while every cartoon clip here is made at 480x832 and
+stretched to 1080x1920 with `flags=lanczos` (`renderers/cartoon-v1.yaml` `post.upscale`, and the A14B conform). The
+operator wants to stay local and free. E13 rejected Real-ESRGAN for the photographic presenter (plastic skin, identity
+drift), but that objection is about skin; it had never been tried on the 3D cartoon cast, where a clean, flat surface is
+the look. **Objective, written before the run:** on one cached LongCat clip and one cached A14B clip, compare four ways
+to the master size: lanczos (today), lanczos plus a light unsharp mask, Real-ESRGAN `realesr-general-x4v3`, and
+Real-ESRGAN `realesr-animevideov3`. Each model runs at 4x and is brought down to 1080x1920 with today's lanczos
+fill-and-crop and x264 veryfast crf 18. Pass: clearly sharper by eye, no halos or redrawn shapes, and no added flicker
+on static pixels.
+
+| Field (E56) | Value |
+|---|---|
+| Inputs | LongCat Hindi EP01 shot 1, `data/cache/presenter/work/73638e70d6c01d2a/retimed.mp4` (480x832, 30 fps, 114 frames); A14B `data/cache/wan-a14b/work/f79a1b64be69464d/30fps.mp4` (480x832, 30 fps, 84 frames, Mahesh at the shelves) |
+| Models | `realesr-general-x4v3.pth` (already on disk) and `realesr-animevideov3.pth` (downloaded from the Real-ESRGAN v0.2.5.0 release, 2,504,012 B, sha256 `b8a83768…18b75d`). Both SRVGGNetCompact (32 and 16 convolutions); the repository is BSD-3-Clause (`data/models/realesrgan/LICENSE`), commercial use allowed. No `licenses.yaml` entry yet |
+| Code | `data/reference/e56/{run.sh,sr_run.py,compare.py}`: fp16 in MuseTalk's venv, batches of 4 frames, under `scripts/run_capped.sh` with a temperature-gated cooldown. The first run stopped at import (`srvgg_arch.py` imports `basicsr`, not installed); `sr_run.py` now stubs that one registry decorator |
+| Wall time / peaks | 14–19 s per clip for anime-v3, 12–16 s for general-x4v3 (about 6–8 fps of output); torch peak 1,184 MiB VRAM; card peak 64.9 W, 59 °C; cgroup ≤ 1,425 MiB. 4,696 MiB of the card was held before every job with no Linux process on it (the Windows host's, not measured) |
+| Scores, LongCat (lanczos / unsharp / general / anime) | sharpness 11.1 / 14.4 / **74.9** / 24.9; edge sharpness 60.9 / 83.8 / **696.4** / 210.3; flicker on static pixels (79% of the frame) 0.072 / 0.106 / 0.089 / 0.088 luma levels |
+| Scores, A14B | sharpness 43.6 / 60.9 / **380.6** / 155.3; edge sharpness 216.2 / 317.5 / **3,241.3** / 1,192.5; flicker on static pixels (39% of the frame) 0.140 / 0.251 / 0.256 / 0.263 |
+| Output | `data/reference/e56/out/` (each variant, `*.scores.json`, `*.crop.png` 1:1 crops, `*.full.jpg`), `data/reference/e56/E56-side-by-side.mp4` (lanczos, general-x4v3 and anime-v3 side by side, both clips) |
+| Reading | Both models pass. general-x4v3 is the clear gain: Ginni's eyes, brows, magnifier rim and teeth, and Mahesh's hair, glasses and moustache get clean outlines with no halos, while the background bokeh stays soft (it sharpens edges, not blur). Shading on the faces goes slightly flatter, which suits the 3D cartoon look. anime-v3 sits about halfway. The unsharp mask adds almost nothing and the most flicker. The static-pixel flicker of every variant stays under 0.3 of one luma level, which cannot be seen. The scores are proxies; motion is judged by eye in the side-by-side |
+| Decision | Adopted for the cartoon cast (operator, 2026-12-06): general-x4v3. `renderers/cartoon-v2.yaml` is cartoon-v1 with `post.sr` (`scripts/sr_run.py` under the guard, after RIFE) in place of the lanczos `upscale` filter; a channel's A14B clips opt in with `hero_upscale: realesr-general-x4v3` in channel.yaml (`WanA14B.upscale`, after the retime; the 16 fps render is reused). Licence row `realesr-general-x4v3` added with `verified_on: null`, so B9 blocks a real master until a human reads the LICENSE. Smoke run of the wired `Upscaler` on the LongCat clip: 114 frames in 19.2 s, 1,184 MiB, 55 C. No channel is switched yet. Not for the photographic presenter (E13) |

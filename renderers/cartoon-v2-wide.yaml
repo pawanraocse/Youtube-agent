@@ -1,0 +1,102 @@
+# Cartoon speaking shots for 16:9 cuts (2026-12-07): cartoon-v2 drawn in landscape.
+#
+# cartoon-v2 renders LongCat at 480x832 and conforms to a 1080x1920 master; a 16:9 cut (ExampleCo-product
+# E01) then fill-crops that to 1920x1080, keeping only the middle third of the height, after LongCat had
+# already cropped the 1280x720 still to portrait. The operator saw every speaking shot "too zoomed". This
+# file is cartoon-v2 with the frame turned: LongCat at 832x480 (the same pixel count, so the same VRAM), the
+# master at 1920x1080, and "horizontal frame" in the prompt. Nothing else changes, seed_salt included.
+#
+version: 1
+
+route:
+  establishing: longcat
+  wide: longcat
+  medium: longcat
+  close: longcat
+  insert: longcat
+default: longcat
+
+fallback: null
+
+seed_salt: cartoon-v1
+
+# Every subprocess runs under scripts/run_capped.sh, as presenter-v2.3's do. The cooldown ends once the
+# card is at 50 C or has stopped cooling (scripts/gpu_cooldown.sh), cooldown_s the cap. E55: LongCat's
+# cgroup peak was 17,408 MiB of which 1,707 MiB anonymous (the rest its weights in page cache), and
+# MemAvailable never went under 15,826 MiB.
+guard:
+  memory_max: 17G
+  swap_max: 1G
+  kill_below_mib: 2500
+  cooldown_s: 300
+  cool_to_c: 50
+  cooldown_min_s: 30
+
+score: null
+
+renderers:
+  longcat:
+    kind: longcat
+    model: longcat-video-avatar-1.6
+    licences: [longcat-video-avatar-1.6, longcat-whisper-large-v3, wan-umt5-xxl-fp8, wan-2.1-vae]
+    python: data/models/longcat/.venv/bin/python
+    comfyui: data/models/longcat/ComfyUI
+    commit: a0737b1d81c550931f8c9088889629727afe55f0   # f99de88 + ComfyUI PR #17831 (head e245f09), unmerged upstream
+    weights:
+      - data/models/longcat/dl/diffusion_models/longcat-avatar-1.6_int8_convrot.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/loras/longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+      - data/models/longcat/dl/audio_encoders/whisper_large_v3_encoder_fp16.safetensors
+      - data/models/comfyui/dl/text_encoders/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+      - data/models/comfyui/dl/vae/split_files/vae/wan_2.1_vae.safetensors
+    unet: longcat-avatar-1.6_int8_convrot.safetensors
+    lora_dmd: longcat-avatar-1.6_dmd_lora_rank128_bf16.safetensors
+    lora_opsd: longcat-avatar-1.6_opsd_lora_rank128_bf16.safetensors
+    audio_encoder: whisper_large_v3_encoder_fp16.safetensors   # multilingual: Hindi lines too
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan_2.1_vae.safetensors
+    width: 832               # landscape: the still is 1280x720, so almost nothing is cropped
+    height: 480
+    fps: 25
+    segment_frames: 93       # one segment is 3.72 s; a longer shot adds one 80-frame continuation (to 6.92 s)
+    overlap_frames: 13
+    steps: 8                 # 4 DMD-LoRA steps, then 4 OPSD-LoRA steps
+    split_step: 4
+    sampler: euler
+    scheduler: simple
+    cfg: 1.0
+    audio_cfg: 1.0
+    shift: 7.0
+    ref_frame_index: 10
+    lipsync_delay_ms: 80     # presenter-v2.3's measured 2-frame lead; E55's proxy peaked at -1 frame with it applied
+    prompt: >-
+      {shot}. Character acting: the character on screen speaks the line to the camera, its mouth opening and
+      closing in time with each syllable and shutting between words, eyes and brows reacting to the line, body
+      bouncing gently with the words. Only the characters already in the picture. 3D animated cartoon, horizontal
+      frame, steady camera.
+    negative: >-
+      blurry, distorted, deformed mouth, human face, realistic person, extra limbs, text, subtitles, watermark,
+      static, frozen, still picture, worst quality, low quality, JPEG artefacts, many characters
+
+post:
+  denoise: null              # the cartoon renders clean; hqdn3d was for photographic grain
+  interpolate: rife
+  rife:
+    licence: rife-4.25
+    python: data/models/musetalk/.venv/bin/python
+    root: data/models/rife
+    script: scripts/rife_run.py
+    cooldown_s: 10
+  # In place of cartoon-v1's `upscale` filter: scripts/sr_run.py, after RIFE, under the guard (E56).
+  sr:
+    licence: realesr-general-x4v3
+    python: data/models/musetalk/.venv/bin/python
+    script: scripts/sr_run.py
+    weights: data/models/realesrgan/realesr-general-x4v3.pth
+    num_conv: 32             # general-x4v3; anime-v3 is 16 (E56 found it halfway between lanczos and this)
+    cooldown_s: 10
+  width: 1920
+  height: 1080
+  fps: 30
+  preset: veryfast           # presenter-v2.3's: the camera clips' encoder settings (kenburns.py)
+  crf: 18

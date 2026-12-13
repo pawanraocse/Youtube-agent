@@ -1,7 +1,7 @@
 # A user unit: install with
 #   cp ops/systemd/studio-architect-watch.* ~/.config/systemd/user/ && systemctl --user enable --now studio-architect-watch.timer
 [Unit]
-Description=Studio architect: weekly model and runner upgrade watch
+Description=Studio architect: twice-weekly model and runner upgrade watch (Mon, Thu)
 
 [Service]
 Type=oneshot

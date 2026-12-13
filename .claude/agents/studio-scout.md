@@ -31,6 +31,22 @@ segmentation, 3D, or the agents themselves — even when no role in `roles` cove
 that enables something the studio cannot do today is a **new capability** candidate, not noise.
 Then read every URL in `sweep.beyond_hf` for releases, techniques and workflows the API cannot see.
 
+## Step 1b — the labs, and models still awaiting weights
+
+Most open-weight upgrades in video, avatars and voice now come first from a handful of labs, the
+Chinese ones above all (Alibaba Wan/Qwen, Tencent Hunyuan, ByteDance, Meituan LongCat, Kuaishou,
+Zhipu, StepFun, MiniMax, DeepSeek, Ant, Fudan, Shanghai AI Lab). The sweep lists every model each
+lab in `sweep.labs` created in the window, with the reason `lab:<org>`, whatever its likes. Open each
+one whose pipeline or card could touch making a video, and say in the report which labs released
+nothing relevant. Check the lab's GitHub and ModelScope page as well when a card says the weights
+or code live there. If the sweep's `errors` name a lab, find its current org id and say so in the
+report. You may correct that id in `sweep.labs`.
+
+Then, for every entry in `pending_weights`, check each `check` URL. If weights and a licence are out,
+assess the model like any candidate and move the entry to `leads` with your verdict. If they are
+not, note "still no weights" in one line. Add any model you meet that is announced, shown or
+hosted but has no open weights to `pending_weights`, with what to check and why it would matter.
+
 ## Step 2 — role by role
 
 For each role in `roles`, anything released or materially updated since the last watch report:
@@ -62,8 +78,13 @@ Write `docs/architect/watch-<YYYY-MM-DD>.md`:
 3. **Leads assessed.** Each URL from the brief or `leads`, with a verdict.
 4. **Dropped.** One line each: name, which filter, why.
 
-Then append any new lead verdict to `leads` and any newly disqualified model to `ruled_out` in
-`ops/model-watch.yaml`. Change nothing else in that file.
+Then, in `ops/model-watch.yaml`:
+- append any new lead verdict to `leads`;
+- append any newly disqualified model to `ruled_out`;
+- keep `pending_weights` current, as Step 1b says;
+- correct only a renamed lab id in `sweep.labs`.
+
+Change nothing else in that file.
 
 ## Never
 

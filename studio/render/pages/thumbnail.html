@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- A video's thumbnail (studio/render/thumbnail.py): a picture on one side, the packaging's
+     thumbnail text on the other, set in the browser so Devanagari is shaped correctly.
+     params: {image: data URI, text, bg, ink}. Landscape puts the text in the left third;
+     portrait (a Short) puts it under the picture. -->
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  #card { position: relative; width: 100%; height: 100%; }
+  #pic { position: absolute; object-fit: cover; }
+  #fade { position: absolute; }
+  #text { position: absolute; display: flex; align-items: center; justify-content: center;
+          text-align: center; font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif;
+          font-weight: 800; line-height: 1.15; box-sizing: border-box; padding: 3vmin;
+          text-shadow: 0 0.6vmin 1.6vmin rgba(0,0,0,0.55); overflow-wrap: anywhere; }
+</style></head>
+<body><div id="card"><img id="pic" alt=""><div id="fade"></div><div id="text"></div></div>
+<script>
+window.render = async function (t, p) {
+  const W = innerWidth, H = innerHeight, portrait = H > W;
+  const card = document.getElementById("card"), pic = document.getElementById("pic");
+  const fade = document.getElementById("fade"), text = document.getElementById("text");
+  card.style.background = p.bg || "#5a1424";
+  text.style.color = p.ink || "#fbf3e2";
+  text.textContent = p.text || "";
+  const box = portrait ? {left: 0, top: H * 0.62, width: W, height: H * 0.38}
+                       : {left: 0, top: 0, width: W * 0.38, height: H};
+  const img = portrait ? {left: 0, top: 0, width: W, height: H * 0.66}
+                       : {left: W * 0.32, top: 0, width: W * 0.68, height: H};
+  Object.assign(pic.style, Object.fromEntries(Object.entries(img).map(([k, v]) => [k, v + "px"])));
+  Object.assign(text.style, Object.fromEntries(Object.entries(box).map(([k, v]) => [k, v + "px"])));
+  fade.style.cssText = portrait
+    ? `left:0;top:${H * 0.5}px;width:${W}px;height:${H * 0.16}px;background:linear-gradient(to bottom,transparent,${p.bg || "#5a1424"})`
+    : `left:${W * 0.32}px;top:0;width:${W * 0.14}px;height:${H}px;background:linear-gradient(to right,${p.bg || "#5a1424"},transparent)`;
+  if (p.image) { pic.src = p.image; await pic.decode(); }
+  // The largest size at which the text fits its box on at most three lines.
+  for (let size = Math.round(Math.min(box.width, box.height) * 0.42); size > 12; size -= 2) {
+    text.style.fontSize = size + "px";
+    if (text.scrollHeight <= text.clientHeight && text.scrollWidth <= text.clientWidth) break;
+  }
+};
+</script></body></html>

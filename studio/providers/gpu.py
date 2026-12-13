@@ -78,16 +78,6 @@ def _evict(keep: str) -> None:
         torch.cuda.empty_cache()
 
 
-def _nf4(components: list[str]):
-    import torch
-    from diffusers.quantizers import PipelineQuantizationConfig
-    return PipelineQuantizationConfig(
-        quant_backend="bitsandbytes_4bit",
-        quant_kwargs={"load_in_4bit": True, "bnb_4bit_quant_type": "nf4",
-                      "bnb_4bit_compute_dtype": torch.bfloat16},
-        components_to_quantize=components)
-
-
 def _fit(img, longest: int):
     w, h = img.size
     scale = min(1.0, longest / max(w, h))
@@ -131,11 +121,26 @@ class Flux2KleinImage:
     def _pipe(self):
         if "flux" not in _RESIDENT:
             import torch
-            from diffusers import Flux2KleinPipeline
+            from diffusers import BitsAndBytesConfig, Flux2KleinPipeline, Flux2Transformer2DModel
+            from transformers import BitsAndBytesConfig as TextBitsAndBytesConfig, Qwen3ForCausalLM
             _evict("flux")
+            nf4 = {"load_in_4bit": True, "bnb_4bit_quant_type": "nf4", "bnb_4bit_compute_dtype": torch.bfloat16}
+            # Quantised once and saved, as Wan's are: quantising on every load read the bf16
+            # checkpoint through host RAM each time, and one load took 1 h 26 min (2026-12-05).
+            tr = _nf4_once(
+                "flux2-klein-transformer",
+                lambda: Flux2Transformer2DModel.from_pretrained(
+                    self.REPO, subfolder="transformer", torch_dtype=torch.bfloat16,
+                    quantization_config=BitsAndBytesConfig(**nf4)),
+                lambda p: Flux2Transformer2DModel.from_pretrained(p, torch_dtype=torch.bfloat16))
+            te = _nf4_once(
+                "flux2-klein-text-encoder",
+                lambda: Qwen3ForCausalLM.from_pretrained(
+                    self.REPO, subfolder="text_encoder", dtype=torch.bfloat16,
+                    quantization_config=TextBitsAndBytesConfig(**nf4)),
+                lambda p: Qwen3ForCausalLM.from_pretrained(p, dtype=torch.bfloat16, device_map="cuda"))
             pipe = Flux2KleinPipeline.from_pretrained(
-                self.REPO, torch_dtype=torch.bfloat16,
-                quantization_config=_nf4(["transformer", "text_encoder"]))
+                self.REPO, transformer=tr, text_encoder=te, torch_dtype=torch.bfloat16)
             pipe.to("cuda")              # measured: 4.85 GiB resident in NF4
             pipe.vae.enable_tiling()     # untiled decode at 1024x1024 ran out of memory
             pipe.set_progress_bar_config(disable=True)

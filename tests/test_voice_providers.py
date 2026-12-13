@@ -91,3 +91,56 @@ def test_the_cli_and_every_provider_import_no_media_library():
             " if m in sys.modules))")
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "[]"
+
+
+def test_language_switch_flags_are_never_spoken():
+    """espeak marks an English word in a Hindi line as "(en)…(hi)", and Kokoro's vocabulary holds
+    brackets and letters, so it spoke them: "en Demo Traders hi" (S2E1, 2026-12-11)."""
+    from studio.providers.kokoro import speech_only
+    assert speech_only("jeː hɛː (en)dˈɛməʊ tɹˈeɪdəz(hi), pˈʌɾ") == "jeː hɛː dˈɛməʊ tɹˈeɪdəz, pˈʌɾ"
+    assert speech_only("(en-us)ɹˈuːl(fr-fr)") == "ɹˈuːl"
+    unflagged = "ðə bˈʊk (ɪt fˈɛl) ˈoʊpən"          # a real aside keeps its brackets
+    assert speech_only(unflagged) == unflagged
+
+
+def test_a_clause_numbers_brackets_are_opened_out():
+    """"Table 4(B)(2)" reached the voice as "four(B)(two)" and came out garbled."""
+    from studio.providers.kokoro import speech_only
+    assert speech_only("(en)tˈeɪbəl fˈɔː(bˈiː)(tˈuː(hi)), jˈaːni") == "tˈeɪbəl fˈɔː bˈiː tˈuː, jˈaːni"
+
+
+def test_only_a_mixed_language_line_gets_a_new_take():
+    """The fix changes the sound of these lines alone, so only their cache key may change."""
+    from studio.providers.kokoro import KokoroTTS
+    tts = KokoroTTS(MODELS)
+    assert tts.take_tag("ये है Demo Traders", "hf_alpha")
+    assert not tts.take_tag("ये क्रेडिट आपको ख़ुद रिवर्स करना है।", "hf_alpha")
+    assert not tts.take_tag("The lion woke.", "am_michael")
+
+
+@needs_kokoro
+def test_a_hindi_line_with_english_words_is_spoken_without_flags(tmp_path: Path, monkeypatch):
+    pytest.importorskip("kokoro_onnx")
+    from studio.providers.kokoro import KokoroTTS
+    tts = KokoroTTS(MODELS)
+    engine, spoken = tts._load(), []
+    real = engine.create
+    monkeypatch.setattr(engine, "create", lambda text, **k: spoken.append((text, k)) or real(text, **k))
+    tts.speak("ये है Demo Traders, सैंपल डेटा पर।", tmp_path / "a.wav", voice="hf_alpha")
+    tts.speak("ये क्रेडिट आपका है।", tmp_path / "b.wav", voice="hf_alpha")
+    (mixed, k1), (plain, k2) = spoken
+    assert k1["is_phonemes"] and "(" not in mixed and "dˈɛm" in mixed
+    assert not k2.get("is_phonemes") and plain == "ये क्रेडिट आपका है।"      # an unmixed line takes the old path
+
+
+def test_an_unmixed_lines_take_keeps_its_file(tmp_path: Path):
+    from types import SimpleNamespace
+    from studio.core.cas import hash_inputs
+    from studio.providers.kokoro import KokoroTTS
+    from studio.stages.media import _voice_path
+    ctx = SimpleNamespace(path=lambda *p: tmp_path.joinpath(*p), fmt=SimpleNamespace(providers={"tts": "kokoro"}))
+    tts, before = KokoroTTS(MODELS), lambda line, v: hash_inputs(line, v, "hi", "kokoro", 1.0)[:16]
+    plain, mixed = "ये क्रेडिट आपका है।", "ये है Demo Traders"
+    assert _voice_path(ctx, tts, plain, "hf_alpha", "hi", 1.0).stem == before(plain, "hf_alpha")
+    assert _voice_path(ctx, tts, mixed, "hf_alpha", "hi", 1.0).stem != before(mixed, "hf_alpha")
+    assert _voice_path(ctx, object(), mixed, "hf_alpha", "hi", 1.0).stem == before(mixed, "hf_alpha")

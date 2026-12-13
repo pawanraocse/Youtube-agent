@@ -324,6 +324,10 @@ class DrawnSpec(BaseModel):
 
     page: str = Field(min_length=6, description="Path of the .html page, relative to the repository root.")
     params: dict = Field(default_factory=dict, description="Passed to render(t, params) on every frame.")
+    inputs: list[str] = Field(
+        default_factory=list, description="Files the page loads (product screenshots, screen recordings), "
+        "relative to the page's folder. Their bytes are part of the clip's key, so a re-captured "
+        "screen is drawn again.")
 
     @field_validator("page")
     @classmethod
@@ -507,6 +511,15 @@ class PlatformPost(BaseModel):
     title: str | None = Field(default=None, max_length=100)
     caption: str = Field(min_length=1, max_length=2200)
     hashtags: list[str] = Field(default_factory=list, max_length=10)
+    #: YouTube's search tags (`snippet.tags`), without '#'. None of them are shown to viewers;
+    #: B11 falls back to the hashtags when there are none and trims to YouTube's 500 characters.
+    tags: list[str] = Field(default_factory=list, max_length=30)
+    #: YouTube chapters: a title per beat id of beats.json, in the video's language. B11 times
+    #: them from the voice timeline and drops the list unless YouTube's rules are met.
+    chapters: dict[str, str] = Field(default_factory=dict)
+    #: The playlist this post joins (created on first use), usually the series: viewers who
+    #: finish one episode are offered the next.
+    playlist: str | None = Field(default=None, max_length=150)
 
 
 class PublishPlan(BaseModel):

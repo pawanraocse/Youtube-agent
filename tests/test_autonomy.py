@@ -525,3 +525,43 @@ def test_a_storyboard_must_tell_its_episode_differently_from_the_channel_demo(tm
         (demo_ep / name).write_text((ep / name).read_text())
     assert [f for f in _checks(Stage.B4S_STORYBOARD, {**board, "treatment": DEMO}, root=demo_ep, fmt=fmt,
                                pack=pack) if f.check == "treatment"] == [], "the demo matches itself"
+
+
+def test_a_manual_channel_that_names_its_platforms_posts_only_there(tmp_path):
+    """A long-form product channel naming only youtube-long never posts its auto-cut verticals."""
+    from studio.core.context import Context
+    from studio.core.config import Pack
+    from studio.stages.publish import b11_distribute
+    from studio.providers.mock import MockPublish
+    root = tmp_path / "channels" / "c" / "episodes" / "EP01"
+    root.mkdir(parents=True)
+    (root / "master.mp4").write_bytes(b"m")
+    (root / "v00.mp4").write_bytes(b"v")
+    (root / "packaging.json").write_text(json.dumps({"titles": ["T"], "promise": "p"}))
+    (root / "verticals.json").write_text(json.dumps([{"file": str(root / "v00.mp4"),
+                                                      "hooks": {"youtube_shorts": "h", "tiktok": "h2"}}]))
+    (tmp_path / "channels" / "c" / "channel.yaml").write_text(json.dumps({"platforms": ["youtube-long"]}))
+    st = Store(tmp_path / "s.db")
+    for g in ("LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER"):
+        st.record_gate("ep", g, 1, {"total": None, "manual": True}, decided_by="operator")
+    policy = ChannelPolicy.load(tmp_path / "channels" / "c")
+    assert not policy.auto and policy.platforms_named
+    ctx = Context(episode_id="ep", topic="t", root=root, store=st, cas=None, fmt=Format.load("data-explainer"),
+                  pack=Pack.load("geography-economics"), policy=policy,
+                  providers={"publish": MockPublish(root / "drop"), "publishers": {}})
+    b11_distribute(ctx)
+    assert {r[0] for r in st.conn.execute("SELECT platform FROM posts")} == {"youtube-long"}
+    assert not ChannelPolicy.load(tmp_path / "nothing").platforms_named
+
+
+def test_a_local_dry_run_post_never_stands_in_for_a_real_upload(tmp_path):
+    """A `--providers local` walk records mock:// ids; a later real publish must still upload,
+    and a real id, once recorded, still stops a second upload."""
+    st = Store(tmp_path / "s.db")
+    st.record_post("ep", "youtube-long", "sha1", "mock:///tmp/drop/master.mp4", slot="master.mp4")
+    assert st.posted_id("ep", "youtube-long", "sha1") == "mock:///tmp/drop/master.mp4"     # dry runs: as before
+    assert st.posted_id("ep", "youtube-long", "sha1", real=True) is None
+    assert st.slot_post("ep", "youtube-long", "master.mp4", real=True) is None
+    st.record_post("ep", "youtube-long", "sha1", "yt:abc", slot="master.mp4")
+    assert st.posted_id("ep", "youtube-long", "sha1", real=True) == "yt:abc"
+    assert st.slot_post("ep", "youtube-long", "master.mp4", real=True) == "yt:abc"

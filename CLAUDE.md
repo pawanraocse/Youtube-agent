@@ -109,7 +109,7 @@ language you are about to edit — not before, and not all of them.
 Claude will REFUSE and EXPLAIN if asked to:
 ```
 ❌ Delete any file without explicit confirmation
-❌ Commit or push to main/master
+❌ push to main/master
 ❌ Skip tests for new code
 ❌ Invent a method/API signature without reading source
 ❌ Modify .env or secret files

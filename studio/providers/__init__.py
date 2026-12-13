@@ -57,7 +57,7 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
     size = (frame.width, frame.height)
     chosen = {"text": mock.MockText(), "stock": mock.MockStock(), "depth": mock.MockDepth(),
               "image": _image(want.get("image", "flux2-klein-4b")),
-              "video": _video(want.get("video", "kenburns"), want.get("hero_video"), size),
+              "video": _video(want.get("video", "kenburns"), want.get("hero_video"), size, want.get("hero_upscale")),
               "tts": _tts(want.get("tts", "kokoro-82m"), float(want.get("tts_speed", "1.0"))),
               "align": _align(want.get("align", "faster-whisper")),
               "music": _music(want.get("music", "procedural")),
@@ -133,29 +133,35 @@ def _image(name: str):
 HERO_NATIVE = {"wan-2.2-5b-ti2v": (1280, 704), "wan-2.2-i2v-a14b": (832, 480)}
 
 
-def _hero(name: str | None, size: tuple[int, int] = (1920, 1080)):
+def _hero(name: str | None, size: tuple[int, int] = (1920, 1080), upscale: str | None = None):
     """The renderer for `aivideo` shots, by `hero_video` (a format's, or a channel's opt-in).
     `size` is the master's frame; a 9:16 master renders the model at its native size turned on
-    its side, so the clip is never cropped from a landscape render."""
+    its side, so the clip is never cropped from a landscape render. `upscale` (a channel's
+    `hero_upscale`) names a Real-ESRGAN model that brings an A14B clip to the master's size."""
     if name is None:
         return None
     w, h = HERO_NATIVE.get(name, (0, 0))
     native = {} if size == (1920, 1080) else (
         {"width": w, "height": h} if size[0] >= size[1] else {"width": h, "height": w})
     native.update({} if size == (1920, 1080) else {"out_width": size[0], "out_height": size[1]})
+    if upscale is not None and name != "wan-2.2-i2v-a14b":
+        raise SystemExit(f"hero upscale {upscale!r} is not wired for {name}; only wan-2.2-i2v-a14b takes one")
     if name == "wan-2.2-5b-ti2v":
         from studio.providers.gpu import WanI2V
         return WanI2V(**native)
     if name == "wan-2.2-i2v-a14b":
-        from studio.providers.wan_a14b import WanA14B
-        return WanA14B(**native)
+        from studio.providers.presenter import Upscaler
+        from studio.providers.wan_a14b import GUARD, UPSCALERS, WanA14B
+        if upscale is not None and upscale not in UPSCALERS:
+            raise SystemExit(f"hero upscale {upscale!r} is not wired; choose from {', '.join(UPSCALERS)}")
+        return WanA14B(**native, upscale=Upscaler(UPSCALERS[upscale], GUARD) if upscale else None)
     raise SystemExit(f"hero video provider {name!r} is not wired")
 
 
-def _video(name: str, hero: str | None, size: tuple[int, int] = (1920, 1080)):
+def _video(name: str, hero: str | None, size: tuple[int, int] = (1920, 1080), upscale: str | None = None):
     from studio.providers.gpu import HybridVideo, WanI2V
     from studio.providers.kenburns import KenBurns
-    hero_p = _hero(hero, size)
+    hero_p = _hero(hero, size, upscale)
     if name == "kenburns":
         return HybridVideo(KenBurns(*size), hero_p)
     if size != (1920, 1080):

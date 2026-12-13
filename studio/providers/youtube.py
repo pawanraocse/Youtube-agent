@@ -12,7 +12,11 @@ the id only after this method returns one.
 One-time setup (the operator, not the agent): create an OAuth client of type
 "Desktop app" in Google Cloud, save it as `data/youtube/client_secret.json`, then
 run `studio youtube-auth`, which opens the consent page and stores the refresh
-token in `data/youtube/token.json`.
+token in `data/youtube/token.json`. The full checklist is in
+`.claude/skills/studio-publish/SKILL.md`.
+
+A thumbnail is not part of the upload: YouTube takes one only once the video has finished
+processing, so `studio youtube-check` sets it, and reads back what YouTube holds.
 """
 
 from __future__ import annotations
@@ -28,12 +32,31 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
               "?uploadType=resumable&part=snippet,status")
-#: upload to publish; readonly only so `studio doctor --live` can read the channel (channels.list
-#: refuses an upload-only token). A token made before readonly was added must be re-consented.
+#: upload to publish; readonly so `studio doctor --live` can read the channel (channels.list
+#: refuses an upload-only token); force-ssl for the caption track and the series playlist, which
+#: accept no narrower scope; yt-analytics.readonly for watch time and the retention curve. A
+#: token made before a scope was added must be re-consented (`studio youtube-auth`).
 SCOPE = ("https://www.googleapis.com/auth/youtube.upload "
-         "https://www.googleapis.com/auth/youtube.readonly")
+         "https://www.googleapis.com/auth/youtube.readonly "
+         "https://www.googleapis.com/auth/youtube.force-ssl "
+         "https://www.googleapis.com/auth/yt-analytics.readonly")
 CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
 STATS_URL = "https://www.googleapis.com/youtube/v3/videos?part=statistics&id="
+#: The readback: what YouTube holds for an uploaded video. processingDetails is owner-only.
+READBACK_URL = ("https://www.googleapis.com/youtube/v3/videos"
+                "?part=snippet,status,contentDetails,processingDetails&id=")
+#: thumbnails.set, a media upload; youtube.upload is one of the scopes it accepts.
+THUMBNAIL_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?uploadType=media&videoId="
+CAPTIONS_URL = "https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet"
+PLAYLISTS_URL = "https://www.googleapis.com/youtube/v3/playlists"
+PLAYLIST_ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet"
+ANALYTICS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
+#: Per-video totals from YouTube Analytics. Impressions and click-through rate are not in the
+#: API; they are read in YouTube Studio.
+ANALYTICS_METRICS = ("views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,"
+                     "subscribersGained,likes,shares")
+#: Kept under the 2 MiB YouTube allows for the Movies category, the strictest one.
+THUMBNAIL_MAX_BYTES = 2 * 1024 * 1024
 COMMENTS_URL = ("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=time"
                 "&textFormat=plainText")
 
@@ -129,6 +152,105 @@ class YouTubePublish:
         return [{"text": s.get("textOriginal", ""), "at": s.get("publishedAt")}
                 for s in (i["snippet"]["topLevelComment"]["snippet"] for i in json.loads(raw).get("items", []))]
 
+    def readback(self, video_ids: list[str]) -> dict[str, dict]:
+        """What YouTube holds for each video: {id: the videos.list item}. An id YouTube does not
+        return (deleted, or another channel's) is missing from the result."""
+        if not video_ids:
+            return {}
+        token = self._access_token()
+        url = READBACK_URL + urllib.parse.quote(",".join(video_ids[:50]))
+        status, _, raw = self.transport("GET", url, {"Authorization": f"Bearer {token}"}, None)
+        self._raise_for(status, raw, "reading the uploaded videos back")
+        return {i["id"]: i for i in json.loads(raw).get("items", [])}
+
+    def set_thumbnail(self, video_id: str, image: Path) -> dict:
+        """thumbnails.set. Call only once processingDetails.processingStatus is `succeeded`.
+        A channel without phone verification is refused custom thumbnails (403)."""
+        image = Path(image)
+        size = image.stat().st_size
+        if size > THUMBNAIL_MAX_BYTES:
+            raise PublishError(f"{image} is {size} bytes; keep a thumbnail under {THUMBNAIL_MAX_BYTES}")
+        kind = "image/png" if image.suffix.lower() == ".png" else "image/jpeg"
+        token = self._access_token()
+        status, _, raw = self.transport(
+            "POST", THUMBNAIL_URL + urllib.parse.quote(video_id),
+            {"Authorization": f"Bearer {token}", "Content-Type": kind, "Content-Length": str(size)},
+            image.read_bytes())
+        if status == 403:
+            raise PublishError("YouTube 403 while setting the thumbnail: custom thumbnails need a channel "
+                               "verified by phone (youtube.com/verify), or the daily thumbnail limit was "
+                               f"reached. {raw[:200]!r}")
+        self._raise_for(status, raw, "setting the thumbnail")
+        return json.loads(raw or b"{}")
+
+    def _call(self, method: str, url: str, body: dict | None, doing: str) -> dict:
+        token = self._access_token()
+        headers = {"Authorization": f"Bearer {token}"}
+        if body is not None:
+            headers["Content-Type"] = "application/json; charset=UTF-8"
+        status, _, raw = self.transport(method, url, headers, json.dumps(body).encode() if body is not None else None)
+        if status == 403:
+            raise PublishError(f"YouTube 403 while {doing}: the token lacks the scope, or quota is spent — "
+                               f"run `studio youtube-auth` again to grant every scope. {raw[:200]!r}")
+        self._raise_for(status, raw, doing)
+        return json.loads(raw or b"{}")
+
+    def add_captions(self, video_id: str, srt: str, language: str, name: str) -> str:
+        """captions.insert: a caption track YouTube indexes for search and can auto-translate.
+        Returns the track id."""
+        token = self._access_token()
+        boundary = "studio-caption-boundary"
+        meta = {"snippet": {"videoId": video_id, "language": language, "name": name[:150], "isDraft": False}}
+        body = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n"
+                f"--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n{srt}\r\n--{boundary}--\r\n").encode()
+        status, _, raw = self.transport("POST", CAPTIONS_URL,
+                                        {"Authorization": f"Bearer {token}",
+                                         "Content-Type": f"multipart/related; boundary={boundary}",
+                                         "Content-Length": str(len(body))}, body)
+        if status == 403:
+            raise PublishError("YouTube 403 while adding captions: the token lacks youtube.force-ssl — run "
+                               f"`studio youtube-auth` again. {raw[:200]!r}")
+        self._raise_for(status, raw, "adding the caption track")
+        return json.loads(raw).get("id", "")
+
+    def playlist(self, title: str, privacy: str, known: dict[str, str]) -> str:
+        """The id of the playlist titled `title`: from `known` (the channel's record), else created."""
+        if title in known:
+            return known[title]
+        made = self._call("POST", PLAYLISTS_URL + "?part=snippet,status",
+                          {"snippet": {"title": title[:150]}, "status": {"privacyStatus": privacy}},
+                          "creating a playlist")
+        return made["id"]
+
+    def add_to_playlist(self, playlist_id: str, video_id: str) -> str:
+        made = self._call("POST", PLAYLIST_ITEMS_URL,
+                          {"snippet": {"playlistId": playlist_id,
+                                       "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                          "adding the video to its playlist")
+        return made.get("id", "")
+
+    def _report(self, params: dict) -> list[dict]:
+        rows = self._call("GET", ANALYTICS_URL + "?" + urllib.parse.urlencode({"ids": "channel==MINE", **params}),
+                          None, "reading YouTube Analytics")
+        names = [h["name"] for h in rows.get("columnHeaders", [])]
+        return [dict(zip(names, r)) for r in rows.get("rows", [])]
+
+    def analytics(self, video_ids: list[str], start: str, end: str) -> dict[str, dict]:
+        """Per-video totals between two dates (YYYY-MM-DD): {id: {views, averageViewPercentage, ...}}."""
+        if not video_ids:
+            return {}
+        rows = self._report({"startDate": start, "endDate": end, "metrics": ANALYTICS_METRICS,
+                             "dimensions": "video", "filters": "video==" + ",".join(video_ids[:200])})
+        return {r.pop("video"): r for r in rows}
+
+    def retention(self, video_id: str, start: str, end: str) -> list[tuple[float, float]]:
+        """The audience-retention curve of one video (the API takes one per query):
+        [(elapsedVideoTimeRatio, audienceWatchRatio)]."""
+        rows = self._report({"startDate": start, "endDate": end, "dimensions": "elapsedVideoTimeRatio",
+                             "metrics": "audienceWatchRatio,relativeRetentionPerformance",
+                             "filters": f"video=={video_id}"})
+        return [(float(r["elapsedVideoTimeRatio"]), float(r["audienceWatchRatio"])) for r in rows]
+
     # -- upload -------------------------------------------------------------
     def publish(self, video: Path, meta: dict) -> str:
         """Upload `video` through one resumable session and return its video id.
@@ -177,11 +299,15 @@ class YouTubePublish:
     def _open_session(self, token: str, size: int, meta: dict) -> str:
         resource = {
             "snippet": {"title": meta["title"][:100], "description": meta.get("description", "")[:5000],
-                        "tags": meta.get("tags", [])[:30], "categoryId": meta.get("category_id", "27")},
+                        "tags": meta.get("tags", []), "categoryId": meta.get("category_id", "27")},
             "status": {"privacyStatus": meta.get("privacy", self.privacy),
                        "selfDeclaredMadeForKids": False,
                        "containsSyntheticMedia": bool(meta.get("synthetic", True))},
         }
+        if meta.get("publish_at"):   # YouTube publishes it then; until then it must be private
+            resource["status"].update(privacyStatus="private", publishAt=meta["publish_at"])
+        if meta.get("language"):   # the title and description's language, and the spoken one
+            resource["snippet"]["defaultLanguage"] = resource["snippet"]["defaultAudioLanguage"] = meta["language"]
         status, headers, raw = self.transport(
             "POST", UPLOAD_URL,
             {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
