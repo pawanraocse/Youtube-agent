@@ -1,0 +1,41 @@
+# A kids series: made for kids on YouTube, every shot moving, an animated cast with voices.
+# `studio make "<topic>" --kind epic --channel <slug> --audience kids` copies this file to
+# channels/<slug>/channel.yaml when the channel has none; from then on that copy is the operator's.
+# Every key is documented on ChannelPolicy in studio/core/config.py.
+
+# Children are the primary audience. YouTube requires the declaration on every upload (COPPA;
+# support.google.com/youtube/answer/9528076): B11 sends selfDeclaredMadeForKids true, and B10P and
+# B11 refuse sensational titles, keyword stuffing and calls to comment (check_kids_post).
+# Comments, the notification bell, end screens and personalised ads are off on these videos.
+audience: kids
+
+# Every shot moves: `aivideo` (Wan 2.2 I2V A14B) for action, `presenter` (LongCat-Video-Avatar 1.6)
+# when a character speaks on screen. B4S refuses a still with a camera move.
+motion: full
+hero_video: wan-2.2-i2v-a14b
+hero_upscale: realesr-general-x4v3      # A14B clips finished by Real-ESRGAN, not a lanczos resize (E56)
+presenter_render: cartoon-v2-wide       # LongCat in 16:9 for the long video; cartoon-v2 for a vertical-only channel
+
+# Rounded 3D-animated characters, never a photoreal child. A cartoon cast has no real face to check.
+art_style: animated-3d
+require_identity_check: false
+
+# Dialogue at natural speed with the script's own pauses (P-004).
+tts_speed: 1.0
+pause_cap_ms: 4000
+beat_pause_cap_ms: 4000
+
+language: en                            # hi for a Hindi series: the audio, caption and metadata language
+category_id: "1"                        # Film & Animation (24 Entertainment, 27 Education)
+platforms: [youtube-long, youtube_shorts]   # Instagram, Facebook and TikTok are 13+: add them only to post for parents
+visibility: unlisted                    # public once the first episodes are approved
+lock_policy: manual                     # the three locks open only on the operator's decision
+
+# What full motion really costs here: about 3.5-4 GPU hours per finished minute (A14B ~12 min a
+# clip, LongCat ~15 min a talking shot), so a 4-minute episode is ~16 GPU hours. A1 scores the
+# topic at this cost, so a kids series lands under the pack's revenue floor (made-for-kids RPM is
+# low): the operator commissions it with `studio approve <episode> A1_COMMISSION --as <name>`.
+gpu_budget_hours: 16
+# Kids episodes run 3-5 minutes, not the format's 7-10: what young children sit through, and what
+# the budget above renders. The beat sheet and script checks hold the writer to this range.
+length_minutes: [3, 5]

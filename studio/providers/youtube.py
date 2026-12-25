@@ -301,7 +301,8 @@ class YouTubePublish:
             "snippet": {"title": meta["title"][:100], "description": meta.get("description", "")[:5000],
                         "tags": meta.get("tags", []), "categoryId": meta.get("category_id", "27")},
             "status": {"privacyStatus": meta.get("privacy", self.privacy),
-                       "selfDeclaredMadeForKids": False,
+                       # The channel's declaration (`audience: kids`); YouTube requires one on every upload.
+                       "selfDeclaredMadeForKids": bool(meta.get("made_for_kids", False)),
                        "containsSyntheticMedia": bool(meta.get("synthetic", True))},
         }
         if meta.get("publish_at"):   # YouTube publishes it then; until then it must be private

@@ -148,3 +148,26 @@ def test_make_picks_format_and_pack_and_stops_at_the_first_agent(studio, tmp_pat
     assert tuple(row) == ("character-narrative", "mythology")
     code, again = studio("make", "The Ramayana", "--kind", "epic", "--providers", "agent")
     assert code == 4 and again["awaiting"] == "A1"
+
+
+def test_a_critique_under_the_pass_mark_blocks_lock1_even_with_the_scripts_hash(tmp_path):
+    """Found by the kids pilot: the critic copied script_sha from its brief, ingest refused its
+    77.6, and the run opened LOCK 1 anyway as auto:<dev>."""
+    from studio.core.briefs import script_sha
+    from studio.core.config import Pack
+    from studio.pipeline import Context, _critique_findings
+    pack = Pack.load("mythology")
+    dims = pack.rubric()["dimensions"]
+    ctx = Context(episode_id="e", topic="t", root=tmp_path, store=None, cas=None, fmt=None,
+                  pack=pack, providers={}, text_mode="agent")
+    (tmp_path / "script.json").write_text('[{"text": "draft"}]')
+
+    def critique(score, **extra):
+        (tmp_path / "critique.json").write_text(json.dumps(
+            {"total": score, "dimensions": {d: score for d in dims}, "script_sha": script_sha(tmp_path), **extra}))
+    critique(77.6)
+    assert [f.check for f in _critique_findings(ctx)] == ["score"]
+    critique(84.0)
+    assert _critique_findings(ctx) == []
+    critique(79.0, escalated=True)                         # the cap: a person decides, not a finding
+    assert _critique_findings(ctx) == []

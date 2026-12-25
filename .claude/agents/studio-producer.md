@@ -47,10 +47,26 @@ name the version that pays in `paying_alternative`:
 |---|---|---|
 | Remixes, mashups or covers of existing songs | Content ID routes the revenue to the rights holder, plus strike risk | Original AI-generated music |
 | Recreating scenes from films or TV | Copyright on the underlying work, reused-content policy, likeness exposure | Analysis and explanation with original visuals |
-| Anything "made for kids" under COPPA | No personalised ads, no comments, no end screens — RPM falls 60–90% — and the heaviest AI enforcement on the platform | General-audience knowledge and story content |
+| Anything "made for kids" under COPPA, **on a channel that has not declared `audience: kids`** | No personalised ads, no comments, no end screens — RPM falls 60–90% — and the heaviest AI enforcement on the platform. Drifting into it on a general channel also means declaring a kids video "not made for kids", which YouTube and the FTC treat as a violation | General-audience knowledge and story content, or a separate channel the operator declares `audience: kids` |
 
 Also block: a topic that requires screen recordings of software this machine does not run,
 and any topic whose central figure is a living private individual.
+
+**A kids channel.** When the brief's `channel.audience` is `kids`, the operator chose children as
+the audience (2026-12-25: "Mahabharat — kids entertainment"). Made-for-kids is then the declared,
+correct setting, not a rights problem: do not block for it. Instead:
+
+- score it honestly: made-for-kids RPM (no personalised ads) in `projected_rpm`, with its source in
+  `evidence`; the channel's `gpu_budget_hours` already carries full motion's real cost;
+- in `rights_notes`, say what YouTube's quality principles for kids content require of this topic
+  (support.google.com/youtube/answer/10774223): a complete story with a clear takeaway, nothing
+  sensational, no imitable danger, and for an epic, which episodes cannot be told to children at
+  all (graphic war, the dice-hall humiliation shown on screen) and how the rest are told gently;
+- `angle` names the age band (for example 4–8 or 6–12) and what this series gives a child that the
+  incumbent kids channels do not;
+- `needs_change` with a `paying_alternative` when the topic only works for adults.
+
+`family` means all ages with children not the primary audience: score it as general.
 
 Use `needs_change` when the topic survives with a change of framing, and say what the change
 is. A `blocked` or `needs_change` verdict without a `paying_alternative` fails the check.

@@ -291,8 +291,8 @@ def test_the_long_form_description_lists_its_sources_and_keeps_the_ai_notice():
 def test_the_long_form_description_never_lists_a_private_or_local_source():
     from types import SimpleNamespace
     from studio.stages.publish import _meta
-    src = [{"publisher": "CBIC", "title": "Notification 07/2023", "year": 2023, "tier": "official_regulation",
-            "url": "https://cbic-gst.gov.in/n.pdf"},
+    src = [{"publisher": "Ministry", "title": "Notification 07/2023", "year": 2023, "tier": "official_regulation",
+            "url": "https://www.example.gov/n.pdf"},
            {"publisher": "Repo", "title": "Rule.java", "tier": "product_source", "url": "file:///home/x/Rule.java"},
            {"publisher": "Repo", "title": "TODO.md", "tier": "product_docs", "url": "file:///home/x/TODO.md"},
            {"publisher": "Product (operator's run)", "title": "Live run", "tier": "product_source",
@@ -301,8 +301,36 @@ def test_the_long_form_description_never_lists_a_private_or_local_source():
     ctx = SimpleNamespace(read_json=lambda name, default=None: src if name == "sources.json" else default,
                           policy=ChannelPolicy(slug="c", visibility="unlisted"))
     long = _meta(ctx, "youtube-long", "T", "Caption.", [], "Made with AI.")["description"]
-    assert "https://cbic-gst.gov.in/n.pdf" in long
+    assert "https://www.example.gov/n.pdf" in long
     assert "file://" not in long and "/home/" not in long and "TODO" not in long and "operator" not in long
+
+
+def test_a_channel_link_sits_right_under_the_caption_on_every_youtube_post():
+    # The first lines of a description show above "Show more": a channel's link goes there.
+    from types import SimpleNamespace
+    from studio.stages.publish import _meta
+    link = {"url": "https://product.example/", "text": "Try it:"}
+    ctx = SimpleNamespace(read_json=lambda name, default=None: default,
+                          policy=ChannelPolicy(slug="c", visibility="unlisted", link=link))
+    for platform in ("youtube-long", "youtube_shorts"):
+        text = _meta(ctx, platform, "T", "Caption.", ["#a"], "Made with AI.")["description"]
+        assert text.startswith("Caption.\n\nTry it: https://product.example/\n\n#a"), (platform, text)
+    plain = SimpleNamespace(read_json=ctx.read_json, policy=ChannelPolicy(slug="c", visibility="unlisted"))
+    assert _meta(plain, "youtube-long", "T", "Caption.", ["#a"], "Made with AI.")["description"] == \
+        "Caption.\n\n#a\n\nMade with AI."                # no link: the description is as before
+
+
+@pytest.mark.parametrize("link", [{"url": "http://product.example/"}, {"text": "Try it"}, {"url": "https://x.example",
+                                                                                           "colour": "red"}])
+def test_a_channel_link_must_be_https_and_nothing_else(tmp_path, link):
+    (tmp_path / "channel.yaml").write_text(json.dumps({"link": link}))
+    with pytest.raises(ValueError, match="link"):
+        ChannelPolicy.load(tmp_path)
+
+
+def test_a_channel_link_loads_with_its_text_optional(tmp_path):
+    (tmp_path / "channel.yaml").write_text(json.dumps({"link": {"url": "https://product.example/"}}))
+    assert ChannelPolicy.load(tmp_path).link == {"url": "https://product.example/", "text": None}
 
 
 def test_a_line_spoken_too_fast_is_voiced_again_slower(tmp_path):

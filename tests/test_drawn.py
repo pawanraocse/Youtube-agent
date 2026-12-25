@@ -143,7 +143,7 @@ def test_the_product_screen_page_plays_a_screen_recording_at_the_frame_t_asks_fo
     import shutil
     from pathlib import Path
     page = tmp_path / "screen.html"
-    shutil.copy(Path("channels/ExampleCo-product/pages/screen.html"), page)
+    shutil.copy(Path("studio/render/pages/screen.html"), page)
     rec = tmp_path / "rec.webm"                          # 1 s red, then 1 s blue, every frame a keyframe
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=red:s=320x180:r=30:d=1",
                     "-f", "lavfi", "-i", "color=blue:s=320x180:r=30:d=1", "-filter_complex", "[0][1]concat=n=2",
@@ -167,7 +167,7 @@ def test_the_product_screen_page_draws_its_badge_fixed_in_the_top_right_corner(t
     import shutil
     from pathlib import Path
     page = tmp_path / "screen.html"
-    shutil.copy(Path("channels/ExampleCo-product/pages/screen.html"), page)
+    shutil.copy(Path("studio/render/pages/screen.html"), page)
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=white:s=640x360", "-frames:v", "1",
                     str(tmp_path / "s.png")], check=True, capture_output=True)
 
@@ -196,7 +196,7 @@ def test_the_product_screen_page_in_portrait_narrows_its_camera_onto_the_spot(tm
     import shutil
     from pathlib import Path
     page = tmp_path / "screen.html"
-    shutil.copy(Path("channels/ExampleCo-product/pages/screen.html"), page)
+    shutil.copy(Path("studio/render/pages/screen.html"), page)
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=white:s=1600x360", "-vf",
                     "drawbox=x=1000:y=0:w=100:h=360:color=black:t=fill", "-frames:v", "1",
                     str(tmp_path / "s.png")], check=True, capture_output=True)
@@ -215,7 +215,7 @@ def test_a_portrait_screen_with_no_spot_starts_at_its_camera_rects_left_edge(tmp
     import shutil
     from pathlib import Path
     page = tmp_path / "screen.html"
-    shutil.copy(Path("channels/ExampleCo-product/pages/screen.html"), page)
+    shutil.copy(Path("studio/render/pages/screen.html"), page)
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=white:s=1600x360", "-vf",
                     "drawbox=x=400:y=0:w=60:h=360:color=black:t=fill", "-frames:v", "1",
                     str(tmp_path / "s.png")], check=True, capture_output=True)

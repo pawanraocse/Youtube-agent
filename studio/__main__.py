@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -19,7 +20,8 @@ from studio.checks import Finding, check_cohort, check_licences
 from studio.core import briefs, lessons
 from studio.core.briefs import SPECS
 from studio.core.cas import AssetStore
-from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PlatformSpec
+from studio.core.config import AUDIENCES, MOTIONS, ROOT, ChannelPolicy, Format, Pack, PlatformSpec
+from studio.core.config import ROOT as CONFIG_ROOT   # the repo itself: tests repoint ROOT, never this
 from studio.core.schemas import GATES, ChartSpec, Stage
 from studio.core.state import Store
 from studio.pipeline import AwaitingAgent, Context, GateBlocked, run, step_hash
@@ -110,9 +112,51 @@ def cmd_make(a: argparse.Namespace) -> int:
     exit 4 names the agent and the `brief` to hand it (the studio-make skill dispatches
     it), exit 2 names the lock. Re-running the same line resumes; nothing is redone."""
     fmt, pack = MAKE_KINDS[a.kind]
+    slug = a.channel or _slug(a.idea)
+    refused = _setup_channel(ROOT / "channels" / slug, a.idea, a.audience, a.motion)
+    if refused:
+        _emit(a, {"ok": False, "error": refused})
+        return 2
     return cmd_run(argparse.Namespace(
-        json=a.json, topic=a.idea, channel=a.channel or _slug(a.idea), episode=a.episode, season=a.season,
+        json=a.json, topic=a.idea, channel=slug, episode=a.episode, season=a.season,
         format=fmt, pack=pack, providers=a.providers, auto_approve=None))
+
+
+#: The first channel.yaml of a kids series (`studio make --audience kids`).
+KIDS_TEMPLATE = CONFIG_ROOT / "templates" / "channel-kids.yaml"
+#: Full motion on a channel that is not a kids one: the renderers that move every shot. The talking-head
+#: renderer depends on the look (cartoon-v2-wide for a cartoon cast, presenter-v2.3 for a photographic
+#: one), so the operator names it.
+FULL_MOTION_KEYS = ("hero_video: wan-2.2-i2v-a14b\nhero_upscale: realesr-general-x4v3\n"
+                    "# presenter_render: cartoon-v2-wide   # or presenter-v2.3; B4S refuses a presenter shot without one\n")
+
+
+def _setup_channel(channel: Path, idea: str, audience: str | None, motion: str | None) -> str | None:
+    """Write a new channel's first channel.yaml from `--audience` and `--motion`, or say why not.
+    An existing channel.yaml is never rewritten: a flag that disagrees with it is refused, with the
+    line to change."""
+    path = channel / "channel.yaml"
+    if path.exists():
+        policy = ChannelPolicy.load(channel)
+        for key, want, have in (("audience", audience, policy.audience), ("motion", motion, policy.motion)):
+            if want and want != have:
+                return (f"{path} says {key}: {have}; this run asked for {key}: {want}. Edit that line in "
+                        "channel.yaml to change it (the series' earlier episodes keep what they were made with)")
+        return None
+    if not audience and not motion:
+        return None
+    head = f"# Written by `studio make` on {time.strftime('%Y-%m-%d')} for \"{idea}\". The operator's to edit.\n"
+    if audience == "kids":
+        body = KIDS_TEMPLATE.read_text(encoding="utf-8")
+        if motion == "mixed":
+            body = re.sub(r"(?m)^motion: full\b", "motion: mixed", body)
+    else:
+        body = f"audience: {audience or 'general'}\nmotion: {motion or 'mixed'}\n" + \
+            (FULL_MOTION_KEYS if motion == "full" else "")
+    channel.mkdir(parents=True, exist_ok=True)
+    path.write_text(head + body, encoding="utf-8")
+    ChannelPolicy.load(channel)          # a template that no longer loads fails here, not at A1
+    return None
 
 
 SERIES_ARTEFACTS = {"A1": "demand.json", "A2": "sources.json", "A3": "series.json", "A4": "cast.json"}
@@ -154,6 +198,38 @@ def cmd_expand(a: argparse.Namespace) -> int:
         return 0
     finally:
         store.close()
+
+
+def cmd_bible(a: argparse.Namespace) -> int:
+    """The whole series in one document (`channels/<slug>/BIBLE.md`): why it is worth making, the
+    research, every season and episode, the cast and voices, the look, every script line by
+    speaker and the render estimate. Written from the artefacts, so re-run it after any stage."""
+    from studio.render.bible import _pilot, write_bible
+    channel = ROOT / "channels" / a.channel
+    try:
+        pilot = _pilot(channel)
+    except FileNotFoundError as exc:
+        _emit(a, {"ok": False, "error": str(exc)})
+        return 2
+    store = Store(DB)
+    try:
+        series = json.loads((pilot / "series.json").read_text()) if (pilot / "series.json").exists() else {}
+        entries = series.get("episodes") or [{"season": 1, "number": 1}]
+        states, fmt_name, pack_name = {}, "unknown", "unknown"
+        for e in entries:
+            eid, _, eroot = episode_paths(a.channel, int(e.get("season", 1)), int(e["number"]))
+            ec = store.episode_context(eid)
+            if ec is None:
+                continue
+            fmt_name, pack_name = ec["format"], ec["pack"]
+            states[eroot.name] = {"id": eid, "state": store.episode_state(eid),
+                                  "locks": {g: store.gate_decision(eid, g) for g in
+                                            (COMMISSION, "LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER")}}
+        made = write_bible(channel, states, format_name=fmt_name, pack_name=pack_name)
+    finally:
+        store.close()
+    _emit(a, {"ok": True, **made})
+    return 0
 
 
 def _resolve(episode: str) -> tuple[Store, dict, Format, Pack, Path]:
@@ -792,7 +868,7 @@ def main(argv: list[str] | None = None) -> int:
     r.set_defaults(fn=cmd_run)
 
     mk = sub.add_parser("make", help="one idea to the first decision: picks format and pack, then runs")
-    mk.add_argument("idea", help='e.g. "Ramayana" or "ExampleCo invoice matching"')
+    mk.add_argument("idea", help='e.g. "Ramayana" or "invoice matching in our billing app"')
     mk.add_argument("--kind", required=True, choices=sorted(MAKE_KINDS),
                     help="epic: myth/history/book; product: our product; film: short film; data: economics; "
                          "talk: an AI host on any topic; faceless: a one-minute vertical story short")
@@ -800,6 +876,9 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--episode", type=int, default=1)
     mk.add_argument("--season", type=int, default=1)
     mk.add_argument("--providers", default="local", help="local renders; youtube also publishes after LOCK 3")
+    mk.add_argument("--audience", choices=AUDIENCES,
+                    help="a new channel's audience; kids writes templates/channel-kids.yaml (made for kids)")
+    mk.add_argument("--motion", choices=MOTIONS, help="a new channel's motion; full moves every shot")
     mk.set_defaults(fn=cmd_make)
 
     b = sub.add_parser("brief", help="what an agent needs to do one stage")
@@ -913,6 +992,11 @@ def main(argv: list[str] | None = None) -> int:
     cc = sub.add_parser("check-cohort", help="ninety-day keep/extend/kill verdicts")
     cc.add_argument("--input", required=True)
     cc.set_defaults(fn=cmd_check_cohort)
+
+    bb = sub.add_parser("bible", help="write channels/<slug>/BIBLE.md: research, seasons, cast, voices, "
+                                      "look and every script, in one document")
+    bb.add_argument("--channel", required=True)
+    bb.set_defaults(fn=cmd_bible)
 
     dr = sub.add_parser("doctor", help="is this machine ready to make and publish")
     dr.add_argument("--format", default="data-explainer")

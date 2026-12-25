@@ -89,9 +89,27 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
   to an `insert` for detail. Avoid three identical framings in a row.
 - `camera` varies the same way: `push_in` for tension, `pull_out` for reveal, `pan_*` across
   a landscape or crowd, `tilt_up` to a temple or a giant, `drift` for a quiet beat.
-- `motion: aivideo` is a hero shot animated by Wan 2.2 (five seconds, ~minutes of GPU each).
-  Spend the format's `hero_shot_budget` on the moments that carry the episode: the cold open,
-  the turn, the payoff. Everything else is `kenburns`.
+- `motion: aivideo` is a hero shot animated by Wan 2.2 (five seconds; about 12 minutes of GPU
+  each with the A14B model). On a `mixed` channel, spend the format's `hero_shot_budget` on the
+  moments that carry the episode: the cold open, the turn, the payoff. Everything else is
+  `kenburns`.
+- **A full-motion channel** (`channel.motion` is `full` in the brief) has no stills: every shot
+  moves, and ingest refuses a `kenburns` shot. Each shot is one of:
+  - `aivideo` for action: write the `prompt` as one clear movement with a subject, a verb and
+    where the camera goes ("Bhima lifts the fallen tree over his head; the camera tilts up with
+    it"). Image-to-video models animate one action per clip well and three badly.
+  - `presenter` when a character speaks the line on screen: name the speaker first in
+    `character_ids`. The channel's `presenter_render` (LongCat) animates the face, the head and
+    the body to that line's voice, about 15 minutes of GPU per shot. Ingest refuses presenter
+    shots when the channel names no `presenter_render`.
+  - `chart`, `drawn` or `asset`, unchanged, where the channel uses them.
+  Keep a moving shot to 2–5 s, like the reference reels: a long line gets two shots (the
+  speaker, then the listener reacting or the action it describes).
+- **A kids channel** (`channel.audience` is `kids`): bright, warm, readable at phone size;
+  rounded 3D-animated characters, never photoreal children; every face friendly unless the
+  scene needs a feeling, and then that feeling clearly. No blood, wounds, weapons striking a
+  body, death or fire on a person, and nothing frightening that is not resolved in the same
+  scene: show a battle as light, sound and arrows that stop, a demon as defeated and gone.
 - `motion: asset` uses a supplied image (`asset` is a repo-relative path), e.g. a product
   screenshot. Use it whenever the truth is a real screen — never draw a fake UI. Assets are
   never depth-warped.

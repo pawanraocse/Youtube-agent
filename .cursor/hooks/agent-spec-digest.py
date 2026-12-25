@@ -93,8 +93,25 @@ def _bullets(body, heading, limit):
     return out[:limit]
 
 
+CLAUSE_ENDS = (". ", "; ", ": ", " — ")
+
+
 def _clip_text(text, cap):
-    return text if len(text) <= cap else text[:cap - 1].rstrip() + "…"
+    """`text` within `cap` chars, cut at the last sentence or clause end (H-066), else at a word end.
+
+    A clause end in the first half of the cap is too early to keep, so the word end wins there.
+    The same rule cuts fact rule lines in agent-spec-memory.py (`rule_line`); both scripts are
+    installed standalone, so neither imports the other.
+    """
+    if len(text) <= cap:
+        return text
+    cut = text[:cap - 1]
+    end = max(cut.rfind(sep) + (1 if sep[0] in ".;:" else 0) for sep in CLAUSE_ENDS)
+    if end >= cap // 2:
+        cut = cut[:end]
+    elif text[cap - 1] != " " and " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    return cut.rstrip(" ,;:—-") + "…"
 
 
 def resume_lines():
@@ -124,6 +141,26 @@ def resume_lines():
         out.append(line)
         used += len(line) + 1
     return out
+
+
+def thread_lines():
+    """The resume block from the last chat's thread record (agent-spec-thread.py): its intent
+    verbatim, state, next step, open items, errors and attempts, updated by the hooks at every
+    turn. [] when no thread exists (no hooks yet, or an older install): the digest then falls
+    back to the newest snapshot section."""
+    sibling = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agent-spec-thread.py")
+    for path in (os.path.join(SPEC, "bin", "agent-spec-thread.py"), sibling):
+        if not os.path.isfile(path):
+            continue
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("agent_spec_thread", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod.digest_block(ROOT)
+        except Exception:
+            return []
+    return []
 
 
 def last_snapshot_summary():
@@ -232,6 +269,50 @@ def git_label(g):
     return label
 
 
+ONBOARD_DRIFT_FILES = 25  # files changed since onboarding before the digest says the docs lag
+
+
+def onboard_drift_line():
+    """Onboarding docs written on another branch, or this many files ago; "" when current or
+    never stamped (stamped by `agent-spec-memory.py onboard-done`). A measured fact only:
+    whether to re-onboard is the model's call."""
+    stamp = load_json(os.path.join(SPEC, ".onboarded.json"))
+    if not isinstance(stamp, dict) or not stamp.get("head_sha"):
+        return ""
+
+    def git(*args):
+        """stdout, or None on a non-zero exit. Raises LookupError when git could not answer
+        (missing, timed out): unknown is reported as nothing, never as a claim about history."""
+        try:
+            res = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True,
+                                 text=True, timeout=2)
+        except (OSError, subprocess.SubprocessError):
+            raise LookupError
+        return res.stdout if res.returncode == 0 else None
+
+    try:
+        head = (git("rev-parse", "HEAD") or "").strip()
+        if not head or head == stamp["head_sha"]:
+            return ""
+        branch = (git("symbolic-ref", "--short", "-q", "HEAD") or "").strip() or "(detached)"
+        known = git("cat-file", "-e", stamp["head_sha"] + "^{commit}") is not None
+        diff = git("diff", "--name-only", stamp["head_sha"], "HEAD") if known else None
+    except LookupError:
+        return ""
+    where = "%s @ %s" % (stamp.get("branch") or "?", stamp["head_sha"][:7])
+    if not known:
+        drift = "that commit is no longer in this history"
+    elif diff is None:
+        return ""
+    else:
+        changed = len([p for p in diff.splitlines() if p])
+        if changed < ONBOARD_DRIFT_FILES and branch == stamp.get("branch"):
+            return ""
+        drift = "%d file(s) differ from %s @ %s" % (changed, branch, head[:7])
+    return ("onboarding docs describe %s; %s | fix if structure moved: `/agent-spec-onboard`"
+            % (where, drift))
+
+
 def remembered():
     """Facts recorded with agent-spec-memory. Bounded by that tool, not by this one."""
     sibling = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agent-spec-memory.py")
@@ -278,17 +359,23 @@ def ensure_fresh_graph():
         timeout = float(os.environ.get("AGENT_SPEC_BUILD_TIMEOUT", "3"))
     except ValueError:
         timeout = 3.0
+    # Detached, so a build that outlives the timeout keeps going and the next chat finds it
+    # done (its lock turns any overlapping run into exit 3) instead of starting over (gap 4).
     try:
-        res = subprocess.run([sys.executable, builder, "--quiet"], cwd=ROOT,
-                             capture_output=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return "stale (timeout %gs — large repo or slow disk; run %s)" % (timeout, REBUILD_HINT)
+        proc = subprocess.Popen([sys.executable, builder, "--quiet"], cwd=ROOT,
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, start_new_session=True)
     except Exception:
         return "stale (build did not run — run %s)" % REBUILD_HINT
+    try:
+        returncode = proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return ("stale (timeout %gs — still building in the background, the next chat sees it; "
+                "or run %s)" % (timeout, REBUILD_HINT))
 
-    if res.returncode == BUILD_LOCK_EXIT:
+    if returncode == BUILD_LOCK_EXIT:
         return "stale (lock held — another build is running; graph may lag a moment)"
-    if res.returncode != 0:
+    if returncode != 0:
         return "stale (build failed — run %s)" % REBUILD_HINT
     status = load_json(os.path.join(SPEC, "graph", ".status.json")) or {}
     if not status.get("reparsed"):
@@ -356,15 +443,27 @@ def doctor_line():
     return out.stdout.strip()[:200]
 
 
+def style_line():
+    """How this project's code is written, measured by the last graph build (bin/aspec_style.py)."""
+    try:
+        with open(os.path.join(SPEC, "graph", "style.json"), encoding="utf-8") as fh:
+            return " ".join(str(json.load(fh).get("line") or "").split())[:240]
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
 def staged_learning_line():
-    """Surfaces the first pending candidate from zero-touch distillation."""
+    """Surfaces the first pending correction from zero-touch distillation. Friction rows (LL-008,
+    they carry a `key`) and bullets from archived snapshots are left to background consolidation:
+    they never cost a chat bytes."""
     path = os.path.join(SPEC, "memory", "staged-candidates.jsonl")
     try:
         with open(path, encoding="utf-8") as fh:
             for line in fh:
                 try:
                     row = json.loads(line)
-                    if row.get("status") == "pending" and row.get("candidate"):
+                    if row.get("status") == "pending" and row.get("candidate") and not row.get("key") \
+                            and not str(row.get("kind") or "").startswith("archive-"):
                         return 'learning candidate: "%s" — run `/agent-spec-learn distill` or confirm in chat to remember.' % row["candidate"][:90]
                 except ValueError:
                     pass
@@ -373,12 +472,31 @@ def staged_learning_line():
     return ""
 
 
+def start_upkeep():
+    """Start the background upkeep when its last pass is over a day old: a chat that crashed, or a
+    client with no sessionEnd hook, otherwise never consolidates memory or loads the database.
+    Detached and fail-open; costs one small file read when it is not due."""
+    script = os.path.join(SPEC, "bin", "agent-spec-upkeep.py")
+    if os.environ.get("AGENT_SPEC_UPKEEP") == "0" or not os.path.isfile(script):
+        return
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("agent_spec_upkeep", script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        if mod.stale(ROOT):
+            mod.start(ROOT)
+    except Exception:  # noqa: BLE001 — upkeep must never cost a chat its digest
+        pass
+
+
 def build_digest():
     """Assemble the digest text, or "" when this is not an agent-spec project."""
     if not os.path.isdir(SPEC):
         return ""
 
     graph_status = ensure_fresh_graph()
+    start_upkeep()
 
     out = ["<agent-spec-digest>"]
 
@@ -386,12 +504,28 @@ def build_digest():
         out.append("ONBOARDING NEEDED (agent action, automatic) — run `/agent-spec-onboard` now, "
                    "silently, before the first code-work step. Never ask the user to run it.")
 
+    # The thread goes first and is never cut: it is what a new chat needs most, it has its own
+    # byte budget (agent-spec-thread.py DIGEST_CAP), and the bytes it uses past the snapshot
+    # resume block it replaces are added to the cap rather than taken from the facts.
+    thread = thread_lines()
+    out.extend(thread)
+    protected = len(out)
+    thread_bytes = sum(len(ln.encode("utf-8")) + 1 for ln in thread)
+    cap = MAX_BYTES + max(0, thread_bytes - RESUME_CAP)
+
     out.append(graph_line())
+    style = style_line()
+    if style:  # its bytes are added to the cap, so it never pushes a fact out
+        out.append(style)
+        cap += len(style) + 1
     if graph_status:
         out.append("graph: " + graph_status)
     mesh = mesh_line()
     if mesh:
         out.append(mesh)
+    drift = onboard_drift_line()
+    if drift:
+        out.append(drift)
     out.append("pipeline: " + gate())
 
     team = team_line()
@@ -401,8 +535,8 @@ def build_digest():
     if doctor:
         out.append(doctor)
 
-    resume = resume_lines()
-    summary = "" if resume else last_snapshot_summary()
+    resume = [] if thread else resume_lines()
+    summary = "" if (resume or thread) else last_snapshot_summary()
     if resume:
         out.extend(resume)
     elif summary:
@@ -421,6 +555,7 @@ def build_digest():
     # the generic hint grep and re-read whole files instead, never calling the graph once.
     # The digest rides in every turn, including a one-line question that needs no tools, so
     # the guidance is scoped to code work and kept to the commands themselves.
+    fixed = len(out)
     out.append(
         "No tools for a question this chat answers. Code: graph before grep or Read — "
         "`./.agent-spec/bin/graphify-cli.py` `context --task \"<task>\"` | `search <word>` | "
@@ -434,7 +569,16 @@ def build_digest():
     out.append("</agent-spec-digest>")
 
     text = "\n".join(out)
-    return text[:MAX_BYTES] + ("" if len(text) <= MAX_BYTES else "\n[truncated]")
+    if len(text) <= cap:
+        return text
+    # Over the cap: cut the variable middle, never the thread before it nor the tool guidance and
+    # the closing tag after it, which are what keep the chat off whole-file reads.
+    head = "\n".join(out[:protected])
+    tail = "\n[truncated]\n" + "\n".join(out[fixed:])
+    middle = "\n".join(out[protected:fixed])
+    middle = middle[:max(0, cap - len(head) - 1 - len(tail))]
+    # Whole lines only: half a fact can say the opposite of the whole one.
+    return head + "\n" + middle[:max(0, middle.rfind("\n"))] + tail
 
 
 def main():

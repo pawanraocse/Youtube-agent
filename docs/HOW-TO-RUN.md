@@ -122,3 +122,21 @@ and stops for you:
 
 On an `auto` channel this means each new topic waits for that decision until the floor or
 the format's measured GPU time changes.
+
+## A kids series with full motion (2026-12-25)
+
+Give the topic and say it is for kids. In Claude Code: `/studio-make Mahabharata, kids entertainment`.
+By hand, the first command sets the channel up from `templates/channel-kids.yaml` (made for kids on
+YouTube, a 3D-animated cast, every shot moving, voices per character, long video and Shorts):
+
+```bash
+.venv/bin/python -m studio --json make "Mahabharata" --kind epic --channel mahabharata-kids --audience kids
+```
+
+Each exit 4 names the agent the brief is for; each exit 2 names a lock, or `A1_COMMISSION` (a kids
+series scores under the revenue floor, because made-for-kids videos carry no personalised ads).
+After A3 and A4, `studio expand --episode mahabharata-kids-EP01` makes every episode, and
+`studio bible --channel mahabharata-kids` writes the whole series to `channels/mahabharata-kids/BIBLE.md`.
+Full motion takes about 16 GPU hours for a 4-minute episode, so the kids template sets
+`length_minutes: [3, 5]` in place of the format's 7–10 minutes. Publishing is `/studio-publish`;
+titles, tags, chapters and the lessons loop are `/studio-grow`.

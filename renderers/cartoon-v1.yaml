@@ -1,8 +1,8 @@
 # Cartoon speaking shots, version 1 (P-007, E55, 2026-12-06).
 #
-# The ExampleCo cast (Ginni, Mahesh, Meera) are 3D cartoon characters. Wan 2.2 A14B animates their stills
+# The pilot channel's cast (characters A, B and C) are 3D cartoon characters. Wan 2.2 A14B animates their stills
 # without hearing the line, so a speaking character's mouth moves on its own: on Hindi EP01 shot 1 its mouth
-# was open widest while Ginni was silent (mouth-vs-voice r -0.50, E55). LongCat-Video-Avatar 1.6 generates
+# was open widest while character A was silent (mouth-vs-voice r -0.50, E55). LongCat-Video-Avatar 1.6 generates
 # the clip from the line's audio: r +0.62 on the same shot, the cartoon look kept, no smear (E55; S2V matched
 # it at twice the time). The operator chose LongCat (2026-12-06).
 #
@@ -15,7 +15,7 @@
 #   * no `post.camera`: its framing step locates the face with YuNet, a human-face detector;
 #   * no `score`: SyncNet found no face on the cast ("no 16-frame window with a face"), so lip-sync is
 #     recorded as unmeasured and judged by eye at LOCK 3;
-#   * `fallback: null`: the kenburns-musetalk fallback smeared Ginni's mouth (E54), so a missing renderer
+#   * `fallback: null`: the kenburns-musetalk fallback smeared character A's mouth (E54), so a missing renderer
 #     stops B6 with every missing path named instead.
 # And: the vertical size E55 measured (480x832, finished to the 1080x1920 master), a cartoon prompt, and a
 # negative without LongCat's anti-"style"/"paintings" words, which push away from a cartoon.

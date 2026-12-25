@@ -66,7 +66,9 @@ Report these to the developer rather than working around them:
 
 - **A1, rights.** A verdict other than `clear` blocks, and a blocked concept must name the
   version that pays. Song mashups, film-scene recreation and COPPA kids content are the three
-  that destroy the revenue they generate.
+  that destroy the revenue they generate. Kids content is refused only on a channel that has not
+  declared `audience: kids`; on one that has, it is the declared audience and publishes as made
+  for kids (studio-producer, "A kids channel").
 - **A1, score.** Revenue per GPU hour below the pack's floor. The CLI computes this from the
   producer's estimates — the producer never supplies it.
 - **A2, tiers.** Fewer sources than the pack requires, a tier the pack does not list, or no

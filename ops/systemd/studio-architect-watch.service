@@ -8,5 +8,9 @@ Type=oneshot
 WorkingDirectory=%h/personal/content-creation-ai
 # claude lives in ~/.local/bin and the sweep needs the studio venv; neither is on the user manager's PATH.
 Environment=PATH=%h/personal/content-creation-ai/.venv/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# The unattended sign-in. A browser login expires (every run from 2026-12-17 failed on it), so make a
+# long-lived token once with `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN=<token>` in this file
+# (chmod 600). The leading "-" lets the unit start without it; `studio doctor` then reports the watch overdue.
+EnvironmentFile=-%h/.config/studio/watch.env
 ExecStart=%h/personal/content-creation-ai/scripts/architect-watch.sh
 TimeoutStartSec=1h

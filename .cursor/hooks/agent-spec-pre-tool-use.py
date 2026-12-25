@@ -17,6 +17,7 @@ import time
 import uuid
 
 READ_CAP = 20000
+MAX_STDIN = 1 << 20
 # Optional hard cap: AGENT_SPEC_READ_HARD_CAP_KB=N denies every rangeless Read of N KB or
 # more, with no retry-as-is bypass. Unset (default) keeps the one-nudge behaviour.
 HARD_CAP_ENV = "AGENT_SPEC_READ_HARD_CAP_KB"
@@ -27,7 +28,11 @@ RANGE_KEYS = ("limit", "offset", "start_line", "end_line", "line_start", "line_e
               "range", "view_range", "startline", "endline", "line_range")
 WRITE_CAP = 2000
 EDIT_KEYS = ("old_string", "new_string", "old_str", "new_str", "search", "replace")
-FILTERED = ("|", ">", "head", "tail", "grep", "wc", "diffstat")
+FILTER_CMD_RE = re.compile(r"(?:^|[|;&(])\s*(?:\w+=\S*\s+)*(?:head|tail|grep|rg|wc|diffstat)\b")
+
+
+def _is_filtered(cmd):
+    return "|" in cmd or ">" in cmd or bool(FILTER_CMD_RE.search(cmd))
 # Commands whose output is long and mostly passing lines: test runners, builds, linters, type
 # checkers. Run in the main chat, all of it stays in context and is re-sent on every later turn;
 # the agent-spec-verify subagent runs it in its own context and hands back only the failures.
@@ -127,6 +132,15 @@ def extract_tokens(payload):
 def track_session_tokens(session_id, payload, raw_len):
     """Accumulate and return session tokens footprint (S-004)."""
     direct = extract_tokens(payload)
+    try:
+        checked = os.path.join(os.getcwd(), ".agent-spec", "metrics", "context-checked", str(session_id))
+        if os.path.isfile(checked):
+            with open(checked, "r", encoding="utf-8") as fh:
+                measured = json.load(fh).get("used")
+            if isinstance(measured, (int, float)) and measured > 0:
+                direct = max(direct or 0, int(measured))
+    except Exception:
+        pass
     if not session_id or session_id == "none":
         return direct if direct is not None else (raw_len + 3) // 4
     root = os.path.join(tempfile.gettempdir(), "agent-spec-tokens")
@@ -218,7 +232,7 @@ PATH_KEYS = frozenset((
     "path", "paths", "file_path", "filepath", "filename", "file", "files", "target_file",
     "target_directory", "target_notebook", "notebook_path", "directory", "dir", "glob",
     "glob_pattern", "include", "cwd", "working_directory", "relative_workspace_path",
-    "old_path", "new_path", "source", "destination", "src", "dst",
+    "old_path", "new_path", "source", "destination", "src", "dst", "patch", "uri",
 ))
 COMMAND_KEYS = frozenset(("command", "cmd", "script"))
 ARG_KEYS = ("tool_input", "arguments", "input")
@@ -232,15 +246,17 @@ def _name_rule(base):
     wild = "*" in base or "?" in base
     if base == ".env" or base.startswith(".env.") or (wild and base.startswith(".env")):
         return "env-file"
-    if base.startswith(("id_rsa", "id_ed25519")):
+    if base.startswith(("id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")):
         return "ssh-private-key"
-    if base.endswith(".pem"):
-        return "pem-file"
+    if base.endswith((".pem", ".p12", ".pfx", ".keystore")):
+        return "pem-file" if base.endswith(".pem") else "key-file"
     if base.endswith(".key"):
         return "key-file"
+    if base in (".npmrc", ".pypirc", ".netrc"):
+        return "credentials-file"
     if base == "credentials" or base.startswith("credentials.") or (wild and base.startswith("credentials")):
         return "credentials-file"
-    if base.startswith("secrets.") or (wild and base.startswith("secrets")):
+    if base.startswith("secrets.") or ("secret" in base and base.endswith(".json")) or (wild and base.startswith("secrets")):
         return "secrets-file"
     return None
 
@@ -433,7 +449,7 @@ def check(tool, args):
     if tool in ("Shell", "Bash", "shell", "bash"):
         cmd = args.get("command", "")
         low = cmd.lower()
-        if any(f in low for f in FILTERED):
+        if _is_filtered(cmd):
             return None
         if "git diff" in low and not any(
             flag in low for flag in ("--stat", "--name-only", "--numstat", "--shortstat")
@@ -578,9 +594,34 @@ def risk_gate(tool, args, session_id):
     return True
 
 
+THREAD_CLI = re.compile(r"agent-spec-thread\.py|agent-spec-memory\.py\s+handoff")
+
+
+def mark_thread_caller(tool, args, session_id):
+    """Before a shell call that writes a thread record (agent-spec-thread.py, or the handoff
+    that folds into one), name the calling chat in .agent-spec/sessions/.caller.json. The CLI
+    cannot see its chat id; without this, two chats open at once could write into each other's
+    threads. Same format as agent-spec-thread.py write_caller(); fail-open."""
+    try:
+        if tool not in ("Shell", "run_terminal_cmd", "Bash") or not session_id or session_id == "none":
+            return
+        command = str(args.get("command") or "")
+        if not THREAD_CLI.search(command):
+            return
+        folder = os.path.join(".agent-spec", "sessions")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, ".caller.json")
+        tmp = "%s.%d.tmp" % (path, os.getpid())
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"conversation_id": str(session_id)[:128], "ts": time.time(), "command": command[:200]}, fh)
+        os.replace(tmp, path)
+    except Exception:
+        pass
+
+
 def main():
     try:
-        raw = sys.stdin.buffer.read().decode("utf-8", "replace")
+        raw = sys.stdin.buffer.read(MAX_STDIN).decode("utf-8", "replace")
     except Exception:
         raw = ""
     try:
@@ -635,6 +676,8 @@ def main():
         or "none"
     )
 
+    mark_thread_caller(tool, args, session_id)
+
     if risk_gate(tool, args, session_id):
         return 0  # the deny verdict is already written
 
@@ -657,7 +700,7 @@ def main():
     if payload.get("cursor_version") and (
             (tool in ("Read", "read_file") and not is_ranged(args))
             or (tool in ("Write", "write") and "old_string" not in args)):
-        # Cursor rewrites tool calls before preToolUse (docs/PHASE1-VERIFICATION.md §F): it
+        # Cursor rewrites tool calls before preToolUse (docs/archive/PHASE1-VERIFICATION.md §F): it
         # strips offset/limit from a Read, and reports a StrReplace as Write with the whole
         # new file as content. A ranged and a whole read, or a targeted edit and a rewrite,
         # look the same here. Follow Cursor's harness: allow, and let the postToolUse and

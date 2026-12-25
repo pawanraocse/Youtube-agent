@@ -147,9 +147,10 @@ def word_error_rate(reference: str, heard: str) -> float:
     return prev[-1] / len(ref)
 
 
-def check_publish_plan(plan: dict, platforms: tuple[str, ...]) -> list[Finding]:
+def check_publish_plan(plan: dict, platforms: tuple[str, ...], *, audience: str = "general") -> list[Finding]:
     """B10P: every platform the channel posts to has its own words, and no two
-    platforms carry the identical caption (the cross-post penalty)."""
+    platforms carry the identical caption (the cross-post penalty). On a kids channel
+    every post is also held to YouTube's kids quality principles (`check_kids_post`)."""
     posts = plan.get("posts", {})
     out = [Finding("plan", f"no post for {p}") for p in platforms if p not in posts]
     captions = [p.get("caption", "") for p in posts.values()]
@@ -157,4 +158,51 @@ def check_publish_plan(plan: dict, platforms: tuple[str, ...]) -> list[Finding]:
         out.append(Finding("plan", "two platforms share an identical caption — write one per platform"))
     if "youtube-long" in posts and not posts["youtube-long"].get("title"):
         out.append(Finding("plan", "youtube-long needs a title"))
+    if audience == "kids":
+        for platform, post in posts.items():
+            out += check_kids_post(platform, post)
+    return out
+
+
+#: Words of the "sensational or misleading" kind YouTube names among its low-quality principles
+#: for kids content (support.google.com/youtube/answer/10774223, read 2026-12-25). Stems match word starts.
+SENSATIONAL = ("shocking", "gone wrong", "won't believe", "wont believe", "insane", "crazy", "terrifying",
+               "horror", "creepy", "prank", "extreme", "omg", "must watch", "gone viral", "you will cry")
+#: Calls to features YouTube turns off on made-for-kids videos (comments, the notification bell),
+#: and the engagement bait the publisher never writes on any channel.
+KIDS_CALLS = (r"\bcomments?\b", r"\b(?:bell|notifications?)\b", r"\btag (?:a|your) friends?\b")
+#: One word in this many tags or hashtags is the "keyword stuffing" the same principles name.
+STUFFING = 4
+
+
+def check_kids_post(platform: str, post: dict) -> list[Finding]:
+    """A post on a kids channel, against YouTube's quality principles for kids and family content
+    (Help 10774223): no sensational or misleading words, no title shouting in capitals, no keyword
+    stuffing, and no call to comment or ring the bell, which made-for-kids videos do not have.
+    Low-quality "made for kids" content earns limited or no ads, and a channel that focuses on it
+    can be suspended from the Partner Program (Help 1311392). Words only: the picture is B9C's."""
+    title, caption = str(post.get("title") or ""), str(post.get("caption") or "")
+    words = [str(w).lstrip("#") for w in [*post.get("hashtags", []), *post.get("tags", [])]]
+    text = f" {title} {caption} ".lower()
+    out = []
+    loud = [w for w in SENSATIONAL if re.search(r"(?<![a-z])" + re.escape(w), text)]
+    if loud or "!!" in title or "??" in title:
+        out.append(Finding("kids", f"{platform}: sensational wording {loud or ['!!']} — YouTube's kids quality "
+                                   "principles mark untrue, exaggerated or bizarre packaging as low quality"))
+    shouting = [w for w in re.findall(r"[A-Za-z]{3,}", title) if w.isupper()]
+    if len(shouting) >= 2:
+        out.append(Finding("kids", f"{platform}: the title shouts in capitals {shouting[:4]} — write it in "
+                                   "sentence or title case"))
+    for pat in KIDS_CALLS:
+        if m := re.search(pat, text):
+            out.append(Finding("kids", f"{platform}: asks for {m.group(0)!r} — made-for-kids videos have no "
+                                       "comments or notification bell, and the call is engagement bait"))
+    counts: dict[str, int] = {}
+    for w in words:
+        for token in set(re.findall(r"[^\W\d_]{3,}", w.lower())):
+            counts[token] = counts.get(token, 0) + 1
+    stuffed = sorted(t for t, n in counts.items() if n >= STUFFING)
+    if stuffed:
+        out.append(Finding("kids", f"{platform}: keyword stuffing — {stuffed[:3]} repeated across "
+                                   f"{max(counts[t] for t in stuffed)} tags; keep each idea in one tag"))
     return out

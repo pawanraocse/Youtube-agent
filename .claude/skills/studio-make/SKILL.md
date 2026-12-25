@@ -3,7 +3,7 @@ name: "studio-make"
 description: >-
   One idea to finished episodes: research, seasons and episodes, cast, script, storyboard,
   voice, picture, edit, mix, master and publish. Use when the operator gives a topic
-  ("Ramayana"), a product feature ("the GST reconciliation screen in ExampleCo") or a film
+  ("Ramayana"), a product feature ("the reconciliation screen in our billing app") or a film
   idea and wants the whole studio to run. Drives studio-plan, studio-write and the
   studio-director; stops at every human lock.
 ---
@@ -18,12 +18,42 @@ You never write an artefact yourself and never open a lock yourself.
 | The operator gives | `--format` | `--pack` | Notes |
 |---|---|---|---|
 | An epic, myth, history or book ("Ramayana") | `character-narrative` | `mythology` | Seasons × episodes, narrator + cast |
-| A feature of our own product ("ExampleCo invoice matching") | `product-story` | `product` | Research reads the product repo; real screens as `asset` shots |
+| A feature of our own product ("invoice matching in our billing app") | `product-story` | `product` | Research reads the product repo; real screens as `asset` shots |
 | A short film idea with characters | `ai-film` | the closest pack | Every shot is Wan 2.2 video; short; GPU-hours measured |
 | A data/economics topic | `data-explainer` | `geography-economics` | Charts over narration |
 | Any topic, explained by an AI host to camera | `presenter` | `general` | Lip-synced host shots (MuseTalk); `--kind talk` |
 
 Pick a channel slug once (`--channel ramayana`) and keep it for the series.
+
+## 1a. Audience and motion, from the same request
+
+Read who it is for and how it should move from the operator's words, and pass them on the first
+`make` of a new channel. They are written into `channels/<slug>/channel.yaml` once, before A1, so
+every brief from the first one carries them (`channel.audience`, `channel.motion`):
+
+| The operator says | Flags | What the studio then does |
+|---|---|---|
+| "for kids", "kids entertainment", "bedtime stories", "for children" | `--audience kids` (full motion by default) | Copies `templates/channel-kids.yaml`: made for kids on YouTube, a 3D-animated cast, every shot moving, dialogue voices, long video and Shorts. The writer, director, compliance and publisher follow their kids rules |
+| "for the whole family", "all ages" | `--audience family` | General audience, written so children can watch; not made for kids |
+| "full motion", "real video", "like the sample", "every shot moving" | `--motion full` | No stills: `aivideo` (Wan 2.2 A14B) for action, `presenter` (LongCat) for speaking shots |
+| Nothing said | no flags | The format's mix of stills, parallax and hero clips |
+
+```bash
+python -m studio --json make "Mahabharata" --kind epic --channel mahabharata-kids --audience kids
+```
+
+An existing channel.yaml is the operator's: a flag that disagrees with it is refused with the line to
+change, never written over. Two things to tell the operator before A1, because both are real:
+
+- **Cost.** Full motion takes about 3.5–4 GPU hours per finished minute on this machine (Wan A14B ~12
+  minutes a clip, LongCat ~15 minutes a talking shot), so a 4-minute episode is ~16 GPU hours. The kids
+  template keeps episodes to 3–5 minutes (`length_minutes: [3, 5]`, which the beat sheet and script
+  checks hold the writer to, in place of the format's 7–10); say how many hours a season is before
+  rendering it.
+- **The revenue floor.** Made-for-kids videos carry no personalised ads, so a kids series scores under
+  the pack's revenue floor at A1. That is advice, not a refusal: the operator makes it anyway with
+  `python -m studio approve <slug>-EP01 A1_COMMISSION --as <their name>`. Rights findings are never
+  overruled.
 
 ## 2. Lane A, once per series (studio-plan)
 
@@ -53,6 +83,19 @@ Then create every episode from the map:
 python -m studio --json expand --episode <slug>-EP01
 ```
 
+Then write the whole series as one document and show it to the operator before any script:
+
+```bash
+python -m studio --json bible --channel <slug>
+```
+
+`channels/<slug>/BIBLE.md` holds the angle and rights verdict, the research and its sources, every
+season and episode with its promise and cliffhanger, the cast with their looks, voices and portrait
+sign-off, the look (`STYLE.md`), every script line by speaker once written, and the GPU hours the
+storyboarded episodes will take. It reads the artefacts and never invents; re-run it after any
+stage. Voices are chosen by ear: `python -m studio audition --voices <a,b,c>` plays one passage in
+each candidate before the director's cast is locked in.
+
 ## 3. Lane B, per episode (studio-write, then the director)
 
 For each episode id `expand` printed, in order:
@@ -73,7 +116,10 @@ For each episode id `expand` printed, in order:
 5. After LOCK 2 is approved, the run makes B8 (captions, music, mix, master, disclosure) and
    stops at **LOCK 3 — master** with `master.mp4` and the QC findings.
 6. Publishing: re-run with `--providers youtube` after LOCK 3. Uploads are `unlisted`, flagged
-   as synthetic media, and never repeated for the same file.
+   as synthetic media, and never repeated for the same file. `/studio-publish` runs the upload
+   (dry run first, then the operator's yes in that turn), and `/studio-grow` writes the title,
+   thumbnails, tags, chapters and playlist that get it found, then learns from the 48-hour and
+   7-day numbers. A kids channel's uploads are declared made for kids.
 
 ## 3a. An `auto` channel
 

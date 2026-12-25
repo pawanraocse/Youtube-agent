@@ -1,6 +1,6 @@
-"""renderers/cartoon-v1.yaml: the ExampleCo cartoon cast's speaking shots on LongCat 1.6 (P-007, E55).
+"""renderers/cartoon-v1.yaml: a cartoon cast's speaking shots on LongCat 1.6 (P-007, E55).
 
-E55 measured LongCat moving Ginni's mouth with the line (mouth-vs-voice r +0.62, A14B -0.50) at 480x832.
+E55 measured LongCat moving character A's mouth with the line (mouth-vs-voice r +0.62, A14B -0.50) at 480x832.
 Everything in the presenter chain that needs a human face is off: E54 showed MuseTalk and its detector
 fail on the cast, and SyncNet cannot score them."""
 

@@ -8,9 +8,11 @@ uses, so each model loads once. Nothing is uploaded and no episode is touched.
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 from studio.checks import check_licences
@@ -85,9 +87,47 @@ def platform_checks(platforms: tuple[str, ...], data: Path) -> list[Check]:
     return out
 
 
+#: The watch runs Monday and Thursday, so a healthy one is never more than four days old.
+WATCH_MAX_AGE_DAYS = 4
+#: The unattended run's sign-in: a long-lived token made once with `claude setup-token`.
+WATCH_ENV = "~/.config/studio/watch.env"
+
+
+def watch_check(docs: Path, logs: Path, *, today: date | None = None) -> Check:
+    """Is the model and runner upgrade watch (`scripts/architect-watch.sh`) still reporting? Its
+    newest `watch-<date>.md` must be at most four days old; when it is not, the newest run log says why."""
+    today = today or date.today()
+    days = []
+    for p in docs.glob("watch-*.md") if docs.is_dir() else []:
+        m = re.match(r"watch-(\d{4}-\d{2}-\d{2})", p.name)
+        if m:
+            days.append((date.fromisoformat(m.group(1)), p.name))
+    if not days:
+        return Check("model watch", False, f"no report in {docs} — run `/studio-architect watch` once")
+    newest, name = max(days)
+    age = (today - newest).days
+    if age <= WATCH_MAX_AGE_DAYS:
+        return Check("model watch", True, f"{name}, {age} day(s) old")
+    runs = sorted(logs.glob("[0-9]*-[0-9]*.log")) if logs.is_dir() else []
+    if not runs:
+        return Check("model watch", False, f"newest report {name} is {age} days old and no run has logged since — "
+                                           "is studio-architect-watch.timer enabled? (`systemctl --user list-timers`)")
+    last = runs[-1]
+    stamp = f"{last.stem[:4]}-{last.stem[4:6]}-{last.stem[6:8]} {last.stem[9:11]}:{last.stem[11:13]}"
+    text = last.read_text(errors="replace")
+    why = (f"the last run ({stamp}) could not sign in to Claude: the unattended sign-in expired — run "
+           f"`claude setup-token`, put CLAUDE_CODE_OAUTH_TOKEN=<token> in {WATCH_ENV} (chmod 600) and re-install "
+           "ops/systemd/studio-architect-watch.service") if "Failed to authenticate" in text else \
+        f"the last run ({stamp}) wrote no report: read {last}"
+    sweeps = sorted(docs.glob("sweep-*.md"))
+    swept = f"; the sign-in-free sweep still ran: {sweeps[-1].name}" if sweeps else ""
+    return Check("model watch", False, f"newest report {name} is {age} days old; {why}{swept}")
+
+
 def run_doctor(fmt: Format, *, live: bool, platforms: tuple[str, ...] = ()) -> list[Check]:
     checks = static_checks(fmt, YOUTUBE_DIR / "client_secret.json", YOUTUBE_DIR / "token.json")
     checks += platform_checks(platforms, ROOT / "data")
+    checks.append(watch_check(ROOT / "docs" / "architect", ROOT / "data" / "architect"))
     if fmt.providers.get("lipsync") == "musetalk":
         cmd = ROOT / "data" / "models" / "musetalk" / "command.json"
         checks.append(Check("musetalk command", cmd.exists(), str(cmd) if cmd.exists()

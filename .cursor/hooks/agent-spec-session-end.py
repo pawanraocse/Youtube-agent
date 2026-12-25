@@ -28,6 +28,7 @@ CONTEXT_CHECK_S = 300
 CONVERSATION_ID = re.compile(r"^[\w.:-]{1,160}$")  # same rule as traces.load_review
 GRAPH_DIRTY = ".graph-dirty"  # written by cursor-event.py (HA-002)
 ROTATE_TIMEOUT_S = 3  # sessionEnd's own budget is 5 s and the receipt runs after this
+SNAPSHOT_TOKEN_THRESHOLD = 80000  # S-004 context threshold (80k tokens)
 
 
 def load_receipt_module():
@@ -133,6 +134,34 @@ def rotate_snapshot(project, session=None):
                    int((time.time() - started) * 1000), session)
 
 
+def memory_hygiene(project, session=None):
+    """LL-001/LL-004: archive retired facts and roll old snapshot files into months. Detached,
+    like the graph refresh, so the 5 s sessionEnd budget never waits on it; the script logs its
+    own row in automation.jsonl, and only when it changed something."""
+    upkeep = os.path.join(project, ".agent-spec", "bin", "agent-spec-upkeep.py")
+    if os.path.isfile(upkeep) and os.environ.get("AGENT_SPEC_UPKEEP") != "0":
+        # A newer harness if the clone has one, hygiene, then the database load, so the dashboard and /agent-spec-ask see what it left.
+        # The script checks each step's own switch.
+        try:
+            subprocess.Popen([sys.executable, upkeep, "--steps", "update,hygiene,ingest"]
+                             + (["--session", str(session)] if session else []),
+                             cwd=project, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+            return
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass  # fall through to hygiene alone
+    script = os.path.join(project, ".agent-spec", "bin", "agent-spec-memory.py")
+    if not os.path.isfile(script) or not automation_enabled(project, "memory-hygiene"):
+        return
+    try:
+        argv = [sys.executable, script, "hygiene", "--log"] + (["--session", str(session)] if session else [])
+        subprocess.Popen(argv, cwd=project, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        log_automation(project, "memory-hygiene", "failed", "could not start agent-spec-memory.py hygiene",
+                       session=session)
+
+
 def apply_retention(project, session=None):
     """H-041: archive old rows of oversized logs at chat end. Only files over their size cap
     are read, so a project under the cap pays one stat() per file."""
@@ -193,6 +222,12 @@ def context_nudge(project, conversation_id):
     mine = (usage.get("by_id") or {}).get(conversation_id)
     if not mine:
         return None
+    if isinstance(mine.get("used"), (int, float)):
+        try:
+            with open(checked, "w") as fh:
+                json.dump({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "used": int(mine["used"])}, fh)
+        except OSError:
+            pass
     fixed = cb.fixed_tokens(mine.get("breakdown")) if hasattr(cb, "fixed_tokens") else None
     floor = cb.machine_floor(usage) if hasattr(cb, "machine_floor") else usage.get("floor")
     b = cb.budget(mine.get("used"), fixed or floor, mine.get("limit"))
@@ -229,6 +264,7 @@ def main():
         refresh_graph(project, payload.get("conversation_id") or session)
     if event == "sessionEnd":
         rotate_snapshot(project, payload.get("conversation_id") or session)
+        memory_hygiene(project, payload.get("conversation_id") or session)
         apply_retention(project, payload.get("conversation_id") or session)
 
     # /agent-spec-hook-probe leaves this marker; afterAgentResponse and stop have fired by now,
@@ -275,7 +311,14 @@ def main():
         mod.write_receipt(project, receipt)
         mod.upsert_daily(project, receipt)
         if hasattr(mod, "upsert_experience"):
-            mod.upsert_experience(project, mod.build_experience(project, receipt, session, transcript))
+            line = mod.build_experience(project, receipt, session, transcript)
+            if line:  # None for a trivial session (LL-008)
+                mod.upsert_experience(project, line)
+            for fix in (mod.fail_fix_experiences(project, receipt.get("session_id"))
+                        if hasattr(mod, "fail_fix_experiences") else []):
+                mod.upsert_experience(project, fix)  # H-075: deduplicated by exp_id
+        if hasattr(mod, "stage_friction"):
+            mod.stage_friction(project, receipt)
     if nudge:
         return {"followup_message": nudge}
     response = {}
@@ -286,7 +329,9 @@ def main():
             if isinstance(tokens, dict) else (tokens or 0)
         # The marker is written only when the nudge fires: writing it on the first small turn
         # used the one-shot up before the chat ever grew.
-        if not os.path.exists(marker) and receipt and (total > 40000 or receipt.get("turns", 0) >= 6) \
+        prompts = receipt.get("prompts") if (receipt and "prompts" in receipt) else (receipt.get("turns", 0) if receipt else 0)
+        is_long_chat = prompts >= 6 or (prompts >= 3 and total > SNAPSHOT_TOKEN_THRESHOLD)
+        if not os.path.exists(marker) and receipt and is_long_chat \
                 and automation_enabled(project, "snapshot-followup"):
             try:
                 with open(marker, "w") as fh:
@@ -294,7 +339,7 @@ def main():
                 # HA-001: the command itself, so the skill runs instead of being asked for.
                 response["followup_message"] = "/agent-spec-snapshot"
                 log_automation(project, "snapshot-followup", "sent",
-                               "%d turns, %d tokens" % (receipt.get("turns", 0), total), session=session)
+                               "%d prompts (%d turns), %d tokens" % (prompts, receipt.get("turns", 0), total), session=session)
             except OSError:
                 pass
 

@@ -135,7 +135,7 @@ means the plan defines it and no code implements it yet.
 | # | Requirement | State |
 |---|---|---|
 | R24 | Reusable characters registered once at studio level, reused across channels | Specified (M2) |
-| R25 | A show bible — locations, look, audio palette — locked before episode one | Specified |
+| R25 | A show bible — locations, look, audio palette — locked before episode one | Built 2026-12-25: `studio bible --channel <slug>` writes `channels/<slug>/BIBLE.md` from the artefacts (research, seasons, cast and voices, `STYLE.md`, every script line, render estimate) |
 | R26 | Resume after a crash without re-paying for completed work | Built |
 | R27 | Identical prompts never regenerate | Built (content-addressed store) |
 
@@ -149,6 +149,8 @@ means the plan defines it and no code implements it yet.
 | R31 | Affiliate configuration written into every description from video one | Specified (`channel.yaml`, A0 — **neither exists**) |
 | R32 | Feed measured performance back into what gets made next | Specified (M6) |
 | R33 | Answer what to make next, what could harm us, how to stay safe, what pays more | Specified (`/studio-advisor`) |
+| R34 | **A kids series on a channel that declares it** (`audience: kids`): made for kids declared on every YouTube upload, YouTube's kids quality principles applied by the writer, director and compliance, kids post checks at B10P and B11 | Built 2026-12-25 (`ChannelPolicy.audience`, `check_kids_post`, `templates/channel-kids.yaml`) |
+| R35 | **Full motion on request** (`motion: full`): every shot moves (`aivideo` or a talking `presenter`), refused at B4S otherwise; the real GPU cost is scored at A1 (`gpu_budget_hours`), and the channel sets the episode length it can afford (`length_minutes`; kids 3–5 minutes) | Built 2026-12-25 |
 
 ---
 
@@ -180,7 +182,8 @@ Explicitly out of scope, so that nobody builds them by drift:
 - Any paid API on the production path.
 - Music generation. The library is downloaded once and tagged.
 - Content the brief's own analysis shows destroys its revenue: song remixes and mashups,
-  film-scene recreation, and anything "made for kids" under COPPA.
+  film-scene recreation, and anything "made for kids" under COPPA on a channel that has not
+  declared `audience: kids` (changed 2026-12-25, R34).
 - Code copied from any reference repository.
 
 ---
@@ -229,3 +232,24 @@ Revisit when all three hold:
 
 Until then it is a business option, not a design constraint, and no abstraction in this
 codebase may be justified by it.
+
+---
+
+## 8. Decisions recorded 2026-12-25
+
+The operator's goal of 2026-12-25, in their words: "I will provide topics or headline like mahabahart -
+-Kids entertrainment … do research, craete full doc, select actors an voice, Split script in multiple
+videos or series, craete videos with full mition -- add audio, publish to social media with all
+rerquired tags to make it viral", aiming for "real like videos full moving with action and voice".
+
+- **Kids content is in scope on a declared kids channel** (R34). §5 kept it out because made-for-kids
+  videos lose personalised ads, comments and end screens. That is still true and A1 still says so: a
+  kids series scores under the revenue floor, and the operator commissions it (`A1_COMMISSION`). What
+  changed is who decides. On a channel that has not declared `audience: kids`, kids-directed content
+  is still refused, because it would have to be declared "not made for kids", which COPPA forbids.
+- **Full motion is a channel choice** (R35), at its measured cost of about 3.5–4 GPU hours per
+  finished minute on this machine.
+- **§4's "stylised rather than photoreal" stands for kids:** the kids template draws a 3D-animated
+  cast, never a photoreal child. Photoreal acted scenes like the operator's sample reel
+  (`data/reference/SampleVideo.mp4`) stay ROADMAP Task 11 until an open joint audio-video model fits
+  this card (docs/architect/watch-2026-12-25.md).

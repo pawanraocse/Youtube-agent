@@ -259,6 +259,7 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
     prose = [str(root / n) for other in SPECS.values() for n in other.also_writes
              if (root / n).exists()]
     board = spec.stage is Stage.B4S_STORYBOARD
+    policy = ChannelPolicy.for_episode(root)
 
     return {
         "stage": spec.stage.value,
@@ -294,7 +295,12 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
         "target_sha": target_sha(spec.stage, root),
         "contact_sheet": str(root / "review" / f"{TARGETS[spec.stage].split('.')[0]}_sheet.jpg")
         if TARGETS.get(spec.stage, "script") != "script" else None,
-        "platforms": list(ChannelPolicy.for_episode(root).platforms),
+        "platforms": list(policy.platforms),
+        # Who the series is for and how much of it moves: every agent writes, casts, frames and
+        # judges for this audience (a kids series is made for kids on YouTube, Help 9528076).
+        "channel": {"audience": policy.audience, "made_for_kids": policy.made_for_kids,
+                    "motion": policy.motion, "language": policy.language, "monetised": policy.monetised,
+                    "art_style": policy.art_style, "presenter_render": policy.presenter_render},
         "review_dimensions": list(REVIEW_DIMENSIONS.get(spec.stage, ())),
         "critique_floor": CRITIQUE_FLOOR if spec.stage in REVIEW_DIMENSIONS else None,
         "lessons": lessons.recent(root) if spec.stage in READS_LESSONS
@@ -388,6 +394,7 @@ def _checks(stage: Stage, data: Any, *, root: Path, fmt: Format, pack: Pack) -> 
                                  sources={x["id"] for x in json.loads((root / "sources.json").read_text())}
                                  if (root / "sources.json").exists() else None)
         on_screen = {cid for s in data.get("shots", []) for cid in s.get("character_ids", [])}
+        found += full_motion_findings(data, channel)
         return found + treatment.check(data, root) + check_series_look(
             data.get("style", ""), [c for c in cast if c["id"] in on_screen and c.get("role") != "prop"],
             root.parent.parent / "characters")
@@ -416,8 +423,22 @@ def _check_review(stage: Stage, data: dict, *, root: Path, fmt: Format,
         data["passed"] = (data["score"] >= channel.min_quality
                           and all(n >= CRITIQUE_FLOOR for n in data["dimensions"].values()))
     elif stage is Stage.B10P_PUBLISH_PLAN:
-        out += check_publish_plan(data, channel.platforms)
+        out += check_publish_plan(data, channel.platforms, audience=channel.audience)
     return out
+
+
+def full_motion_findings(board: dict, channel: ChannelPolicy) -> list[Finding]:
+    """B4S on a `motion: full` channel: a line spoken on screen needs a talking-head renderer.
+    Without `presenter_render` a presenter shot is a still with a re-drawn mouth, not motion."""
+    if channel.motion != "full" or channel.presenter_render:
+        return []
+    talking = [i for i, s in enumerate(board.get("shots", [])) if s.get("motion") == "presenter"]
+    if not talking:
+        return []
+    return [Finding("motion", f"storyboard shot {talking[0]} is spoken on screen, but this `motion: full` channel "
+                              "names no `presenter_render` in channel.yaml (cartoon-v2 for an animated cast, "
+                              "presenter-v2.3 for a photographic one) — without it the line is a still with a "
+                              "lip-synced mouth")]
 
 
 def script_sha(root: Path) -> str | None:

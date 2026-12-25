@@ -40,5 +40,15 @@ channels/**/drop/
 # Live screen recordings (all-intra VP9, hundreds of MB): kept on disk, re-made by tools/screencap.
 channels/**/*.webm
 
-# Finished ExampleCo videos, filed by story for the operator: kept local, never pushed.
-finished-videos/
+# agent-spec per-machine harness state (never committed)
+.cursor/
+.memory/
+
+# agent-spec per-machine harness state (never committed)
+.cursor/
+
+# agent-spec per-machine harness state (never committed)
+.cursor/
+
+# agent-spec per-machine harness state (never committed)
+.cursor/

@@ -44,7 +44,7 @@ sweep:                          # the generic net: scripts/hf_sweep.py reads thi
 # re-checks each one every watch; when weights and a licence appear it is assessed like any
 # candidate and the entry moves to `leads` with the verdict.
 pending_weights:
-  - {name: "Happy Wan / Black Falcon (reported Wan 4.0)", seen: 2026-12-08, last_checked: 2026-12-10, check: ["huggingface.co/Wan-AI", "github.com/Wan-Video", "modelscope.cn/organization/Wan-AI"], why: "still no weights on 2026-12-10 (HF Wan-AI and github Wan-Video unchanged; ComfyUI v0.48.0 added HappyWan partner API nodes only). Arena #1 video model, hosted on Higgsfield only; candidate for acted_scenes / hero_video if open weights fit 8151 MiB"}
+  - {name: "Happy Wan / Black Falcon (reported Wan 4.0)", seen: 2026-12-08, last_checked: 2026-12-25, check: ["huggingface.co/Wan-AI", "github.com/Wan-Video", "modelscope.cn/organization/Wan-AI"], why: "still no weights on 2026-12-14 (HF Wan-AI newest 2026-08-13; github Wan-Video six repos, none Wan 3/4/HappyWan; HF wanvideo/wan-3-0-video is an unofficial lookalike with no licence, not Wan-AI; ComfyUI still v0.48.0 with HappyWan partner API nodes only). Arena #1 video model, hosted on Higgsfield only; candidate for acted_scenes / hero_video if open weights fit 8151 MiB"}
 
 roles:
   stills:
@@ -112,6 +112,10 @@ ruled_out:                                  # measured or disqualified — never
   - {name: "LongCat-AudioDiT2 (AR-2.5B, NAR-3.5B)", why: "MIT but Chinese and English only, no Hindi; VRAM unknown (watch 2026-12-10)"}
   - {name: "cohere-transcribe-2.0 (+nano)", why: "14 languages, Hindi not among them (watch 2026-12-10)"}
   - {name: "SANA-Video 2.5", why: "text-to-video only, no image input for identity anchoring; VRAM unknown; speech en/zh only (watch 2026-12-10); re-propose if an I2V variant ships"}
+  - {name: "wanvideo/wan-3-0-video", why: "unofficial HF account, no licence, no weights listing, no link to Wan-AI, points to wan30.io (watch 2026-12-14)"}
+  - {name: "gradium/phonon-40m (multilingual, en, ar)", why: "CC BY-NC 4.0 and no Hindi (watch 2026-12-14)"}
+  - {name: "Kandinsky-6.0-FastGen-PDD", why: "29B text-to-audio-video, does not fit 80 GB without offload (watch 2026-12-14)"}
+  - {name: "Roblox/PixVid", why: "peak 25.9-57 GiB on a B200 for every variant, no quality benchmark (watch 2026-12-14)"}
 
 leads:                                      # links the operator sent in, with the verdict
   - url: "https://www.youtube.com/watch?v=6B0rdCDR7E8"
@@ -137,3 +141,12 @@ leads:                                      # links the operator sent in, with t
   - url: "https://huggingface.co/Wan-AI"
     title: "Happy Wan pending-weights recheck (2026-12-10)"
     verdict: "Still no weights (2026-12-10). ComfyUI v0.48.0 adds HappyWan partner nodes, i.e. the paid hosted API. See docs/architect/watch-2026-12-10.md"
+  - url: "https://huggingface.co/Wan-AI"
+    title: "Happy Wan pending-weights recheck (2026-12-14)"
+    verdict: "Still no weights (2026-12-14). HF Wan-AI and github Wan-Video unchanged; wanvideo/wan-3-0-video is an unofficial lookalike. See docs/architect/watch-2026-12-14.md"
+  - url: "https://huggingface.co/avaturn-live/avtr-1"
+    title: "AVTR-1 live dialogue avatar (watch 2026-12-14)"
+    verdict: "Conditional bake-off (2026-12-14): speed claim only (25 fps on 8 GB-class cards, vendor table); AVTR-1 Community License (paid above $10M revenue, machine-generated disclaimer required; Streamer is PolyForm Noncommercial); gated weights; TensorRT 10 with no stated sm_120 build; no quality metrics, no cartoon or Hindi evidence. Check the TensorRT sm_120 build before any GPU time. See docs/architect/watch-2026-12-14.md"
+  - url: "https://fuser.studio/articles/best-open-source-video-models"
+    title: "Model watch 2026-12-25 (inline run; the timer's runs have failed sign-in since 2026-12-17)"
+    verdict: "No new open hero_video weights: Wan 2.6 and Wan 3.0 are API-only (that page, licences re-checked 2026-10-23; HF sweep 2026-12-25 shows no Wan-AI release), so Happy Wan stays pending. New leads to read before any bake-off: joint audio-video Ovi, MOVA (OpenMOSS), MAGI-2 preview (Sand AI); talking characters Live-Avatar (Baidu, 14B), SoulX-FlashHead 1.3B; character animation zai-org/SCAIL-2 (MIT); Hindi TTS Maya 2 Native, OmniVoice. See docs/architect/watch-2026-12-25.md"

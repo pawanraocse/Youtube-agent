@@ -1,7 +1,7 @@
 # Cartoon speaking shots for 16:9 cuts (2026-12-07): cartoon-v2 drawn in landscape.
 #
-# cartoon-v2 renders LongCat at 480x832 and conforms to a 1080x1920 master; a 16:9 cut (ExampleCo-product
-# E01) then fill-crops that to 1920x1080, keeping only the middle third of the height, after LongCat had
+# cartoon-v2 renders LongCat at 480x832 and conforms to a 1080x1920 master; a 16:9 cut (a product
+# channel's E01) then fill-crops that to 1920x1080, keeping only the middle third of the height, after LongCat had
 # already cropped the 1280x720 still to portrait. The operator saw every speaking shot "too zoomed". This
 # file is cartoon-v2 with the frame turned: LongCat at 832x480 (the same pixel count, so the same VRAM), the
 # master at 1920x1080, and "horizontal frame" in the prompt. Nothing else changes, seed_salt included.

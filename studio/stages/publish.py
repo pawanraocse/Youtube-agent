@@ -8,6 +8,7 @@ every caption in code, so no plan can leave it out.
 
 from __future__ import annotations
 
+import re
 import time
 from pathlib import Path
 
@@ -23,6 +24,14 @@ CAPTION_LIMIT = {"youtube-long": 5000, "youtube_shorts": 5000, "instagram_reels"
                  "facebook_reels": 2200, "tiktok": 2200, "linkedin": 3000}
 #: YouTube counts `snippet.tags` together: 500 characters, a tag with a space counted with its quotes.
 TAGS_LIMIT = 500
+#: YouTube's `snippet.description` holds 5000 *bytes*, not characters (a Devanagari letter is three),
+#: and neither it nor the title may hold < or > (YouTube Data API, videos resource).
+YOUTUBE_DESCRIPTION_BYTES = 5000
+ANGLES = str.maketrans({"<": "‹", ">": "›"})
+#: A researcher's note on how a source was read ("fetched … over an unverified TLS connection",
+#: "text read on taxheal.com because the official copy did not open"): true of our copy, not of the
+#: source, so a public description leaves the clause out.
+PROVENANCE = re.compile(r"\b(fetched|retrieved|accessed|read on|TLS)\b", re.I)
 #: A square or vertical upload up to three minutes long is a Short (YouTube Help 15424877).
 SHORT_MAX_S = 180.0
 
@@ -90,9 +99,10 @@ def publish_jobs(ctx: Context, real: bool) -> tuple[list[tuple[str, Path, dict, 
     packaging = ctx.read_json("packaging.json")
     disclosure = ctx.read_json("disclosure.json", {})
     music = ctx.read_json("music.json", None)
-    credit = f"\n\nMusic: {music['credit']}" if music and music.get("credit") else ""
-    notice = ("Made with AI: picture and voice are generated "
-              f"({', '.join(disclosure.get('models', []))}).{credit}")
+    credit = f"Music: {music['credit']}" if music and music.get("credit") else ""
+    ai = ("Made with AI: picture and voice are generated "
+          f"({', '.join(disclosure.get('models', []))}).") if ctx.policy.ai_notice else ""
+    notice = "\n\n".join(x for x in (ai, credit) if x)
     plan = _plan(ctx, packaging)
 
     pub = ctx.providers["publish"]
@@ -102,15 +112,27 @@ def publish_jobs(ctx: Context, real: bool) -> tuple[list[tuple[str, Path, dict, 
     wanted = set(ctx.policy.platforms) if ctx.policy.auto or ctx.policy.platforms_named else None
 
     jobs, failed = [], []
+    kids = bool(getattr(ctx.policy, "made_for_kids", False))
+
+    def queue(platform: str, video: Path, meta: dict, publisher, post: dict, title: str, caption: str) -> None:
+        """One upload, unless a kids channel's words break YouTube's kids quality principles."""
+        if kids:
+            from studio.checks.policy import check_kids_post
+            found = check_kids_post(platform, {"title": title, "caption": caption,
+                                               "hashtags": post.get("hashtags", []), "tags": post.get("tags") or []})
+            if found:
+                failed.append(f"{Path(video).name}: " + "; ".join(f.detail for f in found))
+                return
+        jobs.append((platform, video, meta, publisher))
+
     # A vertical master has no long-form cut to post; it goes out as the verticals below.
     if ctx.fmt.master == "youtube-long" and (wanted is None or "youtube-long" in wanted):
         post = plan.get("youtube-long", {})
         marks, _ = chapters(ctx.read_json("vo_timeline.json", []), post.get("chapters", {}))
-        meta = _meta(ctx, "youtube-long", post.get("title") or packaging["titles"][0],
-                     post.get("caption") or f"{packaging['promise']}.", post.get("hashtags", []), notice,
-                     post.get("tags"), marks)
+        title, caption = post.get("title") or packaging["titles"][0], post.get("caption") or f"{packaging['promise']}."
+        meta = _meta(ctx, "youtube-long", title, caption, post.get("hashtags", []), notice, post.get("tags"), marks)
         _extras(meta, ctx.root, ctx.root / "thumbnail.jpg", ctx.root / "picture_captioned.ass", post)
-        jobs.append(("youtube-long", ctx.root / "master.mp4", meta, publishers.get("youtube-long", pub)))
+        queue("youtube-long", ctx.root / "master.mp4", meta, publishers.get("youtube-long", pub), post, title, caption)
     # A manual long-form channel that names its platforms posts only what a person watched: its
     # Short is the cut `studio short` made and the operator reviewed, never an auto-cut vertical.
     reviewed_short = (ctx.fmt.master == "youtube-long" and ctx.policy.platforms_named
@@ -127,16 +149,17 @@ def publish_jobs(ctx: Context, real: bool) -> tuple[list[tuple[str, Path, dict, 
             meta = _meta(ctx, "youtube_shorts", title, post.get("caption") or title,
                          post.get("hashtags", []), notice, post.get("tags"))
             _extras(meta, ctx.root, short.parent / "thumbnail.jpg", short.parent / "picture_captioned.ass", post)
-            jobs.append(("youtube_shorts", short, meta, publishers.get("youtube_shorts", drop)))
+            queue("youtube_shorts", short, meta, publishers.get("youtube_shorts", drop), post, title,
+                  post.get("caption") or title)
     for v in ctx.read_json("verticals.json"):
         for target, hook in v["hooks"].items():
             if (wanted is not None and target not in wanted) or (reviewed_short and target == "youtube_shorts"):
                 continue
             post = plan.get(target, {})
-            meta = _meta(ctx, target, post.get("title") or hook[:100], post.get("caption") or hook,
-                         post.get("hashtags", []), notice, post.get("tags"))
+            title, caption = post.get("title") or hook[:100], post.get("caption") or hook
+            meta = _meta(ctx, target, title, caption, post.get("hashtags", []), notice, post.get("tags"))
             meta["hook"] = hook
-            jobs.append((target, Path(v["file"]), meta, publishers.get(target, drop)))
+            queue(target, Path(v["file"]), meta, publishers.get(target, drop), post, title, caption)
     return jobs, failed
 
 
@@ -163,17 +186,23 @@ def advice(ctx: Context, jobs: list) -> list[str]:
         if len(meta["title"]) > TITLE_SEARCH:
             out.append(f"{name}: title is {len(meta['title'])} characters; search and phones show about "
                        f"{TITLE_SEARCH}, so the hook must sit in the first {TITLE_SEARCH}")
-        for key, why in (("thumbnail", "a custom thumbnail (`studio thumbnail`)"),
-                         ("captions", "a caption track (needs `language` in channel.yaml and the .ass)"),
-                         ("playlist", "a playlist in the publish plan, so the next episode is offered")):
+        for key, why in (("thumbnail", "no custom thumbnail (`studio thumbnail`)"),
+                         ("captions", "no caption track (needs `language` in channel.yaml and the .ass)"),
+                         ("playlist", "no playlist in the publish plan, so a viewer who finishes is not offered "
+                                      "the next episode")):
             if key not in meta:
-                out.append(f"{name}: no {why}")
+                out.append(f"{name}: {why}")
         if not meta.get("tags"):
             out.append(f"{name}: no tags")
         if platform == "youtube-long":
             plan = ctx.read_json("publish_plan.json", {}).get("posts", {}).get(platform, {})
             _, problems = chapters(ctx.read_json("vo_timeline.json", []), plan.get("chapters", {}))
             out += [f"{name}: chapters: {p}" for p in problems]
+    if getattr(ctx.policy, "made_for_kids", False):
+        for p in ctx.policy.platforms:
+            if p not in YOUTUBE:
+                out.append(f"audience is kids: {p} is for users 13 and over and has no made-for-kids setting — "
+                           f"write its post for parents, or take {p} out of `platforms`")
     if ctx.policy.visibility != "public":
         out.append(f"visibility is {ctx.policy.visibility}: nobody is recommended an {ctx.policy.visibility} "
                    "video; set `visibility: public` (and `publish_time`) when the channel is ready")
@@ -256,14 +285,39 @@ def _plan(ctx: Context, packaging: dict) -> dict:
 PRIVATE_TIERS = ("product_source", "product_docs")
 
 
-def _source_list(sources: list[dict]) -> str:
+def _source_lines(sources: list[dict]) -> list[str]:
     """The long-form description cites what the video stands on. Written in code, so a
     caption that says "sources below" is never left pointing at nothing. Only public web
-    sources are listed: a local file path or a private tier would publish what is not public."""
-    lines = [f"- {x.get('publisher', '')}, {x.get('title', '')} ({x.get('year', 'n.d.')}): {x['url']}"
-             for x in sources if str(x.get("url", "")).startswith(("https://", "http://"))
-             and x.get("tier") not in PRIVATE_TIERS]
-    return "\n\nSources:\n" + "\n".join(lines) if lines else ""
+    sources are listed, once per link: a local file path or a private tier would publish what is
+    not public. The publisher keeps its name and loses the researcher's notes on how it was read."""
+    lines, seen = [], set()
+    for x in sources:
+        url = str(x.get("url", ""))
+        if not url.startswith(("https://", "http://")) or x.get("tier") in PRIVATE_TIERS or url in seen:
+            continue
+        seen.add(url)
+        publisher = ", ".join(c.strip() for c in re.split(r"[,;]", str(x.get("publisher", "")))
+                              if c.strip() and not PROVENANCE.search(c))
+        lines.append(f"- {publisher}, {x.get('title', '')} ({x.get('year', 'n.d.')}): {url}")
+    return lines
+
+
+def _fit(body: str, sources: list[str], notice: str, platform: str) -> str:
+    """The description at the platform's limit: the caption, then whole source lines in order while
+    they fit, the disclosure always last. YouTube counts UTF-8 bytes; the others count characters."""
+    youtube = platform in YOUTUBE
+    if youtube:
+        body, notice, sources = body.translate(ANGLES), notice.translate(ANGLES), [s.translate(ANGLES) for s in sources]
+    size = (lambda s: len(s.encode())) if youtube else len
+    tail = f"\n\n{notice}" if notice else ""
+    room = (YOUTUBE_DESCRIPTION_BYTES if youtube else CAPTION_LIMIT.get(platform, 2200)) - size(tail)
+    head = body.encode()[:room].decode("utf-8", "ignore") if youtube else body[:room]
+    kept: list[str] = []
+    for line in sources:
+        if size(head + "\n\nSources:\n" + "\n".join(kept + [line])) > room:
+            break
+        kept.append(line)
+    return head + ("\n\nSources:\n" + "\n".join(kept) if kept else "") + tail
 
 
 def api_tags(words: list[str]) -> list[str]:
@@ -288,14 +342,18 @@ def _meta(ctx: Context, platform: str, title: str, caption: str, hashtags: list[
     tags = " ".join(h if h.startswith("#") else f"#{h}" for h in hashtags)
     if platform == "youtube_shorts" and "#shorts" not in tags.lower():
         tags = f"{tags} #Shorts".strip()
+    link = getattr(ctx.policy, "link", None)
+    if link and platform in YOUTUBE:      # above "Show more": the line under the caption
+        caption = f"{caption}\n\n{' '.join(x for x in (link['text'], link['url']) if x)}"
     body = f"{caption}\n\n{marks}" if marks else caption
     body = f"{body}\n\n{tags}" if tags else body
-    if platform == "youtube-long":
-        body += _source_list(ctx.read_json("sources.json", []))
-    limit = CAPTION_LIMIT.get(platform, 2200) - len(notice) - 2
-    text = f"{body[:limit]}\n\n{notice}"
+    sources = _source_lines(ctx.read_json("sources.json", [])) if platform == "youtube-long" else []
+    text = _fit(body, sources, notice, platform)
+    if platform in YOUTUBE:
+        title = title.translate(ANGLES)
     meta = {"title": title[:100], "description": text, "caption": text, "hashtags": hashtags,
-            "privacy": ctx.policy.visibility, "synthetic": True, "made_for_kids": False,
+            "privacy": ctx.policy.visibility, "synthetic": True,
+            "made_for_kids": bool(getattr(ctx.policy, "made_for_kids", False)),
             "tags": api_tags(api or hashtags), "category_id": ctx.policy.category_id}
     if ctx.policy.language:
         meta["language"] = ctx.policy.language
@@ -329,8 +387,11 @@ def readback_findings(sent: dict, item: dict) -> list[str]:
     lost = [t for t in sent.get("tags", []) if t not in sn.get("tags", [])]
     if lost:
         out.append(f"tags YouTube dropped: {lost}")
-    if st.get("selfDeclaredMadeForKids") or st.get("madeForKids"):
-        out.append("made for kids is set; it was sent false")
+    # madeForKids is YouTube's own decision and can override the declaration (Help 9528076).
+    want = bool(sent.get("made_for_kids", False))
+    held = st.get("madeForKids", st.get("selfDeclaredMadeForKids"))
+    if held is not None and bool(held) != want:
+        out.append(f"made for kids: sent {want}, YouTube holds {bool(held)}")
     if st.get("uploadStatus") in ("failed", "rejected", "deleted"):
         out.append(f"upload {st['uploadStatus']}: {st.get('failureReason') or st.get('rejectionReason')}")
     return out

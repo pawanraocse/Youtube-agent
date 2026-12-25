@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>screen</title>
+<style>
+  @font-face { font-family: "InterLocal"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "InterLocal"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; }
+  html, body { margin: 0; background: #eff6ff; overflow: hidden; }
+  canvas { display: block; }
+  /* Loaded once so render() can draw with the face from the first frame. */
+  .warm { font-family: "InterLocal"; position: absolute; opacity: 0; }
+</style></head>
+<body><span class="warm" style="font-weight:500">a</span><span class="warm" style="font-weight:700">a</span>
+<canvas id="c"></canvas>
+<script>
+// A product walkthrough drawn from real screenshots of the product's site, never from a drawn UI.
+// Every coordinate in params is in the screenshot's own pixels, as the capture rig measured
+// it from the DOM, so a camera move or a highlight lands on the element it names.
+//
+// params = {
+//   url:     "example.com/app/reports",            // shown in the browser bar
+//   screens: [{src: "../assets/screens/E01/upload.png", from: 0}, ...],  // cut by crossfade at `from`
+//            or {video: "../assets/screens/E01/live/setup.webm", from: 0, start: 1.2, rate: 1.5}: a screen
+//            recording, showing its second start + (t - from) * rate at shot time t (held on the last frame)
+//   camera:  [{t: 0, rect: [x, y, w, h]}, ...],     // eased between keys; omitted = whole screen
+//   cursor:  [{t: 0, x, y, click: false}, ...],     // eased between keys; click draws a ripple at t
+//   spot:    [{t0, t1, rect: [x, y, w, h], label: "Late fee", side: "below"|"above"}, ...],
+//   badge:   "Sample data",                        // a fixed pill in the frame's top-right corner
+//   end:     seconds of the shot (for fades only)
+// }
+const BLUE = "#2563eb", NAVY = "#1e3a8a", INK = "#0f172a", FADE = 0.3, PORTRAIT_SPAN = 480;
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const imgs = {};
+
+function load(src) {
+  if (!imgs[src]) imgs[src] = new Promise((ok, bad) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = () => bad(new Error("screen not found: " + src));
+    im.src = src;
+  });
+  return imgs[src];
+}
+// A recording is seeked to the exact frame each render(t) asks for, so every capture is deterministic.
+function loadVideo(src) {
+  if (!imgs[src]) imgs[src] = new Promise((ok, bad) => {
+    const v = document.createElement("video");
+    v.muted = true; v.preload = "auto";
+    v.onloadeddata = () => ok(v);
+    v.onerror = () => bad(new Error("recording not playable: " + src));
+    v.src = src;
+  });
+  return imgs[src];
+}
+async function seek(v, at) {
+  at = Math.max(0, Math.min(at, v.duration - 0.001));
+  if (Math.abs(v.currentTime - at) < 1e-4) return;
+  await new Promise(ok => { v.onseeked = ok; v.currentTime = at; });
+}
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = q => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
+
+// The value of a keyed track at t: cubic ease between the surrounding keys.
+function track(keys, t, pick) {
+  if (!keys || !keys.length) return null;
+  if (t <= keys[0].t) return pick(keys[0]);
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i].t) {
+      const a = pick(keys[i - 1]), b = pick(keys[i]);
+      const q = ease(clamp((t - keys[i - 1].t) / Math.max(1e-6, keys[i].t - keys[i - 1].t)));
+      return a.map((v, j) => v + (b[j] - v) * q);
+    }
+  }
+  return pick(keys[keys.length - 1]);
+}
+
+function roundRect(x, y, w, h, r, keep = false) {
+  if (!keep) g.beginPath();   // keep: add to the current path (the spotlight's cut-out)
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
+function cursorAt(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath();
+  g.moveTo(0, 0); g.lineTo(0, 26); g.lineTo(6.5, 20); g.lineTo(11, 30); g.lineTo(15, 28.3);
+  g.lineTo(10.6, 18.6); g.lineTo(19, 18.6); g.closePath();
+  g.shadowColor = "rgba(15,23,42,0.35)"; g.shadowBlur = 6; g.shadowOffsetY = 2;
+  g.fillStyle = INK; g.fill();
+  g.shadowColor = "transparent"; g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke();
+  g.restore();
+}
+
+window.render = async function (t, p) {
+  p = p || {};
+  const W = window.innerWidth, H = window.innerHeight;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const screens = p.screens || [];
+  if (!screens.length) throw new Error("screen page: params.screens is empty");
+  const loaded = await Promise.all(screens.map(s => (s.video ? loadVideo(s.video) : load(s.src))));
+  await Promise.all(screens.map((s, i) => s.video && seek(loaded[i], (s.start || 0) + Math.max(0, t - s.from) * (s.rate || 1))));
+  const SW = loaded[0].naturalWidth || loaded[0].videoWidth, SH = loaded[0].naturalHeight || loaded[0].videoHeight;
+
+  // Layout at zoom 1: a browser window centred on the brand background.
+  const BAR = Math.round(Math.min(W, H) * 0.045);
+  const fit = Math.min((W * 0.86) / SW, (H * 0.86 - BAR) / SH);
+  const ww = SW * fit, wh = SH * fit + BAR, wx = (W - ww) / 2, wy = (H - wh) / 2;
+  const toWorld = (x, y) => [wx + x * fit, wy + BAR + y * fit];
+
+  // Camera: the keyed rect (screen px) fills ~90% of the frame, never zooming out past 1.
+  let cam = track(p.camera, t, k => k.rect) || [0, 0, SW, SH];
+  // Portrait (a short): a desktop row across a phone's width is too small to read, so the camera
+  // narrows to PORTRAIT_SPAN screen px, centred on the shot's first spot, else from the keyed
+  // rect's left edge, where a form or a heading starts.
+  if (H > W && cam[2] > PORTRAIT_SPAN) {
+    const f = p.spot && p.spot.length ? p.spot[0].rect : null;
+    const x = Math.max(0, Math.min(SW - PORTRAIT_SPAN, f ? f[0] + f[2] / 2 - PORTRAIT_SPAN / 2 : cam[0]));
+    cam = [x, cam[1], PORTRAIT_SPAN, cam[3]];
+  }
+  const [cx0, cy0] = toWorld(cam[0], cam[1]);
+  const cw = cam[2] * fit, ch = cam[3] * fit;
+  const Z = Math.max(1, Math.min((W * 0.9) / cw, (H * 0.9) / ch));
+  const zoomed = Z > 1.0001;
+  const tx = W / 2 - (zoomed ? cx0 + cw / 2 : W / 2) * Z, ty = H / 2 - (zoomed ? cy0 + ch / 2 : H / 2) * Z;
+
+  // Background.
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#eff6ff"); bg.addColorStop(1, "#c7d7fe");
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.setTransform(Z, 0, 0, Z, tx, ty);
+
+  // Window and bar.
+  g.save();
+  g.shadowColor = "rgba(30,58,138,0.28)"; g.shadowBlur = 60; g.shadowOffsetY = 24;
+  roundRect(wx, wy, ww, wh, 16); g.fillStyle = "#fff"; g.fill();
+  g.restore();
+  g.save(); roundRect(wx, wy, ww, wh, 16); g.clip();
+  g.fillStyle = "#f1f5f9"; g.fillRect(wx, wy, ww, BAR);
+  ["#f87171", "#fbbf24", "#34d399"].forEach((c, i) => {
+    g.beginPath(); g.arc(wx + BAR * (0.55 + 0.42 * i), wy + BAR / 2, BAR * 0.13, 0, 7); g.fillStyle = c; g.fill();
+  });
+  const pillW = Math.min(ww * 0.5, BAR * 14), pillX = wx + (ww - pillW) / 2;
+  roundRect(pillX, wy + BAR * 0.2, pillW, BAR * 0.6, BAR * 0.3); g.fillStyle = "#fff"; g.fill();
+  g.fillStyle = "#475569"; g.font = `500 ${Math.round(BAR * 0.32)}px InterLocal, sans-serif`;
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("🔒 " + (p.url || "example.com"), pillX + pillW / 2, wy + BAR / 2);
+
+  // Screens, crossfaded at each `from`.
+  screens.forEach((s, i) => {
+    const next = screens[i + 1];
+    const a = i === 0 ? 1 : clamp((t - s.from) / FADE);
+    const out = next && t >= next.from + FADE;
+    if (a <= 0 || out) return;
+    g.globalAlpha = a; g.drawImage(loaded[i], wx, wy + BAR, ww, SH * fit); g.globalAlpha = 1;
+  });
+  g.restore();
+
+  // Spotlights: dim everything else, ring the rect, and label it.
+  for (const s of p.spot || []) {
+    const q = Math.min(clamp((t - s.t0) / FADE), clamp((s.t1 - t) / FADE));
+    if (q <= 0) continue;
+    const [x, y] = toWorld(s.rect[0], s.rect[1]), w = s.rect[2] * fit, h = s.rect[3] * fit;
+    const pad = 6 / Z, r = 10 / Z;
+    g.save();
+    g.beginPath(); g.rect(-W, -H, W * 3, H * 3);
+    roundRect(x - pad, y - pad, w + 2 * pad, h + 2 * pad, r, true);
+    g.fillStyle = `rgba(15,23,42,${0.45 * q})`; g.fill("evenodd");
+    roundRect(x - pad, y - pad, w + 2 * pad, h + 2 * pad, r);
+    g.lineWidth = 4 / Z; g.strokeStyle = BLUE; g.globalAlpha = q; g.stroke();
+    if (s.label) {
+      const fs = Math.round(Math.min(W, H) * 0.034) / Z;
+      g.font = `700 ${fs}px InterLocal, sans-serif`;
+      const lw = g.measureText(s.label).width + fs * 1.2, lh = fs * 1.9;
+      const below = (s.side || "below") === "below";
+      const lx = clamp(x + w / 2 - lw / 2, wx, wx + ww - lw);
+      const ly = below ? y + h + pad + fs * 0.6 : y - pad - fs * 0.6 - lh;
+      // A callout over the dimmed screen: shadow and a white rim lift it off the text below.
+      roundRect(lx, ly, lw, lh, lh / 2);
+      g.shadowColor = "rgba(15,23,42,0.45)"; g.shadowBlur = 14 / Z; g.shadowOffsetY = 4 / Z;
+      g.fillStyle = NAVY; g.fill();
+      g.shadowColor = "transparent"; g.lineWidth = 2.5 / Z; g.strokeStyle = "#fff"; g.stroke();
+      g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(s.label, lx + lw / 2, ly + lh / 2 + fs * 0.04);
+    }
+    g.restore();
+  }
+
+  // Cursor, with a ripple for 0.45 s after each click key.
+  const cur = track(p.cursor, t, k => [k.x, k.y]);
+  if (cur) {
+    const [x, y] = toWorld(cur[0], cur[1]);
+    let press = 1;
+    for (const k of p.cursor) {
+      if (!k.click) continue;
+      const d = t - k.t;
+      if (d >= 0 && d < 0.45) {
+        const q = d / 0.45, [rx, ry] = toWorld(k.x, k.y);
+        g.beginPath(); g.arc(rx, ry, (10 + 34 * q) / Z, 0, 7);
+        g.fillStyle = `rgba(37,99,235,${0.35 * (1 - q)})`; g.fill();
+        press = Math.min(press, 0.85 + 0.15 * q);
+      }
+    }
+    cursorAt(x, y, (Math.min(W, H) / 1080) * 1.15 * press / Z);
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+
+  // Badge: fixed in the frame's top-right corner, never zoomed, on every frame of the shot.
+  if (p.badge) {
+    const s = Math.min(W, H), fs = Math.round(s * 0.026), m = Math.round(s * 0.03);
+    g.font = `700 ${fs}px InterLocal, sans-serif`;
+    const lw = g.measureText(p.badge).width + fs * 1.2, lh = fs * 1.9, lx = W - m - lw;
+    roundRect(lx, m, lw, lh, lh / 2);
+    g.fillStyle = "rgba(30,58,138,0.92)"; g.fill();
+    g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,0.9)"; g.stroke();
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(p.badge, lx + lw / 2, m + lh / 2 + fs * 0.04);
+  }
+};
+</script></body></html>

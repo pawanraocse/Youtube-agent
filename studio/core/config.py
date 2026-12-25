@@ -49,6 +49,9 @@ class Format:
     opening_motion: str | None = None
     #: The format's own rules for the writer and the director, given verbatim in every brief.
     notes: str = ""
+    #: Set by a channel's `motion: full`: every picture shot moves (AI video, or a talking-head
+    #: render for a line spoken on screen); B4S refuses a still with a camera move in their place.
+    full_motion: bool = False
 
     @staticmethod
     def load(name: str) -> "Format":
@@ -126,6 +129,13 @@ PLATFORMS = ("youtube-long", "youtube_shorts", "instagram_reels", "facebook_reel
 
 #: Music providers a channel may name in place of its format's (`music:` in channel.yaml).
 CHANNEL_MUSIC = ("procedural", "library", "ace-step-1.5")
+
+#: Who a channel's series is for (`audience:` in channel.yaml); `kids` is made for kids on YouTube.
+AUDIENCES = ("general", "family", "kids")
+#: How much of the picture moves (`motion:` in channel.yaml).
+MOTIONS = ("mixed", "full")
+#: The hero budget under `motion: full` when the channel names none: more AI shots than any episode has.
+FULL_MOTION_BUDGET = 999
 
 #: Posts per platform in any 24 hours on an `auto` channel, unless `channel.yaml` sets
 #: `daily_caps`. Kept low on purpose: a new account that posts in bursts reads as spam.
@@ -205,23 +215,56 @@ class ChannelPolicy:
     #: A product channel's closing card, `{title, url, seconds}`, drawn in code after the story
     #: with the pack's disclaimer under it. None ends the master on the last shot, as before.
     end_card: dict | None = None
+    #: The channel's own link, `{url, text}`: B11 puts "text url" on the line under every YouTube
+    #: caption, above "Show more". `url` must be https; None adds nothing.
+    link: dict | None = None
+    #: False drops the "Made with AI: … (models)" line from descriptions. The platforms' own AI
+    #: labels (YouTube containsSyntheticMedia, TikTok is_aigc) are always sent; a music credit stays.
+    ai_notice: bool = True
+    #: Who the series is for. `kids`: children are its audience, so every YouTube upload is declared
+    #: made for kids, as YouTube requires under its FTC agreement and COPPA (YouTube Help 9528076), and
+    #: every post is held to YouTube's quality principles for kids content (Help 10774223). `family`:
+    #: all ages, children not the primary audience. `general`: the default.
+    audience: str = "general"
+    #: `full`: every picture shot moves — AI video, or a talking-head render for a line spoken on
+    #: screen — and the hero budget is lifted to cover them. `mixed`: the format's stills, parallax
+    #: and its hero budget of AI shots, as before.
+    motion: str = "mixed"
+    #: GPU hours an episode really takes on this channel, in place of the format's `gpu_budget_hours`,
+    #: so A1's revenue per GPU hour is honest (full motion takes far longer than stills).
+    gpu_budget_hours: float | None = None
+    #: The episode length in minutes, `[shortest, longest]`, in place of the format's
+    #: `length_minutes`; the beat sheet and script checks hold the writer to it. A kids channel keeps
+    #: episodes to 3-5 minutes: what young children sit through, and what full motion renders in a day.
+    length_minutes: tuple[int, int] | None = None
 
     @property
     def auto(self) -> bool:
         return self.lock_policy == "auto"
 
+    @property
+    def made_for_kids(self) -> bool:
+        return self.audience == "kids"
+
     def apply(self, fmt: "Format") -> "Format":
         """The format with this channel's opt-ins: what B6 renders with and B9 checks the licences of."""
         pace = {k: v for k, v in (("tts_speed", self.tts_speed), ("pause_cap_ms", self.pause_cap_ms),
                                   ("beat_pause_cap_ms", self.beat_pause_cap_ms)) if v is not None}
+        full = self.motion == "full"
         if (self.hero_video is None and self.hero_upscale is None and self.hero_shot_budget is None and self.voice is None
-                and self.caption_style is None and self.music is None and not pace):
+                and self.caption_style is None and self.music is None and not pace and not full
+                and self.gpu_budget_hours is None and self.length_minutes is None):
             return fmt
+        budget = fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget
+        if full and self.hero_shot_budget is None:
+            budget = max(budget, FULL_MOTION_BUDGET)
         return replace(fmt, providers={**fmt.providers, **({"hero_video": self.hero_video} if self.hero_video else {}),
                                        **({"hero_upscale": self.hero_upscale} if self.hero_upscale else {}),
                                        **({"narrator_voice": self.voice} if self.voice else {}),
                                        **({"music": self.music} if self.music else {}), **pace},
-                       hero_shot_budget=fmt.hero_shot_budget if self.hero_shot_budget is None else self.hero_shot_budget,
+                       hero_shot_budget=budget, full_motion=full or fmt.full_motion,
+                       gpu_budget_hours=fmt.gpu_budget_hours if self.gpu_budget_hours is None else self.gpu_budget_hours,
+                       length_minutes=self.length_minutes or fmt.length_minutes,
                        caption_style=self.caption_style or fmt.caption_style)
 
     @staticmethod
@@ -281,10 +324,35 @@ class ChannelPolicy:
                 raise ValueError(f"{path}: end_card needs a title, may have url and seconds (1.5 to 6), "
                                  f"got {end_card!r}")
             end_card = {"title": str(end_card["title"]), "url": end_card.get("url"), "seconds": seconds}
+        link = d.get("link")
+        if link is not None:
+            if (not isinstance(link, dict) or set(link) - {"url", "text"}
+                    or not str(link.get("url", "")).startswith("https://")):
+                raise ValueError(f"{path}: link needs an https url and may have text, got {link!r}")
+            link = {"url": str(link["url"]), "text": None if link.get("text") is None else str(link["text"])}
+        ai_notice = d.get("ai_notice", True)
+        if not isinstance(ai_notice, bool):
+            raise ValueError(f"{path}: ai_notice must be true or false, got {ai_notice!r}")
         caps = {**DAILY_CAPS, **(d.get("daily_caps") or {})}
         bad = [k for k, v in caps.items() if k not in PLATFORMS or not isinstance(v, int) or v < 0]
         if bad:
             raise ValueError(f"{path}: daily_caps needs a whole number of posts per known platform, got {bad}")
+        audience = d.get("audience", "general")
+        if audience not in AUDIENCES:
+            raise ValueError(f"{path}: audience must be one of {', '.join(AUDIENCES)}, got {audience!r}")
+        motion = d.get("motion", "mixed")
+        if motion not in MOTIONS:
+            raise ValueError(f"{path}: motion must be one of {', '.join(MOTIONS)}, got {motion!r}")
+        gpu_hours = None if d.get("gpu_budget_hours") is None else float(d["gpu_budget_hours"])
+        if gpu_hours is not None and not 0 < gpu_hours <= 200:
+            raise ValueError(f"{path}: gpu_budget_hours must be over 0 and at most 200, got {gpu_hours}")
+        length = d.get("length_minutes")
+        if length is not None:
+            if (not isinstance(length, (list, tuple)) or len(length) != 2
+                    or not all(isinstance(m, int) for m in length) or not 1 <= length[0] <= length[1] <= 60):
+                raise ValueError(f"{path}: length_minutes must be [shortest, longest] in whole minutes "
+                                 f"between 1 and 60, got {length!r}")
+            length = (int(length[0]), int(length[1]))
         return ChannelPolicy(
             daily_caps=caps, min_gap_minutes=float(d.get("min_gap_minutes", 120)),
             slug=Path(channel_dir).name, lock_policy=policy,
@@ -298,11 +366,12 @@ class ChannelPolicy:
             presenter_render=d.get("presenter_render"), host_style=d.get("host_style") or art_prompt,
             cutaway_style=d.get("cutaway_style") or art_prompt, text_gate=bool(d.get("text_gate", True)),
             voice=d.get("voice"), caption_style=caption_style, niche=d.get("niche"), art_style=art,
-            kind=d.get("kind"), music=music, end_card=end_card, tts_speed=tts_speed,
+            kind=d.get("kind"), music=music, end_card=end_card, link=link, ai_notice=ai_notice, tts_speed=tts_speed,
             pause_cap_ms=None if d.get("pause_cap_ms") is None else int(d["pause_cap_ms"]),
             beat_pause_cap_ms=None if d.get("beat_pause_cap_ms") is None else int(d["beat_pause_cap_ms"]),
             hero_video=d.get("hero_video"), hero_upscale=d.get("hero_upscale"),
-            hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]))
+            hero_shot_budget=None if d.get("hero_shot_budget") is None else int(d["hero_shot_budget"]),
+            audience=audience, motion=motion, gpu_budget_hours=gpu_hours, length_minutes=length)
 
     @staticmethod
     def for_episode(episode_root: Path) -> "ChannelPolicy":

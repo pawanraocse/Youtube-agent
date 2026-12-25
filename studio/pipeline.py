@@ -146,6 +146,10 @@ def b4s_storyboard(ctx: Context) -> Path:
             shots[i].update(motion="presenter", framing="medium", character_ids=[cast[0]])
     if ctx.fmt.opening_motion:      # the format's hook shot, e.g. an animated first still
         shots[0]["motion"] = ctx.fmt.opening_motion
+    if ctx.fmt.full_motion:         # `motion: full`: no stills, as the director's real plan must be
+        for s in shots:
+            if s["motion"] == "kenburns":
+                s["motion"] = "aivideo"
     src = ctx.read_json("sources.json")[0]["id"]
     if len(shots) > 2:      # one chart and one change of place, so the walk covers both paths
         shots[2].update(motion="chart", chart={"kind": "bar", "source_ids": [src], "source_label": f"Source: {src}",
@@ -216,6 +220,7 @@ def b4_script_review(ctx: Context) -> Path:
     script, packaging = ctx.read_json("script.json"), ctx.read_json("packaging.json")
     findings = check_script(script, packaging, ctx.read_json("sources.json"))
     score = _critic_score(ctx)
+    findings += _critique_findings(ctx)
     reasons: list[str] = []
     if ctx.policy.auto:
         findings += pol.check_persona_claims(script, ctx.policy)
@@ -229,6 +234,20 @@ def b4_script_review(ctx: Context) -> Path:
             reasons.append(f"compliance failed the script: {'; '.join(cp.get('issues', [])[:3])}")
     return _gate(ctx, Stage.B4_SCRIPT_REVIEW, findings, score,
                  owners="studio-critic,studio-factcheck,studio-compliance", reasons=reasons)
+
+
+def _critique_findings(ctx: Context) -> list[Finding]:
+    """A critique under the pass mark blocks LOCK 1 here as it does at ingest. The critic copies
+    the script's hash from its brief, so a matching hash alone does not mean ingest accepted the
+    score; without this, a dev run (`auto:`) or an auto channel (`gates:`) opened LOCK 1 on a
+    refused 77.6. An escalated critique (the iteration cap) goes to a person instead."""
+    if ctx.text_mode != "agent":
+        return []
+    critique = ctx.read_json("critique.json", {})
+    if critique.get("escalated"):
+        return []
+    from studio.core.briefs import _check_critique
+    return _check_critique(critique, ctx.pack)
 
 
 def _critic_score(ctx: Context) -> float:

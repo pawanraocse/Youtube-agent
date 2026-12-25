@@ -66,30 +66,55 @@ def _episode(tmp_path: Path, platforms: list[str], *, short: tuple[int, int] | N
     return ctx, pub
 
 
+def test_a_channel_with_ai_notice_off_posts_no_notice_but_keeps_the_synthetic_flag(tmp_path):
+    from studio.stages.publish import publish_jobs
+    ctx, _ = _episode(tmp_path, ["youtube-long", "youtube_shorts"])
+    yaml_path = ctx.root.parents[1] / "channel.yaml"
+    yaml_path.write_text(json.dumps({**json.loads(yaml_path.read_text()), "ai_notice": False}))
+    ctx.policy = ChannelPolicy.load(ctx.root.parents[1])
+    (ctx.root / "music.json").write_text(json.dumps({"credit": "Track by Someone (CC BY 4.0)"}))
+    jobs, failed = publish_jobs(ctx, True)
+    assert not failed and [j[0] for j in jobs] == ["youtube-long", "youtube_shorts"]
+    for _, _, meta, _ in jobs:
+        assert "Made with AI" not in meta["description"] and "flux2" not in meta["description"]
+        assert meta["synthetic"] is True                       # the platform's own AI label stays on
+        assert meta["description"].endswith("Music: Track by Someone (CC BY 4.0)")   # a licence credit stays
+    (ctx.root / "music.json").unlink()
+    for _, _, meta, _ in publish_jobs(ctx, True)[0]:
+        assert not meta["description"].endswith("\n")          # nothing after the body, not even a blank line
+
+
+def test_ai_notice_is_on_unless_a_channel_says_false(tmp_path):
+    assert ChannelPolicy.load(tmp_path).ai_notice is True
+    (tmp_path / "channel.yaml").write_text(json.dumps({"ai_notice": "no"}))
+    with pytest.raises(ValueError, match="ai_notice"):
+        ChannelPolicy.load(tmp_path)
+
+
 def test_api_tags_are_youtubes_tags_not_hashtags():
-    assert api_tags(["#GST", "GST", "#ITC रिवर्सल", "x", "a,b", "<GSTR>"]) == ["GST", "ITC रिवर्सल", "a b", "GSTR"]
+    assert api_tags(["#Budget", "Budget", "#बचत योजना", "x", "a,b", "<Savings>"]) == ["Budget", "बचत योजना", "a b", "Savings"]
     many = api_tags([f"tag{i:03d}word" for i in range(100)])
     assert sum(len(t) for t in many) + len(many) - 1 <= 500 and len(many) < 100
 
 
 def test_metadata_carries_tags_category_language_and_the_kids_flag(tmp_path):
     ctx, pub = _episode(tmp_path, ["youtube-long"], short=None,
-                        plan={"youtube-long": {"title": "T", "caption": "c", "hashtags": ["#GST"],
-                                               "tags": ["GST", "Rule 37", "ITC"]}})
+                        plan={"youtube-long": {"title": "T", "caption": "c", "hashtags": ["#Budget"],
+                                               "tags": ["Budget", "Chapter 3", "Savings"]}})
     b11_distribute(ctx)
     (name, meta), = pub.calls
     assert name == "master.mp4"
-    assert meta["tags"] == ["GST", "Rule 37", "ITC"] and meta["category_id"] == "27"
+    assert meta["tags"] == ["Budget", "Chapter 3", "Savings"] and meta["category_id"] == "27"
     assert meta["language"] == "hi" and meta["made_for_kids"] is False and meta["synthetic"] is True
     posted = json.loads((ctx.root / "posted.json").read_text())
-    assert posted[0]["sent"]["tags"] == ["GST", "Rule 37", "ITC"] and posted[0]["sent"]["language"] == "hi"
+    assert posted[0]["sent"]["tags"] == ["Budget", "Chapter 3", "Savings"] and posted[0]["sent"]["language"] == "hi"
 
 
 def test_tags_fall_back_to_the_hashtags(tmp_path):
     ctx, pub = _episode(tmp_path, ["youtube-long"], short=None,
-                        plan={"youtube-long": {"title": "T", "caption": "c", "hashtags": ["#GST", "#ITC"]}})
+                        plan={"youtube-long": {"title": "T", "caption": "c", "hashtags": ["#Budget", "#Savings"]}})
     b11_distribute(ctx)
-    assert pub.calls[0][1]["tags"] == ["GST", "ITC"]
+    assert pub.calls[0][1]["tags"] == ["Budget", "Savings"]
 
 
 def test_the_reviewed_short_posts_as_a_short_and_the_vertical_never_does(tmp_path):
@@ -151,9 +176,9 @@ def test_the_upload_sends_language_tags_and_category(tmp_path, yt):
     fake = FakeYouTube()
     video = tmp_path / "m.mp4"
     video.write_bytes(b"\0" * 16)
-    yt(fake).publish(video, {"title": "T", "tags": ["GST"], "category_id": "27", "language": "hi"})
+    yt(fake).publish(video, {"title": "T", "tags": ["Budget"], "category_id": "27", "language": "hi"})
     resource = json.loads(next(c[3] for c in fake.calls if c[0] == "POST" and "videos" in c[1]))
-    assert resource["snippet"]["tags"] == ["GST"] and resource["snippet"]["categoryId"] == "27"
+    assert resource["snippet"]["tags"] == ["Budget"] and resource["snippet"]["categoryId"] == "27"
     assert resource["snippet"]["defaultLanguage"] == resource["snippet"]["defaultAudioLanguage"] == "hi"
     assert resource["status"]["selfDeclaredMadeForKids"] is False
     assert resource["status"]["containsSyntheticMedia"] is True
@@ -202,16 +227,16 @@ def test_readback_reads_what_youtube_holds(tmp_path, yt):
 
 
 def test_readback_findings_name_only_what_did_not_stick():
-    sent = {"title": "T", "description": "d\n\nMade with AI", "tags": ["GST", "ITC"], "category_id": "27",
+    sent = {"title": "T", "description": "d\n\nMade with AI", "tags": ["Budget", "Savings"], "category_id": "27",
             "privacy": "unlisted", "language": "hi"}
-    held = {"snippet": {"title": "T", "description": "d\r\n\r\nMade with AI", "tags": ["GST", "ITC"],
+    held = {"snippet": {"title": "T", "description": "d\r\n\r\nMade with AI", "tags": ["Budget", "Savings"],
                         "categoryId": "27", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}}
     assert readback_findings(sent, held) == []
     held["status"]["privacyStatus"] = "private"
-    held["snippet"]["tags"] = ["GST"]
+    held["snippet"]["tags"] = ["Budget"]
     assert readback_findings(sent, held) == ["privacyStatus: sent 'unlisted', YouTube holds 'private'",
-                                             "tags YouTube dropped: ['ITC']"]
+                                             "tags YouTube dropped: ['Savings']"]
 
 
 def test_channel_language_and_category_are_validated(tmp_path):
@@ -245,3 +270,38 @@ def test_the_thumbnail_is_drawn_at_youtubes_size(tmp_path, kind, size):
     v = probe(out)["streams"][0]
     assert (v["width"], v["height"]) == size and out.stat().st_size < 2 * 1024 * 1024
     assert not list(tmp_path.glob("thumbnail.*.png")), "the intermediate files are removed"
+
+
+# --- the description fits what YouTube accepts ------------------------------------------------
+
+def test_a_hindi_description_fits_youtubes_5000_bytes_with_whole_source_lines():
+    from studio.stages.publish import YOUTUBE_DESCRIPTION_BYTES, _fit
+    body = "कहानी का पहला हिस्सा और उसका असली मतलब। " * 40     # ~1,500 letters, ~3,900 bytes
+    sources = [f"- Ministry, Notice {i}/2026 (2026): https://example.gov.in/n/{i:04d}"
+               for i in range(40)]
+    notice = "This video uses AI-generated voices and pictures."
+    text = _fit(body, sources, notice, "youtube-long")
+    assert len(body + "".join(sources)) < 5000 < len((body + "\n".join(sources)).encode())   # chars pass, bytes do not
+    assert len(text.encode()) <= YOUTUBE_DESCRIPTION_BYTES and text.endswith(notice)
+    listed = [line for line in text.split("\n") if line.startswith("- ")]
+    assert listed and all(line in sources for line in listed)             # no line cut in half
+    assert listed == sources[:len(listed)] and len(listed) < len(sources)  # in order, the rest left out
+    # The other platforms keep their character limits, and a short description is untouched.
+    assert _fit("short", ["- a: https://a"], "", "youtube-long") == "short\n\nSources:\n- a: https://a"
+    assert len(_fit("x" * 3000, [], "", "instagram_reels")) == 2200
+
+
+def test_youtube_text_has_no_angle_brackets_and_sources_lose_the_researchers_notes():
+    from studio.stages.publish import _fit, _source_lines
+    assert "<" not in _fit("turnover < ₹1.5 crore > ₹5 crore", [], "", "youtube-long")
+    assert "<" in _fit("a < b", [], "", "instagram_reels")                 # only YouTube refuses them
+    lines = _source_lines([
+        {"publisher": "Ministry (laws.example.gov), fetched 2026-12-09 over an unverified TLS connection",
+         "title": "Section 12, Example Act 2017", "year": "2017", "url": "https://laws.example/s12"},
+        {"publisher": "Ministry; text read on mirror.com because the official copy did not open",
+         "title": "Notice 20/2021", "year": "2021", "url": "https://mirror.example/n20"},
+        {"publisher": "Ministry", "title": "Section 12 again", "url": "https://laws.example/s12"},
+        {"publisher": "Our repo", "title": "code", "url": "file:///home/x/repo/a.py"},
+        {"publisher": "Our docs", "title": "spec", "url": "https://docs.example/p", "tier": "product_docs"}])
+    assert lines == ["- Ministry (laws.example.gov), Section 12, Example Act 2017 (2017): https://laws.example/s12",
+                     "- Ministry, Notice 20/2021 (2021): https://mirror.example/n20"]

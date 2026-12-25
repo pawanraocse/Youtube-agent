@@ -85,7 +85,7 @@ def test_pure_no_studio_imports():
     ("the year 1805", "the year eighteen oh five"),
     ("the 1890s", "the eighteen nineties"),
     ("the 1990s", "the nineteen nineties"),
-    # Counts and identifiers stay counts: the ExampleCo case.
+    # Counts and identifiers stay counts: the product-explainer case.
     ("1499 boats", "one thousand four hundred ninety-nine boats"),
     ("Section 1499 says", "Section one thousand four hundred ninety-nine says"),
     ("We sold 1,499 units", "We sold one thousand four hundred ninety-nine units"),

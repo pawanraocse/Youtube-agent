@@ -47,8 +47,9 @@ def check_demand(demand: dict, pack: Pack, fmt: Format) -> list[Finding]:
     """A1's exit. The cheapest place to refuse a concept is before it is researched.
 
     Three categories destroy the revenue they generate — song mashups, film-scene
-    recreation and COPPA kids content — so a producer that does not return a clear
-    rights verdict with the paying alternative attached does not get to continue.
+    recreation and COPPA kids content on a channel not declared `audience: kids` — so a
+    producer that does not return a clear rights verdict with the paying alternative
+    attached does not get to continue.
     """
     out: list[Finding] = []
     verdict = demand.get("rights_verdict")
@@ -485,6 +486,12 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
     if hero > fmt.hero_shot_budget:
         out.append(Finding("budget", f"{hero} AI-video shots exceed the format's hero budget of "
                                      f"{fmt.hero_shot_budget}"))
+    still = [i for i, s in enumerate(shots) if s.get("motion", "kenburns") == "kenburns"]
+    if fmt.full_motion and still:
+        more = f" (and {len(still) - 1} more: {still[1:8]})" if len(still) > 1 else ""
+        out.append(Finding("motion", f"storyboard shot {still[0]}{more} is a still with a camera move, but this "
+                                     "channel is `motion: full` — make it `aivideo`, or `presenter` where a "
+                                     "character speaks the line on screen"))
     chunks = [s["chunk"] for s in shots]
     if chunks != sorted(chunks):
         out.append(Finding("order", "storyboard shots are not in script order"))

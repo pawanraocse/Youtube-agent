@@ -21,10 +21,10 @@ def test_a_channel_without_an_end_card_has_none(tmp_path):
 
 
 def test_a_channel_end_card_is_read_and_defaults_its_length(tmp_path):
-    (tmp_path / "channel.yaml").write_text(json.dumps({"end_card": {"title": "ExampleCo",
+    (tmp_path / "channel.yaml").write_text(json.dumps({"end_card": {"title": "Example Studio",
                                                                     "url": "example.com"}}))
     card = ChannelPolicy.load(tmp_path).end_card
-    assert card == {"title": "ExampleCo", "url": "example.com", "seconds": 3.0}
+    assert card == {"title": "Example Studio", "url": "example.com", "seconds": 3.0}
 
 
 @pytest.mark.parametrize("bad", [{"url": "x.com"}, {"title": "X", "seconds": 0.5},
@@ -39,8 +39,8 @@ def test_the_card_is_the_picture_size_and_length_and_never_reads_as_a_still(tmp_
     picture = tmp_path / "picture.mp4"
     subprocess.run([*FFMPEG, "-f", "lavfi", "-i", "testsrc2=size=540x960:rate=30", "-t", "2",
                     "-pix_fmt", "yuv420p", str(picture)], check=True, capture_output=True)
-    out = render_end_card(picture, tmp_path / "end_card.mp4", title="ExampleCo",
-                          url="example.com", note="Illustrative story: not tax or legal advice. 100%",
+    out = render_end_card(picture, tmp_path / "end_card.mp4", title="Example Studio",
+                          url="example.com", note="Illustrative story: not professional advice. 100%",
                           seconds=3.0)
     video = next(s for s in probe(out)["streams"] if s["codec_type"] == "video")
     assert (video["width"], video["height"]) == (540, 960)
@@ -66,7 +66,7 @@ def studio(tmp_path, monkeypatch, capsys):
 def test_a_channel_with_an_end_card_ends_its_master_on_it(studio, tmp_path):
     channel = tmp_path / "channels" / "fe"
     channel.mkdir(parents=True)
-    (channel / "channel.yaml").write_text(json.dumps({"end_card": {"title": "ExampleCo",
+    (channel / "channel.yaml").write_text(json.dumps({"end_card": {"title": "Example Studio",
                                                                    "url": "example.com", "seconds": 2}}))
     code, out = studio("run", "--topic", "Unpaid bills", "--channel", "fe", "--format", "faceless",
                        "--pack", "product", "--providers", "mock", "--auto-approve", "test")

@@ -71,7 +71,7 @@ def test_hook_flags_a_late_start_and_a_greeting():
 
 
 def test_script_opening_check_knows_hindi_greetings():
-    assert check_opening([{"text": "नमस्ते दोस्तों! आज के वीडियो में GST"}])
+    assert check_opening([{"text": "नमस्ते दोस्तों! आज के वीडियो में बजट"}])
     assert check_opening([{"text": TIMELINE[0]["text"]}]) == []
 
 
@@ -160,12 +160,12 @@ def _episode(tmp_path: Path, yaml: dict, post: dict):
 
 def test_the_long_description_carries_chapters_and_the_post_its_extras(tmp_path):
     ctx, pub = _episode(tmp_path, {"visibility": "public", "publish_time": "19:00"},
-                        {"title": "T", "caption": "कैप्शन", "hashtags": ["#GST"], "chapters": TITLES,
+                        {"title": "T", "caption": "कैप्शन", "hashtags": ["#Budget"], "chapters": TITLES,
                          "playlist": "Rule 37 सीरीज़"})
     b11_distribute(ctx)
     meta = pub.calls[0][1]
     assert "कैप्शन\n\n00:00 पोर्टल चुप क्यों\n00:12" in meta["description"]
-    assert meta["description"].index("00:45") < meta["description"].index("#GST")
+    assert meta["description"].index("00:45") < meta["description"].index("#Budget")
     assert meta["publish_at"].endswith(":30:00Z") and meta["playlist"] == "Rule 37 सीरीज़"
     assert meta["captions"].endswith("picture_captioned.ass")
     sent = json.loads((ctx.root / "posted.json").read_text())[0]["sent"]
@@ -178,7 +178,7 @@ def test_advice_names_what_would_help_and_never_blocks(tmp_path):
     jobs, problems = publish_jobs(ctx, False)
     notes = advice(ctx, jobs)
     assert problems == []
-    for want in ("title is 70 characters", "no a custom thumbnail", "no a playlist", "no tags",
+    for want in ("title is 70 characters", "no custom thumbnail", "no playlist in the publish plan", "no tags",
                  "chapters: no chapter titles", "nobody is recommended an unlisted video"):
         assert any(want in n for n in notes), want
 

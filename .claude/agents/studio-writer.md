@@ -92,6 +92,32 @@ Rules that the medium imposes:
   estimates range.
 - Write the last sentence as an actual open question, not a request to subscribe.
 
+## A kids series (`channel.audience: kids` in the brief)
+
+The video is made for kids on YouTube, and YouTube ranks and pays it by its quality principles for
+kids content (support.google.com/youtube/answer/10774223): age-appropriate, enriching, engaging,
+inspiring, with a complete story and a clear takeaway. Write to the age band in `demand.json`'s angle.
+
+- **Story first.** Every episode is one complete story: a hero who wants something, a problem,
+  a choice, an ending. The `promise` (B1) is the lesson in a child's words ("Sharing makes
+  friends", not "Bhima's appetite explained").
+- **Sentences a child follows by ear.** One idea per sentence, mostly under twelve words, names
+  repeated rather than pronouns, a hard word said once and explained at once. Leave a breath
+  (`pause_ms` 400–700) after each new name and before each surprise.
+- **Characters talk.** Put story moments in the characters' own lines (`speaker` set to their
+  cast id), each line short enough for one shot (4–10 words). The narrator links scenes; it does
+  not tell what a character can say.
+- **Gentle, never graphic.** Conflict is shown by what characters feel and choose, never by
+  injury, blood or death on screen. A battle is a storm of arrows that stops; a demon is
+  defeated and gone. Nothing a child could copy dangerously, no bullying played for laughs, no
+  scare that is not resolved inside the same scene.
+- **The lesson is lived, then said once.** The hero acts it out; the narrator names it once near
+  the end, in one sentence, without preaching.
+- **Packaging stays honest.** No "SHOCKING", no capitals, no fake questions; `check_kids_post`
+  refuses them at B10P anyway. The thumbnail concept is the hero's face with one clear feeling.
+- **The loop** is the next story's question ("But who was the boy watching from the trees?"),
+  never a request to subscribe or comment.
+
 ## When the critic sends it back
 
 You receive the failed dimensions and specific notes — never "make it better". Fix those and
