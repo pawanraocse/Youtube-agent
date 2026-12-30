@@ -1,7 +1,7 @@
 # Requirements — AI YouTube & Content Engine
 
-**Status:** active. Supersedes nothing; this is the requirement of record, and the
-implementation plan at `~/.claude/plans/we-create-plan-sleepy-moth.md` is how it gets built.
+**Status:** active. Supersedes nothing; this is the requirement of record.
+`docs/ROADMAP.md` tracks what is built and what is still open.
 
 **Scope decision, 2026-09-12:** the original brief describes a *dual play* — run a channel,
 and separately build an orchestration SaaS for other creators. **Only the first is in

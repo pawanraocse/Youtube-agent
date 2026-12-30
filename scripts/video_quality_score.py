@@ -1,4 +1,4 @@
-"""Score one presenter clip on the picture and lip-sync metrics of `docs/video-quality/01-REFERENCE.md`.
+"""Score one presenter clip on the picture and lip-sync metrics of `docs/archive/video-quality/01-REFERENCE.md`.
 
 Every candidate model's output, and each shot of the reference reel, goes through this same
 script, so their numbers can be compared. Each metric is reported on its own; nothing is
@@ -50,7 +50,7 @@ YUNET, SFACE = "face_detection_yunet_2023mar.onnx", "face_recognition_sface_2021
 IDENTITY_EVERY = 5          # embed every 5th frame; identity drifts over seconds, not frames
 # mouth_detail is scored on frames whose inner-lip gap is at least this many face heights: about
 # 13 px at the FACE scale, 6 px on a 480 copy, where DWPose's landmark error (~2 px) still leaves
-# an interior to measure (docs/video-quality/08-MOUTH.md §2)
+# an interior to measure (docs/archive/video-quality/08-MOUTH.md §2)
 MOUTH_OPEN = 0.05
 SKIN_TEXTURE_MIN = 0.25    # 8-bit levels: the skin measure's floor, so a textureless face cannot divide by ~0
 # 68-point indices (DWPose face keypoints 23..90, iBUG 300-W order)

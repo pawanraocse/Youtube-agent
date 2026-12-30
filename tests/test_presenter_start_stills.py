@@ -1,5 +1,5 @@
 """Task 9.6: a presenter config may start each framing from its own still beside the host's portrait (`stills:`,
-`presenter.start_still`, used by `stages.media._present`; docs/video-quality/12-STILLS-RENDER.md). Tested on
+`presenter.start_still`, used by `stages.media._present`; docs/archive/video-quality/12-STILLS-RENDER.md). Tested on
 presenter-v2.3 with its `stills` swapped for test files, so these tests need no installed still."""
 
 import hashlib

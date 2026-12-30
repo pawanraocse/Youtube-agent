@@ -1,5 +1,5 @@
 """The largest face in a picture or in a clip's first frame, as fractions of the frame, for the presenter
-post chain's framing (studio/render/presenter_post.camera_plan; docs/video-quality/10-LIVELY.md).
+post chain's framing (studio/render/presenter_post.camera_plan; docs/archive/video-quality/10-LIVELY.md).
 
 YuNet (OpenCV's face detector, data/models/face-id/, the same model the scorer uses), on the CPU. Runs
 in the scorer's venv, which has OpenCV; the studio's own venv does not.

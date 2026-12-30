@@ -91,7 +91,7 @@ def _split(phrase: list[dict], max_chars: int) -> list[list[dict]]:
 
 
 #: One word at a time, uppercase, centred in the frame: the short-form look (ROADMAP F1,
-#: `docs/video-quality/14-FACELESS.md`). Each names its size against the phrase size, its fill,
+#: `docs/archive/video-quality/14-FACELESS.md`). Each names its size against the phrase size, its fill,
 #: its outline (BorderStyle 1) or box (3) and the box colour. ASS colours are &HAABBGGRR.
 WORD_STYLES = {
     "bold-stroke": {"scale": 1.6, "fill": "&H00FFFFFF", "edge": "&H00000000", "border": 1, "outline": 8,

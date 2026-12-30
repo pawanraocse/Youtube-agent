@@ -2,7 +2,7 @@
 
 Every upgrade or improvement the studio-architect proposes, and what the operator decided.
 Only the operator moves a row to `approved` or `rejected`. An approved row becomes a bake-off
-in `docs/video-quality/EXPERIMENT-LOG.md`; its outcome is `adopted` or `ruled_out`.
+in `docs/archive/video-quality/EXPERIMENT-LOG.md`; its outcome is `adopted` or `ruled_out`.
 
 | ID | Date | Role | Proposal | Expected gain (metric) | Cost (GPU min, disk GB) | Evidence | Status |
 |---|---|---|---|---|---|---|---|

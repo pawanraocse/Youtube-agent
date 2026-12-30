@@ -1,7 +1,7 @@
 # What the studio runs for each role, what it must fit, and where a better one would appear.
 # Read by the studio-scout agent (`/studio-architect watch`). The scout proposes; it never
 # downloads, installs or switches anything. Adoption is a bake-off plus the operator's decision,
-# exactly as docs/video-quality/05-SELECTION.md did it.
+# exactly as docs/archive/video-quality/05-SELECTION.md did it.
 #
 # Update `current` only when the operator adopts a change. Update `ruled_out` whenever a
 # candidate is measured and rejected, so the scout never proposes it again.
@@ -55,7 +55,7 @@ roles:
   presenter:
     current: "longcat-video-avatar-1.6 on every framing (renderers/presenter-v2.3.yaml); fallback kenburns-musetalk"
     config: "channel.yaml `presenter_render: presenter-vN`"
-    metrics: "scripts/video_quality_score.py floors in docs/video-quality/01-REFERENCE.md (SyncNet, identity, yaw, gestures, mouth_detail, sharpness)"
+    metrics: "scripts/video_quality_score.py floors in docs/archive/video-quality/01-REFERENCE.md (SyncNet, identity, yaw, gestures, mouth_detail, sharpness)"
     sources: ["huggingface.co/meituan-longcat", "github.com/MeiGen-AI", "huggingface.co/models?other=talking-head&sort=trending", "github.com/comfyanonymous/ComfyUI/pulls"]
   hero_video:
     current: "wan-2.2-i2v-a14b Q4_K_M + lightning LoRA, every format (TI2V-5B retired 2026-12-30)"

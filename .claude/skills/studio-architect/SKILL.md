@@ -32,8 +32,8 @@ artefact, open a lock, adopt a model, or start a GPU job without the operator's 
 | Code changes to `studio/` | `/agent-spec-sdlc` | gates, tests first |
 
 Model choices per role, the hardware envelope and everything already ruled out live in
-`ops/model-watch.yaml`. Quality floors live in `docs/video-quality/01-REFERENCE.md`; the plan in
-`docs/video-quality/ROADMAP.md`; every measured run in `docs/video-quality/EXPERIMENT-LOG.md`.
+`ops/model-watch.yaml`. Quality floors live in `docs/archive/video-quality/01-REFERENCE.md`; the plan in
+`docs/ROADMAP.md`; every measured run in `docs/archive/video-quality/EXPERIMENT-LOG.md`.
 
 ## Modes
 

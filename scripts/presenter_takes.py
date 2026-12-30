@@ -1,6 +1,6 @@
 """Rank takes of one presenter shot (the same shot rendered with several seeds) by the benchmark's floors.
 
-Each floor is judged on its own (docs/video-quality/01-REFERENCE.md §7); there is never an aggregate score.
+Each floor is judged on its own (docs/archive/video-quality/01-REFERENCE.md §7); there is never an aggregate score.
 Order: first the takes that pass every floor, then the rest by how many floors they miss. Within each group,
 takes are compared on their margins, weakest floor first (each margin relative to its floor, sorted ascending,
 compared in that order): the take whose worst floor has the most room wins, ties go to the next-worst.

@@ -2,7 +2,7 @@
 
 The storyboard's framing picks the model, by the channel's `renderers/<name>.yaml`: a close-up
 goes to LongCat-Video-Avatar 1.6 (face acting, lip-sync and identity), anything wider to
-Wan2.2-S2V-14B (hand gestures). Both were chosen by measurement (docs/video-quality/
+Wan2.2-S2V-14B (hand gestures). Both were chosen by measurement (docs/archive/video-quality/
 05-SELECTION.md); 06-PIPELINE.md describes this module.
 
 Each model runs in its own venv and ComfyUI checkout under the gitignored `data/models/`, as a
@@ -234,7 +234,7 @@ class ComfyRenderer:
         gone = self.missing()
         if gone:
             raise RendererUnavailable(f"presenter renderer {self.name!r} is not installed: missing "
-                                      + "; ".join(gone) + " (docs/video-quality/06-PIPELINE.md, Reproduce)")
+                                      + "; ".join(gone) + " (docs/archive/video-quality/06-PIPELINE.md, Reproduce)")
         r, comfy = self.r, work / "comfy"
         for d in ("input", "output", "temp", "user"):        # ComfyUI refuses a missing one
             (comfy / d).mkdir(parents=True, exist_ok=True)

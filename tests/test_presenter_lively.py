@@ -1,5 +1,5 @@
 """Task 9: the post camera (studio/render/presenter_post.camera_plan, camera_filter) and its face
-locator (scripts/face_box.py, providers.presenter.FaceLocator); docs/video-quality/10-LIVELY.md.
+locator (scripts/face_box.py, providers.presenter.FaceLocator); docs/archive/video-quality/10-LIVELY.md.
 
 Every renderer here is a fake. The camera filter is checked on real FFmpeg output.
 """

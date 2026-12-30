@@ -1,7 +1,7 @@
 """Task 6: presenter shots routed by framing to a talking-head model (renderers/presenter-v2.3.yaml).
 
 Every renderer here is a fake; the real models are exercised by the end-to-end validation
-recorded in docs/video-quality/06-PIPELINE.md. The post chain and the fallback's frame rates
+recorded in docs/archive/video-quality/06-PIPELINE.md. The post chain and the fallback's frame rates
 are checked on real FFmpeg output.
 """
 

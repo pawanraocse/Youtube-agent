@@ -1,4 +1,4 @@
-"""Task 9.5: best-of-N seeds for one presenter shot (docs/video-quality/11-STILLS-SEEDS-RESTORE.md §3).
+"""Task 9.5: best-of-N seeds for one presenter shot (docs/archive/video-quality/11-STILLS-SEEDS-RESTORE.md §3).
 
 A shot's `take` picks another seed for the same shot; take 0 (or none) is the original seed, so every
 existing clip keeps its seed and cache key. scripts/presenter_takes.py ranks the takes by each floor."""
