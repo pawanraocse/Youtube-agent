@@ -267,7 +267,7 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     done, records, sync_log, id_log = [], [], [], []
     for s in [s for s in shots if s["motion"] == "presenter"]:
         i, host = s["idx"], next((c for c in s["character_ids"] if c in refs), None)
-        # presenter-v3: a config may start each framing from its own approved still beside the host's portrait
+        # A config may start each framing from its own approved still beside the host's portrait
         still =start_still(getattr(pres, "cfg", None), s["framing"], refs.get(host)) or stills[s["still_key"]]
         audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
                           start_ms=s["start_ms"], end_ms=s["end_ms"])

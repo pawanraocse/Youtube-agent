@@ -10,7 +10,7 @@ In this order, each step an FFmpeg filter named in `renderers/<name>.yaml` (`pos
 3. Frame-rate conversion to the master's 30 fps: RIFE 4.25 (`scripts/rife_run.py`), or an
    FFmpeg filter such as `minterpolate` when the config names one.
 4. Scale to the master frame, filling it and cropping the overhang (832x480 is 1.733:1). With
-   `post.camera` (presenter-v2, 10-LIVELY.md) this step instead frames the shot by its storyboard
+   `post.camera` (10-LIVELY.md) this step instead frames the shot by its storyboard
    framing around the face and moves the camera slowly: a push, a sideways drift and a small sway
    (`camera_plan`, `camera_filter`), so consecutive shots are not jump cuts and no shot is locked off.
 5. Exactly the shot's length in whole 1/30 s frames, H.264 yuv420p, no audio.

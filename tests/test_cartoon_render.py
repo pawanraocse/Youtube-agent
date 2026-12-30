@@ -1,4 +1,4 @@
-"""renderers/cartoon-v1.yaml: a cartoon cast's speaking shots on LongCat 1.6 (P-007, E55).
+"""renderers/cartoon-v2.yaml: a cartoon cast's speaking shots on LongCat 1.6 (P-007, E55, E56).
 
 E55 measured LongCat moving character A's mouth with the line (mouth-vs-voice r +0.62, A14B -0.50) at 480x832.
 Everything in the presenter chain that needs a human face is off: E54 showed MuseTalk and its detector
@@ -17,7 +17,7 @@ from studio.render.presenter_post import finish
 
 
 def test_every_framing_renders_on_longcat_in_the_vertical_size_e55_measured():
-    cfg = PresenterRender.load("cartoon-v1")
+    cfg = PresenterRender.load("cartoon-v2")
     assert {cfg.renderer_for(f) for f in ("establishing", "wide", "medium", "close", "insert")} == {"longcat"}
     r = cfg.renderers["longcat"]
     assert (r["width"], r["height"], r["fps"], r["steps"]) == (480, 832, 25, 8)
@@ -26,7 +26,7 @@ def test_every_framing_renders_on_longcat_in_the_vertical_size_e55_measured():
 
 
 def test_it_finishes_to_the_vertical_master_with_nothing_that_needs_a_human_face():
-    cfg = PresenterRender.load("cartoon-v1")
+    cfg = PresenterRender.load("cartoon-v2")
     master = PlatformSpec.load("vertical")
     assert (cfg.post["width"], cfg.post["height"], cfg.post["fps"]) == (master.width, master.height, 30)
     assert cfg.post["interpolate"] == "rife"
@@ -37,13 +37,13 @@ def test_it_finishes_to_the_vertical_master_with_nothing_that_needs_a_human_face
 
 
 def test_the_provider_builds_from_it_without_a_scorer_or_a_face_locator():
-    pres = Presenter(PresenterRender.load("cartoon-v1"))
+    pres = Presenter(PresenterRender.load("cartoon-v2"))
     assert pres.scorer is None and pres.locate is None and pres.retime is not None
     assert set(pres.renderers) == {"longcat"}
-    assert pres.VERSION.startswith("cartoon-v1-")
+    assert pres.VERSION.startswith("cartoon-v2-")
 
 
-# cartoon-v2 (E56, 2026-12-06): the same render, finished by Real-ESRGAN general-x4v3 instead of a lanczos
+# cartoon-v2 (E56, 2026-12-06): cartoon-v1's render, finished by Real-ESRGAN general-x4v3 instead of a lanczos
 # resize. E56 measured it at 6.7x lanczos's sharpness on a LongCat clip with no visible flicker added.
 
 def _ff(*args: str) -> None:
@@ -76,15 +76,13 @@ class FakeUpscale:
         return {"with": self.licence, "frames": 0}
 
 
-def test_v2_is_v1_with_the_learned_upscale_in_place_of_lanczos():
-    v1, v2 = PresenterRender.load("cartoon-v1"), PresenterRender.load("cartoon-v2")
-    assert (v2.renderers, v2.route, v2.default, v2.guard, v2.seed_salt) == \
-        (v1.renderers, v1.route, v1.default, v1.guard, v1.seed_salt)      # the same LongCat clip, only sharper
+def test_v2_finishes_with_the_learned_upscale_in_place_of_lanczos():
+    v2 = PresenterRender.load("cartoon-v2")
+    assert v2.seed_salt == "cartoon-v1"                     # v1's seeds: the same LongCat clip, only sharper
     sr = v2.post["sr"]
     assert (sr["licence"], sr["weights"], sr["num_conv"]) == \
         ("realesr-general-x4v3", "data/models/realesrgan/realesr-general-x4v3.pth", 32)
-    rest = lambda post: {k: v for k, v in post.items() if k not in ("sr", "upscale")}
-    assert rest(v2.post) == rest(v1.post) and v2.post.get("upscale") is None
+    assert v2.post.get("upscale") is None
 
 
 def test_v2_builds_an_upscaler_and_lists_its_licence():
@@ -93,7 +91,6 @@ def test_v2_builds_an_upscaler_and_lists_its_licence():
     assert isinstance(pres.sharpen, Upscaler)
     assert pres.licences()["presenter.post.sr"] == "realesr-general-x4v3"
     assert licences()["allowed"]["realesr-general-x4v3"]["licence"] == "BSD-3-Clause"
-    assert Presenter(PresenterRender.load("cartoon-v1")).sharpen is None
 
 
 def test_the_upscale_runs_after_rife_and_replaces_the_lanczos_step(tmp_path):

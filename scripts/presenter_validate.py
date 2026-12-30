@@ -6,7 +6,7 @@ existing episode's voice-over, and calls it with the real `presenter` provider t
 lipsync/identity/presenter JSON land under --root; nothing in the channel is written.
 
     .venv/bin/python scripts/presenter_validate.py --root data/models/presenter-t6/e2e/close \\
-        --shot 67400:72240:close:drift:/path/to/still.png [--shot ...] [--config presenter-v1]
+        --shot 67400:72240:close:drift:/path/to/still.png [--shot ...] [--config presenter-v2.3]
 
 Each --shot is start_ms:end_ms:framing:camera:still. The episode is autotest-EP01 by default.
 --prompts names a JSON list with one storyboard prompt per --shot (Task 9: per-shot acting direction);
@@ -55,7 +55,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--shot", action="append", required=True)
-    ap.add_argument("--config", default="presenter-v1")
+    ap.add_argument("--config", default="presenter-v2.3")
     ap.add_argument("--channel", default="autotest")
     ap.add_argument("--episode", default="EP01")
     ap.add_argument("--host", default="host-01")

@@ -1,4 +1,4 @@
-"""Task 6: presenter shots routed by framing to a talking-head model (renderers/presenter-v1.yaml).
+"""Task 6: presenter shots routed by framing to a talking-head model (renderers/presenter-v2.3.yaml).
 
 Every renderer here is a fake; the real models are exercised by the end-to-end validation
 recorded in docs/video-quality/06-PIPELINE.md. The post chain and the fallback's frame rates
@@ -7,6 +7,7 @@ are checked on real FFmpeg output.
 
 import json
 import subprocess
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -15,7 +16,7 @@ from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PresenterRende
 from studio.providers import presenter as P
 from studio.render.presenter_post import finish, hold_frames, native_frames, post_filter
 
-CFG = PresenterRender.load("presenter-v1")
+CFG = replace(PresenterRender.load("presenter-v2.3"), stills={})   # the start stills are tested on their own
 SMALL = {**CFG.post, "width": 64, "height": 64, "upscale": None, "preset": "ultrafast"}
 MINTERPOLATE = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -46,27 +47,15 @@ def _lumas(path: Path) -> list[int]:
 
 # -- routing, config, seeds -------------------------------------------------------
 
-def test_close_ups_go_to_longcat_and_every_other_framing_to_s2v():
-    assert CFG.renderer_for("close") == "longcat"
-    assert {CFG.renderer_for(f) for f in ("medium", "wide", "establishing", "insert", "new")} == {"s2v"}
-
-
-def test_v1_1_sends_medium_shots_to_longcat_and_changes_nothing_else():
-    """Task 8 (08-MOUTH.md): S2V's medium shots had empty mouths. v1.1 differs from v1 only in that
-    route, so its LongCat renders are v1's, a shot keeps its seed, and its clips get new cache keys."""
-    v11 = PresenterRender.load("presenter-v1.1")
-    assert v11.renderer_for("medium") == v11.renderer_for("close") == "longcat"
-    assert {v11.renderer_for(f) for f in ("wide", "establishing", "insert", "new")} == {"s2v"}
-    assert CFG.renderer_for("medium") == "s2v"                           # v1 is kept as it was
-    same = ("default", "fallback", "seed_salt", "renderers", "post", "guard", "score")
-    assert all(getattr(v11, k) == getattr(CFG, k) for k in same)
-    assert v11.sha != CFG.sha and P.Presenter(v11).VERSION != P.Presenter(CFG).VERSION
+def test_the_three_framing_sizes_go_to_longcat_and_every_other_framing_to_s2v():
+    assert {CFG.renderer_for(f) for f in ("close", "medium", "wide")} == {"longcat"}
+    assert {CFG.renderer_for(f) for f in ("establishing", "insert", "new")} == {"s2v"}
 
 
 def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_render(tmp_path, monkeypatch):
     import hashlib
     import studio.core.config as config
-    assert CFG.sha == hashlib.sha256((ROOT / "renderers" / "presenter-v1.yaml").read_bytes()).hexdigest()
+    assert CFG.sha == hashlib.sha256((ROOT / "renderers" / "presenter-v2.3.yaml").read_bytes()).hexdigest()
     (tmp_path / "renderers").mkdir()
     monkeypatch.setattr(config, "ROOT", tmp_path)
     (tmp_path / "renderers" / "bad.yaml").write_text(
@@ -81,8 +70,8 @@ def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_rend
 
 def test_a_channel_opts_in_by_naming_the_config_and_is_off_without_it(tmp_path):
     assert ChannelPolicy.load(tmp_path).presenter_render is None
-    (tmp_path / "channel.yaml").write_text("presenter_render: presenter-v1\n")
-    assert ChannelPolicy.load(tmp_path).presenter_render == "presenter-v1"
+    (tmp_path / "channel.yaml").write_text("presenter_render: presenter-v2.3\n")
+    assert ChannelPolicy.load(tmp_path).presenter_render == "presenter-v2.3"
 
 
 def test_the_seed_is_fixed_per_shot_and_differs_between_shots():
@@ -288,7 +277,7 @@ def test_a_rendered_shot_is_finished_scored_and_recorded(tmp_path, monkeypatch):
     pres = P.Presenter(_cfg(None), renderers={"longcat": fake, "s2v": fake}, scorer=scorer, retime=_retime)
     rec = pres.render(still=tmp_path / "s.png", audio=tmp_path / "a.wav", out=tmp_path / "c.mp4",
                       duration_ms=1000, framing="close", camera="push_in", seed=9, prompt="by the map.")
-    assert fake.args[0] == 25 and fake.args[1] == 9 and fake.args[2].startswith("by the map. The presenter")
+    assert fake.args[0] == 25 and fake.args[1] == 9 and fake.args[2].startswith("by the map. Character acting")
     assert (rec["renderer"], rec["model"], rec["config_sha256"]) == ("longcat", "longcat-video-avatar-1.6", CFG.sha)
     assert rec["post"][0] == {"step": "lipsync_delay", "delay_ms": 80, "hold_frames": 2, "effective_ms": 80.0}
     assert rec["lipsync"] == {"provider": "syncnet", "confidence": 0.9, "offset_ms": 0}

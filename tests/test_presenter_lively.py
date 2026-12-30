@@ -16,7 +16,9 @@ from studio.core.config import PresenterRender
 from studio.providers import presenter as P
 from studio.render.presenter_post import camera_filter, camera_plan, finish, post_filter
 
-CFG = PresenterRender.load("presenter-v1")
+V23 = PresenterRender.load("presenter-v2.3")
+# The camera-less chain: v2.3 without its post camera or start stills, so each test adds only what it checks.
+CFG = replace(V23, stills={}, post={k: v for k, v in V23.post.items() if k != "camera"})
 CAM = {"face_y": 0.40, "drift_px_s": 12, "sway_px": 3, "sway_hz": [0.23, 0.31], "upscale": 2,
        "locate": {"python": "x", "script": "x", "model": "x", "cooldown_s": 0},
        "framings": {"close": {"zoom": 1.40, "push": 0.04}, "medium": {"zoom": 1.08, "push": 0.02}},
@@ -193,3 +195,33 @@ def test_a_framing_can_put_the_face_off_centre_and_set_its_own_drift():
     assert abs(plan["drift_px_s"]) == 6 and plan["sway_px"] == 5
     assert _plan("close") == camera_plan(CAM, framing="close", face=FACE, native=(832, 480), seed=7,
                                          duration_ms=4800, width=1920, height=1080)   # unchanged without the keys
+
+
+def test_v2_3_frames_three_sizes_inside_the_sharpness_limit():
+    """The post camera frames wide, medium and close at rising zooms, none past 1.15 (E32, E36), with the face
+    placed differently in each size."""
+    fr = V23.post["camera"]["framings"]
+    assert 1 < fr["wide"]["zoom"] < fr["medium"]["zoom"] < fr["close"]["zoom"] <= 1.15
+    assert fr["medium"]["face_x"] < fr["close"]["face_x"]
+
+
+class _Prompted:
+    def render(self, still, audio, work, *, frames, seed, prompt):
+        self.prompt, self.seed = prompt, seed
+        work.mkdir(parents=True, exist_ok=True)
+        _ff("-f", "lavfi", "-i", "testsrc2=s=208x120:r=25", "-frames:v", str(frames), str(work / "frames.mp4"))
+        return work / "frames.mp4", {"wall_s": 1.0, "peaks": {}}
+
+
+def test_the_shots_direction_is_written_into_longcats_prompt_once_and_a_wide_shot_goes_to_longcat(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "CACHE", tmp_path / "cache")
+    fake = _Prompted()
+    post = {**V23.post, "width": 192, "height": 108, "preset": "ultrafast", "interpolate": None}
+    pres = P.Presenter(replace(V23, stills={}, post=post), renderers={"longcat": fake}, scorer=False,
+                       locate=lambda clip, work: {"size": [208, 120], "box": FACE, "score": 0.9})
+    shot = "The host alone. Sequence of events: from 0 to 1 second she nods."
+    rec = pres.render(still=tmp_path / "s.png", audio=tmp_path / "a.wav", out=tmp_path / "c.mp4", duration_ms=1000,
+                      framing="wide", camera="push_in", seed=4, prompt=shot)
+    assert rec["renderer"] == "longcat" and rec["seed"] == fake.seed == 4
+    assert fake.prompt.startswith("The host alone. Sequence of events: from 0 to 1 second she nods. Character acting:")
+    assert fake.prompt.count("Sequence of events") == 1 and '"' not in fake.prompt

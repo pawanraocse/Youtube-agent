@@ -57,7 +57,7 @@ def shot_seed(salt: str, episode_id: str, start_ms: int, end_ms: int, take: int 
 
 
 def start_still(cfg, framing: str, reference: Path | None) -> Path | None:
-    """The config's own start still for this framing (`stills:` in renderers/<name>.yaml, presenter-v3), a file
+    """The config's own start still for this framing (`stills:` in renderers/<name>.yaml), a file
     beside the host's reference portrait; None when the config names none, so the storyboard's still is used."""
     name = (getattr(cfg, "stills", None) or {}).get(framing)
     if name is None:
@@ -349,7 +349,7 @@ class Upscaler:
 
 class FaceLocator:
     """The face box in a raw clip's first frame (scripts/face_box.py, YuNet on the CPU, in the scorer's
-    venv, which has OpenCV), under the guard, for the post camera's framing (presenter-v2)."""
+    venv, which has OpenCV), under the guard, for the post camera's framing (`post.camera`)."""
 
     def __init__(self, cfg: dict, guard: dict, run=guarded) -> None:
         self.cfg, self.guard, self.run = cfg, guard, run

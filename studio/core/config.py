@@ -400,7 +400,7 @@ class PresenterRender:
     guard: dict
     score: dict | None
     sha: str
-    #: framing -> a start still beside the host's reference portrait (presenter-v3: one approved, already
+    #: framing -> a start still beside the host's reference portrait (one approved, already
     #: composed still per framing); a framing not named here starts from the storyboard's still.
     stills: dict = field(default_factory=dict)
 

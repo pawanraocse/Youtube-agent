@@ -6,6 +6,7 @@ existing clip keeps its seed and cache key. scripts/presenter_takes.py ranks the
 import hashlib
 import importlib.util
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -40,7 +41,7 @@ def _present(tmp_path, shot_extra):
     from studio.stages.media import _present
 
     class FakePresenter:
-        cfg = P.PresenterRender.load("presenter-v1")
+        cfg = replace(P.PresenterRender.load("presenter-v2.3"), stills={})
         VERSION, calls = "presenter-v1-test", []
 
         def render(self, *, still, audio, out, duration_ms, framing, camera, seed, prompt, reference):
@@ -137,7 +138,7 @@ def _gated(tmp_path, dirty_box=None):
     from studio.stages.media import _present
 
     class FakePresenter:
-        cfg = P.PresenterRender.load("presenter-v1")
+        cfg = replace(P.PresenterRender.load("presenter-v2.3"), stills={})
         VERSION, calls = "presenter-v1-test", []
 
         def render(self, *, still, audio, out, duration_ms, framing, camera, seed, prompt, reference):
