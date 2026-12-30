@@ -29,7 +29,11 @@ plus matching papers. Open every id in `worth_a_look` whose pipeline could touch
 a video — picture, motion, face, voice, sound, music, text-in-image detection, upscaling, editing,
 segmentation, 3D, or the agents themselves — even when no role in `roles` covers it yet. A model
 that enables something the studio cannot do today is a **new capability** candidate, not noise.
-Then read every URL in `sweep.beyond_hf` for releases, techniques and workflows the API cannot see.
+The same file's `github` holds new repositories under `sweep.github.topics` and from each lab's
+organisation in `sweep.github.orgs`, plus new releases of the runners in `sweep.github.releases`:
+open each repository that is not `nc` and could touch a role, and note a runner release that fixes
+or speeds up something the studio uses. Then read every URL in `sweep.beyond_hf` for releases,
+techniques and workflows the APIs cannot see.
 
 ## Step 1b — the labs, and models still awaiting weights
 

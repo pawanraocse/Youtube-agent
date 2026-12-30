@@ -50,8 +50,9 @@ the one thing that would most move quality, and whether a watch is overdue (> 4 
 `doctor` says why an overdue watch failed: an expired unattended sign-in is fixed by the operator with
 `claude setup-token` and `CLAUDE_CODE_OAUTH_TOKEN=<token>` in `~/.config/studio/watch.env` (chmod 600).
 Each timer run first writes `docs/architect/sweep-<date>.md` without signing in (`scripts/sweep_digest.py`:
-the models new since the last Hugging Face sweep, by role, with the sweep's flags and no judgement), so
-read the newest digest even when the agent half failed.
+the models new since the last Hugging Face sweep, by role, then new GitHub repositories and runner
+releases, with the sweep's flags and no judgement), so read the newest digest even when the agent half
+failed. Older sweep and watch reports move to `docs/archive/architect/` on each run.
 
 ### `watch [url]`
 

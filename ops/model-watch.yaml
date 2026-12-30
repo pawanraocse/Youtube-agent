@@ -39,6 +39,15 @@ sweep:                          # the generic net: scripts/hf_sweep.py reads thi
     - "https://github.com/trending/python?since=weekly"
     - "https://huggingface.co/papers/trending"
     - "https://modelscope.cn/models"                          # Alibaba's hub: some Chinese weights land here before Hugging Face
+  github:                       # scripts/hf_sweep.py reads GitHub too: code often lands before weights or a card
+    topics: [text-to-video, image-to-video, video-generation, talking-head, lip-sync, text-to-speech,
+             voice-cloning, video-super-resolution, frame-interpolation, comfyui]
+    min_stars: 50                 # a topic repo created inside new_days needs this many stars
+    per_topic: 15
+    orgs: [Wan-Video, meituan-longcat, Tencent-Hunyuan, QwenLM, bytedance, ByteDance-Seed, Lightricks,
+           black-forest-labs, FunAudioLLM, stepfun-ai, MiniMax-AI, KwaiVGI, ai4bharat, hexgrad]
+    releases: [comfyanonymous/ComfyUI, city96/ComfyUI-GGUF, meituan-longcat/LongCat-Video, Wan-Video/Wan2.2,
+               xinntao/Real-ESRGAN, heygen-com/hyperframes, hexgrad/kokoro]
 
 # Models announced or shown (hosted demos, arena ranks) whose weights are not out. The scout
 # re-checks each one every watch; when weights and a licence appear it is assessed like any

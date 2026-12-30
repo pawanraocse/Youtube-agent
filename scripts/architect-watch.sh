@@ -19,3 +19,5 @@ claude -p "/studio-architect watch" \
   --permission-mode acceptEdits \
   --allowedTools "Read,Write,Edit,Glob,Grep,Agent,WebSearch,WebFetch,Bash(python -m studio:*),Bash(python scripts/hf_sweep.py)" \
   2>&1 | tee -a "$log"
+# Keep only the newest watch report beside PROPOSALS.md; older ones go to docs/archive/architect.
+"$PY" scripts/sweep_digest.py --archive-watch 2>&1 | tee -a "$log" || true

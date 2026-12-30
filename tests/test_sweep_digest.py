@@ -68,3 +68,44 @@ def test_main_picks_the_newest_two_sweeps_and_writes_the_digest(tmp_path):
 
 def test_no_sweep_at_all_writes_nothing(tmp_path):
     assert _digest().main(tmp_path / "data", tmp_path / "docs") is None
+
+
+def test_new_github_repos_and_releases_are_listed_apart_from_hugging_face(tmp_path):
+    d = _digest()
+    old = tmp_path / "hf-sweep-2026-12-14.json"
+    old.write_text(json.dumps({"date": "2026-12-14", "models": [], "worth_a_look": [], "papers": [], "errors": [],
+                               "github": {"repos": [{"id": "a/old-repo"}], "releases": []}}))
+    new = tmp_path / "hf-sweep-2026-12-25.json"
+    repo = lambda rid, flag="ok": {"id": rid, "why": "topic:talking-head", "stars": 300, "licence": "mit",
+                                   "licence_flag": flag, "known": False, "created": "2026-12-20",
+                                   "description": "a | pipe", "url": f"https://github.com/{rid}"}
+    new.write_text(json.dumps({"date": "2026-12-25", "models": [], "worth_a_look": [], "papers": [], "errors": [],
+                               "github": {"repos": [repo("a/old-repo"), repo("b/new-repo"), repo("c/nc", "nc"),
+                                                    repo("d/farmed", "check"),
+                                                    {**repo("Lab/new-model", "check"), "why": "org:Lab"}],
+                                          "releases": [{"repo": "comfyanonymous/ComfyUI", "tag": "v0.49.0",
+                                                        "published": "2026-12-27", "url": "https://x"}]}}))
+    md = d.digest(new, old)
+    assert "## GitHub: new repositories" in md and "b/new-repo" in md
+    assert "a/old-repo" not in md and "c/nc" not in md          # seen last time; non-commercial
+    assert "d/farmed" not in md and "Lab/new-model" in md          # topic repos need a known licence; a lab's do not
+    assert "2 more new topic repositories were left out" in md
+    assert "a / pipe" in md                                     # a pipe in a description cannot break the table
+    assert "## Releases of tools the studio runs" in md and "v0.49.0" in md
+
+
+def test_older_sweep_and_watch_reports_move_to_the_archive_and_the_newest_stay(tmp_path):
+    d = _digest()
+    data, docs, archive = tmp_path / "data", tmp_path / "docs", tmp_path / "archive"
+    data.mkdir()
+    docs.mkdir()
+    for name in ("sweep-2026-12-14.md", "watch-2026-12-14.md", "watch-2026-12-25.md", "PROPOSALS.md"):
+        (docs / name).write_text(name)
+    _sweep(data / "hf-sweep-2026-12-25.json", "2026-12-25", [], [])
+    d.main(data, docs, archive)
+    assert sorted(p.name for p in docs.iterdir()) == ["PROPOSALS.md", "sweep-2026-12-25.md",
+                                                      "watch-2026-12-14.md", "watch-2026-12-25.md"]
+    assert (archive / "sweep-2026-12-14.md").read_text() == "sweep-2026-12-14.md"
+    d.archive_older(docs, archive, "watch-*.md")                # after the scout writes its report
+    assert sorted(p.name for p in docs.iterdir()) == ["PROPOSALS.md", "sweep-2026-12-25.md", "watch-2026-12-25.md"]
+    assert (archive / "watch-2026-12-14.md").exists()
