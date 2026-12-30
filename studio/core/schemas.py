@@ -351,9 +351,11 @@ class StoryboardShot(BaseModel):
     framing: Literal["establishing", "wide", "medium", "close", "insert"] = "medium"
     camera: Literal["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down",
                     "drift"] = "push_in"
-    motion: Literal["kenburns", "aivideo", "chart", "asset", "presenter", "drawn"] = Field(
+    motion: Literal["kenburns", "aivideo", "chart", "asset", "presenter", "drawn", "graphic"] = Field(
         default="kenburns", description="'presenter': the host speaks this line on camera, lip-synced. "
-        "'drawn': a cutaway drawn in code by an HTML page, no GPU; the voice carries on over it.")
+        "'drawn': a cutaway drawn in code by an HTML page, no GPU; the voice carries on over it. "
+        "'graphic': a motion-graphics shot of the motion format, drawn by Hyperframes in the channel's "
+        "approved style (LOCK 0).")
     transition: Literal["cut", "dissolve", "dip_black"] = Field(
         default="cut", description="The join into this shot. A cut is the default; a dissolve or dip "
         "is centred on the cut and never moves it, so the voice-over stays in sync.")
@@ -363,6 +365,10 @@ class StoryboardShot(BaseModel):
         default=None, description="For motion='chart': the chart, drawn from cited numbers, never generated.")
     drawn: DrawnSpec | None = Field(
         default=None, description="For motion='drawn': the page that draws the cutaway, and its params.")
+    graphic: dict | None = Field(
+        default=None, description="For motion='graphic': a MotionShot without duration_ms, aspect or "
+        "word_times, which B6 sets from the voice and the master. A still_overlay or map with no image "
+        "has this shot's prompt drawn as its still.")
     ambience: Ambience | None = Field(
         default=None, description="The sound of this shot's place; omitted, the storyboard's own ambience.")
     take: int = Field(
@@ -377,6 +383,10 @@ class StoryboardShot(BaseModel):
             raise ValueError("a chart shot must carry its chart spec")
         if self.motion == "drawn" and self.drawn is None:
             raise ValueError("a drawn shot must name its page")
+        if self.motion == "graphic":
+            if self.graphic is None:
+                raise ValueError("a graphic shot must carry its graphic spec")
+            graphic_spec(self.graphic)
         return self
 
 
@@ -526,3 +536,169 @@ class PublishPlan(BaseModel):
     """B10P, studio-publisher: what each platform's post says. Upload stays in code."""
 
     posts: dict[str, PlatformPost] = Field(min_length=1)
+
+
+RefPlatform = Literal["youtube", "instagram", "facebook", "tiktok"]
+
+
+class RefCandidate(BaseModel):
+    """One public video a `studio refs find` search turned up, with its numbers as the platform
+    showed them. A reference is studied for its style, never reused (F3)."""
+
+    platform: RefPlatform
+    url: str = Field(pattern=r"^https://", description="The public post's own page, not a media file.")
+    creator: str = Field(min_length=1)
+    views: int = Field(ge=0)
+    followers: int | None = Field(default=None, ge=0, description="The creator's followers or subscribers, if shown.")
+    likes: int | None = Field(default=None, ge=0)
+    comments: int | None = Field(default=None, ge=0)
+    duration_s: float | None = Field(default=None, gt=0)
+    published: str | None = Field(default=None, description="YYYY-MM-DD.")
+    why: str = Field(min_length=10, description="What in its style is worth studying for this channel.")
+
+
+class RefCandidates(BaseModel):
+    """`studio refs ingest`: what studio-researcher found for a channel's theme."""
+
+    theme: str = Field(min_length=1)
+    candidates: list[RefCandidate] = Field(min_length=1, max_length=12)
+
+    @model_validator(mode="after")
+    def _distinct(self) -> "RefCandidates":
+        urls = [c.url for c in self.candidates]
+        if len(set(urls)) != len(urls):
+            raise ValueError("each candidate must be a different post")
+        return self
+
+
+#: Fonts a motion style may name: OFL families recorded in licenses.yaml, with Devanagari and Latin glyphs.
+MOTION_FONTS = ("Noto Sans Devanagari",)
+#: GSAP eases a motion style may name (gsap.com/docs/v3/Eases).
+MOTION_EASES = ("none", "power1.out", "power2.out", "power3.out", "power4.out", "expo.out", "circ.out",
+                "sine.inOut", "power2.inOut", "back.out(1.7)", "back.out(3)", "elastic.out(1, 0.5)")
+#: What a judged style value must cite: the reference ids it was learned from.
+STYLE_CITED = ("type", "caption", "colours", "motion", "hook", "ending")
+
+
+class StyleRef(BaseModel):
+    """R1, studio-director: what a channel's references look like, as values the motion
+    templates read. Code measures pace, loudness and colour; this is what only eyes can say.
+    It is learned from the references, never copied out of them."""
+
+    font: Literal[MOTION_FONTS] = "Noto Sans Devanagari"
+    weight: int = Field(default=700, ge=400, le=900, description="Headline weight.")
+    type_feel: str = Field(min_length=10, description="The type in words: size, weight, spacing, how it sits.")
+    caption_place: Literal["top", "center", "lower_third", "bottom"]
+    caption_case: Literal["upper", "title", "sentence"] = Field(description="For Latin text; Devanagari has no case.")
+    words_per_cue: int = Field(ge=1, le=8)
+    highlight_word: bool = Field(description="The spoken word lights up in the accent colour.")
+    background: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+    text: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+    accent: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+    ease: Literal[MOTION_EASES]
+    enter_ms: int = Field(ge=100, le=1500, description="How long an element takes to arrive.")
+    transition: Literal["cut", "fade", "slide", "zoom", "wipe"]
+    hook: str = Field(min_length=10, description="What the first two seconds do to hold a viewer.")
+    ending: str = Field(min_length=10, description="How the references end: a question, a loop, a card.")
+    cites: dict[str, list[str]] = Field(description="For each of type, caption, colours, motion, hook and ending: "
+                                                    "the reference ids (R01...) it was learned from.")
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def _readable_and_cited(self) -> "StyleRef":
+        missing = [k for k in STYLE_CITED if not self.cites.get(k)]
+        if missing:
+            raise ValueError(f"cite the references each judgement came from: {', '.join(missing)}")
+        for name, colour in (("text", self.text), ("accent", self.accent)):
+            if contrast_ratio(colour, self.background) < 4.5:
+                raise ValueError(f"{name} {colour} on {self.background} is {contrast_ratio(colour, self.background):.2f}:1; "
+                                 "text needs at least 4.5:1 to be read on a phone")
+        return self
+
+
+def contrast_ratio(a: str, b: str) -> float:
+    """WCAG 2 contrast ratio of two #rrggbb colours."""
+    def lum(h: str) -> float:
+        def ch(v: float) -> float:
+            return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b_)
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+MOTION_TYPES = ("title", "kinetic_text", "number", "list", "chart", "compare", "quote", "still_overlay", "map")
+#: What each motion shot type must be given.
+MOTION_NEEDS = {"title": ("title",), "kinetic_text": ("text",), "number": ("value", "title"),
+                "list": ("title", "items"), "chart": ("title", "items", "values", "source"),
+                "compare": ("left_title", "left", "right_title", "right"), "quote": ("text", "source"),
+                "still_overlay": ("image",), "map": ("image", "pins")}
+
+
+class MapPin(BaseModel):
+    x: float = Field(ge=0, le=1, description="Across the image, 0 left to 1 right.")
+    y: float = Field(ge=0, le=1, description="Down the image, 0 top to 1 bottom.")
+    label: str = Field(min_length=1, max_length=40)
+
+
+class MotionShot(BaseModel):
+    """One shot of the motion format, drawn from a template in studio/render/motion/shots/.
+    Text is set as text, never parsed as HTML. Values and timings come from the storyboard."""
+
+    type: Literal[MOTION_TYPES]
+    duration_ms: int = Field(ge=800, le=20000)
+    aspect: Literal["16:9", "9:16"] = "16:9"
+    title: str | None = Field(default=None, max_length=90)
+    subtitle: str | None = Field(default=None, max_length=120)
+    text: str | None = Field(default=None, max_length=240)
+    items: list[str] = Field(default_factory=list, max_length=6)
+    values: list[float] = Field(default_factory=list, max_length=6)
+    value: float | None = None
+    from_value: float = 0
+    prefix: str = Field(default="", max_length=4)
+    suffix: str = Field(default="", max_length=12)
+    decimals: int = Field(default=0, ge=0, le=2)
+    left_title: str | None = Field(default=None, max_length=40)
+    right_title: str | None = Field(default=None, max_length=40)
+    left: list[str] = Field(default_factory=list, max_length=4)
+    right: list[str] = Field(default_factory=list, max_length=4)
+    source: str | None = Field(default=None, max_length=90, description="Shown on screen: who says so.")
+    image: str | None = Field(default=None, description="A local still (FLUX or an asset), never a reference frame.")
+    pins: list[MapPin] = Field(default_factory=list, max_length=5)
+    word_times: list[float] = Field(default_factory=list, description="kinetic_text: when each word lands, "
+                                                                      "in seconds from the shot's start.")
+
+    @model_validator(mode="after")
+    def _has_what_its_type_needs(self) -> "MotionShot":
+        missing = [f for f in MOTION_NEEDS[self.type] if getattr(self, f) in (None, [], "")]
+        if missing:
+            raise ValueError(f"a {self.type} shot needs {', '.join(missing)}")
+        if self.type == "chart" and len(self.items) != len(self.values):
+            raise ValueError("a chart needs one value per label")
+        if self.type == "list" and len(self.items) < 2:
+            raise ValueError("a list needs at least two items")
+        if self.word_times:
+            words = len((self.text or "").split())
+            if len(self.word_times) != words or self.word_times != sorted(self.word_times) \
+                    or self.word_times[-1] > self.duration_ms / 1000:
+                raise ValueError(f"word_times must be {words} rising times inside the shot")
+        return self
+
+
+#: Set by B6, never by the storyboard: the shot's length from the voice, the frame from the master,
+#: and when each word lands from the alignment.
+GRAPHIC_FILLED = ("duration_ms", "aspect", "word_times")
+
+
+def graphic_spec(graphic: dict, *, duration_ms: int = 4000, aspect: str = "16:9",
+                 word_times: list[float] | None = None) -> MotionShot:
+    """A storyboard's graphic as the MotionShot B6 renders. With no image, a still_overlay or map
+    is checked with a stand-in: B6 gives it the still drawn from the shot's prompt."""
+    set_here = sorted(k for k in GRAPHIC_FILLED if k in graphic)
+    if set_here:
+        raise ValueError(f"a graphic's {', '.join(set_here)} is set by B6 from the voice and the master, "
+                         "not by the storyboard")
+    stand_in = {"image": "still.png"} if graphic.get("type") in ("still_overlay", "map") and not graphic.get("image") else {}
+    return MotionShot.model_validate({**graphic, **stand_in, "duration_ms": duration_ms, "aspect": aspect,
+                                      **({"word_times": word_times} if word_times else {})})
+

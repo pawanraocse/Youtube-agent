@@ -21,6 +21,7 @@ You never write an artefact yourself and never open a lock yourself.
 | A feature of our own product ("invoice matching in our billing app") | `product-story` | `product` | Research reads the product repo; real screens as `asset` shots |
 | A short film idea with characters | `ai-film` | the closest pack | Every shot is Wan 2.2 video; short; GPU-hours measured |
 | A data/economics topic | `data-explainer` | `geography-economics` | Charts over narration |
+| A topic in the look of reference videos the operator likes (`--kind motion --ref <link or file>`) | `motion` | `general` | Motion graphics on the CPU. Needs `studio refs measure`, `refs study`, `refs style`, `refs sample` and the operator's `studio approve <slug> LOCK0_STYLE --as <name>` before B6; B6 stops at LOCK0 until then. A channel not in English sets `voice:` in channel.yaml (the format's narrator is English). Shorts redraw each graphic at 9:16 |
 | Any topic, explained by an AI host to camera | `presenter` | `general` | Lip-synced host shots (MuseTalk); `--kind talk` |
 
 Pick a channel slug once (`--channel ramayana`) and keep it for the series.

@@ -57,3 +57,9 @@ class PublishProvider(Protocol):
     def publish(self, video: Path, meta: dict) -> str:
         """Returns an external id, or a local path when it degraded to a folder drop."""
         ...
+
+
+@runtime_checkable
+class MotionProvider(Protocol):
+    def render(self, shot, style: dict, out: Path) -> Path: ...
+    # `shot` is a MotionShot (or its dict); `style` is style_ref.json's `judged` block, after LOCK 0.

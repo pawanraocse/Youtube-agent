@@ -1,0 +1,40 @@
+# Motion graphics in a style learned from reference videos (ROADMAP F3; docs/video-quality/15-REFERENCE-STYLE.md).
+# Every shot is a `graphic`: a template (title, kinetic text, number, list, chart, compare, quote,
+# still overlay, map) drawn by Hyperframes on the CPU in the channel's style_ref.json, which a person
+# approves once at LOCK0_STYLE after watching its 10 s sample. Only a still overlay or a map with no
+# supplied image uses the GPU, for one FLUX still each. Long video at 16:9; `studio short` draws the
+# same graphics again at 9:16 rather than cropping them.
+name: motion
+description: Motion graphics over narration, in the look and pace of the references the operator chose.
+stages: [A1, A2, A3, A4, B1, B2, B3, B4, B4S, B5, B6, B7, B8, B9, B10, B11]
+length_minutes: [3, 6]
+gpu_budget_hours: 0.1        # [LOW] up to 12 FLUX stills at ~15 s; every graphic renders on the CPU
+providers:
+  image: flux2-klein-4b
+  video: kenburns
+  motion: hyperframes
+  stock: none
+  tts: kokoro-82m
+  tts_speed: "0.95"
+  align: faster-whisper
+  music: procedural
+  narrator_voice: am_michael
+shot_vocabulary: [title, kinetic_text, number, list, chart, compare, quote, still_overlay, map]
+host_required: false
+cast_required: false
+mean_shot_seconds_max: 6.0
+still_budget: 12
+notes: >-
+  Motion format. Every storyboard shot is `motion: graphic` with a `graphic` spec; no kenburns,
+  aivideo, presenter, chart, asset or drawn shots. Choose the type from the line: a number the line
+  turns on is `number` (value, prefix, suffix); two to six parallel things are `list`; figures across
+  labels with a cited source are `chart`; two sides are `compare`; a sentence worth holding is `quote`
+  with its source; the line itself, word by word, is `kinetic_text` (its `text` is the words spoken
+  in the shot, so B6 lands each word as it is said); an opening or a section is `title`; a place is
+  `map` (pins with x and y from 0 to 1); a scene is `still_overlay`. A still_overlay or map with no
+  `image` has the shot's `prompt` drawn as its still: describe a scene with no text, numbers,
+  letters or logos, at most `still_budget` of them. Never use a frame, logo, font or sound from a
+  reference; `image` is ours (channels/<slug>/assets/), never data/references/. Never set
+  duration_ms, aspect or word_times: B6 sets them. Match the style's pace in style_ref.json
+  (`measured.shot_mean_s` and `cuts_per_min`, which LOCK 2 holds within 25%): give a long line two
+  or three shots. Text on a graphic is short: a title under 8 words, a list item under 6.

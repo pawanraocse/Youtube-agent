@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<!-- F3 motion shot, written by studio/render/motion/compose.py. Every asset is local; text is set as text. -->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "StyleFont"; src: url("assets/font.ttf"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:{{W}}px; height:{{H}}px; overflow:hidden; background:var(--bg); }
+:root { --bg:#000; --ink:#fff; --accent:#fc0; --w:700; }
+#root { width:100%; height:100%; position:relative; font-family:"StyleFont", sans-serif; color:var(--ink); }
+#shot { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:calc(var(--u) * 40px); padding:calc(var(--u) * 90px); overflow:hidden; }
+.fit { white-space:normal; text-align:center; max-width:100%; overflow-wrap:break-word; }
+.h1 { font-size:calc(var(--u) * 120px); font-weight:var(--w); line-height:1.2; }
+.h2 { font-size:calc(var(--u) * 72px); font-weight:var(--w); line-height:1.25; }
+.body { font-size:calc(var(--u) * 58px); line-height:1.35; }
+.small { font-size:calc(var(--u) * 34px); opacity:0.75; }
+.accent { color:var(--accent); }
+.bar { height:calc(var(--u) * 16px); width:0; background:var(--accent); border-radius:calc(var(--u) * 8px); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{SECONDS}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="shot" class="clip" data-start="0" data-duration="{{SECONDS}}" data-track-index="0"></div>
+</div>
+<script>
+const P = {{PARAMS}};
+const S = {{STYLE}};
+const W = {{W}}, H = {{H}}, D = {{SECONDS}}, TALL = H > W;
+const root = document.documentElement.style;
+root.setProperty("--bg", S.background); root.setProperty("--ink", S.text); root.setProperty("--accent", S.accent);
+root.setProperty("--w", String(S.weight)); root.setProperty("--u", TALL ? "1.15" : "1");   // a tall frame has room for bigger type
+const ENTER = S.enter_ms / 1000, EASE = S.ease;
+const latin = (s) => S.caption_case === "upper" ? s.toUpperCase()
+  : S.caption_case === "title" ? s.replace(/\b\w/g, (c) => c.toUpperCase()) : s;
+function el(tag, cls, text, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = latin(String(text));
+  (parent || shot).appendChild(e);
+  return e;
+}
+// Words as separate boxes, so each can move alone; the gap is a margin, because a trailing space
+// inside an inline-block collapses and the words would run together.
+function words(text, parent) {
+  return String(text).split(/\s+/).filter(Boolean).map((w) => {
+    const s = el("span", null, w, parent);
+    s.style.cssText = "display:inline-block;margin:0 0.14em;opacity:0";
+    return s;
+  });
+}
+const shot = document.getElementById("shot");
+const tl = gsap.timeline({ paused: true });
+const from = { fade:{opacity:0}, slide:{xPercent:100}, zoom:{scale:0.8, opacity:0}, wipe:{clipPath:"inset(0 100% 0 0)"} };
+const to = { fade:{opacity:1}, slide:{xPercent:0}, zoom:{scale:1, opacity:1}, wipe:{clipPath:"inset(0 0% 0 0)"} };
+if (from[S.transition]) tl.fromTo(shot, from[S.transition], Object.assign({duration:ENTER, ease:EASE}, to[S.transition]), 0);
+const fmt = (v) => P.prefix + Number(v).toLocaleString("en-IN", {minimumFractionDigits:P.decimals, maximumFractionDigits:P.decimals}) + (P.suffix ? P.suffix : "");
+{{SHOT}}
+tl.to({}, {duration:0.001}, D - 0.001);
+// Shrink any text that would overflow its box, after the font has loaded.
+function fit() {
+  for (const e of document.querySelectorAll(".fit")) {
+    let size = parseFloat(getComputedStyle(e).fontSize);
+    const box = e.parentElement.getBoundingClientRect();
+    while (size > 18 && (e.scrollWidth > box.width + 1 || e.getBoundingClientRect().height > box.height * 0.9)) {
+      size *= 0.94; e.style.fontSize = size + "px";
+    }
+  }
+  document.body.dataset.fitted = "1";
+}
+const ready = document.fonts.ready.then(fit);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+window.render = (t) => ready.then(() => { tl.seek(t, false); });
+tl.seek(0);
+</script>
+</body>
+</html>

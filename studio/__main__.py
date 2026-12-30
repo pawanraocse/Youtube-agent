@@ -103,6 +103,7 @@ MAKE_KINDS = {
     "data": ("data-explainer", "geography-economics"),   # a data or economics topic
     "talk": ("presenter", "general"),                    # an AI host explains any topic to camera
     "faceless": ("faceless", "general"),                 # a one-minute vertical story over AI stills
+    "motion": ("motion", "general"),                     # motion graphics in the style of chosen references
 }
 
 
@@ -114,12 +115,34 @@ def cmd_make(a: argparse.Namespace) -> int:
     fmt, pack = MAKE_KINDS[a.kind]
     slug = a.channel or _slug(a.idea)
     refused = _setup_channel(ROOT / "channels" / slug, a.idea, a.audience, a.motion)
+    if not refused and a.ref:
+        refused = _add_refs(slug, a.ref) if a.kind == "motion" else "--ref is for --kind motion"
     if refused:
         _emit(a, {"ok": False, "error": refused})
         return 2
     return cmd_run(argparse.Namespace(
         json=a.json, topic=a.idea, channel=slug, episode=a.episode, season=a.season,
         format=fmt, pack=pack, providers=a.providers, auto_approve=None))
+
+
+def _add_refs(slug: str, given: list[str]) -> str | None:
+    """`make --ref`: each link or file becomes a reference of the channel, once. A link already
+    registered is skipped, so re-running the same line adds nothing."""
+    from studio import refs
+    have = refs.load(slug)
+    try:
+        for ref in given:
+            is_file = Path(ref).expanduser().is_file()
+            note = f"make --ref {Path(ref).expanduser().resolve()}" if is_file else ""
+            if any((r["url"] == ref) if not is_file else (r.get("note") == note) for r in have):
+                continue
+            refs._add(argparse.Namespace(channel=slug, pick=None, note=note, media_url=None,
+                                         url=None if is_file else ref, file=ref if is_file else None), have)
+    except SystemExit as exc:
+        return str(exc)
+    finally:
+        refs._save(slug, have)
+    return None
 
 
 #: The first channel.yaml of a kids series (`studio make --audience kids`).
@@ -879,6 +902,8 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--audience", choices=AUDIENCES,
                     help="a new channel's audience; kids writes templates/channel-kids.yaml (made for kids)")
     mk.add_argument("--motion", choices=MOTIONS, help="a new channel's motion; full moves every shot")
+    mk.add_argument("--ref", action="append", default=[],
+                    help="for --kind motion: a reference video (a link or a file); repeat for each")
     mk.set_defaults(fn=cmd_make)
 
     b = sub.add_parser("brief", help="what an agent needs to do one stage")
@@ -1007,6 +1032,8 @@ def main(argv: list[str] | None = None) -> int:
 
     from studio.autopilot import register
     register(sub)
+    from studio import refs
+    refs.register(sub)
 
     a = p.parse_args(argv)
     return a.fn(a)

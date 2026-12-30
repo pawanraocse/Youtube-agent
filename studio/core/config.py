@@ -52,6 +52,8 @@ class Format:
     #: Set by a channel's `motion: full`: every picture shot moves (AI video, or a talking-head
     #: render for a line spoken on screen); B4S refuses a still with a camera move in their place.
     full_motion: bool = False
+    #: The motion format: how many graphics may have their still drawn by the image model.
+    still_budget: int | None = None
 
     @staticmethod
     def load(name: str) -> "Format":
@@ -71,6 +73,7 @@ class Format:
             caption_style=d.get("caption_style", "phrase"),
             opening_motion=d.get("opening_motion"),
             notes=d.get("notes", ""),
+            still_budget=d.get("still_budget"),
         )
 
 

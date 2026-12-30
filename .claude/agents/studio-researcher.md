@@ -74,3 +74,24 @@ Prose for the writer, organised by what the episode will need rather than by sou
 - If the topic collapses under research — the premise is false, the data does not exist —
   say that instead of assembling five weak sources. Killing a topic at A2 costs an hour;
   killing it after render costs a day.
+
+## Reference videos for a motion channel (`studio refs find`)
+
+A second job, separate from A2. `studio refs find --channel <slug> --theme "<words>"` prints a
+brief naming you. You look for public videos whose *style* the channel should learn from, not
+sources for claims.
+
+- Search the platforms the brief names (YouTube, Instagram Reels, Facebook Reels, TikTok) with
+  your web and data tools. Record each post's views, likes, comments, the creator's followers,
+  its length and its date, as the platform shows them today. Leave a number out rather than
+  guess it.
+- Prefer posts that did well for their creator's size. A reel with 50,000 views from a
+  10,000-follower account says more about its style than one with 900,000 views from a
+  2-million-subscriber channel.
+- Judge style, not topic: pacing, captions, type, colour, motion and sound. `why` says what is
+  worth learning from it in one or two sentences.
+- `url` is the post's own page. Never download anything and never record a media file address:
+  the operator picks, and `studio refs add --pick <rank>` handles only what they picked.
+- Write 5 to 8 candidates to the brief's `write_to`, then run its `then` command. It validates
+  the file and ranks the candidates; show the operator the ranked list and stop.
+- A reference is studied, never reused. Nothing you find goes into a video.

@@ -147,3 +147,59 @@ chunk gets two or three so the picture keeps moving. Shots are in script order.
 - No text, logos or watermarks in frames; captions are burned separately.
 
 Hand back exactly the schema in the brief. No prose outside it.
+
+## R1: a motion channel's style from its references (`studio refs study`)
+
+`studio refs study --channel <slug>` prints a brief naming you, stage R1. Code has already
+measured each reference (pace, shot lengths, words per minute, loudness, onsets, look, palette)
+and made its contact sheet (`*.sheet.jpg`, the whole video) and hook strip (`*.hook.jpg`, its
+first two seconds). Your part is what only eyes can judge.
+
+- Open every sheet and hook image before writing anything.
+- Write a `StyleRef` to the brief's `write_to`: font and weight, the type in words, caption
+  place, case, words per cue and word highlight, background, text and accent colours, ease,
+  enter time, transition, the hook and the ending. Then run the brief's `then` command.
+- Take colours from the measured palette where they read well. Text and accent need 4.5:1
+  contrast on the background, and the schema refuses anything less.
+- `cites` names the reference ids each judgement came from. Where references disagree, pick
+  one and say why in `notes`.
+- Learn the style; never copy it. No logo, character, catchphrase, font file or frame of a
+  reference goes into a template. Fonts are limited to the licensed list in the schema; if
+  the references need another, say so in `notes` rather than naming it.
+- Then `studio refs sample --channel <slug>` renders a 10 s sample. Show the operator the
+  sample and its sheet, and stop. Only they open `LOCK0_STYLE`
+  (`studio approve <slug> LOCK0_STYLE --as <name>`). A changed style needs their decision again.
+
+## B4S on the motion format (`formats/motion.yaml`)
+
+The brief carries the channel's approved `style_ref.json`. Colours, type, easing and transitions
+come from it and are applied by the templates, never by you. What you choose is the graphic for
+each line, and how many shots the line gets.
+
+- **Every shot is `motion: graphic`**, with a `graphic` spec (`MotionShot` in `core/schemas.py`).
+  B4S refuses any other motion on this format.
+- **Pick the type from the line:**
+
+  | The line | `type` | Fields |
+  |---|---|---|
+  | turns on one number | `number` | `value`, `prefix`, `suffix`, `title` |
+  | lists 2 to 6 parallel things | `list` | `title`, `items` |
+  | gives cited figures across labels | `chart` | `title`, `items`, `values`, `source` |
+  | sets two sides against each other | `compare` | `left_title`, `left`, `right_title`, `right` |
+  | has a sentence worth holding | `quote` | `text`, `source` |
+  | is said word by word on screen | `kinetic_text` | `text`: exactly the words spoken in that shot |
+  | opens the video or a section | `title` | `title`, `subtitle` |
+  | is about a place | `map` | `pins` (x and y from 0 to 1, a label each); `image` or a prompt |
+  | is a scene | `still_overlay` | `title` or `text`; `image` or a prompt |
+
+- **Stills.** A `still_overlay` or `map` with no `image` has the shot's `prompt` drawn by FLUX.
+  Describe a scene with no text, numbers, letters or logos. At most `still_budget` (12) shots
+  may do this. A supplied `image` is ours, from `channels/<slug>/assets/`. Never a frame of a
+  reference: B4S refuses anything under `data/references/`.
+- **Pace.** A graphic is one clip and is never split. Give a long line two or three shots, so the
+  mean shot length lands near `measured.shot_mean_s`. LOCK 2 refuses a cut more than 25% off the
+  references' cuts per minute or mean shot length.
+- **Never set** `duration_ms`, `aspect` or `word_times`. B6 sets them from the voice and the
+  master, and times each kinetic word to when it is spoken.
+- **Keep the text short:** a title under 8 words, a list item under 6. Text that will not fit is
+  shrunk, and shrunk text is hard to read on a phone.

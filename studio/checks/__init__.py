@@ -17,6 +17,7 @@ from pathlib import Path
 
 from studio.core.config import Format, PlatformSpec, licences
 from studio.core.likeness import signed_names, style_of
+from studio.render.shotplan import graphic_still
 from studio.text.normalise import to_spoken
 
 
@@ -432,7 +433,7 @@ def check_series_look(style: str, cast: list[dict], characters_dir: Path) -> lis
 
 
 #: Pictures no image model draws, so prompt rules about text and maps do not apply to them.
-CODE_OR_SUPPLIED = ("chart", "asset", "drawn")
+CODE_OR_SUPPLIED = ("chart", "asset", "drawn", "graphic")
 
 
 def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: Format,
@@ -458,10 +459,11 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
             missing = [x for x in (s.get("chart") or {}).get("source_ids", []) if x not in sources]
             if missing:
                 out.append(Finding("chart", f"storyboard shot {i} chart cites unknown sources {missing}"))
-        if s.get("motion") not in CODE_OR_SUPPLIED and (m := LETTERING.search(s.get("prompt", ""))):
+        imagined = s.get("motion") not in CODE_OR_SUPPLIED or graphic_still(s)
+        if imagined and (m := LETTERING.search(s.get("prompt", ""))):
             out.append(Finding("lettering", f"storyboard shot {i} prompt names {m.group(0)!r}: the image model "
                                             "draws it. Describe the scene with no text, numbers or dates"))
-        if s.get("motion") not in CODE_OR_SUPPLIED and (m := GEOGRAPHY.search(s.get("prompt", ""))):
+        if imagined and (m := GEOGRAPHY.search(s.get("prompt", ""))):
             out.append(Finding("geography", f"storyboard shot {i} prompt asks for {m.group(0)!r}: the image "
                                             "model draws the world's shape wrong. Show a place on the "
                                             "ground or at sea, or put the route in a chart"))
@@ -475,6 +477,21 @@ def check_storyboard(board: dict, script: list[dict], cast_ids: set[str], fmt: F
         for name in (s.get("drawn") or {}).get("inputs") or []:
             if s.get("motion") == "drawn" and page and root is not None and not ((root / page).parent / name).is_file():
                 out.append(Finding("drawn", f"storyboard shot {i} page {page!r} loads {name!r}, which does not exist"))
+        image = (s.get("graphic") or {}).get("image") if s.get("motion") == "graphic" else None
+        if image and "data/references/" in Path(image).as_posix():
+            out.append(Finding("rights", f"storyboard shot {i} shows {image!r}, a reference's media: a "
+                                         "reference is studied, never shown"))
+        elif image and root is not None and not (root / image).is_file():
+            out.append(Finding("graphic", f"storyboard shot {i} image {image!r} does not exist"))
+    if fmt.providers.get("motion"):
+        other = [i for i, s in enumerate(shots) if s.get("motion") != "graphic"]
+        if other:
+            out.append(Finding("motion", f"storyboard shot {other[0]} is {shots[other[0]].get('motion')!r}; every "
+                                         f"shot of the {fmt.name} format is a `graphic`"))
+        drawn = sum(graphic_still(s) for s in shots)
+        if fmt.still_budget is not None and drawn > fmt.still_budget:
+            out.append(Finding("budget", f"{drawn} graphics draw a still from their prompt, over the format's "
+                                         f"still budget of {fmt.still_budget}"))
     named = {cid for s in shots for cid in s.get("character_ids", [])}
     for pid in sorted(props - named):
         out.append(Finding("prop", f"prop {pid!r} is registered but no storyboard shot names it in "

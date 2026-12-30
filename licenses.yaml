@@ -122,12 +122,34 @@ allowed:
   ace-step-1.5:      {licence: MIT,               commercial: true,  verified_on: 2026-12-03, card_read: 2026-12-03,
                       card: "https://huggingface.co/ACE-Music/Ace-Step1.5",
                       note: "Card: 'License: [MIT]' and 'You can strictly use the generated music for commercial purposes.' Training data described as licensed, royalty-free and synthetic; not independently checked. Bake-off only (E52)."}
+
+  # Added 2026-12-30 for the motion format (F3, docs/video-quality/15-REFERENCE-STYLE.md). The agent
+  # read each licence on that date; a human must read it and set verified_on before a real master.
+  hyperframes:       {licence: Apache-2.0,        commercial: true,  verified_on: null, card_read: 2026-12-30,
+                      card: "https://github.com/heygen-com/hyperframes",
+                      note: "npm hyperframes 0.10.82, pinned in data/tools/hyperframes/package-lock.json. HTML to MP4 through Puppeteer and FFmpeg on the CPU. Telemetry is switched off with HYPERFRAMES_NO_TELEMETRY=1 and DO_NOT_TRACK=1 on every call. Its hosted Pro features (HeyGen models, share, reverse) are not used."}
+  gsap:              {licence: "GSAP Standard 'No Charge' License", commercial: true, verified_on: null, card_read: 2026-12-30,
+                      card: "https://gsap.com/standard-license",
+                      note: "npm gsap 3.15.0, vendored locally. Effective 2025-04-30, last modified 2025-05-30. Commercial use is free. Prohibited only in tools 'that allow users to build visual animations without code' competing with Webflow; FAQ: 'AI-generated code is not a Prohibited Use'. Our use (agent-written code rendered to our own videos) is a Permitted Use. Conditions: never ship a visual animation builder to others, never remove GSAP's notices. Not an OSI licence."}
+  noto-sans-devanagari: {licence: OFL-1.1,        commercial: true,  verified_on: null, card_read: 2026-12-30,
+                      card: "https://github.com/notofonts/devanagari/blob/main/OFL.txt",
+                      note: "OFL.txt read 2026-12-30: 'licensed under the SIL Open Font License, Version 1.1'; the font may not be sold by itself, and 'The requirement for fonts to remain under this license does not apply to any document created using the Font Software', so rendered videos are not restricted. Copied into data/tools/hyperframes/fonts/ and each motion project's assets; keep OFL.txt beside any copy we distribute."}
+  # Voice from a voice sample (F3 P3, 2026-12-30). The agent read each card on that date; nothing is downloaded or
+  # installed. A human reads the card and sets verified_on before any bake-off output is used in a video.
+  chatterbox-multilingual: {licence: MIT, commercial: true, verified_on: null, card_read: 2026-12-30,
+                      card: "https://huggingface.co/ResembleAI/chatterbox",
+                      note: "Card front matter 'license: mit'; Chatterbox Multilingual V3, 0.5B Llama backbone, 23 languages incl. Hindi and English; Hindi single-language pack ResembleAI/Chatterbox-Multilingual-hi (card 'License: mit'). Every output carries Resemble's Perth watermark. P3 first choice; bake-off not run."}
+  maya2-native:      {licence: Apache-2.0, commercial: true, verified_on: null, card_read: 2026-12-30,
+                      card: "https://huggingface.co/maya-research/maya2-native",
+                      note: "Card: weights and inference code Apache-2.0; Mimi codec and ECAPA speaker encoder come from their own repositories under their own licences, not yet read. 2.5B, ~5 GB BF16, documented single-seat loading peak ~9.2 GB plus CUDA context: over this 8 GB card without offload. 11 Indian languages + English, no watermark. P3 second choice."}
+
 forbidden:
   flux2-klein-9b: {reason: "FLUX Non-Commercial License (only the 4B klein is Apache-2.0)"}
   qwen-image-2.1: {reason: "Qwen Research License — non-commercial"}
   depth-anything-v2-large: {reason: "CC-BY-NC-4.0 (only the Small checkpoint is Apache-2.0)"}
   flux-dev:      {reason: "FLUX.1-dev Non-Commercial License"}
   xtts-v2:       {reason: "Coqui CPML — non-commercial"}
+  omnivoice:     {reason: "k2-fsa/OmniVoice card (read 2026-12-30): code Apache-2.0, but 'The pre-trained model is licensed under the CC-BY-NC' (Emilia training data). Mirrors labelled Apache-2.0 do not change that"}
   musicgen:      {reason: "Weights are CC-BY-NC"}
   hunyuanvideo:  {reason: "Tencent community licence, region-restricted"}
   musetalk-face-parse-bisenet: {reason: "Code is MIT, but the 79999_iter.pth weights are trained on CelebAMask-HQ, whose terms bar commercial use of 'any portion of derived data' (read 2026-11-21)"}

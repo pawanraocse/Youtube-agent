@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<!-- F3 LOCK 0 sample, written by studio/style.py from channels/<slug>/style_ref.json. Every asset is local. -->
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "StyleFont"; src: url("assets/font.ttf"); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:{{BG}}; }
+#root { width:100%; height:100%; position:relative; font-family:"StyleFont", sans-serif; color:{{TEXT}}; }
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:36px; }
+.hi { font-size:112px; font-weight:{{WEIGHT}}; text-align:center; max-width:1700px; line-height:1.25; }
+.hw { display:inline-block; opacity:0; }
+.en { font-size:60px; font-weight:{{WEIGHT}}; opacity:0; }
+.bar { width:0; height:18px; background:{{ACCENT}}; border-radius:9px; }
+.num { font-size:240px; font-weight:{{WEIGHT}}; color:{{ACCENT}}; }
+.label { font-size:64px; }
+#s3 { justify-content:{{PLACE}}; padding:{{PAD}}; }
+.cue { font-size:84px; font-weight:{{WEIGHT}}; background:rgba(0,0,0,0.0); padding:12px 28px; }
+.w { display:inline-block; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+  <div id="s1" class="scene clip" data-start="0" data-duration="3.6" data-track-index="0">
+    <div class="hi">{{HI}}</div>
+    <div id="en" class="en">{{EN}}</div>
+    <div id="bar" class="bar"></div>
+  </div>
+  <div id="s2" class="scene clip" data-start="3.6" data-duration="3.2" data-track-index="0">
+    <div class="label">₹ / month</div>
+    <div id="n" class="num">₹0</div>
+  </div>
+  <div id="s3" class="scene clip" data-start="6.8" data-duration="3.2" data-track-index="0">
+    <div class="cue">{{CUE}}</div>
+  </div>
+</div>
+<script>
+const EASE = "{{EASE}}", ENTER = {{ENTER}}, TRANSITION = "{{TRANSITION}}", CUE_N = {{CUE_N}}, HIGHLIGHT = {{HIGHLIGHT}};
+const tl = gsap.timeline({ paused: true });
+function enter(sel, at) {
+  const from = { fade: {opacity:0}, slide: {xPercent:100}, zoom: {scale:0.7, opacity:0},
+                 wipe: {clipPath:"inset(0 100% 0 0)"}, cut: null }[TRANSITION];
+  const to = { fade: {opacity:1}, slide: {xPercent:0}, zoom: {scale:1, opacity:1},
+               wipe: {clipPath:"inset(0 0% 0 0)"}, cut: null }[TRANSITION];
+  if (from) tl.fromTo(sel, from, Object.assign({duration:ENTER, ease:EASE}, to), at);
+}
+enter("#s1", 0);
+tl.fromTo(".hw", {y:60, opacity:0}, {y:0, opacity:1, duration:ENTER, ease:EASE, stagger:0.12}, 0.1)
+  .fromTo("#en", {y:30, opacity:0}, {y:0, opacity:1, duration:ENTER, ease:EASE}, 0.9)
+  .to("#bar", {width:820, duration:1.0, ease:EASE}, 1.3);
+enter("#s2", 3.6);
+const c = {v:0};
+tl.to(c, {v:5000, duration:2.0, ease:EASE, onUpdate:()=>{document.getElementById("n").textContent="₹"+Math.round(c.v).toLocaleString("en-IN");}}, 3.8)
+  .fromTo("#n", {scale:0.7}, {scale:1, duration:ENTER, ease:EASE}, 3.8);
+enter("#s3", 6.8);
+for (let i = 0; i < CUE_N; i++) {
+  const at = 7.0 + i * (2.6 / CUE_N);
+  if (HIGHLIGHT) tl.to("#w" + i, {color:"{{ACCENT}}", duration:0.08}, at).to("#w" + i, {color:"{{TEXT}}", duration:0.08}, at + 2.6 / CUE_N);
+  tl.fromTo("#w" + i, {scale:0.85}, {scale:1, duration:0.2, ease:EASE}, at);
+}
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

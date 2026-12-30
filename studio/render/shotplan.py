@@ -23,7 +23,15 @@ MIN_SHOT_MS = 600
 
 
 #: Motions drawn by code from a spec, never imagined by a model: one clip per planned shot.
-DRAWN_IN_CODE = ("chart", "drawn")
+DRAWN_IN_CODE = ("chart", "drawn", "graphic")
+#: The graphic types that show a picture: with no supplied image, B6 draws the shot's prompt as it.
+GRAPHIC_STILLS = ("still_overlay", "map")
+
+
+def graphic_still(shot: dict) -> bool:
+    """A graphic shot whose picture the image model draws from the shot's prompt."""
+    g = shot.get("graphic") or {}
+    return shot.get("motion") == "graphic" and g.get("type") in GRAPHIC_STILLS and not g.get("image")
 
 
 def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
@@ -66,7 +74,7 @@ def plan_shots(mean_shot_seconds_max: float, timeline: list[dict], board: dict,
                               "framing": plan.get("framing", "medium"), "camera": cam,
                               "motion": motion if k == 0 or motion != "aivideo" else "kenburns",
                               "asset": plan.get("asset"), "chart": plan.get("chart"),
-                              "drawn": plan.get("drawn"),
+                              "drawn": plan.get("drawn"), "graphic": plan.get("graphic"),
                               # V-1: the join into the planned shot; its later splits are cuts.
                               "transition": plan.get("transition", "cut") if k == 0 else "cut",
                               "ambience": plan.get("ambience") or board.get("ambience") or "none",

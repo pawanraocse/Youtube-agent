@@ -20,6 +20,7 @@ The full write-ups from November and December 2026 are in
 | Cartoon cast speaking, 16:9 | The same, drawn at 832x480 for a 1920x1080 master | `renderers/cartoon-v2-wide.yaml` | The operator saw the cropped 9:16 clips as "too zoomed" (2026-12-07) |
 | Hero shot (`aivideo`): a still that moves | Wan 2.2 I2V-A14B Q4_K_M with the Lightning LoRA, through ComfyUI | `hero_video: wan-2.2-i2v-a14b` (every format and channel) | TI2V-5B read as stills (operator, 2026-12-05) and was retired 2026-12-30 |
 | Every other shot | A camera move over a FLUX.2 [klein] 4B still: Ken Burns, or parallax from Depth-Anything-V2 | format `providers.video` | The 8 GB card: AI video is kept to a few hero shots |
+| Motion-graphics shots (F3) | Hyperframes (HTML to MP4 on the CPU), falling back to `render/drawn.py` | `formats/motion.yaml` | [video-quality/15-REFERENCE-STYLE.md](video-quality/15-REFERENCE-STYLE.md) |
 
 A renderer file's sha256 is in every clip's cache key. Any change that alters pictures goes
 in a new file, such as `cartoon-v3.yaml`, so the clips already made stay explained by the

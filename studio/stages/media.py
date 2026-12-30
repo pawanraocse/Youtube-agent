@@ -8,6 +8,7 @@ from __future__ import annotations
 import functools
 import json
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,8 +28,22 @@ from studio.render.assemble import (concat_with_silence, concat_with_transitions
                                     mux, probe)
 from studio.render.captions import caption_band_top
 from studio.render.sfx import layer, sfx_track
-from studio.render.shotplan import DRAWN_IN_CODE, compose, on_screen, plan_shots
+from studio.core.errors import GateBlocked
+from studio.core.schemas import MotionShot
+from studio.render.shotplan import DRAWN_IN_CODE, compose, graphic_still, on_screen, plan_shots
 from studio.render.verticals import cut_vertical
+
+
+def narrator_mismatch(narrator: str, chunks: list[dict], cast: dict, tts: str, language: str | None) -> str | None:
+    """The language a Kokoro narrator speaks when it is not the channel's, else None. A format's default
+    narrator speaks English; a channel in another language chooses its own by ear. Nothing to check when
+    the TTS is not Kokoro, the channel names no language, or every line has a voiced speaker."""
+    from studio.providers.kokoro import LANG_BY_PREFIX
+    spoken_in = LANG_BY_PREFIX.get(narrator[:1], "").split("-")[0]
+    narrates = any(not cast.get(c.get("speaker") or "", {}).get("voice_id") for c in chunks)
+    if tts.startswith("kokoro") and narrates and language and spoken_in and spoken_in != language.split("-")[0]:
+        return spoken_in
+    return None
 
 
 def b5_voice(ctx: Context) -> Path:
@@ -44,6 +59,11 @@ def b5_voice(ctx: Context) -> Path:
     cast = {c["id"]: c for c in ctx.register_cast()}
     host = next((c for c in cast.values() if c["role"] == "host"), None)
     narrator = (host or {}).get("voice_id") or ctx.fmt.providers.get("narrator_voice", "am_michael")
+    if spoken_in := narrator_mismatch(narrator, chunks, cast, str(ctx.fmt.providers.get("tts", "")),
+                                      ctx.policy.language):
+        raise ValueError(f"the narrator {narrator} speaks {spoken_in}, but {ctx.policy.slug} is a "
+                         f"{ctx.policy.language} channel: set `voice:` in its channel.yaml (hear them with "
+                         "`studio audition --voices hf_alpha,hf_beta,hm_omega,hm_psi`) or cast a host")
     tts, align = ctx.providers["tts"], ctx.providers["align"]
     wavs, takes, voices, revoiced = [], [], set(), []
     for i, c in enumerate(chunks):
@@ -359,7 +379,7 @@ def _stills(ctx: Context, shots: list[dict], board: dict, cast: dict, plates: di
     size = [] if (frame.width, frame.height) == (1920, 1080) else [f"{frame.width}x{frame.height}"]
     for s in shots:
         key = s["still_key"]
-        if key in stills or s["motion"] in DRAWN_IN_CODE:   # drawn, not imagined
+        if key in stills or (s["motion"] in DRAWN_IN_CODE and not graphic_still(s)):   # drawn, not imagined
             continue
         if s["motion"] == "asset":
             stills[key] = ROOT_DIR / s["asset"]
@@ -401,7 +421,7 @@ def _gate_camera(rendered: list[tuple[int, Path]], shots: list[dict], motion: di
     out = []
     for i, clip in rendered:
         s = by_idx[i]
-        if s["still_key"] not in redraw or s["motion"] == "presenter" or motion[i].startswith("aivideo:"):
+        if s["still_key"] not in redraw or s["motion"] in ("presenter", "graphic") or motion[i].startswith("aivideo:"):
             out.append((i, clip))
             continue
         path_for, make, start = redraw[s["still_key"]]
@@ -419,6 +439,55 @@ def _gate_camera(rendered: list[tuple[int, Path]], shots: list[dict], motion: di
     return out
 
 
+def _graphic_style(ctx: Context) -> dict:
+    """The channel's motion style, only once a person approved it at LOCK 0 (`studio/style.py`)."""
+    from studio import style as motion_style
+    status = motion_style.style_status(ctx.policy.slug)
+    if not status["approved"]:
+        raise GateBlocked(f"{motion_style.GATE} for {ctx.policy.slug}: {status['why']}")
+    return json.loads(Path(status["style"]).read_text(encoding="utf-8"))["judged"]
+
+
+def _frame_ms(s: dict) -> int:
+    """Whole frames between the shot's absolute edges, so per-clip rounding never accumulates:
+    after 150 shots the cuts are still on the voice's timeline."""
+    return round((round(s["end_ms"] * 30 / 1000) - round(s["start_ms"] * 30 / 1000)) * 1000 / 30)
+
+
+def _graphic_ready(ctx: Context, graphics: list[dict]) -> dict:
+    """The approved style, once the renderer exists and every graphic's length is one it can draw.
+    A graphic is never split, so a line too long for one is the storyboard's to divide."""
+    if ctx.providers.get("motion") is None:
+        raise ValueError(f"the {ctx.fmt.name} format names no motion renderer: add `motion: hyperframes` "
+                         "to its providers")
+    lo, hi = (MotionShot.model_fields["duration_ms"].metadata[i] for i in (0, 1))
+    lo, hi = lo.ge, hi.le
+    bad = [(s["idx"], _frame_ms(s)) for s in graphics if not lo <= _frame_ms(s) <= hi]
+    if bad:
+        raise ValueError("graphic shots must run " f"{lo / 1000:.1f} to {hi / 1000:.0f} s; "
+                         + ", ".join(f"shot {i} runs {ms / 1000:.2f} s" for i, ms in bad[:6])
+                         + ": give a long line another graphic in the storyboard, or join a short one to its neighbour")
+    return _graphic_style(ctx)
+
+
+def _resolve_graphic(s: dict, stills: dict[str, Path], words: list[dict] | None, ms: int, aspect: str) -> dict:
+    """A storyboard graphic made whole for its shot: the still drawn from its prompt, and for kinetic
+    text, when each word is spoken. The words are timed only when the alignment heard exactly the
+    shot's words; otherwise they are spaced evenly over the shot."""
+    g = dict(s["graphic"])
+    if graphic_still(s):
+        g["image"] = str(stills[s["still_key"]])
+    if g.get("image") and "data/references/" in Path(g["image"]).as_posix():
+        raise ValueError(f"shot {s['idx']} shows {g['image']}, a reference's media: a reference is never shown")
+    if g["type"] == "kinetic_text" and words:
+        spoken = [w for w in words if s["start_ms"] <= w["start"] * 1000 < s["end_ms"]]
+        if len(spoken) == len(g["text"].split()):
+            last = (ms - 1) / 1000          # the clip is `ms` long, rounded to whole frames
+            g["word_times"] = [min(last, max(0.0, round(w["start"] - s["start_ms"] / 1000, 3))) for w in spoken]
+    MotionShot.model_validate({**g, "duration_ms": ms, "aspect": aspect})
+    return g
+
+
 def b6_shots(ctx: Context) -> Path:
     """Shot durations fall out of the narration rather than being guessed. Stills
     are content-addressed by their prompt and references, so a crashed render
@@ -430,6 +499,9 @@ def b6_shots(ctx: Context) -> Path:
     words = ctx.read_json("alignment.json", None)
     shots = plan_shots(ctx.fmt.mean_shot_seconds_max, timeline, board, words)
     ctx.write_json("shots.json", shots)
+    # F3: everything that can refuse a graphic is checked before the GPU draws a still.
+    graphics = [s for s in shots if s["motion"] == "graphic"]
+    style = _graphic_ready(ctx, graphics) if graphics else {}
 
     image, video = ctx.providers["image"], ctx.providers["video"]
     every = _ensure_references(ctx, board.get("style", ""), [c for c in cast_list
@@ -452,9 +524,18 @@ def b6_shots(ctx: Context) -> Path:
     renderer = f"{ctx.fmt.providers.get('video', '')}/{getattr(video, 'VERSION', '')}" if ctx.providers.get("_real") else "mock"
 
     def frame_ms(s: dict) -> int:
-        # Whole frames between the shot's absolute edges, so per-clip rounding never
-        # accumulates: after 150 shots the cuts are still on the voice's timeline.
-        return round((round(s["end_ms"] * 30 / 1000) - round(s["start_ms"] * 30 / 1000)) * 1000 / 30)
+        return _frame_ms(s)
+
+    # The motion format: graphics in the channel's approved style, completed for their shot and
+    # written back, so `studio short` draws the same graphics again in portrait.
+    aspect, graphic_lock = ("9:16" if plat.height > plat.width else "16:9"), threading.Lock()
+    if graphics:
+        from studio.render.motion.compose import VERSION as graphic_version
+        for s in graphics:
+            s["graphic"] = _resolve_graphic(s, stills, words, frame_ms(s), aspect)
+        ctx.write_json("shots.json", shots)
+        ctx.write_json("graphic_style.json", style)
+        graphic_renderer = type(ctx.providers["motion"]).__name__
 
     def clip_path(s: dict) -> Path:
         # Content-addressed like the stills: a re-planned storyboard renumbers shots,
@@ -465,6 +546,10 @@ def b6_shots(ctx: Context) -> Path:
             ident = json.dumps(s["chart"], sort_keys=True)
             from studio.render.charts import VERSION as chart_version
             return ctx.path("clips", f"{hash_inputs(ident, 'chart', chart_version, frame_ms(s), plat.width, plat.height, json.dumps(plat.caption_safe_area, sort_keys=True), round(caption_band_top(plat.width, plat.height, plat.caption_safe_area)))[:16]}.mp4")
+        if s["motion"] == "graphic":
+            g = s["graphic"]
+            image = [sha256_file(ROOT_DIR / g["image"])] if g.get("image") else []
+            return ctx.path("clips", f"{hash_inputs(json.dumps(g, sort_keys=True), json.dumps(style, sort_keys=True), 'graphic', graphic_version, graphic_renderer, frame_ms(s), plat.width, plat.height, *image)[:16]}.mp4")
         if s["motion"] == "drawn":
             # The page's bytes are in the key, so an edited page is drawn again.
             # So are the bytes of every screen it loads, so a re-captured screen is drawn again.
@@ -503,6 +588,13 @@ def b6_shots(ctx: Context) -> Path:
             from studio.render.drawn import render_drawn
             render_drawn(ROOT_DIR / s["drawn"]["page"], clip, duration_ms=frame_ms(s),
                          params=s["drawn"].get("params"), width=plat.width, height=plat.height)
+        elif not clip.exists() and s["motion"] == "graphic":
+            # F3: one Hyperframes render at a time; each runs its own Chrome and peaks near 2 GB.
+            g = s["graphic"]
+            with graphic_lock:
+                ctx.providers["motion"].render(
+                    {**g, **({"image": str(ROOT_DIR / g["image"])} if g.get("image") else {}),
+                     "duration_ms": frame_ms(s), "aspect": aspect}, style, clip)
         elif gate is not None and motion[s["idx"]].startswith("aivideo:") and getattr(video, "hero", None):
             # Only Wan invents new pixels; a camera move shows the (already gated) still and no more.
             base = clip         # take 0 keeps the clip's original key; a retake's key adds the take
@@ -569,9 +661,14 @@ def b8_post(ctx: Context) -> Path:
     mixed = mix_audio(vo, Path(track["file"]) if track else None, ctx.path("mix.wav"),
                       room_tone_db=-60.0 if ctx.providers.get("_real") else None, ambience=amb)
     mux(ctx.path("picture.mp4"), mixed, ctx.path("master_clean.mp4"))
-    captioned, cues = burn_captions(ctx.path("picture.mp4"), ctx.read_json("alignment.json"),
+    # F3: a motion episode captions in its approved style, and not over words a graphic already shows.
+    look, words = ctx.read_json("graphic_style.json", None), ctx.read_json("alignment.json")
+    if look is not None:
+        from studio.render.captions import off_screen_words
+        words = off_screen_words(words, shots)
+    captioned, cues = burn_captions(ctx.path("picture.mp4"), words,
                                     ctx.path("picture_captioned.mp4"), spec=spec,
-                                    style=ctx.fmt.caption_style)
+                                    style=ctx.fmt.caption_style, look=look)
     ctx.write_json("captions.json", cues)
     if card:
         from studio.render.endcard import render_end_card

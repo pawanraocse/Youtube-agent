@@ -61,10 +61,13 @@ def crop_filter(width: int, height: int, centre: float = 0.5) -> str:
 
 
 def portrait_picture(shots: list[dict], picture: Path, out: Path, *, root_dir: Path,
-                     width: int = 1080, height: int = 1920, crop_x: dict[int, float] | None = None) -> Path:
+                     width: int = 1080, height: int = 1920, crop_x: dict[int, float] | None = None,
+                     graphic_style: dict | None = None, motion=None) -> Path:
     """The whole long cut in portrait, shot by shot, the same length as `picture`. Clips are
     content-addressed in `out.parent / "clips"`, so a second short of the episode reuses them.
-    `crop_x` moves a cropped shot's window to its subject: {shot idx: centre, 0 to 1}."""
+    `crop_x` moves a cropped shot's window to its subject: {shot idx: centre, 0 to 1}.
+    A graphic (the motion format) is drawn again at 9:16 in `graphic_style`, the style B6 drew the
+    long cut in, by `motion` (Hyperframes unless given)."""
     from studio.render.drawn import VERSION as drawn_version
     from studio.render.drawn import inputs_digest, render_drawn
     work = out.parent / "clips"
@@ -73,7 +76,19 @@ def portrait_picture(shots: list[dict], picture: Path, out: Path, *, root_dir: P
     clips = []
     for s in shots:
         ms = frame_ms(s["start_ms"], s["end_ms"])
-        if s.get("motion") == "drawn" and s.get("drawn"):
+        if s.get("motion") == "graphic" and s.get("graphic"):
+            if graphic_style is None:
+                raise ValueError(f"shot {s['idx']} is a graphic, but the episode has no graphic_style.json")
+            if motion is None:
+                from studio.providers.hyperframes import HyperframesMotion
+                motion = HyperframesMotion(root_dir / "data" / "cache" / "motion")
+            from studio.render.motion.compose import VERSION as graphic_version
+            g = s["graphic"]
+            image = {"image": str(root_dir / g["image"])} if g.get("image") else {}
+            clip = work / f"{hash_inputs(json.dumps(g, sort_keys=True), json.dumps(graphic_style, sort_keys=True), 'graphic', graphic_version, type(motion).__name__, ms, width, height, *([sha256_file(Path(image['image']))] if image else []))[:16]}.mp4"
+            if not clip.exists():
+                motion.render({**g, **image, "duration_ms": ms, "aspect": "9:16"}, graphic_style, clip)
+        elif s.get("motion") == "drawn" and s.get("drawn"):
             page = root_dir / s["drawn"]["page"]
             params = s["drawn"].get("params") or {}
             loads = inputs_digest(page, s["drawn"].get("inputs") or [])
@@ -151,15 +166,20 @@ def make_short(root: Path, chunks: list[int], *, root_dir: Path, end_card: dict 
     d.mkdir(exist_ok=True)
     shots = json.loads((root / "shots.json").read_text())
     shots = shots["shots"] if isinstance(shots, dict) else shots
+    look = json.loads((root / "graphic_style.json").read_text()) if (root / "graphic_style.json").exists() else None
     portrait = portrait_picture(shots, root / "picture.mp4", d / "portrait.mp4", root_dir=root_dir,
-                                width=spec.width, height=spec.height, crop_x=crop_x)
+                                width=spec.width, height=spec.height, crop_x=crop_x, graphic_style=look)
     cut(portrait, root / "vo_en.wav", runs, d / "picture.mp4", d / "vo.wav")
-    words = rebase_words(json.loads((root / "alignment.json").read_text()), runs)
+    words = json.loads((root / "alignment.json").read_text())
+    if look is not None:        # F3: no caption over words a kinetic graphic already shows
+        from studio.render.captions import off_screen_words
+        words = off_screen_words(words, shots)
+    words = rebase_words(words, runs)
     from studio.render.captions import _script_scale, caption_font_px
     font_px = math.ceil(caption_font_px(spec.width) * SHORT_CAPTION_SCALE * _script_scale(words)) \
         if style == "phrase" else None
     captioned, cues = burn_captions(d / "picture.mp4", words, d / "picture_captioned.mp4", spec=spec, style=style,
-                                    font_px=font_px)
+                                    font_px=font_px, look=look)
     vo, length_ms = d / "vo.wav", round(seconds * 1000)
     if end_card:
         from studio.render.endcard import render_end_card

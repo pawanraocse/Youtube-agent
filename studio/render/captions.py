@@ -131,6 +131,51 @@ def build_word_cues(words: list[dict], spec: PlatformSpec, style: str) -> list[d
     return cues
 
 
+#: The motion format's captions sit where its references put them (`style_ref.json`), measured as the
+#: fraction of the frame's height at the cue's bottom edge.
+PLACE_Y = {"top": 0.22, "center": 0.56, "lower_third": 0.8}
+
+
+def _cased(word: str, how: str) -> str:
+    return word.upper() if how == "upper" else word[:1].upper() + word[1:] if how == "title" else word
+
+
+def off_screen_words(words: list[dict], shots: list[dict]) -> list[dict]:
+    """The words a caption must carry: those not already on screen as a kinetic-text graphic."""
+    shown = [(s["start_ms"] / 1000, s["end_ms"] / 1000) for s in shots
+             if s.get("motion") == "graphic" and (s.get("graphic") or {}).get("type") == "kinetic_text"]
+    return [w for w in words if not any(a <= w["start"] < b for a, b in shown)]
+
+
+def build_style_cues(words: list[dict], spec: PlatformSpec, look: dict) -> list[dict]:
+    """The motion format's cues: `words_per_cue` words at a time, cut early at a sentence end or a
+    pause, in the style's case and place. Devanagari has no case and keeps its own."""
+    size = math.ceil(caption_font_px(spec.width) * 1.25 * _script_scale(words))
+    usable = spec.width * (1 - spec.caption_safe_area.get("left", 0.05) - spec.caption_safe_area.get("right", 0.05))
+    max_chars = max(8, int(usable / (GLYPH_WIDTH * size)))
+    y_frac = PLACE_Y.get(look["caption_place"], 1 - spec.caption_safe_area.get("bottom", 0.1) - 0.02)
+    words = [w for w in words if str(w["word"]).strip(_TRIM + " ")]
+    groups: list[list[dict]] = []
+    for i, w in enumerate(words):
+        if (not groups or len(groups[-1]) >= look["words_per_cue"] or w["start"] - words[i - 1]["end"] > MAX_GAP_S
+                or str(words[i - 1]["word"]).rstrip().endswith(SENTENCE_END)):
+            groups.append([])
+        groups[-1].append(w)
+    cues = []
+    for g in groups:
+        tokens = [_cased(str(w["word"]).strip(), look["caption_case"]) for w in g]
+        cues.append({"start": g[0]["start"], "end": g[-1]["end"], "size_px": size, "y_frac": y_frac,
+                     "lines": _two_lines(tokens, max_chars) or [" ".join(tokens)], "style": "motion",
+                     "words": [{"word": tok, "start": w["start"]} for tok, w in zip(tokens, g)]})
+    return cues
+
+
+def ass_colour(hex_colour: str) -> str:
+    """#rrggbb as ASS's &H00BBGGRR."""
+    r, g, b = hex_colour[1:3], hex_colour[3:5], hex_colour[5:7]
+    return f"&H00{b}{g}{r}".upper()
+
+
 def build_cues(words: list[dict], spec: PlatformSpec, *, font_px: int | None = None) -> list[dict]:
     """Group aligned words into cues of at most two lines inside the safe area."""
     size = font_px or math.ceil(caption_font_px(spec.width) * _script_scale(words))
@@ -188,18 +233,23 @@ def _events(c: dict, highlight: str | None) -> list[tuple[float, float, str]]:
 
 
 def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "DejaVu Sans",
-              highlight: str | None = HIGHLIGHT, style: str = "phrase") -> Path:
+              highlight: str | None = HIGHLIGHT, style: str = "phrase", look: dict | None = None) -> Path:
     size = cues[0]["size_px"] if cues else math.ceil(56 * spec.width / 1080)
     margin_v = round(spec.height * (1 - (cues[0]["y_frac"] if cues else 0.88)))
     margin_h = round(spec.width * spec.caption_safe_area.get("left", 0.05))
-    look = WORD_STYLES.get(style)
-    if look is None:
+    word_look = WORD_STYLES.get(style)
+    if look is not None:        # the motion format: the style's own text, outline and accent colours
+        fill, edge = ass_colour(look["text"]), ass_colour(look["background"])
+        highlight = rf"\c{ass_colour(look['accent'])}&" if look["highlight_word"] else None
+        line = (f"Style: Cap,{font},{size},{fill},{fill},{edge},&H80000000,"
+                f"-1,0,0,0,100,100,0,0,1,{max(3, size // 14)},0,2,{margin_h},{margin_h},{margin_v},1\n\n")
+    elif word_look is None:
         line = (f"Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
                 f"-1,0,0,0,100,100,0,0,1,{max(3, size // 18)},2,2,{margin_h},{margin_h},{margin_v},1\n\n")
     else:
         highlight = None        # one word on screen: nothing to pick out
-        line = (f"Style: Cap,{font},{size},{look['fill']},{look['fill']},{look['edge']},{look['edge']},"
-                f"-1,0,0,0,100,100,0,0,{look['border']},{look['outline']},{look['shadow']},2,"
+        line = (f"Style: Cap,{font},{size},{word_look['fill']},{word_look['fill']},{word_look['edge']},{word_look['edge']},"
+                f"-1,0,0,0,100,100,0,0,{word_look['border']},{word_look['outline']},{word_look['shadow']},2,"
                 f"{margin_h},{margin_h},{margin_v},1\n\n")
     head = (
         "[Script Info]\nScriptType: v4.00+\n"
@@ -222,14 +272,16 @@ def write_ass(cues: list[dict], spec: PlatformSpec, out: Path, *, font: str = "D
 
 def burn_captions(video: Path, words: list[dict], out: Path, *, spec: PlatformSpec,
                   font: str = "DejaVu Sans", style: str = "phrase",
-                  font_px: int | None = None) -> tuple[Path, list[dict]]:
+                  font_px: int | None = None, look: dict | None = None) -> tuple[Path, list[dict]]:
     """Burn word-timed captions into `video`. Returns the output and the cues burned,
     so the caller can run `check_captions` on exactly what reached the frame.
-    `font_px` overrides a phrase cue's size (a short reads on a phone: `render/shorts.py`)."""
+    `font_px` overrides a phrase cue's size (a short reads on a phone: `render/shorts.py`).
+    `look`, the motion format's style (`graphic_style.json`), replaces `style` with its own cues."""
     if style not in CAPTION_STYLES:
         raise ValueError(f"caption style {style!r} is unknown — choose from {', '.join(CAPTION_STYLES)}")
-    cues = build_cues(words, spec, font_px=font_px) if style == "phrase" else build_word_cues(words, spec, style)
-    ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font, style=style)
+    cues = (build_style_cues(words, spec, look) if look is not None
+            else build_cues(words, spec, font_px=font_px) if style == "phrase" else build_word_cues(words, spec, style))
+    ass = write_ass(cues, spec, out.with_suffix(".ass"), font=font, style=style, look=look)
     out.parent.mkdir(parents=True, exist_ok=True)
     # The filter argument is a path inside a filtergraph: colons and quotes must be
     # escaped, or a path with either silently loses its captions. Complex shaping (HarfBuzz)

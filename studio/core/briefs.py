@@ -260,6 +260,10 @@ def build(spec: StageSpec, *, topic: str, root: Path, fmt: Format, pack: Pack) -
              if (root / n).exists()]
     board = spec.stage is Stage.B4S_STORYBOARD
     policy = ChannelPolicy.for_episode(root)
+    # F3: the motion format's director plans to the approved style's pace and look.
+    style_ref = root.parents[1] / "style_ref.json"
+    if board and fmt.providers.get("motion") and style_ref.exists():
+        upstream["style_ref.json"] = json.loads(style_ref.read_text())
 
     return {
         "stage": spec.stage.value,

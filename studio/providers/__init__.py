@@ -49,7 +49,7 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
                 "stock": mock.MockStock(), "tts": mock.MockTTS(), "align": mock.MockAlign(),
                 "depth": mock.MockDepth(), "music": MockMusic(),
                 "lipsync": MockLipSync(), "identity": MockIdentity(),
-                "publish": mock.MockPublish(drop_dir), "_real": False, "_publish_real": False}
+                "publish": mock.MockPublish(drop_dir), "motion": _mock_motion(), "_real": False, "_publish_real": False}
 
     want = fmt.providers
     from studio.core.config import PlatformSpec
@@ -64,6 +64,7 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
               # No licensed face-embedding model is wired (DEBT-005): identity stays
               # unmeasured on a real render, which LOCK 3 reports as a finding.
               "lipsync": _lipsync(want.get("lipsync")), "identity": None,
+              "motion": _motion(want.get("motion")),
               "_real": True, "_publish_real": set_name in ("youtube", "live")}
     if presenter is not None:
         chosen["presenter"] = _presenter(presenter, chosen["lipsync"])
@@ -95,6 +96,21 @@ def social_publishers(platforms: tuple[str, ...], root: Path = ROOT / "data") ->
         from studio.providers.linkedin import LinkedInPublish
         out["linkedin"] = LinkedInPublish(root / "linkedin" / "token.json")
     return {p: v for p, v in out.items() if p in platforms}
+
+
+def _mock_motion():
+    from studio.providers.hyperframes import MockMotion
+    return MockMotion()
+
+
+def _motion(name: str | None):
+    """The motion format's renderer (F3); None for a format that names none."""
+    if name is None:
+        return None
+    if name == "hyperframes":
+        from studio.providers.hyperframes import HyperframesMotion
+        return HyperframesMotion(ROOT / "data" / "cache" / "motion")
+    raise SystemExit(f"motion provider {name!r} is not wired")
 
 
 def _lipsync(name: str | None):

@@ -8,6 +8,7 @@ rather than expensive.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from studio.checks import (Finding, check_captions, check_disclosure, check_licences, check_master,
@@ -150,6 +151,16 @@ def b4s_storyboard(ctx: Context) -> Path:
         for s in shots:
             if s["motion"] == "kenburns":
                 s["motion"] = "aivideo"
+    if ctx.fmt.providers.get("motion"):     # F3: every shot a graphic; one of each kind the walk can take
+        kinds = [{"type": "title", "title": "Mock title"}, {"type": "kinetic_text", "text": "mock words over voice"},
+                 {"type": "number", "title": "Mock figure", "value": 1200, "prefix": "₹"},
+                 {"type": "still_overlay", "title": "Mock still"},
+                 {"type": "list", "title": "Mock list", "items": ["one", "two"]}]
+        # A graphic is never split, so a long line gets two shots, as the director's would.
+        shots = [dict(s, motion="graphic", character_ids=[], graphic=kinds[(2 * i + k) % len(kinds)])
+                 for i, s in enumerate(shots) for k in range(2)]
+        return ctx.write_json("storyboard.json", {"style": "flat colour test card", "music_mood": "calm",
+                                                  "shots": shots})
     src = ctx.read_json("sources.json")[0]["id"]
     if len(shots) > 2:      # one chart and one change of place, so the walk covers both paths
         shots[2].update(motion="chart", chart={"kind": "bar", "source_ids": [src], "source_label": f"Source: {src}",
@@ -262,11 +273,23 @@ def _critic_score(ctx: Context) -> float:
     return float(critique["total"])
 
 
+def _motion_checks(ctx: Context, shots: list[dict]) -> list:
+    """F3: the motion format's pace against its references, and no frame of a reference in the cut."""
+    from studio.checks.motion import check_not_a_copy, check_style_match
+    channel, root = ctx.root.parents[1], ctx.root.parents[3]
+    style = channel / "style_ref.json"
+    refs = json.loads((channel / "references.json").read_text()) if (channel / "references.json").exists() else []
+    found = check_style_match(shots, json.loads(style.read_text())["measured"]) if style.exists() else []
+    return found + check_not_a_copy(ctx.path("picture.mp4"), [(r["id"], root / r["file"]) for r in refs if r.get("file")])
+
+
 def b7_animatic_review(ctx: Context) -> Path:
     ctx.register_cast()
     registered = ctx.store.character_ids()
     shots = ctx.read_json("shots.json")
     findings = check_picture(shots, registered, ctx.fmt)
+    if any(s.get("motion") == "graphic" for s in shots):
+        findings += _motion_checks(ctx, shots)
     risk = slideshow_risk(shots)
     review, reasons = None, []
     if ctx.policy.auto:
