@@ -1,3 +1,6 @@
+# Test fixture, not a renderer: the photographic presenter (renderers/presenter-v2.3.yaml until it was
+# retired on 2026-12-30), kept so tests exercise the presenter's start stills, post camera, takes and
+# fallback. Its S2V-14B route is gone. Nothing in a channel can name it.
 # Presenter renderers, version 2.3 (video-quality Task 10, 2026-11-28).
 #
 # presenter-v2.2 with one change: each framing's approved still has its background (wall, window and
@@ -51,7 +54,7 @@ route:
   close: longcat
   medium: longcat          # v1.1 (08-MOUTH.md §4.4)
   wide: longcat            # v2.1: the third framing size (E36)
-default: s2v               # establishing, insert and anything new
+default: longcat           # establishing, insert and anything new (S2V-14B retired 2026-12-30)
 
 # When a shot's renderer is not installed (venv, ComfyUI checkout, pinned commit or a weight
 # missing): `kenburns-musetalk` renders it the original way and records the fallback;
@@ -126,46 +129,7 @@ renderers:
       residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed,
       disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs,
       many people in the background, walking backwards
-  s2v:
-    kind: s2v
-    model: wan2.2-s2v-14b
-    licences: [wan2.2-s2v-14b-q4km, wan-wav2vec2-large-english, wan-umt5-xxl-fp8, wan-2.1-vae]
-    python: data/models/comfyui/.venv/bin/python
-    comfyui: data/models/comfyui/ComfyUI
-    commit: f99de883d5e65317c7f4a4b617b5aa7936622029
-    weights:
-      - data/models/comfyui/ComfyUI/custom_nodes/ComfyUI-GGUF
-      - data/models/comfyui/dl/unet/Wan2.2-S2V-14B-Q4_K_M.gguf
-      - data/models/comfyui/dl/audio_encoders/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors
-      - data/models/comfyui/dl/text_encoders/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
-      - data/models/comfyui/dl/vae/split_files/vae/wan_2.1_vae.safetensors
-    unet: Wan2.2-S2V-14B-Q4_K_M.gguf
-    audio_encoder: wav2vec2_large_english_fp16.safetensors
-    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
-    vae: wan_2.1_vae.safetensors
-    width: 832
-    height: 480
-    fps: 16
-    steps: 20
-    sampler: uni_pc
-    scheduler: simple
-    cfg: 6.0                 # one guidance scale: S2V's graph has no separate audio CFG
-    shift: 8.0
-    lipsync_delay_ms: 40     # 1 frame at the scorer's 25 fps; held as round(40 x 16 / 1000) = 1 native frame
-    prompt: >-
-      {shot}. The presenter speaks to the camera, making a point. Natural head movement,
-      blinking, small hand gestures, steady camera, photographic, 35mm lens, soft window light.
-    negative: >-
-      blurry, distorted face, extra fingers, deformed hands, static, frozen, text, watermark,
-      cartoon, painting, low quality
 
-# The post chain, in this order (06-PIPELINE.md §4 has each step's measured effect):
-#   lip-sync delay (first frame held, at the renderer's own rate) -> denoise -> frame rate to 30
-#   -> scale to the master -> exact shot length, H.264 yuv420p, no audio.
-# Each value is the exact FFmpeg filter; null skips the step. `interpolate: rife` uses RIFE 4.25
-# (scripts/rife_run.py); an FFmpeg filter such as
-#   minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1
-# works too, but tore moving hands into blocks where RIFE kept them whole (06-PIPELINE.md §4.3).
 post:
   denoise: hqdn3d=4:3:6:6
   interpolate: rife

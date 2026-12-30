@@ -384,6 +384,8 @@ class ChannelPolicy:
 
 #: What a presenter shot gets when its renderer is not installed, when the config allows it.
 PRESENTER_FALLBACKS = ("kenburns-musetalk",)
+#: The talking-head graphs the presenter can build (studio/providers/presenter.py GRAPHS).
+RENDERER_KINDS = ("longcat",)
 
 
 @dataclass(frozen=True)
@@ -411,18 +413,23 @@ class PresenterRender:
         return self.route.get(framing, self.default)
 
     @staticmethod
-    def load(name: str) -> "PresenterRender":
-        path = ROOT / "renderers" / f"{name}.yaml"
+    def load(name: str | Path) -> "PresenterRender":
+        """A renderer by name from renderers/, or a renderer file by path (the tests' fixtures)."""
+        path = Path(name) if str(name).endswith(".yaml") else ROOT / "renderers" / f"{name}.yaml"
         d = _load(path)
         renderers = d.get("renderers") or {}
         unknown = sorted({*d.get("route", {}).values(), d.get("default")} - set(renderers))
         if unknown:
             raise ValueError(f"{path.name}: routes to renderers it does not define: {unknown}")
+        retired = sorted(k for r in renderers.values() if (k := (r or {}).get("kind")) and k not in RENDERER_KINDS)
+        if retired:
+            raise ValueError(f"{path.name}: renderer kinds {retired} are not built (only {RENDERER_KINDS}; "
+                             "S2V-14B was retired on 2026-12-30)")
         fallback = d.get("fallback")
         if fallback is not None and fallback not in PRESENTER_FALLBACKS:
             raise ValueError(f"{path.name}: fallback must be null or one of {PRESENTER_FALLBACKS}, got {fallback!r}")
-        return PresenterRender(name=name, route=dict(d.get("route", {})), default=d["default"],
-                               fallback=fallback, seed_salt=str(d.get("seed_salt", name)),
+        return PresenterRender(name=path.stem, route=dict(d.get("route", {})), default=d["default"],
+                               fallback=fallback, seed_salt=str(d.get("seed_salt", path.stem)),
                                renderers=renderers, post=d["post"], guard=d["guard"], score=d.get("score"),
                                sha=hashlib.sha256(path.read_bytes()).hexdigest(), stills=dict(d.get("stills") or {}))
 

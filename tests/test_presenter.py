@@ -16,7 +16,9 @@ from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PresenterRende
 from studio.providers import presenter as P
 from studio.render.presenter_post import finish, hold_frames, native_frames, post_filter
 
-CFG = replace(PresenterRender.load("presenter-v2.3"), stills={})   # the start stills are tested on their own
+FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "presenter-photographic.yaml"
+
+CFG = replace(PresenterRender.load(FIXTURE), stills={})   # the start stills are tested on their own
 SMALL = {**CFG.post, "width": 64, "height": 64, "upscale": None, "preset": "ultrafast"}
 MINTERPOLATE = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -47,15 +49,14 @@ def _lumas(path: Path) -> list[int]:
 
 # -- routing, config, seeds -------------------------------------------------------
 
-def test_the_three_framing_sizes_go_to_longcat_and_every_other_framing_to_s2v():
-    assert {CFG.renderer_for(f) for f in ("close", "medium", "wide")} == {"longcat"}
-    assert {CFG.renderer_for(f) for f in ("establishing", "insert", "new")} == {"s2v"}
+def test_every_framing_goes_to_longcat():
+    assert {CFG.renderer_for(f) for f in ("close", "medium", "wide", "establishing", "insert", "new")} == {"longcat"}
 
 
 def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_render(tmp_path, monkeypatch):
     import hashlib
     import studio.core.config as config
-    assert CFG.sha == hashlib.sha256((ROOT / "renderers" / "presenter-v2.3.yaml").read_bytes()).hexdigest()
+    assert CFG.sha == hashlib.sha256(FIXTURE.read_bytes()).hexdigest() and CFG.name == "presenter-photographic"
     (tmp_path / "renderers").mkdir()
     monkeypatch.setattr(config, "ROOT", tmp_path)
     (tmp_path / "renderers" / "bad.yaml").write_text(
@@ -65,6 +66,10 @@ def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_rend
     (tmp_path / "renderers" / "bad.yaml").write_text(
         "default: s2v\nfallback: parallax\nrenderers: {s2v: {}}\npost: {}\nguard: {}\n")
     with pytest.raises(ValueError, match="fallback"):
+        PresenterRender.load("bad")
+    (tmp_path / "renderers" / "bad.yaml").write_text(
+        "default: s2v\nrenderers: {s2v: {kind: s2v}}\npost: {}\nguard: {}\n")
+    with pytest.raises(ValueError, match="retired"):                # S2V-14B is gone: refused at load
         PresenterRender.load("bad")
 
 
@@ -96,16 +101,6 @@ def test_longcat_graph_takes_its_settings_from_the_config_and_seeds_each_segment
     with pytest.raises(ValueError, match="Split the shot"):
         P.longcat_graph(r, image="s.png", audio="a.wav", frames=174, seed=7, cond=tmp_path, prefix="x")
 
-
-def test_s2v_graph_takes_its_settings_from_the_config_and_makes_4k_plus_1_frames(tmp_path):
-    g = P.s2v_graph(CFG.renderers["s2v"], image="s.png", audio="a.wav", frames=78, seed=11, cond=tmp_path, prefix="x")
-    k = g["12"]["inputs"]
-    assert (k["seed"], k["steps"], k["cfg"], k["sampler_name"]) == (11, 20, 6.0, "uni_pc")
-    assert g["11"]["inputs"]["shift"] == 8.0 and g["10"]["inputs"]["length"] == 81
-    assert [P.s2v_length(n) for n in (77, 78, 81, 82)] == [77, 81, 81, 85]
-
-
-# -- post chain ----------------------------------------------------------------
 
 def test_the_lipsync_delay_is_whole_frames_held_at_the_renderers_rate():
     assert hold_frames(80, 25) == 2 and hold_frames(40, 16) == 1 and hold_frames(0, 25) == 0
@@ -167,8 +162,8 @@ def test_the_renderer_encodes_once_per_prompt_then_renders_under_the_guard(tmp_p
     monkeypatch.setattr(P, "CACHE", tmp_path / "cache")
     for d in ("venv", "comfy"):
         (tmp_path / d).mkdir()
-    r = {**CFG.renderers["s2v"], "python": str(tmp_path / "venv"), "comfyui": str(tmp_path / "comfy"),
-         "weights": [], "commit": None}
+    r = {**CFG.renderers["longcat"], "python": str(tmp_path / "venv"), "comfyui": str(tmp_path / "comfy"),
+         "weights": [], "commit": None, "fps": 16}
     calls = []
 
     def run(argv, *, cwd, log_dir, name, guard, cooldown_s):
@@ -188,12 +183,12 @@ def test_the_renderer_encodes_once_per_prompt_then_renders_under_the_guard(tmp_p
     still, audio = tmp_path / "s.png", tmp_path / "a.wav"
     _ff("-f", "lavfi", "-i", "testsrc2=s=64x48", "-frames:v", "1", str(still))
     _ff("-f", "lavfi", "-i", "sine=d=1", str(audio))
-    ren = P.ComfyRenderer("s2v", r, CFG.guard, run=run)
+    ren = P.ComfyRenderer("longcat", r, CFG.guard, run=run)
     raw, info = ren.render(still, audio, tmp_path / "w1", frames=17, seed=3, prompt="p")
-    assert calls == [("s2v-encode", 300), ("s2v-render", P.FOLLOW_ON_COOLDOWN_S)]
+    assert calls == [("longcat-encode", 300), ("longcat-render", P.FOLLOW_ON_COOLDOWN_S)]
     assert _probe(raw)["video"]["r_frame_rate"] == "16/1" and info["frames_generated"] == 21
     ren.render(still, audio, tmp_path / "w2", frames=17, seed=3, prompt="p")      # same prompt: cached
-    assert calls[-1] == ("s2v-render", 300) and len(calls) == 3
+    assert calls[-1] == ("longcat-render", 300) and len(calls) == 3
     ren.render(still, audio, tmp_path / "w2", frames=17, seed=3, prompt="p")      # resumed: no run
     assert len(calls) == 3
 
@@ -274,7 +269,7 @@ def test_a_rendered_shot_is_finished_scored_and_recorded(tmp_path, monkeypatch):
         return {"lipsync": {"confidence": 0.9, "offset_ms": 0}, "identity": {"cosine_mean": 0.8}}
 
     fake = Fake()
-    pres = P.Presenter(_cfg(None), renderers={"longcat": fake, "s2v": fake}, scorer=scorer, retime=_retime)
+    pres = P.Presenter(_cfg(None), renderers={"longcat": fake}, scorer=scorer, retime=_retime)
     rec = pres.render(still=tmp_path / "s.png", audio=tmp_path / "a.wav", out=tmp_path / "c.mp4",
                       duration_ms=1000, framing="close", camera="push_in", seed=9, prompt="by the map.")
     assert fake.args[0] == 25 and fake.args[1] == 9 and fake.args[2].startswith("by the map. Character acting")
@@ -288,7 +283,7 @@ def test_a_rendered_shot_is_finished_scored_and_recorded(tmp_path, monkeypatch):
 
 def test_every_presenter_weight_reaches_the_licence_check():
     names = set(P.Presenter(CFG, renderers={}, scorer=False).licences().values())
-    assert {"longcat-video-avatar-1.6", "wan2.2-s2v-14b-q4km", "wan-2.1-vae", "rife-4.25"} <= names
+    assert {"longcat-video-avatar-1.6", "wan-2.1-vae", "rife-4.25"} <= names
     from studio.core.config import licences
     assert names <= set(licences()["allowed"])
 

@@ -62,7 +62,7 @@ roles:
     metrics: "SFace identity vs portrait, text gate (no lettering), operator R/I scores"
     sources: ["huggingface.co/black-forest-labs", "huggingface.co/Qwen", "huggingface.co/models?pipeline_tag=text-to-image&sort=trending"]
   presenter:
-    current: "longcat-video-avatar-1.6 on every framing (renderers/presenter-v2.3.yaml); fallback kenburns-musetalk"
+    current: "longcat-video-avatar-1.6, cartoon cast only (renderers/cartoon-v2*.yaml); the photographic presenter (presenter-v2.3, S2V-14B) was retired 2026-12-30"
     config: "channel.yaml `presenter_render: presenter-vN`"
     metrics: "scripts/video_quality_score.py floors in docs/archive/video-quality/01-REFERENCE.md (SyncNet, identity, yaw, gestures, mouth_detail, sharpness)"
     sources: ["huggingface.co/meituan-longcat", "github.com/MeiGen-AI", "huggingface.co/models?other=talking-head&sort=trending", "github.com/comfyanonymous/ComfyUI/pulls"]
@@ -104,6 +104,7 @@ roles:
     sources: ["docs.anthropic.com/en/release-notes", "github.com/anthropics/claude-code/releases"]
 
 ruled_out:                                  # measured or disqualified — never re-propose without new evidence
+  - {name: "wan2.2-s2v-14b, wan2.2-s2v", why: "the photographic presenter's second model; the operator dropped the photographic presenter on 2026-12-30 and its weights were deleted. Re-propose only for a new photographic channel"}
   - {name: wan-2.2-5b-ti2v, why: "49 frames stretched over each shot read as stills to the operator (2026-12-05); replaced by wan-2.2-i2v-a14b and its weights deleted 2026-12-30"}
   - {name: ltx-2.5-a2v, why: "SyncNet 0.043–0.522, identity < 0.70, face sharpness 47–52 (05-SELECTION.md)"}
   - {name: musetalk-over-generated-motion, why: "identity < 0.70, hurts face sharpness (05-SELECTION.md)"}

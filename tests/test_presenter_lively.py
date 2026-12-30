@@ -16,7 +16,9 @@ from studio.core.config import PresenterRender
 from studio.providers import presenter as P
 from studio.render.presenter_post import camera_filter, camera_plan, finish, post_filter
 
-V23 = PresenterRender.load("presenter-v2.3")
+FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "presenter-photographic.yaml"
+
+V23 = PresenterRender.load(FIXTURE)
 # The camera-less chain: v2.3 without its post camera or start stills, so each test adds only what it checks.
 CFG = replace(V23, stills={}, post={k: v for k, v in V23.post.items() if k != "camera"})
 CAM = {"face_y": 0.40, "drift_px_s": 12, "sway_px": 3, "sway_hz": [0.23, 0.31], "upscale": 2,
@@ -129,7 +131,7 @@ def test_the_presenter_finds_the_face_and_records_the_camera(tmp_path, monkeypat
         return {"size": [208, 120], "box": FACE, "score": 0.9}
 
     post = {**CFG.post, "width": 192, "height": 108, "preset": "ultrafast", "interpolate": None, "camera": CAM}
-    pres = P.Presenter(replace(CFG, post=post), renderers={"longcat": Fake(), "s2v": Fake()}, scorer=False,
+    pres = P.Presenter(replace(CFG, post=post), renderers={"longcat": Fake()}, scorer=False,
                        locate=locate)
     rec = pres.render(still=tmp_path / "s.png", audio=tmp_path / "a.wav", out=tmp_path / "c.mp4",
                       duration_ms=1000, framing="close", camera="push_in", seed=9, prompt="x")
@@ -169,20 +171,6 @@ def test_face_box_takes_the_largest_face():
     rows = [[10, 10, 20, 20] + [0] * 10 + [0.7], [50, 40, 60, 80] + [0] * 10 + [0.95]]
     assert fb.largest(rows) == ([50.0, 40.0, 60.0, 80.0], 0.95)
     assert fb.largest(None) is None and fb.largest([]) is None
-
-
-def test_the_validation_driver_takes_one_prompt_per_shot_or_the_default(tmp_path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("pv", Path(__file__).parents[1] / "scripts" / "presenter_validate.py")
-    pv = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(pv)
-    assert pv.shot_prompts(None, 2) == [pv.PROMPT, pv.PROMPT]
-    f = tmp_path / "p.json"
-    f.write_text(json.dumps(["a. Sequence of events: …", "b"]))
-    assert pv.shot_prompts(f, 2) == ["a. Sequence of events: …", "b"]
-    with pytest.raises(SystemExit, match="3 non-empty prompts"):
-        pv.shot_prompts(f, 3)
-
 
 
 def test_a_framing_can_put_the_face_off_centre_and_set_its_own_drift():

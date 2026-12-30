@@ -13,9 +13,8 @@ The full write-ups from November and December 2026 are in
 
 | Shot | Renderer | Config | Chosen by |
 |---|---|---|---|
-| Photographic presenter, close / medium / wide | LongCat-Video-Avatar 1.6, 832x480 at 25 fps, then RIFE to 30 fps, a post camera and a lanczos resize to 1920x1080 | `renderers/presenter-v2.3.yaml` | 05-SELECTION §7 (LongCat over S2V on head yaw, identity and cost); 10-LIVELY §10 (three framing sizes on LongCat) |
-| Photographic presenter, establishing / insert | Wan 2.2 S2V-14B Q4_K_M | the same file | 05-SELECTION §7, the fallback model |
-| Presenter shot whose renderer is not installed | Ken Burns still plus a MuseTalk 1.5 mouth (`fallback: kenburns-musetalk`) | the same file | 06-PIPELINE |
+| Presenter shot whose renderer is not installed | Ken Burns still plus a MuseTalk 1.5 mouth (`fallback: kenburns-musetalk`) | `fallback: kenburns-musetalk` in a renderer file (the cartoon renderers set none) | 06-PIPELINE |
+| Photographic presenter (LongCat close/medium/wide, S2V-14B for other framings) | **Retired 2026-12-30** by the operator with its S2V weights. Its config is now the test fixture `tests/fixtures/presenter-photographic.yaml` | was `renderers/presenter-v2.3.yaml` | 05-SELECTION §7, 10-LIVELY §10 |
 | Cartoon cast speaking, 9:16 | LongCat 1.6 at 480x832, then RIFE, then Real-ESRGAN general-x4v3 to 1080x1920 | `renderers/cartoon-v2.yaml` | E55 (LongCat moves a cartoon mouth with the line), E56 (6.7x the sharpness of lanczos) |
 | Cartoon cast speaking, 16:9 | The same, drawn at 832x480 for a 1920x1080 master | `renderers/cartoon-v2-wide.yaml` | The operator saw the cropped 9:16 clips as "too zoomed" (2026-12-07) |
 | Hero shot (`aivideo`): a still that moves | Wan 2.2 I2V-A14B Q4_K_M with the Lightning LoRA, through ComfyUI | `hero_video: wan-2.2-i2v-a14b` (every format and channel) | TI2V-5B read as stills (operator, 2026-12-05) and was retired 2026-12-30 |

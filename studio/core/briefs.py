@@ -440,8 +440,8 @@ def full_motion_findings(board: dict, channel: ChannelPolicy) -> list[Finding]:
     if not talking:
         return []
     return [Finding("motion", f"storyboard shot {talking[0]} is spoken on screen, but this `motion: full` channel "
-                              "names no `presenter_render` in channel.yaml (cartoon-v2 for an animated cast, "
-                              "presenter-v2.3 for a photographic one) — without it the line is a still with a "
+                              "names no `presenter_render` in channel.yaml (cartoon-v2 for 9:16, "
+                              "cartoon-v2-wide for 16:9) — without it the line is a still with a "
                               "lip-synced mouth")]
 
 

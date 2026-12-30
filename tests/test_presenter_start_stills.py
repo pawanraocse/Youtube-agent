@@ -14,12 +14,14 @@ from studio.core.config import PresenterRender
 from studio.providers import presenter as P
 from tests.test_presenter import _episode, _mocks, _numbered
 
+FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "presenter-photographic.yaml"
+
 STILLS = {"wide": "still-wide-aaaaaaaaaaaa.png", "medium": "still-medium-bbbbbbbbbbbb.png",
           "close": "still-close-cccccccccccc.png"}
 
 
 def _with_stills():
-    return replace(PresenterRender.load("presenter-v2.3"), name="presenter-test", sha="0" * 64, stills=STILLS)
+    return replace(PresenterRender.load(FIXTURE), name="presenter-test", sha="0" * 64, stills=STILLS)
 
 
 def test_start_still_is_found_beside_the_portrait_or_stops_the_shot(tmp_path):
@@ -73,7 +75,7 @@ def _key(still_bytes, audio_sha, cfg):
 def test_without_stills_the_storyboard_still_is_used_and_a_start_still_keys_its_own_clip(tmp_path):
     """No stills: the storyboard's still and the key formula before Task 9.6. With stills: the close still beside the
     portrait, keyed by that still's own sha256 and its config's version, so no such clip shares a key with the other."""
-    plain, cfg = replace(PresenterRender.load("presenter-v2.3"), stills={}), _with_stills()
+    plain, cfg = replace(PresenterRender.load(FIXTURE), stills={}), _with_stills()
     assert all(P.start_still(plain, f, tmp_path / "ref.png") is None for f in ("wide", "medium", "close"))
     (still0, name0), board, _, audio_sha = _present(tmp_path / "a", plain)
     assert still0 == board and name0 == f"{_key(b'board', audio_sha, plain)}.mp4"
@@ -91,7 +93,7 @@ def test_v2_3_starts_from_the_approved_stills_with_their_backgrounds_blurred():
     """2026-11-28: B7E read the wall map's invented lettering behind the host in every host shot. v2.3
     starts each framing from an approved still with its background blurred; each must be attested."""
     host = HOST
-    v23 = PresenterRender.load("presenter-v2.3")
+    v23 = PresenterRender.load(FIXTURE)
     assert set(v23.stills) == {"wide", "medium", "close"}
     attested = {v["ref"] for v in json.loads((host / "likeness.json").read_text()).values()}
     for framing, name in v23.stills.items():

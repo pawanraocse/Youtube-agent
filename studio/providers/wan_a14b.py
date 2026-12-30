@@ -47,7 +47,7 @@ CACHE = ROOT / "data" / "cache" / "wan-a14b"
 #: step ending, with 45-50 C as the idle floor after the full 300 s (measured 2026-12-06).
 GUARD = {"memory_max": "17G", "swap_max": "1G", "kill_below_mib": 2500, "cooldown_s": 300,
          "between_s": 120, "cool_to_c": 50, "cooldown_min_s": 30}
-#: RIFE 4.25 as the presenter post chain runs it (renderers/presenter-v2.3.yaml, post.rife).
+#: RIFE 4.25 as the cartoon post chain runs it (renderers/cartoon-v2.yaml, post.rife).
 RIFE = {"python": "data/models/musetalk/.venv/bin/python", "root": "data/models/rife",
         "script": "scripts/rife_run.py", "cooldown_s": 10}
 #: Real-ESRGAN upscales a channel may opt its A14B clips into (`hero_upscale`), as cartoon-v2's

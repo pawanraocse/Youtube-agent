@@ -148,10 +148,9 @@ def _add_refs(slug: str, given: list[str]) -> str | None:
 #: The first channel.yaml of a kids series (`studio make --audience kids`).
 KIDS_TEMPLATE = CONFIG_ROOT / "templates" / "channel-kids.yaml"
 #: Full motion on a channel that is not a kids one: the renderers that move every shot. The talking-head
-#: renderer depends on the look (cartoon-v2-wide for a cartoon cast, presenter-v2.3 for a photographic
-#: one), so the operator names it.
+#: renderer depends on the frame (cartoon-v2-wide for 16:9, cartoon-v2 for 9:16), so the operator names it.
 FULL_MOTION_KEYS = ("hero_video: wan-2.2-i2v-a14b\nhero_upscale: realesr-general-x4v3\n"
-                    "# presenter_render: cartoon-v2-wide   # or presenter-v2.3; B4S refuses a presenter shot without one\n")
+                    "# presenter_render: cartoon-v2-wide   # or cartoon-v2 for 9:16; B4S refuses a presenter shot without one\n")
 
 
 def _setup_channel(channel: Path, idea: str, audience: str | None, motion: str | None) -> str | None:

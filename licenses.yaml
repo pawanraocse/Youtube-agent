@@ -64,13 +64,6 @@ allowed:
   longcat-whisper-large-v3: {licence: Apache-2.0, commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/openai/whisper-large-v3",
                       checkpoint: "Comfy-Org/LongCat-Video-Avatar@440839e1 whisper_large_v3_encoder_fp16"}
-  wan2.2-s2v-14b-q4km: {licence: Apache-2.0,      commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-21,
-                      card: "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B",
-                      checkpoint: "QuantStack/Wan2.2-S2V-14B-GGUF@f3e3bb57 Wan2.2-S2V-14B-Q4_K_M.gguf (apache-2.0)"}
-  wan-wav2vec2-large-english: {licence: Apache-2.0, commercial: true, verified_on: 2026-11-28, card_read: 2026-11-22,
-                      card: "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-english",
-                      checkpoint: "Comfy-Org/Wan_2.2_ComfyUI_Repackaged@5df3a4a3 wav2vec2_large_english_fp16 (apache-2.0)",
-                      note: "S2V's audio encoder. Fine-tuned on Common Voice English (CC0); the agent did not read the XLSR-53 pre-training sets' terms."}
   wan-umt5-xxl-fp8:  {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-28, card_read: 2026-11-22,
                       card: "https://huggingface.co/google/umt5-xxl",
                       checkpoint: "Comfy-Org/Wan_2.2_ComfyUI_Repackaged@5df3a4a3 umt5_xxl_fp8_e4m3fn_scaled (apache-2.0)"}

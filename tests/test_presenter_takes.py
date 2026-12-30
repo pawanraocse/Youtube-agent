@@ -15,6 +15,8 @@ from studio.core.cas import hash_inputs
 from studio.providers import presenter as P
 from tests.test_presenter import _episode, _mocks, _numbered
 
+FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "presenter-photographic.yaml"
+
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 
 
@@ -41,7 +43,7 @@ def _present(tmp_path, shot_extra):
     from studio.stages.media import _present
 
     class FakePresenter:
-        cfg = replace(P.PresenterRender.load("presenter-v2.3"), stills={})
+        cfg = replace(P.PresenterRender.load(FIXTURE), stills={})
         VERSION, calls = "presenter-v1-test", []
 
         def render(self, *, still, audio, out, duration_ms, framing, camera, seed, prompt, reference):
@@ -78,15 +80,6 @@ def test_another_take_renders_the_same_shot_with_a_new_seed_into_a_new_clip(tmp_
     (seed1, name1), rec1 = _present(tmp_path / "b", {"take": 1})
     assert seed1 == P.shot_seed("presenter-v1", "ch-EP01", 1500, 3000, 1) != seed
     assert name1 != name and rec1["take"] == 1 and rec1["seed"] == seed1
-
-
-def test_presenter_validate_reads_one_take_per_shot():
-    pv = _script("presenter_validate")
-    assert pv.shot_takes(None, 2) == [0, 0]
-    assert pv.shot_takes("0,2", 2) == [0, 2]
-    for bad in ("1", "1,-1"):
-        with pytest.raises(SystemExit):
-            pv.shot_takes(bad, 2)
 
 
 def _score(**over):
@@ -138,7 +131,7 @@ def _gated(tmp_path, dirty_box=None):
     from studio.stages.media import _present
 
     class FakePresenter:
-        cfg = replace(P.PresenterRender.load("presenter-v2.3"), stills={})
+        cfg = replace(P.PresenterRender.load(FIXTURE), stills={})
         VERSION, calls = "presenter-v1-test", []
 
         def render(self, *, still, audio, out, duration_ms, framing, camera, seed, prompt, reference):

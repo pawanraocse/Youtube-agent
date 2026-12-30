@@ -1,9 +1,9 @@
 """Presenter shots rendered by a talking-head model (video-quality Task 6).
 
-The storyboard's framing picks the model, by the channel's `renderers/<name>.yaml`: a close-up
-goes to LongCat-Video-Avatar 1.6 (face acting, lip-sync and identity), anything wider to
-Wan2.2-S2V-14B (hand gestures). Both were chosen by measurement (docs/archive/video-quality/
-05-SELECTION.md); 06-PIPELINE.md describes this module.
+The storyboard's framing picks the model, by the channel's `renderers/<name>.yaml`. Every renderer
+in use routes to LongCat-Video-Avatar 1.6 (chosen by measurement, docs/archive/video-quality/
+05-SELECTION.md; 06-PIPELINE.md describes this module). Wan2.2-S2V-14B, the photographic
+presenter's second model, was retired on 2026-12-30 with presenter-v2.3.
 
 Each model runs in its own venv and ComfyUI checkout under the gitignored `data/models/`, as a
 subprocess under `scripts/run_capped.sh` (memory cap, MemAvailable watchdog, nvidia-smi log,
@@ -73,11 +73,6 @@ def start_still(cfg, framing: str, reference: Path | None) -> Path | None:
 def longcat_segments(frames: int, segment: int, overlap: int) -> int:
     """Segments LongCat needs: one of `segment` frames, then continuations adding segment - overlap."""
     return 1 if frames <= segment else 1 + -(-(frames - segment) // (segment - overlap))
-
-
-def s2v_length(frames: int) -> int:
-    """The Wan VAE takes 4k+1 frames."""
-    return ((max(frames, 2) - 2) // 4 + 1) * 4 + 1
 
 
 def encode_graph(r: dict, prompt: str, cond: Path) -> dict:
@@ -153,31 +148,7 @@ def longcat_graph(r: dict, *, image: str, audio: str, frames: int, seed: int, co
     return wf
 
 
-def s2v_graph(r: dict, *, image: str, audio: str, frames: int, seed: int, cond: Path, prefix: str) -> dict:
-    """The E2 graph (data/models/comfyui/spike/s2v-workflow.json) with the text encode taken out."""
-    return {
-        "1": {"class_type": "UnetLoaderGGUF", "inputs": {"unet_name": r["unet"]}},
-        "3": {"class_type": "VAELoader", "inputs": {"vae_name": r["vae"]}},
-        "4": {"class_type": "AudioEncoderLoader", "inputs": {"audio_encoder_name": r["audio_encoder"]}},
-        "5": {"class_type": "LoadAudio", "inputs": {"audio": audio}},
-        "6": {"class_type": "AudioEncoderEncode", "inputs": {"audio_encoder": ["4", 0], "audio": ["5", 0]}},
-        "7": {"class_type": "LoadImage", "inputs": {"image": image}},
-        "8": {"class_type": "LoadConditioningFile", "inputs": {"path": str(cond / "positive.pt")}},
-        "9": {"class_type": "LoadConditioningFile", "inputs": {"path": str(cond / "negative.pt")}},
-        "10": {"class_type": "WanSoundImageToVideo", "inputs": {
-            "positive": ["8", 0], "negative": ["9", 0], "vae": ["3", 0], "width": r["width"], "height": r["height"],
-            "length": s2v_length(frames), "batch_size": 1, "audio_encoder_output": ["6", 0], "ref_image": ["7", 0]}},
-        "11": {"class_type": "ModelSamplingSD3", "inputs": {"model": ["1", 0], "shift": r["shift"]}},
-        "12": {"class_type": "KSampler", "inputs": {
-            "model": ["11", 0], "seed": seed, "steps": r["steps"], "cfg": r["cfg"], "sampler_name": r["sampler"],
-            "scheduler": r["scheduler"], "positive": ["10", 0], "negative": ["10", 1], "latent_image": ["10", 2],
-            "denoise": 1.0}},
-        "13": {"class_type": "VAEDecode", "inputs": {"samples": ["12", 0], "vae": ["3", 0]}},
-        "14": {"class_type": "SaveImage", "inputs": {"images": ["13", 0], "filename_prefix": f"{prefix}/frame"}},
-    }
-
-
-GRAPHS = {"longcat": longcat_graph, "s2v": s2v_graph}
+GRAPHS = {"longcat": longcat_graph}
 
 
 def _peaks(path: Path) -> dict:
