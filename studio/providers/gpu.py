@@ -1,9 +1,9 @@
-"""GPU providers: FLUX.2 [klein] 4B stills and Wan 2.2 TI2V-5B hero clips.
+"""GPU providers: FLUX.2 [klein] 4B stills and the hero-clip router (HybridVideo).
 
-Both are Apache-2.0 (`licenses.yaml`) and both are sized for this machine: 8151 MiB
-of VRAM and about 18 GB of WSL RAM. The transformer and text encoder load in 4-bit
-NF4, which keeps the whole FLUX pipeline resident on the card with no offload, and
-keeps Wan inside its budget with model-level offload.
+FLUX is Apache-2.0 (`licenses.yaml`) and sized for this machine: 8151 MiB of VRAM and
+about 18 GB of WSL RAM. Its transformer and text encoder load in 4-bit NF4, which keeps
+the whole pipeline resident on the card with no offload. The hero clips themselves are
+Wan 2.2 I2V-A14B, rendered through ComfyUI (`wan_a14b.py`).
 
 Only one GPU model is resident at a time. `b6_shots` renders every still before any
 hero clip, and asking the other provider for work first releases this one. The
@@ -34,7 +34,6 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:False")
 _GPU = threading.Lock()
 _RESIDENT: dict[str, object] = {}
 NF4_DIR = ROOT / "data" / "models" / "nf4"
-EMBED_DIR = ROOT / "data" / "cache" / "wan-embeds"
 
 
 def _nf4_once(name: str, from_repo, from_saved):
@@ -125,7 +124,7 @@ class Flux2KleinImage:
             from transformers import BitsAndBytesConfig as TextBitsAndBytesConfig, Qwen3ForCausalLM
             _evict("flux")
             nf4 = {"load_in_4bit": True, "bnb_4bit_quant_type": "nf4", "bnb_4bit_compute_dtype": torch.bfloat16}
-            # Quantised once and saved, as Wan's are: quantising on every load read the bf16
+            # Quantised once and saved: quantising on every load read the bf16
             # checkpoint through host RAM each time, and one load took 1 h 26 min (2026-12-05).
             tr = _nf4_once(
                 "flux2-klein-transformer",
@@ -174,161 +173,6 @@ class Flux2KleinImage:
         return out
 
 
-class WanI2V:
-    """Image-to-video for hero shots: the still is the first frame, so the face is
-    the registered one and only motion is generated (TODO G1).
-
-    Two phases, because the 5.7B UMT5 encoder and the 5B transformer do not fit the
-    card together even in NF4 (measured: out of memory while loading both). Phase 1
-    loads the encoder alone, embeds every pending prompt and frees it; phase 2 loads
-    the transformer and VAE and renders. Measured on the RTX 5070 Laptop: encoder peak
-    3996 MiB allocated, 4086 MiB reserved, 11 s per encode with its embedding table on the
-    CPU (2026-11-30); transformer resident 3.98 GiB, peak 6.18 GiB; 49 frames at 1280x704
-    and 20 steps in 311 s (2026-11-15). In a full film (fablelab, 22 clips): 5:08-5:13 per
-    clip with the VRAM cap, peak 7735 MiB on the card.
-    """
-
-    REPO = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
-    # umT5 with its embedding table on the CPU and every other module on the card.
-    ENCODER_DEVICES = {"shared": "cpu", "encoder.embed_tokens": "cpu", "encoder.block": "cuda",
-                       "encoder.final_layer_norm": "cuda", "encoder.dropout": "cuda"}
-    NEGATIVE = ("static, frozen, blurry, distorted face, deformed hands, extra limbs, text, "
-                "watermark, flicker, morphing")
-
-    def __init__(self, *, steps: int = 20, width: int = 1280, height: int = 704, fps: int = 24,
-                 max_frames: int = 49, out_width: int = 1920, out_height: int = 1080) -> None:
-        self.steps, self.width, self.height, self.fps = steps, width, height, fps
-        self.max_frames = max_frames
-        self.out_width, self.out_height = out_width, out_height
-        self._embeds: dict[str, object] = {}
-
-    @staticmethod
-    def _prompt(still: Path, motion: str) -> str:
-        # The motion prompt travels as a sidecar written by b6_shots next to the still,
-        # because the VideoProvider protocol carries a path and a motion name only.
-        side = still.with_suffix(".motion.txt")
-        prompt = side.read_text().strip() if side.exists() else "subtle natural motion, cinematic"
-        _, _, cam = motion.partition(":")
-        return f"{prompt}. Camera: {cam.replace('_', ' ')}." if cam else prompt
-
-    def prepare(self, jobs: list[tuple[Path, str]]) -> None:
-        """Phase 1: embed every prompt (and the negative) with the encoder alone."""
-        import torch
-        from safetensors import safe_open
-        from transformers import AutoTokenizer, BitsAndBytesConfig, UMT5EncoderModel
-        texts = []
-        for t in {self._prompt(s, m) for s, m in jobs} | {self.NEGATIVE}:
-            if t in self._embeds:
-                continue
-            cached = self._embed_path(t)
-            if cached.exists():      # a resumed render never reloads the encoder
-                self._embeds[t] = torch.load(cached, weights_only=True)
-            else:
-                texts.append(t)
-        if not texts:
-            return
-        with _GPU:
-            _evict("")
-            tok = AutoTokenizer.from_pretrained(self.REPO, subfolder="tokenizer")
-            enc = _nf4_once(
-                "wan-umt5",
-                # The build keeps the table on the CPU too: quantising with it on the card
-                # ran out of memory the same way the reload did.
-                lambda: UMT5EncoderModel.from_pretrained(
-                    self.REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16,
-                    device_map=self.ENCODER_DEVICES,
-                    quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                           bnb_4bit_compute_dtype=torch.bfloat16,
-                                                           llm_int8_enable_fp32_cpu_offload=True)),
-                self._load_saved_encoder)
-            # The embedding table is 1.96 GiB of bf16 that NF4 leaves unquantised. On the
-            # card, the reload of the saved copy ran out of memory under the VRAM cap
-            # (2026-11-30); looked up on the CPU, the encode peaks at 3.9 GiB instead of 5.7.
-            with safe_open(str(NF4_DIR / "wan-umt5" / "model.safetensors"), "pt") as f:
-                table = f.get_tensor("shared.weight")
-            for text in texts:
-                ids = tok([text], padding="max_length", max_length=512, truncation=True,
-                          return_tensors="pt")
-                with torch.no_grad():
-                    x = torch.nn.functional.embedding(ids.input_ids, table).cuda()
-                    e = enc(inputs_embeds=x, attention_mask=ids.attention_mask.cuda()).last_hidden_state
-                n = int(ids.attention_mask.sum())
-                # Zero the padding exactly as the pipeline's own encode does.
-                e = torch.cat([e[:, :n], e.new_zeros(1, 512 - n, e.shape[-1])], 1)
-                self._embeds[text] = e.to("cpu")
-                EMBED_DIR.mkdir(parents=True, exist_ok=True)
-                tmp = self._embed_path(text).with_suffix(".tmp")
-                torch.save(self._embeds[text], tmp)
-                tmp.replace(self._embed_path(text))
-            del enc, table
-            _evict("")
-
-    @staticmethod
-    def _load_saved_encoder(path: Path):
-        """Every module on the card except the embedding table, which stays on the CPU
-        (see `prepare`). bitsandbytes refuses a CPU module without the offload flag, and
-        the flag must go in through the saved config, which overrides a passed one."""
-        import torch
-        from transformers import AutoConfig, UMT5EncoderModel
-        cfg = AutoConfig.from_pretrained(path)
-        cfg.quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
-        return UMT5EncoderModel.from_pretrained(
-            path, config=cfg, torch_dtype=torch.bfloat16, device_map=WanI2V.ENCODER_DEVICES)
-
-    @staticmethod
-    def _embed_path(text: str) -> Path:
-        return EMBED_DIR / f"{hashlib.sha256(text.encode()).hexdigest()[:24]}.pt"
-
-    def _pipe(self):
-        if "wan" not in _RESIDENT:
-            import torch
-            from diffusers import BitsAndBytesConfig, WanImageToVideoPipeline, WanTransformer3DModel
-            _evict("wan")
-            tr = _nf4_once(
-                "wan-transformer",
-                lambda: WanTransformer3DModel.from_pretrained(
-                    self.REPO, subfolder="transformer", torch_dtype=torch.bfloat16,
-                    quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                           bnb_4bit_compute_dtype=torch.bfloat16)),
-                lambda p: WanTransformer3DModel.from_pretrained(p, torch_dtype=torch.bfloat16))
-            pipe = WanImageToVideoPipeline.from_pretrained(
-                self.REPO, transformer=tr, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16)
-            pipe.to("cuda")
-            pipe.vae.enable_tiling()
-            pipe.set_progress_bar_config(disable=True)
-            _RESIDENT["wan"] = pipe
-        return _RESIDENT["wan"]
-
-    def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
-        import torch
-        from diffusers.utils import export_to_video
-        from PIL import Image
-        prompt = self._prompt(still, motion)
-        if prompt not in self._embeds or self.NEGATIVE not in self._embeds:
-            self.prepare([(still, motion)])
-        # 4k+1 frames is what the Wan VAE accepts.
-        frames = min(self.max_frames, max(17, (round(duration_ms / 1000 * self.fps) // 4) * 4 + 1))
-        img = Image.open(still).convert("RGB").resize((self.width, self.height), Image.LANCZOS)
-        with _GPU:
-            pipe = self._pipe()
-            video = pipe(image=img, prompt_embeds=self._embeds[prompt].to("cuda"),
-                         negative_prompt_embeds=self._embeds[self.NEGATIVE].to("cuda"),
-                         height=self.height, width=self.width, num_frames=frames,
-                         num_inference_steps=self.steps, guidance_scale=5.0,
-                         generator=torch.Generator("cpu").manual_seed(_seed(still.name, prompt, *([take] if take else [])))
-                         ).frames[0]
-            # Release this clip's activations before the next one: frame counts differ
-            # per shot, and cached blocks of the old sizes otherwise accumulate.
-            torch.cuda.empty_cache()
-        out.parent.mkdir(parents=True, exist_ok=True)
-        raw = out.with_suffix(".raw.mp4")
-        export_to_video(video, str(raw), fps=self.fps)
-        conform(raw, out, frames=frames, fps=self.fps, duration_ms=duration_ms,
-                width=self.out_width, height=self.out_height)
-        raw.unlink(missing_ok=True)
-        return out
-
-
 class HybridVideo:
     VERSION = "parallax-1+kenburns-1+wan-1"     # bump when any renderer's output changes
 
@@ -340,8 +184,8 @@ class HybridVideo:
         # `flat` is for supplied images — screenshots, charts — which must never be
         # depth-warped: a UI bent by parallax is a misrepresentation of the product.
         self.camera, self.hero, self.flat = camera, hero, flat
-        # A hero with its own VERSION (Wan2.2-I2V-A14B) is in every clip's key, so its clips never
-        # stand in for the 5B's; the 5B has none, which keeps every existing clip's key as it was.
+        # A hero with its own VERSION (Wan2.2-I2V-A14B) is in every clip's key, so a clip from one
+        # hero model never stands in for another's.
         if getattr(hero, "VERSION", None):
             self.VERSION = f"{HybridVideo.VERSION}+{hero.VERSION}"
 

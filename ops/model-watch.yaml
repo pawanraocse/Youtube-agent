@@ -58,7 +58,7 @@ roles:
     metrics: "scripts/video_quality_score.py floors in docs/video-quality/01-REFERENCE.md (SyncNet, identity, yaw, gestures, mouth_detail, sharpness)"
     sources: ["huggingface.co/meituan-longcat", "github.com/MeiGen-AI", "huggingface.co/models?other=talking-head&sort=trending", "github.com/comfyanonymous/ComfyUI/pulls"]
   hero_video:
-    current: "wan-2.2-5b-ti2v; wan-2.2-i2v-a14b Q4_K_M + lightning LoRA (opt-in)"
+    current: "wan-2.2-i2v-a14b Q4_K_M + lightning LoRA, every format (TI2V-5B retired 2026-12-30)"
     config: "format `hero_video:`"
     metrics: "operator rubric, wall seconds per output second, text gate"
     sources: ["huggingface.co/Wan-AI", "huggingface.co/Lightricks", "huggingface.co/tencent", "github.com/deepbeepmeep/Wan2GP/releases", "huggingface.co/city96"]
@@ -95,6 +95,7 @@ roles:
     sources: ["docs.anthropic.com/en/release-notes", "github.com/anthropics/claude-code/releases"]
 
 ruled_out:                                  # measured or disqualified — never re-propose without new evidence
+  - {name: wan-2.2-5b-ti2v, why: "49 frames stretched over each shot read as stills to the operator (2026-12-05); replaced by wan-2.2-i2v-a14b and its weights deleted 2026-12-30"}
   - {name: ltx-2.5-a2v, why: "SyncNet 0.043–0.522, identity < 0.70, face sharpness 47–52 (05-SELECTION.md)"}
   - {name: musetalk-over-generated-motion, why: "identity < 0.70, hurts face sharpness (05-SELECTION.md)"}
   - {name: real-esrgan, why: "oversharpened; S2V identity 0.697/0.344 (06-PIPELINE.md)"}

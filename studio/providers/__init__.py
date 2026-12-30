@@ -130,7 +130,7 @@ def _image(name: str):
 
 
 #: Each hero model's native render size, landscape; a portrait master renders it turned.
-HERO_NATIVE = {"wan-2.2-5b-ti2v": (1280, 704), "wan-2.2-i2v-a14b": (832, 480)}
+HERO_NATIVE = {"wan-2.2-i2v-a14b": (832, 480)}
 
 
 def _hero(name: str | None, size: tuple[int, int] = (1920, 1080), upscale: str | None = None):
@@ -146,9 +146,6 @@ def _hero(name: str | None, size: tuple[int, int] = (1920, 1080), upscale: str |
     native.update({} if size == (1920, 1080) else {"out_width": size[0], "out_height": size[1]})
     if upscale is not None and name != "wan-2.2-i2v-a14b":
         raise SystemExit(f"hero upscale {upscale!r} is not wired for {name}; only wan-2.2-i2v-a14b takes one")
-    if name == "wan-2.2-5b-ti2v":
-        from studio.providers.gpu import WanI2V
-        return WanI2V(**native)
     if name == "wan-2.2-i2v-a14b":
         from studio.providers.presenter import Upscaler
         from studio.providers.wan_a14b import GUARD, UPSCALERS, WanA14B
@@ -159,7 +156,7 @@ def _hero(name: str | None, size: tuple[int, int] = (1920, 1080), upscale: str |
 
 
 def _video(name: str, hero: str | None, size: tuple[int, int] = (1920, 1080), upscale: str | None = None):
-    from studio.providers.gpu import HybridVideo, WanI2V
+    from studio.providers.gpu import HybridVideo
     from studio.providers.kenburns import KenBurns
     hero_p = _hero(hero, size, upscale)
     if name == "kenburns":
@@ -169,9 +166,6 @@ def _video(name: str, hero: str | None, size: tuple[int, int] = (1920, 1080), up
     if name == "parallax":
         from studio.providers.parallax import Parallax
         return HybridVideo(Parallax(), hero_p, flat=KenBurns())
-    if name == "wan-2.2-5b-ti2v":
-        from studio.providers.parallax import Parallax
-        return HybridVideo(Parallax(), WanI2V(), flat=KenBurns())
     raise SystemExit(f"video provider {name!r} is not wired")
 
 

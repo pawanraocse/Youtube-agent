@@ -110,10 +110,10 @@ def test_a_series_channel_rejects_an_unknown_preset(tmp_path):
 
 def test_a_portrait_master_renders_the_hero_turned_and_the_camera_at_its_size():
     from studio.providers import _hero, _video
-    wan = _hero("wan-2.2-5b-ti2v", (1080, 1920))
-    assert (wan.width, wan.height, wan.out_width, wan.out_height) == (704, 1280, 1080, 1920)
-    land = _hero("wan-2.2-5b-ti2v")
-    assert (land.width, land.height, land.out_width, land.out_height) == (1280, 704, 1920, 1080)
+    wan = _hero("wan-2.2-i2v-a14b", (1080, 1920))
+    assert (wan.width, wan.height, wan.out_width, wan.out_height) == (480, 832, 1080, 1920)
+    land = _hero("wan-2.2-i2v-a14b")
+    assert (land.width, land.height, land.out_width, land.out_height) == (832, 480, 1920, 1080)
     v = _video("kenburns", None, (1080, 1920))
     assert (v.camera.width, v.camera.height) == (1080, 1920)
     with pytest.raises(SystemExit):

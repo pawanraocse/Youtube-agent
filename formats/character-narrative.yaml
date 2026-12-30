@@ -7,7 +7,7 @@ providers:
   image: flux2-klein-4b
   video: parallax
   depth: depth-anything-v2
-  hero_video: wan-2.2-5b-ti2v
+  hero_video: wan-2.2-i2v-a14b
   stock: none
   tts: kokoro-82m
   align: faster-whisper

@@ -11,9 +11,6 @@ allowed:
   depth-anything-v2: {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
                       card: "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
                       card_read: 2026-11-16, checkpoint: "Small only (Large is CC-BY-NC)"}
-  wan-2.2-5b-ti2v:   {licence: Apache-2.0,        commercial: true,  verified_on: 2026-11-19,
-                      card: "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers", card_read: 2026-11-15,
-                      open_question: "Does the 5B TI2V variant fit 8 GB VRAM? (measured in B6 wall time)"}
   pexels:            {licence: Pexels,            commercial: true,  verified_on: 2026-11-19}
   # Added 2026-11-15. The agent read each model card on that date (card_read); a human
   # must still read it and set verified_on before LOCK 3 will open on a real master.

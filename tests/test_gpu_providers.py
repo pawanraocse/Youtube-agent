@@ -101,37 +101,3 @@ def test_flux_quantises_to_nf4_once_and_loads_the_saved_copy_after(monkeypatch):
     assert piped["transformer"] == "<flux2-klein-transformer>"
     assert piped["text_encoder"] == "<flux2-klein-text-encoder>"
     assert "quantization_config" not in piped and piped["repo"] == gpu.Flux2KleinImage.REPO
-
-
-needs_wan = pytest.mark.skipif(
-    not (_cuda() and (HUB / "models--Wan-AI--Wan2.2-TI2V-5B-Diffusers").exists()
-         and __import__("os").environ.get("STUDIO_SLOW") == "1"),
-    reason="CUDA, Wan 2.2 weights and STUDIO_SLOW=1 required (about 5 minutes)")
-
-
-@needs_wan
-def test_wan_hero_clip_is_conformed_to_the_shot(tmp_path):
-    from studio.providers.gpu import WanI2V
-    still = tmp_path / "s.png"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1280x720",
-                    "-frames:v", "1", str(still)], check=True, capture_output=True)
-    still.with_suffix(".motion.txt").write_text("the pattern slowly rotates")
-    out = WanI2V(steps=4, max_frames=17).animate(still, tmp_path / "h.mp4", duration_ms=1500,
-                                                  motion="aivideo:push_in")
-    assert _probe(out) == ["1920", "1080", "45"]
-
-
-@needs_flux
-@needs_wan
-def test_flux_with_references_then_wan_in_one_process(tmp_path):
-    """B6's real order: reference-conditioned stills, then hero clips, in one process.
-    Failed twice in the fable render (host RAM, then the expandable-segments allocator
-    on WSL) while each model passed on its own."""
-    from studio.providers.gpu import Flux2KleinImage, WanI2V
-    img = Flux2KleinImage()
-    ref = img.generate("portrait of an old lion, plain background", tmp_path / "ref.png", width=1024, height=1024)
-    still = img.generate("the lion rests under an acacia at dusk", tmp_path / "s.png",
-                         width=1920, height=1080, reference=[ref])
-    out = WanI2V(steps=4, max_frames=17).animate(still, tmp_path / "h.mp4", duration_ms=1500,
-                                                  motion="aivideo:push_in")
-    assert _probe(out) == ["1920", "1080", "45"]

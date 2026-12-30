@@ -33,7 +33,7 @@ from pathlib import Path
 
 from studio.core.cas import hash_inputs
 from studio.core.config import FFMPEG, ROOT
-from studio.providers.gpu import _GPU, _RESIDENT, MAX_STRETCH, WanI2V, _evict, _seed, conform
+from studio.providers.gpu import _GPU, _RESIDENT, MAX_STRETCH, _evict, _seed, conform
 from studio.providers.kenburns import KenBurns, camera_of
 from studio.providers.presenter import (COMFY_NODES, COMFY_RUN, FOLLOW_ON_COOLDOWN_S, RendererUnavailable, Retimer,
                                        guarded)
@@ -56,6 +56,17 @@ UPSCALERS = {"realesr-general-x4v3": {"licence": "realesr-general-x4v3", "python
                                       "script": "scripts/sr_run.py", "num_conv": 32, "cooldown_s": 10,
                                       "weights": "data/models/realesrgan/realesr-general-x4v3.pth"}}
 MASTER_FPS = 30
+NEGATIVE = ("static, frozen, blurry, distorted face, deformed hands, extra limbs, text, "
+            "watermark, flicker, morphing")
+
+
+def motion_prompt(still: Path, motion: str) -> str:
+    """The shot's motion prompt. It travels as a sidecar that b6_shots writes next to the still,
+    because the VideoProvider protocol carries only a path and a motion name."""
+    side = still.with_suffix(".motion.txt")
+    prompt = side.read_text().strip() if side.exists() else "subtle natural motion, cinematic"
+    _, _, cam = motion.partition(":")
+    return f"{prompt}. Camera: {cam.replace('_', ' ')}." if cam else prompt
 
 
 class WanA14B:
@@ -63,7 +74,7 @@ class WanA14B:
 
     RAW_VERSION = "wan-a14b-q4km-lightning4-1"  # bump when the graphs or settings change the 16 fps render
     VERSION = f"{RAW_VERSION}+rife-30fps-1"      # and this when the retime or conform changes the clip
-    NEGATIVE = WanI2V.NEGATIVE
+    NEGATIVE = NEGATIVE
     PYTHON = f"{COMFY}/.venv/bin/python"
     CHECKOUT = f"{COMFY}/ComfyUI"
     COMMIT = "f99de883d5e65317c7f4a4b617b5aa7936622029"
@@ -165,7 +176,7 @@ class WanA14B:
     # --- rendering ----------------------------------------------------------------------------
 
     def animate(self, still: Path, out: Path, *, duration_ms: int, motion: str, take: int = 0) -> Path:
-        prompt = WanI2V._prompt(still, motion)
+        prompt = motion_prompt(still, motion)
         seed = _seed(still.name, prompt, *([take] if take else []))
         rec = {"renderer": "wan-2.2-i2v-a14b", "version": self.VERSION, "seed": seed, "take": take,
                "duration_ms": duration_ms, "fallback": None}

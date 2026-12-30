@@ -181,13 +181,13 @@ def test_a_missing_install_is_an_error_not_a_fallback(tmp_path):
 
 def test_the_provider_is_registered_as_a_hero_and_keys_its_clips_apart():
     from studio.providers import _video
-    from studio.providers.gpu import HybridVideo, WanI2V
+    from studio.providers.gpu import HybridVideo
     a14b = _video("kenburns", "wan-2.2-i2v-a14b")
     assert isinstance(a14b.hero, WanA14B) and a14b.VERSION == f"{HybridVideo.VERSION}+{WanA14B.VERSION}"
     assert set(a14b.licences().values()) == {"wan22-i2v-a14b-lightning-seko-v1", "wan-umt5-xxl-fp8", "wan-2.1-vae",
                                              "rife-4.25"}
-    five = _video("kenburns", "wan-2.2-5b-ti2v")
-    assert isinstance(five.hero, WanI2V) and five.VERSION == HybridVideo.VERSION and five.licences() == {}
+    with pytest.raises(SystemExit, match="not wired"):     # TI2V-5B retired 2026-12-30
+        _video("kenburns", "wan-2.2-5b-ti2v")
     assert _video("kenburns", None).hero is None
     with pytest.raises(SystemExit, match="not wired"):
         _video("kenburns", "wan-3")
