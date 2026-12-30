@@ -25,8 +25,13 @@ data/architect/
 # IDE
 .idea/
 
-# Rendered media: regenerable from the committed artefacts (content-addressed),
-# and far too large for git. The JSON/Markdown artefacts beside them are kept.
+# Channel content: every channel's config, episodes, media and characters are kept on disk and
+# never committed. Only the generic studio is tracked; templates/ shows the channel shape.
+channels/
+logs/
+data/
+
+# Older per-file rules, kept for any channel folder outside channels/.
 channels/**/*.mp4
 channels/**/*.wav
 channels/**/*.png
@@ -44,11 +49,6 @@ channels/**/*.webm
 .cursor/
 .memory/
 
-# agent-spec per-machine harness state (never committed)
-.cursor/
-
-# agent-spec per-machine harness state (never committed)
-.cursor/
-
-# agent-spec per-machine harness state (never committed)
-.cursor/
+# F3 motion format: reference media (studied, never published) and pinned render tools.
+data/references/
+data/tools/
