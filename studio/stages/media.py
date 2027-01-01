@@ -686,14 +686,19 @@ def _write_disclosure(ctx: Context) -> Path:
     real = bool(ctx.providers.get("_real"))
     want = ctx.fmt.providers
     voice_report = ctx.read_json("voice_report.json", {})
-    models = ([want.get("image"), want.get("video"), want.get("hero_video"), want.get("tts")]
-              if real else ["mock"])
-    # The talking-head models that rendered presenter shots (Task 6), from their records.
+    # The hero model (and its upscaler) only when a hero shot was in the cut.
+    hero = any(s.get("motion") == "aivideo" for s in ctx.read_json("shots.json", []))
+    models = ([want.get("image"), want.get("video"), *((want.get("hero_video"), want.get("hero_upscale")) if hero else ()),
+               want.get("tts")] if real else ["mock"])
+    # The talking-head models that rendered presenter shots (Task 6), and every post step
+    # (interpolation, upscaling) their clips went through, from their records.
     if ctx.providers.get("presenter") is not None:
-        models += sorted({r["model"] for r in ctx.read_json("presenter.json", []) if not r.get("fallback")})
+        recs = [r for r in ctx.read_json("presenter.json", []) if not r.get("fallback")]
+        models += sorted({r["model"] for r in recs} | {p["with"] for r in recs for p in r.get("post") or [] if p.get("with")})
+    models = list(dict.fromkeys(m for m in models if m))
     return ctx.write_json("disclosure.json", {
         "ai_generated": True,
-        "models": [m for m in models if m],
+        "models": models,
         "voices": [f"{want.get('tts', 'mock') if real else 'mock'}:{v}" for v in voice_report.get("voices", ["mock"])],
         # Every platform the channel posts to: each carries the AI label at B11 (YouTube's
         # synthetic-media flag, TikTok's is_aigc, the caption notice everywhere).
