@@ -1,52 +1,7 @@
-# Test fixture, not a renderer: the photographic presenter (renderers/presenter-v2.3.yaml until it was
-# retired on 2026-12-30), kept so tests exercise the presenter's start stills, post camera, takes and
-# fallback. Its S2V-14B route is gone. Nothing in a channel can name it.
-# Presenter renderers, version 2.3 (video-quality Task 10, 2026-11-28).
-#
-# presenter-v2.2 with one change: each framing's approved still has its background (wall, window and
-# the wall map) blurred as a shallow-focus lens would, with the host's pixels kept as they were. B7E
-# found the map's invented lettering legible behind her in every host shot, the main thing left
-# that read as AI. SFace against the portrait is unchanged: wide 0.800 -> 0.794, medium 0.775 ->
-# 0.773, close 0.830 -> 0.834. Everything else is v2.2's.
-#
-# --- v2.2's header, unchanged ---
-# Presenter renderers, version 2.2 (video-quality Task 10, 2026-11-28).
-#
-# presenter-v2.1 with one change: each framing starts from an operator-approved still beside the
-# host's portrait (`stills:` below) instead of a still drawn per episode. EP02's per-episode host
-# stills took the episode's painted style and drifted from the portrait (SFace 0.62-0.72); the
-# operator scored them R3 and I3 and chose the approved stills. Everything else is v2.1's.
-#
-# --- v2.1's header, unchanged ---
-# Presenter renderers, version 2.1 (video-quality Task 9 follow-up; docs/video-quality/10-LIVELY.md §10).
-#
-# presenter-v2.yaml with its four misses addressed, each measured (E36-E38):
-#   1. `wide` shots go to LongCat too, so a storyboard can alternate wide / medium / close on one model.
-#   2. The post camera frames three sizes: wide 1.05, medium 1.08 (face toward the frame edge), close 1.15
-#      (face nearer the middle), each at or under the zoom where face sharpness stays over its floor of 80
-#      on 832x480 frames (E32, E36); medium at 1.08 is also what keeps shot 4 sharp (74.3 at 1.15 -> 89.5).
-#   3. The wide framing drifts at 18 px/s with a 5 px sway, so the scorer still reads it as moving.
-# The acting template is v2's; a shot's timed direction must keep its gestures at chest height (E37).
-# `seed_salt` stays v1's, so every shot keeps its seed.
-#
-# A channel opts in with `presenter_render: presenter-v2.1` in its channel.yaml. Without that
-# line a presenter shot is a Ken Burns still with a MuseTalk mouth, exactly as before.
-#
-# This file is the whole configuration: routing, every generation setting, the post chain and
-# the memory guard. Its sha256 is in every clip's cache key and record, so any edit re-renders.
-# Make a change that alters pictures in a new file (presenter-v2.yaml) and point the channel at
-# it, so the clips already made stay explained by the file that made them.
-#
-# Every number below was measured on this machine on 2026-11-22 (05-SELECTION.md, 06-PIPELINE.md).
-
+# Test fixture, not a renderer: a LongCat config that sets the post knobs the live cartoon renderers
+# leave off (denoise, a filter upscale, the SyncNet scorer), so tests exercise them. Nothing in a
+# channel can name it.
 version: 2.3
-
-# Storyboard framing -> start still, a file beside the host's reference portrait. Each is attested in
-# channels/autotest/characters/host-01/likeness.json (approved 2026-11-24).
-stills:
-  wide: still-wide-21ea197a5e88.png       # still-wide-96adc667de08 with its background blurred (SFace 0.794)
-  medium: still-medium-a5a703a4d459.png   # still-medium-4aa9e1f8f1da with its background blurred (SFace 0.773)
-  close: still-close-dcc3997ce3a3.png     # still-close-62a798cbefdb with its background blurred (SFace 0.834)
 
 # Storyboard framing -> renderer. The storyboard's framings are establishing, wide, medium,
 # close and insert; there is no medium close-up, so `close` is the face-acting route.
@@ -55,11 +10,6 @@ route:
   medium: longcat          # v1.1 (08-MOUTH.md §4.4)
   wide: longcat            # v2.1: the third framing size (E36)
 default: longcat           # establishing, insert and anything new (S2V-14B retired 2026-12-30)
-
-# When a shot's renderer is not installed (venv, ComfyUI checkout, pinned commit or a weight
-# missing): `kenburns-musetalk` renders it the original way and records the fallback;
-# null stops B6 with every missing path named.
-fallback: kenburns-musetalk
 
 # seed = first 31 bits of sha256("<seed_salt>:<episode id>:<start_ms>:<end_ms>"): the same
 # shot gets the same seed on every run, and the seed is in the clip's record.
@@ -145,24 +95,3 @@ post:
   fps: 30
   preset: veryfast         # the camera clips' encoder settings (kenburns.py), so the all-cut
   crf: 18                  # stream-copy concat joins clips that were encoded alike
-  # Step 4 with a camera (presenter_post.camera_plan / camera_filter; 10-LIVELY.md §3, §10): the window
-  # is placed on the face (scripts/face_box.py on the raw clip's first frame), the face centre face_y of
-  # the way down it and face_x of the way across; zoom per storyboard framing, pushing by `push` over the
-  # shot; a sideways drift (direction from the seed) and a sway. A framing may set its own drift and sway.
-  # No zoom is over 1.15: past about 1.2 the 480 copy's face sharpness falls under 80 (E32).
-  camera:
-    face_y: 0.40
-    drift_px_s: 20
-    sway_px: 3
-    sway_hz: [0.23, 0.31]
-    upscale: 2
-    framings:
-      wide: {zoom: 1.05, push: 0.02, drift_px_s: 18, sway_px: 5}
-      medium: {zoom: 1.08, push: 0.0, face_x: 0.25}
-      close: {zoom: 1.15, push: 0.0, face_x: 0.45}
-    default: {zoom: 1.05, push: 0.02, drift_px_s: 18, sway_px: 5}
-    locate:
-      python: data/models/musetalk/.venv/bin/python   # OpenCV; nothing installed for this
-      script: scripts/face_box.py
-      model: data/models/face-id/face_detection_yunet_2023mar.onnx
-      cooldown_s: 0                                   # YuNet on the CPU, one frame

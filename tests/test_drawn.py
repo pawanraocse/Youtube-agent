@@ -96,7 +96,7 @@ def test_a_drawn_shot_needs_an_existing_html_page_and_is_kept_whole(tmp_path):
     with pytest.raises(ValidationError, match=".html"):
         StoryboardShot(chunk=0, prompt="the route on a map", motion="drawn", drawn={"page": "page.js"})
 
-    fmt = Format.load("presenter")
+    fmt = Format.load("product-story")
     (tmp_path / "pages").mkdir()
     (tmp_path / "pages" / "map.html").write_text(PAGE)
     script = [{"text": "One."}, {"text": "Two."}]
@@ -127,7 +127,7 @@ def test_the_screens_a_page_loads_are_checked_and_keyed(tmp_path):
     board = {"style": "flat vector", "shots": [
         {"chunk": 0, "prompt": "the audit report, zoomed to the late fee", "motion": "drawn",
          "drawn": {"page": "pages/screen.html", "inputs": ["report.png", "upload.webm"]}}]}
-    found = check_storyboard(board, [{"text": "One."}], set(), Format.load("presenter"), root=tmp_path)
+    found = check_storyboard(board, [{"text": "One."}], set(), Format.load("product-story"), root=tmp_path)
     assert [(f.check, "upload.webm" in str(f)) for f in found] == [("drawn", True)]
 
     before = drawn.inputs_digest(page, ["report.png"])

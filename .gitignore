@@ -42,7 +42,7 @@ channels/*/drop/
 # A YouTube resumable-upload session URI (youtube.py, DEBT-008): it accepts bytes for a week.
 channels/**/*.yt-session.json
 channels/**/drop/
-# Live screen recordings (all-intra VP9, hundreds of MB): kept on disk, re-made by tools/screencap.
+# Live screen recordings (all-intra VP9, hundreds of MB): kept on disk, re-made by the channel's own capture tool.
 channels/**/*.webm
 
 # agent-spec per-machine harness state (never committed)

@@ -210,33 +210,6 @@ class ScriptChunk(BaseModel):
     )
 
 
-class Shot(BaseModel):
-    """One picture event, timed against the locked voice-over."""
-
-    idx: int
-    beat_id: str
-    start_ms: int = Field(ge=0)
-    end_ms: int = Field(gt=0)
-    prompt: str
-    character_ids: list[str] = Field(
-        default_factory=list,
-        description="Ids only. Appearance is resolved from the registry at render.",
-    )
-    motion: Literal["parallax", "kenburns", "aivideo", "stock", "chart"] = "parallax"
-
-    @property
-    def duration_ms(self) -> int:
-        return self.end_ms - self.start_ms
-
-    @field_validator("end_ms")
-    @classmethod
-    def _ordered(cls, v: int, info) -> int:
-        start = info.data.get("start_ms")
-        if start is not None and v <= start:
-            raise ValueError(f"end_ms {v} must exceed start_ms {start}")
-        return v
-
-
 class Callout(BaseModel):
     """A labelled point on a line chart, revealed as the line reaches it."""
 

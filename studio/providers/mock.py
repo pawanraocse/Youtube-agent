@@ -136,9 +136,3 @@ def _probe_duration(path: Path) -> float:
         check=True, capture_output=True, text=True,
     )
     return float(out.stdout.strip())
-
-
-REGISTRY = {
-    "text": MockText, "image": MockImage, "video": MockVideo, "stock": MockStock,
-    "tts": MockTTS, "align": MockAlign, "depth": MockDepth,
-}

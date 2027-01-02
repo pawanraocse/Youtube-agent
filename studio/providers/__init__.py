@@ -63,11 +63,11 @@ def build(set_name: str, fmt: Format, drop_dir: Path, platforms: tuple[str, ...]
               "music": _music(want.get("music", "procedural")),
               # No licensed face-embedding model is wired (DEBT-005): identity stays
               # unmeasured on a real render, which LOCK 3 reports as a finding.
-              "lipsync": _lipsync(want.get("lipsync")), "identity": None,
+              "lipsync": None, "identity": None,
               "motion": _motion(want.get("motion")),
               "_real": True, "_publish_real": set_name in ("youtube", "live")}
     if presenter is not None:
-        chosen["presenter"] = _presenter(presenter, chosen["lipsync"])
+        chosen["presenter"] = _presenter(presenter)
     if set_name in ("youtube", "live"):
         from studio.providers.youtube import YouTubePublish
         yt = YouTubePublish(ROOT / "data" / "youtube" / "client_secret.json",
@@ -113,26 +113,10 @@ def _motion(name: str | None):
     raise SystemExit(f"motion provider {name!r} is not wired")
 
 
-def _lipsync(name: str | None):
-    """None when the format names no lip-sync model: a presenter shot then stops B6
-    with a message, rather than shipping a mouth that does not move with the words."""
-    if name is None:
-        return None
-    if name == "musetalk":
-        from studio.providers.lipsync import MuseTalkLipSync
-        return MuseTalkLipSync(MODELS / "musetalk" / "command.json")
-    raise SystemExit(f"lipsync provider {name!r} is not wired")
-
-
-def _presenter(name: str, lips):
+def _presenter(name: str):
     from studio.core.config import PresenterRender
-    from studio.providers.kenburns import KenBurns
     from studio.providers.presenter import Presenter
-    cfg = PresenterRender.load(name)
-    if cfg.fallback == "kenburns-musetalk" and lips is None:
-        raise SystemExit(f"renderers/{name}.yaml falls back to Ken Burns + MuseTalk, but the format names no "
-                         "lip-sync model — set providers.lipsync or fallback: null")
-    return Presenter(cfg, camera=KenBurns(), lips=lips)
+    return Presenter(PresenterRender.load(name))
 
 
 def _image(name: str):

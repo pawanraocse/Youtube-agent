@@ -179,8 +179,8 @@ class ChannelPolicy:
     timezone: str = "Asia/Kolkata"
     daily_caps: dict = field(default_factory=lambda: dict(DAILY_CAPS))
     min_gap_minutes: float = 120.0
-    #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. None keeps
-    #: the original presenter path, a Ken Burns still with a MuseTalk mouth.
+    #: `renderers/<name>.yaml`: presenter shots rendered by a talking-head model. A real render
+    #: with presenter shots and no renderer stops at B6.
     presenter_render: str | None = None
     #: The style of every still with a character on screen, in place of the episode's style, so a
     #: painted episode look never paints the host. None keeps the episode's style for them too.
@@ -382,8 +382,6 @@ class ChannelPolicy:
         return ChannelPolicy.load(Path(episode_root).parents[1])
 
 
-#: What a presenter shot gets when its renderer is not installed, when the config allows it.
-PRESENTER_FALLBACKS = ("kenburns-musetalk",)
 #: The talking-head graphs the presenter can build (studio/providers/presenter.py GRAPHS).
 RENDERER_KINDS = ("longcat",)
 
@@ -398,16 +396,12 @@ class PresenterRender:
     name: str
     route: dict
     default: str
-    fallback: str | None
     seed_salt: str
     renderers: dict
     post: dict
     guard: dict
     score: dict | None
     sha: str
-    #: framing -> a start still beside the host's reference portrait (one approved, already
-    #: composed still per framing); a framing not named here starts from the storyboard's still.
-    stills: dict = field(default_factory=dict)
 
     def renderer_for(self, framing: str) -> str:
         return self.route.get(framing, self.default)
@@ -425,13 +419,13 @@ class PresenterRender:
         if retired:
             raise ValueError(f"{path.name}: renderer kinds {retired} are not built (only {RENDERER_KINDS}; "
                              "S2V-14B was retired on 2026-12-30)")
-        fallback = d.get("fallback")
-        if fallback is not None and fallback not in PRESENTER_FALLBACKS:
-            raise ValueError(f"{path.name}: fallback must be null or one of {PRESENTER_FALLBACKS}, got {fallback!r}")
+        gone = sorted(k for k in ("fallback", "stills") if d.get(k)) + (["post.camera"] if d["post"].get("camera") else [])
+        if gone:
+            raise ValueError(f"{path.name}: {gone} were retired on 2027-01-02 with the photographic presenter")
         return PresenterRender(name=path.stem, route=dict(d.get("route", {})), default=d["default"],
-                               fallback=fallback, seed_salt=str(d.get("seed_salt", path.stem)),
+                               seed_salt=str(d.get("seed_salt", path.stem)),
                                renderers=renderers, post=d["post"], guard=d["guard"], score=d.get("score"),
-                               sha=hashlib.sha256(path.read_bytes()).hexdigest(), stills=dict(d.get("stills") or {}))
+                               sha=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 @lru_cache(maxsize=1)

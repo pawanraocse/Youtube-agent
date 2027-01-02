@@ -34,15 +34,13 @@ def _models(ctx) -> list[str]:
 
 
 def test_post_steps_of_presenter_clips_are_disclosed(tmp_path):
-    rec = {"model": "longcat-video-avatar-1.6", "fallback": None,
+    rec = {"model": "longcat-video-avatar-1.6",
            "post": [{"step": "lipsync_delay"}, {"step": "interpolate", "with": "rife"},
                     {"step": "upscale", "with": "realesr-general-x4v3"}, {"step": "conform"}]}
-    ctx = _Ctx(tmp_path, [rec, {"model": "x-fallback", "fallback": "kenburns",
-                                "post": [{"step": "upscale", "with": "never-ran"}]}])
+    ctx = _Ctx(tmp_path, [rec])
     ctx.write_json("shots.json", [{"motion": "presenter"}, {"motion": "drawn"}])
     models = _models(ctx)
     assert {"longcat-video-avatar-1.6", "rife", "realesr-general-x4v3"} <= set(models)
-    assert "never-ran" not in models and "x-fallback" not in models
 
 
 def test_hero_model_only_when_a_hero_shot_rendered(tmp_path):

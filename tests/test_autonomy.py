@@ -84,7 +84,7 @@ def test_sensitive_topics_are_classified():
 
 
 def test_a_monetised_host_channel_refuses_a_finance_topic_and_a_product_channel_does_not():
-    fmt = Format.load("presenter")
+    fmt = Format.load("product-story")
     demand = {"topic": "Best stocks to buy", "angle": "returns", "sensitive_category": "none"}
     assert pol.check_topic_policy(demand, ChannelPolicy(slug="x"), fmt)
     assert pol.check_topic_policy({**demand, "sensitive_category": "finance"}, ChannelPolicy(slug="x"), fmt)
@@ -171,8 +171,8 @@ def test_picture_score_falls_with_slideshow_share_and_the_editor_caps_it():
 # -- the CLI levers -------------------------------------------------------------
 
 def test_backlog_runs_one_item_at_a_time(studio):
-    assert studio("backlog", "add", "How tides work", "--channel", "sea")[0] == 0
-    studio("backlog", "add", "Why the sea is salty", "--channel", "sea")
+    assert studio("backlog", "add", "How tides work", "--channel", "sea", "--kind", "data")[0] == 0
+    studio("backlog", "add", "Why the sea is salty", "--channel", "sea", "--kind", "data")
     _, first = studio("backlog", "next", "--channel", "sea")
     assert first["item"]["topic"] == "How tides work" and first["item"]["episode"] == 1
     assert first["make"][:3] == ["studio", "make", "How tides work"]
@@ -198,7 +198,7 @@ def test_a_topic_reaches_every_platform_with_no_person(studio, tmp_path):
     """The operator's decision of 2026-11-18: topic in, result out. A mock walk on an
     auto channel opens every lock on the gates' own decision and posts to all six."""
     _auto_channel(tmp_path, "talk")
-    code, out = studio("make", "How tides work", "--kind", "talk", "--channel", "talk", "--providers", "mock")
+    code, out = studio("make", "How tides work", "--kind", "data", "--channel", "talk", "--providers", "mock")
     assert code == 0, out
     root = tmp_path / "channels" / "talk" / "episodes" / "EP01"
     posted = json.loads((root / "posted.json").read_text())
@@ -207,8 +207,6 @@ def test_a_topic_reaches_every_platform_with_no_person(studio, tmp_path):
     decided = {g: st.gate_decision("talk-EP01", g)[0] for g in ("LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER")}
     st.close()
     assert all(d.startswith("gates:") for d in decided.values()), decided
-    # The host format re-drew the presenter shots' mouths and recorded the measurement.
-    assert json.loads((root / "lipsync.json").read_text())
     assert (root / "review" / "master_sheet.jpg").exists()
     captions = [json.loads(p.read_text()) for p in (root / "drop").glob("*.caption.txt")]
     assert captions and all("Made with AI" in c["caption"] for c in captions)
@@ -218,7 +216,7 @@ def test_a_topic_reaches_every_platform_with_no_person(studio, tmp_path):
 
 def test_a_sensitive_topic_is_refused_before_anything_is_made(studio, tmp_path):
     _auto_channel(tmp_path, "money")
-    code, out = studio("make", "Best stocks to invest in", "--kind", "talk", "--channel", "money",
+    code, out = studio("make", "Best stocks to invest in", "--kind", "data", "--channel", "money",
                        "--providers", "mock")
     assert code == 2 and "A1 refused" in out["blocked"]
     assert not (tmp_path / "channels" / "money" / "episodes" / "EP01" / "script.json").exists()
@@ -345,11 +343,11 @@ def test_an_auto_channel_spaces_its_posts_and_keeps_to_the_daily_cap(tmp_path):
 
 def test_a_burst_of_verticals_is_held_for_later_slots(studio, tmp_path):
     _auto_channel(tmp_path, "slow", daily_caps={p: 1 for p in ALL}, min_gap_minutes=60)
-    code, out = studio("make", "How tides work", "--kind", "talk", "--channel", "slow", "--providers", "mock")
+    code, out = studio("make", "How tides work", "--kind", "data", "--channel", "slow", "--providers", "mock")
     assert code == 2 and "scheduled:" in out["blocked"] and "next slot" in out["blocked"], out
     posted = json.loads((tmp_path / "channels" / "slow" / "episodes" / "EP01" / "posted.json").read_text())
     assert sorted(p["platform"] for p in posted) == sorted(ALL)        # one each, the rest wait
-    code, out = studio("make", "How tides work", "--kind", "talk", "--channel", "slow", "--providers", "mock")
+    code, out = studio("make", "How tides work", "--kind", "data", "--channel", "slow", "--providers", "mock")
     assert code == 2 and "scheduled:" in out["blocked"]                  # a re-run posts nothing early
 
 
@@ -368,7 +366,7 @@ def test_a_review_of_an_old_master_is_refused_and_a_passed_flag_is_recomputed(tm
     root = tmp_path / "channels" / "c" / "episodes" / "EP01"
     root.mkdir(parents=True)
     (root / "master.mp4").write_bytes(b"new master")
-    fmt, pack = Format.load("presenter"), Pack.load("general")
+    fmt, pack = Format.load("product-story"), Pack.load("general")
     stale = {"target_sha": "0" * 16, "score": 95, "issues": [], "passed": True, "worst": WORST,
              "dimensions": {"promise": 9, "host": 9, "artefacts": 9, "voice": 9}}
     _, found = validate(SPECS[Stage.B9Q_QC_REVIEW], stale, root=root, fmt=fmt, pack=pack)
@@ -392,7 +390,7 @@ def test_the_critique_loop_fails_a_review_with_any_dimension_under_8_and_keeps_i
     root = tmp_path / "channels" / "c" / "episodes" / "EP01"
     root.mkdir(parents=True)
     (root / "master.mp4").write_bytes(b"master")
-    fmt, pack, spec = Format.load("presenter"), Pack.load("general"), SPECS[Stage.B9Q_QC_REVIEW]
+    fmt, pack, spec = Format.load("product-story"), Pack.load("general"), SPECS[Stage.B9Q_QC_REVIEW]
     good = {"target_sha": target_sha(Stage.B9Q_QC_REVIEW, root), "score": 95, "passed": False, "worst": WORST,
             "dimensions": {"promise": 9, "host": 8, "artefacts": 10, "voice": 8}}
     data, found = validate(spec, good, root=root, fmt=fmt, pack=pack)
@@ -433,7 +431,7 @@ def test_an_agent_walk_on_an_auto_channel_waits_for_the_fact_checker(studio, tmp
     (root / "sources.json").write_text(json.dumps([{"id": "s0", "tier": "academic", "title": "t", "url": "u"}]))
     (root / "critique.json").write_text(json.dumps({"total": 90, "script_sha": script_sha(root)}))
     ctx = Context(episode_id="af-EP01", topic="t", root=root, store=S(tmp_path / "x.db"), cas=None,
-                  fmt=Format.load("presenter"), pack=Pack.load("general"), providers={},
+                  fmt=Format.load("product-story"), pack=Pack.load("general"), providers={},
                   text_mode="agent", policy=ChannelPolicy.load(root.parents[1]))
     with pytest.raises(AwaitingAgent) as e:
         b4_script_review(ctx)
@@ -496,7 +494,7 @@ def test_a_storyboard_must_tell_its_episode_differently_from_the_channel_demo(tm
     ep.mkdir(parents=True)
     (ep / "cast.json").write_text("[]")
     (ep / "script.json").write_text(json.dumps([{"text": "Hello."}]))
-    fmt, pack = Format.load("presenter"), Pack.load("general")
+    fmt, pack = Format.load("product-story"), Pack.load("general")
     board = {"style": "35mm lens", "shots": [{"chunk": 0, "prompt": "a quiet harbour at dawn"}]}
     check = lambda b: [f.detail for f in _checks(Stage.B4S_STORYBOARD, b, root=ep, fmt=fmt, pack=pack)
                        if f.check == "treatment"]

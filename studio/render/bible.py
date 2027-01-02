@@ -24,9 +24,6 @@ from studio.core.config import ChannelPolicy
 #: charts and drawn cutaways take minutes, not hours, and are left out.
 SECONDS_PER_SHOT = {"aivideo": 700.0, "presenter": 892.0}
 
-LOCKS = ("LOCK1_SCRIPT", "LOCK2_PICTURE", "LOCK3_MASTER")
-
-
 def _read(path: Path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 

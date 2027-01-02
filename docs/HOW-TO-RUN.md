@@ -35,12 +35,11 @@ In Claude Code:
 or from a shell, as far as determinism goes:
 
 ```bash
-.venv/bin/python -m studio --json make "<idea>" --kind talk --providers local
+.venv/bin/python -m studio --json make "<idea>" --kind data --providers local
 ```
 
 | `--kind` | Format | Output |
 |---|---|---|
-| `talk` | presenter | an AI host to camera, 4–8 min, 16:9, plus verticals cut from it |
 | `data` | data-explainer | charts over narration |
 | `epic` | character-narrative | myth, history or a book |
 | `film` | ai-film | a short film with characters |

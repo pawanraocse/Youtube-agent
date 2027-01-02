@@ -14,11 +14,10 @@ import json
 import sqlite3
 import time
 from contextlib import contextmanager
-from dataclasses import dataclass
 from pathlib import Path
 
 from studio.core.errors import PipelineHalt
-from studio.core.schemas import GATES, NEW, Stage
+from studio.core.schemas import NEW, Stage
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cohorts (
@@ -70,16 +69,6 @@ CREATE TABLE IF NOT EXISTS posts (
 
 #: Leaves out the ids a local dry run records (MockPublish's `mock://<path>`).
 _REAL_ONLY = " AND external_id NOT LIKE 'mock:%'"
-
-
-@dataclass(frozen=True)
-class StepResult:
-    """What a stage produced, and whether it had to do any work to produce it."""
-
-    stage: Stage
-    output_path: str | None
-    skipped: bool
-    wall_seconds: float
 
 
 class Store:
@@ -403,10 +392,6 @@ class Store:
         self.conn.executemany("UPDATE posts SET views = ? WHERE external_id = ? AND platform = ?",
                               [(v, ext, plat) for plat, ext, v in views])
         self.conn.commit()
-
-
-def gate_for(stage: Stage) -> str | None:
-    return GATES.get(stage)
 
 
 def _now() -> str:

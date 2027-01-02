@@ -9,3 +9,4 @@ cite them by name.
   live on in `ops/model-watch.yaml` (`ruled_out`, `leads`, `pending_weights`) and
   `../architect/PROPOSALS.md`. Only the newest watch and sweep report stay in `../architect/`,
   where `studio doctor` and the scout read them.
+- `CLEANUP-2026-12.md`: what the December cleanup removed and kept, and why.

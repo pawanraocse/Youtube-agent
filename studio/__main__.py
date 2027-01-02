@@ -101,7 +101,6 @@ MAKE_KINDS = {
     "product": ("product-story", "product"),             # a feature of our own product
     "film": ("ai-film", "mythology"),                    # a short film idea with characters
     "data": ("data-explainer", "geography-economics"),   # a data or economics topic
-    "talk": ("presenter", "general"),                    # an AI host explains any topic to camera
     "faceless": ("faceless", "general"),                 # a one-minute vertical story over AI stills
     "motion": ("motion", "general"),                     # motion graphics in the style of chosen references
 }

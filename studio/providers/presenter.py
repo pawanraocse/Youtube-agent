@@ -11,9 +11,8 @@ idle cooldown first), one at a time. The umT5 text encoder runs in its own proce
 its conditioning is cached by prompt, so it is never resident beside the video model. Raw
 frames are finished by `render/presenter_post.py`, then scored for lip-sync.
 
-A renderer that is not installed raises `RendererUnavailable` naming what is missing. The shot
-falls back to the original Ken Burns + MuseTalk path only when the config says so, and its
-record says that it did. A renderer that fails while running is an error, never a fallback.
+A renderer that is not installed raises `RendererUnavailable` naming what is missing. There is
+no fallback: a shot the model cannot render stops B6.
 """
 
 from __future__ import annotations
@@ -29,7 +28,7 @@ from pathlib import Path
 
 from studio.core.cas import hash_inputs
 from studio.core.config import FFMPEG, ROOT, PresenterRender
-from studio.render.presenter_post import camera_plan, finish, native_frames
+from studio.render.presenter_post import finish, native_frames
 
 GUARD = ROOT / "scripts" / "run_capped.sh"
 COMFY_RUN = ROOT / "scripts" / "comfy_run.py"
@@ -37,8 +36,6 @@ COMFY_NODES = ROOT / "scripts" / "comfy_nodes"
 CACHE = ROOT / "data" / "cache" / "presenter"
 #: Idle seconds before a step that follows a short one in the same shot (the text encode).
 FOLLOW_ON_COOLDOWN_S = 10
-#: MuseTalk's 3-frame lead correction was measured on 25 fps input (commit 5ed9469).
-MUSETALK_FPS = 25
 
 
 class RendererUnavailable(RuntimeError):
@@ -47,27 +44,13 @@ class RendererUnavailable(RuntimeError):
 
 def shot_seed(salt: str, episode_id: str, start_ms: int, end_ms: int, take: int = 0) -> int:
     """The same shot gets the same seed on every run; another shot gets another. `take` k > 0 is the
-    same shot rendered again with another seed (best-of-N, scripts/presenter_takes.py picks); take 0 is
+    same shot rendered again with another seed (best-of-N, picked by the text gate); take 0 is
     the original seed, so every existing clip keeps its seed and cache key."""
     if take < 0:
         raise ValueError(f"take must be >= 0, got {take}")
     digest = hashlib.sha256((f"{salt}:{episode_id}:{start_ms}:{end_ms}"
                              + (f":take{take}" if take else "")).encode()).digest()
     return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
-
-
-def start_still(cfg, framing: str, reference: Path | None) -> Path | None:
-    """The config's own start still for this framing (`stills:` in renderers/<name>.yaml), a file
-    beside the host's reference portrait; None when the config names none, so the storyboard's still is used."""
-    name = (getattr(cfg, "stills", None) or {}).get(framing)
-    if name is None:
-        return None
-    if reference is None:
-        raise RuntimeError(f"{cfg.name} names a {framing} start still, but the shot has no host portrait to find it by")
-    still = reference.parent / name
-    if not still.exists():
-        raise RuntimeError(f"{cfg.name}: the {framing} start still {still} is missing")
-    return still
 
 
 def longcat_segments(frames: int, segment: int, overlap: int) -> int:
@@ -318,23 +301,6 @@ class Upscaler:
         return {"with": self.licence, **json.loads(report), "peaks": peaks}
 
 
-class FaceLocator:
-    """The face box in a raw clip's first frame (scripts/face_box.py, YuNet on the CPU, in the scorer's
-    venv, which has OpenCV), under the guard, for the post camera's framing (`post.camera`)."""
-
-    def __init__(self, cfg: dict, guard: dict, run=guarded) -> None:
-        self.cfg, self.guard, self.run = cfg, guard, run
-
-    def __call__(self, clip: Path, work: Path) -> dict:
-        for p in (self.cfg["python"], self.cfg["script"], self.cfg["model"]):
-            if not (ROOT / p).exists():
-                raise RuntimeError(f"post.camera needs {p} to find the face, which is missing")
-        self.run([str(ROOT / self.cfg["python"]), "-I", "-B", str(ROOT / self.cfg["script"]), "--model",
-                  str(ROOT / self.cfg["model"]), "--image", str(clip)], cwd=ROOT, log_dir=work, name="face",
-                 guard=self.guard, cooldown_s=self.cfg.get("cooldown_s", 0))
-        return json.loads((work / "face.log").read_text().strip().splitlines()[-1])
-
-
 def _free_gpu() -> None:
     """Release any model this process holds on the card (pass 1's FLUX stills): the presenter
     model runs in another process and needs all of it."""
@@ -347,16 +313,14 @@ def _free_gpu() -> None:
 class Presenter:
     """The `presenter` provider: one finished, measured master clip per presenter shot."""
 
-    def __init__(self, cfg: PresenterRender, *, camera=None, lips=None, renderers: dict | None = None,
-                 scorer=None, retime=None, locate=None, upscale=None) -> None:
-        self.cfg, self.camera, self.lips = cfg, camera, lips
+    def __init__(self, cfg: PresenterRender, *, renderers: dict | None = None,
+                 scorer=None, retime=None, upscale=None) -> None:
+        self.cfg = cfg
         self.renderers = renderers if renderers is not None else {
             n: ComfyRenderer(n, r, cfg.guard) for n, r in cfg.renderers.items()}
         self.scorer = scorer if scorer is not None else (Scorer(cfg.score, cfg.guard) if cfg.score else None)
         self.retime = retime if retime is not None else (
             Retimer(cfg.post["rife"], cfg.guard) if cfg.post.get("interpolate") == "rife" else None)
-        self.locate = locate if locate is not None else (
-            FaceLocator(cfg.post["camera"]["locate"], cfg.guard) if cfg.post.get("camera") else None)
         self.sharpen = upscale if upscale is not None else (
             Upscaler(cfg.post["sr"], cfg.guard) if cfg.post.get("sr") else None)
         self.VERSION = f"{cfg.name}-{cfg.sha[:12]}"
@@ -379,7 +343,7 @@ class Presenter:
         saved = work / "record.json"
         if out.exists() and saved.exists():
             return json.loads(saved.read_text())
-        rec = self._render(still, audio, out, work, duration_ms=duration_ms, framing=framing, camera=camera,
+        rec = self._render(still, audio, out, work, duration_ms=duration_ms, framing=framing,
                            seed=seed, prompt=prompt, reference=reference)
         tmp = saved.with_suffix(".tmp")
         tmp.write_text(json.dumps(rec, indent=1))
@@ -387,33 +351,19 @@ class Presenter:
         return rec
 
     def _render(self, still: Path, audio: Path, out: Path, work: Path, *, duration_ms: int, framing: str,
-                camera: str, seed: int, prompt: str, reference: Path | None) -> dict:
+                seed: int, prompt: str, reference: Path | None) -> dict:
         name = self.cfg.renderer_for(framing)
         r = self.cfg.renderers[name]
         work.mkdir(parents=True, exist_ok=True)
         rec = {"renderer": name, "model": r["model"], "config": self.cfg.name, "config_sha256": self.cfg.sha,
-               "framing": framing, "seed": seed, "duration_ms": duration_ms, "fallback": None,
+               "framing": framing, "seed": seed, "duration_ms": duration_ms,
                "work": os.path.relpath(work, ROOT)}
         t0 = time.monotonic()
         _free_gpu()
-        try:
-            raw, rec["render"] = self.renderers[name].render(still, audio, work, frames=native_frames(
-                duration_ms, r["fps"]), seed=seed, prompt=r["prompt"].replace("{shot}", prompt.rstrip(". ")))
-        except RendererUnavailable as exc:
-            if self.cfg.fallback is None:
-                raise
-            rec.update(renderer="kenburns-musetalk", fallback={"from": name, "reason": str(exc)})
-            rec["post"], rec["lipsync"] = self._fallback(still, audio, out, work, duration_ms, camera)
-            rec["wall_s"] = round(time.monotonic() - t0, 1)
-            return rec
-        plan = None
-        if self.cfg.post.get("camera"):
-            face = self.locate(raw, work)
-            plan = camera_plan(self.cfg.post["camera"], framing=framing, face=face["box"], native=tuple(face["size"]),
-                               seed=seed, duration_ms=duration_ms, width=self.cfg.post["width"],
-                               height=self.cfg.post["height"])
+        raw, rec["render"] = self.renderers[name].render(still, audio, work, frames=native_frames(
+            duration_ms, r["fps"]), seed=seed, prompt=r["prompt"].replace("{shot}", prompt.rstrip(". ")))
         rec["post"] = finish(raw, out, fps=r["fps"], delay_ms=r["lipsync_delay_ms"], duration_ms=duration_ms,
-                             post=self.cfg.post, retime=self.retime, work=work, camera=plan, upscale=self.sharpen)
+                             post=self.cfg.post, retime=self.retime, work=work, upscale=self.sharpen)
         if self.scorer:
             score = self.scorer(out, audio, reference, work)
             rec["lipsync"] = {"provider": "syncnet", **{k: score["lipsync"].get(k) for k in
@@ -426,19 +376,3 @@ class Presenter:
             rec["lipsync"] = {"provider": None, "confidence": None, "offset_ms": None}
         rec["wall_s"] = round(time.monotonic() - t0, 1)
         return rec
-
-    def _fallback(self, still: Path, audio: Path, out: Path, work: Path, duration_ms: int, camera: str
-                  ) -> tuple[list[dict], dict]:
-        """The original presenter shot: a Ken Burns move with a MuseTalk mouth. MuseTalk gets the
-        move at 25 fps, the rate its lead correction was measured at (it keeps its input's rate),
-        and its clip is conformed to the master's 30 fps and the shot's exact length."""
-        if self.camera is None or self.lips is None:
-            raise RuntimeError("the kenburns-musetalk fallback needs a camera and a lip-sync provider")
-        base = self.camera.animate(still, work / "kenburns.mp4", duration_ms=duration_ms, motion=f"kenburns:{camera}")
-        at25 = work / "kenburns25.mp4"
-        subprocess.run(FFMPEG + ["-i", str(base), "-vf", f"fps={MUSETALK_FPS}", "-an", "-c:v", "libx264",
-                                 "-crf", "16", "-pix_fmt", "yuv420p", str(at25)], check=True, capture_output=True)
-        lips = self.lips.sync(at25, audio, work / "musetalk.mp4")
-        post = {**self.cfg.post, "denoise": None, "interpolate": None, "upscale": None, "sr": None}
-        return finish(work / "musetalk.mp4", out, fps=MUSETALK_FPS, delay_ms=0, duration_ms=duration_ms,
-                      post=post), lips

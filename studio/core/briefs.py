@@ -214,10 +214,6 @@ def target_sha(stage: Stage, root: Path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else None
 
 
-def is_agent_owned(stage: Stage) -> bool:
-    return stage in SPECS
-
-
 def records_step(stage: Stage) -> bool:
     """True when ingesting this stage's artefact completes it for the resume rule."""
     spec = SPECS.get(stage)

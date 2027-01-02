@@ -242,9 +242,10 @@ def _conditioning(image, every: dict[str, Path], cast: dict[str, dict]) -> tuple
 
 def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
              refs: dict[str, Path]) -> list[tuple[int, Path]]:
-    """H-2: re-draw the mouth of every presenter shot to its slice of the voice-over, one
-    at a time (the lip-sync model takes the GPU), and record what was measured: the
-    sync confidence, and the face against the host's reference portrait (H-3)."""
+    """Presenter shots on a set with no talking-head model (mock, agent): the set's lip-sync
+    stand-in syncs each one to its slice of the voice-over and its measurements are recorded,
+    the sync confidence and the face against the host's reference portrait (H-3). A real set
+    with presenter shots needs `presenter_render` in channel.yaml."""
     by_idx = {s["idx"]: s for s in shots}
     presenters = [i for i, _ in rendered if by_idx[i]["motion"] == "presenter"]
     if not presenters:
@@ -252,8 +253,8 @@ def _lipsync(ctx: Context, shots: list[dict], rendered: list[tuple[int, Path]],
     from studio.providers.lipsync import cut_audio
     lips, ident = ctx.providers.get("lipsync"), ctx.providers.get("identity")
     if lips is None:
-        raise RuntimeError(f"{len(presenters)} presenter shot(s) but the format names no lip-sync model "
-                           "— set providers.lipsync (formats/presenter.yaml uses musetalk)")
+        raise RuntimeError(f"{len(presenters)} presenter shot(s) but the channel names no talking-head renderer "
+                           "— set presenter_render in channel.yaml (renderers/cartoon-v2.yaml)")
     synced, sync_log, id_log = dict(rendered), [], []
     for i in presenters:
         s, clip = by_idx[i], synced[i]
@@ -282,13 +283,12 @@ def _present(ctx: Context, shots: list[dict], stills: dict[str, Path], refs: dic
     a clean clip is scored once and kept with its seed and key."""
     from studio.checks.quality import mark_unmeasurable
     from studio.providers.lipsync import cut_audio
-    from studio.providers.presenter import shot_seed, start_still
+    from studio.providers.presenter import shot_seed
     pres, ident = ctx.providers["presenter"], ctx.providers.get("identity")
     done, records, sync_log, id_log = [], [], [], []
     for s in [s for s in shots if s["motion"] == "presenter"]:
         i, host = s["idx"], next((c for c in s["character_ids"] if c in refs), None)
-        # A config may start each framing from its own approved still beside the host's portrait
-        still =start_still(getattr(pres, "cfg", None), s["framing"], refs.get(host)) or stills[s["still_key"]]
+        still = stills[s["still_key"]]
         audio = cut_audio(ctx.path("vo_en.wav"), ctx.path("lips", f"{i:03d}.wav"),
                           start_ms=s["start_ms"], end_ms=s["end_ms"])
         base = s.get("take", 0)             # best-of-N: another seed for the same shot; 0 is the original
@@ -693,7 +693,7 @@ def _write_disclosure(ctx: Context) -> Path:
     # The talking-head models that rendered presenter shots (Task 6), and every post step
     # (interpolation, upscaling) their clips went through, from their records.
     if ctx.providers.get("presenter") is not None:
-        recs = [r for r in ctx.read_json("presenter.json", []) if not r.get("fallback")]
+        recs = ctx.read_json("presenter.json", [])
         models += sorted({r["model"] for r in recs} | {p["with"] for r in recs for p in r.get("post") or [] if p.get("with")})
     models = list(dict.fromkeys(m for m in models if m))
     return ctx.write_json("disclosure.json", {

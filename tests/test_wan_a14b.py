@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from studio.checks import text_gate
-from studio.core.config import ROOT, ChannelPolicy, Format
+from studio.core.config import ChannelPolicy, Format
 from studio.providers.wan_a14b import WanA14B
 
 
@@ -194,9 +194,9 @@ def test_the_provider_is_registered_as_a_hero_and_keys_its_clips_apart():
 
 
 def test_a_channel_opts_in_and_the_format_default_stays(tmp_path):
-    fmt = Format.load("presenter")
+    fmt = Format.load("data-explainer")
     assert ChannelPolicy.load(tmp_path).apply(fmt) is fmt
-    assert "hero_video" not in ChannelPolicy.load(ROOT / "channels" / "autotest").apply(fmt).providers
+    assert "hero_video" not in ChannelPolicy.load(tmp_path / "no-channel").apply(fmt).providers
     (tmp_path / "channel.yaml").write_text("hero_video: wan-2.2-i2v-a14b\nhero_shot_budget: 3\n")
     opted = ChannelPolicy.load(tmp_path).apply(fmt)
     assert opted.providers["hero_video"] == "wan-2.2-i2v-a14b" and opted.hero_shot_budget == 3
@@ -294,7 +294,7 @@ def test_an_opted_in_upscale_runs_after_rife_and_keys_its_clips_apart(tmp_path):
 def test_a_channel_opts_in_to_the_hero_upscale(tmp_path):
     from studio.providers import _video
     from studio.providers.presenter import Upscaler
-    fmt = Format.load("presenter")
+    fmt = Format.load("product-story")
     (tmp_path / "channel.yaml").write_text("hero_video: wan-2.2-i2v-a14b\nhero_upscale: realesr-general-x4v3\n")
     assert ChannelPolicy.load(tmp_path).apply(fmt).providers["hero_upscale"] == "realesr-general-x4v3"
     assert "hero_upscale" not in fmt.providers

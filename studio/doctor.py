@@ -24,7 +24,7 @@ from studio.providers.music import validate_manifest
 YOUTUBE_DIR = ROOT / "data" / "youtube"
 DRILL_TEXT = "Readiness check."
 #: Roles whose weights must be allowed and verified before a real render (as in pipeline B9).
-MEDIA_ROLES = ("image", "video", "hero_video", "depth", "tts", "align", "music", "lipsync")
+MEDIA_ROLES = ("image", "video", "hero_video", "depth", "tts", "align", "music")
 #: What a failed live step is expected to raise. Each lands on its check; none is swallowed.
 EXPECTED = (RuntimeError, OSError, ValueError, ImportError, subprocess.CalledProcessError)
 
@@ -128,10 +128,6 @@ def run_doctor(fmt: Format, *, live: bool, platforms: tuple[str, ...] = ()) -> l
     checks = static_checks(fmt, YOUTUBE_DIR / "client_secret.json", YOUTUBE_DIR / "token.json")
     checks += platform_checks(platforms, ROOT / "data")
     checks.append(watch_check(ROOT / "docs" / "architect", ROOT / "data" / "architect"))
-    if fmt.providers.get("lipsync") == "musetalk":
-        cmd = ROOT / "data" / "models" / "musetalk" / "command.json"
-        checks.append(Check("musetalk command", cmd.exists(), str(cmd) if cmd.exists()
-                            else f"missing: {cmd} — the H-2 spike writes it"))
     if live:
         checks += live_checks(fmt, ROOT / "data" / "doctor")
     return checks

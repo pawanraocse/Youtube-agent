@@ -32,13 +32,12 @@ def test_it_finishes_to_the_vertical_master_with_nothing_that_needs_a_human_face
     assert cfg.post["interpolate"] == "rife"
     assert cfg.post.get("camera") is None           # FaceLocator is YuNet, a human-face detector
     assert cfg.score is None                        # SyncNet found no face on the cast (E54)
-    assert cfg.fallback is None                     # kenburns-musetalk smears a cartoon mouth (E54)
     assert cfg.guard["cool_to_c"] == 50
 
 
-def test_the_provider_builds_from_it_without_a_scorer_or_a_face_locator():
+def test_the_provider_builds_from_it_without_a_scorer():
     pres = Presenter(PresenterRender.load("cartoon-v2"))
-    assert pres.scorer is None and pres.locate is None and pres.retime is not None
+    assert pres.scorer is None and pres.retime is not None
     assert set(pres.renderers) == {"longcat"}
     assert pres.VERSION.startswith("cartoon-v2-")
 

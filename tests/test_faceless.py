@@ -39,7 +39,7 @@ def test_the_faceless_format_is_a_vertical_story_with_one_hook_clip():
 
 
 def test_every_other_format_keeps_the_landscape_master_and_phrase_captions():
-    for name in ("presenter", "data-explainer", "ai-film", "character-narrative", "product-story"):
+    for name in ("data-explainer", "ai-film", "character-narrative", "product-story"):
         f = Format.load(name)
         assert (f.master, f.caption_style, f.opening_motion) == ("youtube-long", "phrase", None)
 

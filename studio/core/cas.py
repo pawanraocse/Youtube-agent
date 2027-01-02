@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
 import sqlite3
 from pathlib import Path
 
@@ -42,31 +41,6 @@ class AssetStore:
         shard = self.root / sha[:2]
         shard.mkdir(parents=True, exist_ok=True)
         return shard / f"{sha}{suffix}"
-
-    def put_file(self, src: Path, kind: str, meta: dict | None = None) -> str:
-        """Move a rendered file into the store. Returns its sha."""
-        sha = sha256_file(src)
-        dest = self._path_for(sha, src.suffix)
-        if not dest.exists():
-            shutil.copy2(src, dest)
-        self.conn.execute(
-            "INSERT OR IGNORE INTO assets(sha256, kind, path, meta_json) VALUES (?,?,?,?)",
-            (sha, kind, str(dest), json.dumps(meta or {})),
-        )
-        self.conn.commit()
-        return sha
-
-    def put_bytes(self, data: bytes, kind: str, suffix: str, meta: dict | None = None) -> str:
-        sha = sha256_bytes(data)
-        dest = self._path_for(sha, suffix)
-        if not dest.exists():
-            dest.write_bytes(data)
-        self.conn.execute(
-            "INSERT OR IGNORE INTO assets(sha256, kind, path, meta_json) VALUES (?,?,?,?)",
-            (sha, kind, str(dest), json.dumps(meta or {})),
-        )
-        self.conn.commit()
-        return sha
 
     def path(self, sha: str) -> Path | None:
         row = self.conn.execute(

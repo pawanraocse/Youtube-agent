@@ -1,8 +1,7 @@
-"""Task 6: presenter shots routed by framing to a talking-head model (renderers/presenter-v2.3.yaml).
+"""Task 6: presenter shots routed by framing to a talking-head model (renderers/<name>.yaml).
 
 Every renderer here is a fake; the real models are exercised by the end-to-end validation
-recorded in docs/archive/video-quality/06-PIPELINE.md. The post chain and the fallback's frame rates
-are checked on real FFmpeg output.
+recorded in docs/archive/video-quality/06-PIPELINE.md. The post chain is checked on real FFmpeg output.
 """
 
 import json
@@ -16,9 +15,9 @@ from studio.core.config import ROOT, ChannelPolicy, Format, Pack, PresenterRende
 from studio.providers import presenter as P
 from studio.render.presenter_post import finish, hold_frames, native_frames, post_filter
 
-FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "presenter-photographic.yaml"
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "presenter-post.yaml"
 
-CFG = replace(PresenterRender.load(FIXTURE), stills={})   # the start stills are tested on their own
+CFG = PresenterRender.load(FIXTURE)
 SMALL = {**CFG.post, "width": 64, "height": 64, "upscale": None, "preset": "ultrafast"}
 MINTERPOLATE = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -56,7 +55,7 @@ def test_every_framing_goes_to_longcat():
 def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_render(tmp_path, monkeypatch):
     import hashlib
     import studio.core.config as config
-    assert CFG.sha == hashlib.sha256(FIXTURE.read_bytes()).hexdigest() and CFG.name == "presenter-photographic"
+    assert CFG.sha == hashlib.sha256(FIXTURE.read_bytes()).hexdigest() and CFG.name == "presenter-post"
     (tmp_path / "renderers").mkdir()
     monkeypatch.setattr(config, "ROOT", tmp_path)
     (tmp_path / "renderers" / "bad.yaml").write_text(
@@ -64,8 +63,8 @@ def test_the_config_is_versioned_by_its_bytes_and_refuses_a_route_it_cannot_rend
     with pytest.raises(ValueError, match="ghost"):
         PresenterRender.load("bad")
     (tmp_path / "renderers" / "bad.yaml").write_text(
-        "default: s2v\nfallback: parallax\nrenderers: {s2v: {}}\npost: {}\nguard: {}\n")
-    with pytest.raises(ValueError, match="fallback"):
+        "default: s2v\nfallback: kenburns-musetalk\nrenderers: {s2v: {}}\npost: {}\nguard: {}\n")
+    with pytest.raises(ValueError, match="fallback.*retired"):
         PresenterRender.load("bad")
     (tmp_path / "renderers" / "bad.yaml").write_text(
         "default: s2v\nrenderers: {s2v: {kind: s2v}}\npost: {}\nguard: {}\n")
@@ -147,7 +146,7 @@ def test_rife_needs_its_retimer():
         finish(Path("x.mp4"), Path("y.mp4"), fps=25, delay_ms=0, duration_ms=1000, post=CFG.post)
 
 
-# -- renderers and fallback ----------------------------------------------------
+# -- renderers ----------------------------------------------------
 
 def test_a_missing_renderer_names_everything_it_lacks(tmp_path):
     r = {**CFG.renderers["longcat"], "python": str(tmp_path / "no-venv"), "comfyui": str(tmp_path / "no-comfy"),
@@ -216,45 +215,16 @@ class _Unavailable:
         raise P.RendererUnavailable("presenter renderer 'longcat' is not installed: missing x")
 
 
-class _Camera:
-    def animate(self, still, out, *, duration_ms, motion):
-        self.motion = motion
-        return _numbered(out, frames=round(duration_ms * 30 / 1000), fps=30)
+def _cfg():
+    return replace(CFG, post={**SMALL, "preset": "ultrafast"})
 
 
-class _Lips:
-    """Records the rate it was given and returns a clip at that rate, as MuseTalk does."""
-
-    def sync(self, clip, audio, out):
-        self.fps = _probe(clip)["video"]["r_frame_rate"]
-        _ff("-i", str(clip), "-c:v", "libx264", "-preset", "ultrafast", str(out))
-        return {"provider": "musetalk", "confidence": 0.95, "offset_ms": 0}
-
-
-def _cfg(fallback):
-    from dataclasses import replace
-    return replace(CFG, fallback=fallback, post={**SMALL, "preset": "ultrafast"})
-
-
-def test_an_uninstalled_renderer_falls_back_only_when_the_config_allows_and_says_so(tmp_path, monkeypatch):
+def test_an_uninstalled_renderer_stops_the_shot(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "CACHE", tmp_path / "cache")
-    kw = dict(still=tmp_path / "s.png", audio=tmp_path / "a.wav", duration_ms=1000, framing="close",
-              camera="drift", seed=5, prompt="by the map")
     with pytest.raises(P.RendererUnavailable):
-        P.Presenter(_cfg(None), renderers={"longcat": _Unavailable()}, scorer=False).render(
-            out=tmp_path / "a.mp4", **kw)
-    cam, lips = _Camera(), _Lips()
-    rec = P.Presenter(_cfg("kenburns-musetalk"), camera=cam, lips=lips, renderers={"longcat": _Unavailable()},
-                      scorer=False).render(out=tmp_path / "b.mp4", **kw)
-    assert rec["renderer"] == "kenburns-musetalk" and rec["fallback"]["from"] == "longcat"
-    assert "missing x" in rec["fallback"]["reason"] and rec["seed"] == 5
-    assert rec["lipsync"]["confidence"] == 0.95 and cam.motion == "kenburns:drift"
-    # MuseTalk is given the move at 25 fps, the rate its lead was measured at, and the clip it
-    # returns is conformed back to the master's 30 fps at exactly the shot's length.
-    assert lips.fps == "25/1"
-    v = _probe(tmp_path / "b.mp4")["video"]
-    assert v["r_frame_rate"] == "30/1" and int(v["nb_read_frames"]) == 30
-    assert json.loads((tmp_path / "cache" / "work" / "b" / "record.json").read_text()) == rec
+        P.Presenter(_cfg(), renderers={"longcat": _Unavailable()}, scorer=False).render(
+            out=tmp_path / "a.mp4", still=tmp_path / "s.png", audio=tmp_path / "a.wav", duration_ms=1000,
+            framing="close", camera="drift", seed=5, prompt="by the map")
 
 
 def test_a_rendered_shot_is_finished_scored_and_recorded(tmp_path, monkeypatch):
@@ -269,7 +239,7 @@ def test_a_rendered_shot_is_finished_scored_and_recorded(tmp_path, monkeypatch):
         return {"lipsync": {"confidence": 0.9, "offset_ms": 0}, "identity": {"cosine_mean": 0.8}}
 
     fake = Fake()
-    pres = P.Presenter(_cfg(None), renderers={"longcat": fake}, scorer=scorer, retime=_retime)
+    pres = P.Presenter(_cfg(), renderers={"longcat": fake}, scorer=scorer, retime=_retime)
     rec = pres.render(still=tmp_path / "s.png", audio=tmp_path / "a.wav", out=tmp_path / "c.mp4",
                       duration_ms=1000, framing="close", camera="push_in", seed=9, prompt="by the map.")
     assert fake.args[0] == 25 and fake.args[1] == 9 and fake.args[2].startswith("by the map. Character acting")
@@ -288,7 +258,7 @@ def test_every_presenter_weight_reaches_the_licence_check():
     assert names <= set(licences()["allowed"])
 
 
-# -- the stage: legacy path unchanged, new path wired ---------------------------
+# -- the stage: mock path and talking-head path ---------------------------
 
 class _Video:
     """MockVideo that records each motion it was asked for."""
@@ -318,7 +288,7 @@ def _episode(tmp_path, providers):
          "camera": "drift", "motion": "presenter"}]}))
     _ff("-f", "lavfi", "-i", "sine=d=3", "-ar", "48000", str(root / "vo_en.wav"))
     return Context(episode_id="ch-EP01", topic="t", root=root, store=Store(tmp_path / "s.db"), cas=None,
-                   fmt=Format.load("presenter"), pack=Pack.load("geography-economics"), providers=providers)
+                   fmt=Format.load("product-story"), pack=Pack.load("geography-economics"), providers=providers)
 
 
 def _mocks():

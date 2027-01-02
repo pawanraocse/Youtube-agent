@@ -40,7 +40,7 @@ def fake_run(monkeypatch, tmp_path):
 
 
 def test_a_channel_opts_in_and_the_format_default_is_kept(tmp_path):
-    fmt = Format.load("presenter")
+    fmt = Format.load("product-story")
     assert fmt.providers["music"] == "procedural"
     (tmp_path / "channel.yaml").write_text("music: ace-step-1.5\n")
     assert ChannelPolicy.load(tmp_path).apply(fmt).providers["music"] == "ace-step-1.5"

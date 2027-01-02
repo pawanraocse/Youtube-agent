@@ -56,10 +56,12 @@ def cmd_backlog(a: argparse.Namespace) -> int:
     cli = _cli()
     items = load_backlog(a.channel)
     policy = _policy(a.channel)
-    kind = a.kind or policy.kind or "talk"
+    kind = a.kind or policy.kind
     if a.action == "add":
         if not a.topic:
             raise SystemExit("backlog add needs a topic")
+        if not kind:
+            raise SystemExit("backlog add needs --kind, or a `kind:` in the channel's channel.yaml")
         a.kind = kind
         if a.kind not in cli.MAKE_KINDS:
             raise SystemExit(f"kind {a.kind!r} is unknown — choose from {', '.join(sorted(cli.MAKE_KINDS))}")

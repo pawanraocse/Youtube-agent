@@ -142,9 +142,6 @@ def b4s_storyboard(ctx: Context) -> Path:
     shots = [{"chunk": i, "prompt": f"{c['text'][:70]}", "framing": "medium",
               "character_ids": [cast[0]] if (i == 0 and cast) else [],
               "camera": cams[i % len(cams)], "motion": "kenburns"} for i, c in enumerate(script)]
-    if cast and ctx.fmt.providers.get("lipsync"):     # a host format: the host opens and closes
-        for i in {0, len(shots) - 1}:
-            shots[i].update(motion="presenter", framing="medium", character_ids=[cast[0]])
     if ctx.fmt.opening_motion:      # the format's hook shot, e.g. an animated first still
         shots[0]["motion"] = ctx.fmt.opening_motion
     if ctx.fmt.full_motion:         # `motion: full`: no stills, as the director's real plan must be
@@ -316,8 +313,7 @@ def b9_master_qc(ctx: Context) -> Path:
                             spec=spec if real else None)
     presenter = ctx.providers.get("presenter")     # Task 6: every weight a presenter clip can use
     findings += check_licences({**{k: v for k, v in ctx.fmt.providers.items()
-                                   if k in ("image", "video", "hero_video", "depth", "tts", "align", "music",
-                                            "lipsync")},
+                                   if k in ("image", "video", "hero_video", "depth", "tts", "align", "music")},
                                 **(presenter.licences() if presenter is not None else {}),
                                 **getattr(ctx.providers.get("video"), "licences", dict)()}
                                if real else {})

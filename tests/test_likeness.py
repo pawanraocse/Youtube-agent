@@ -88,7 +88,7 @@ def test_storyboard_ingest_refuses_a_style_that_recasts_a_signed_face(tmp_path):
     (ep / "script.json").write_text(json.dumps([{"text": "Hello."}]))
     _signed_portrait(ch / "characters" / "host-01", SERIES)
     board = {"style": "painterly", "shots": [{"chunk": 0, "prompt": "a map room", "character_ids": ["host-01"]}]}
-    found = _checks(Stage.B4S_STORYBOARD, board, root=ep, fmt=Format.load("presenter"), pack=Pack.load("general"))
+    found = _checks(Stage.B4S_STORYBOARD, board, root=ep, fmt=Format.load("product-story"), pack=Pack.load("general"))
     assert any(f.check == "look" and repr(SERIES) in f.detail for f in found)
 
 
